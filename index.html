@@ -1958,7 +1958,7 @@ function yesFix(raw){const n=norm(raw).replace(/[.!،,]/g," ").replace(/\s+/g," 
 function answer(raw){raw=yesFix(raw);if(!/شارع|عرض|طول|ارتفاع|street|wide|high/.test(raw))raw=raw.replace(/(حوالي |تقريبا )?كم متر( مربع)?/,"كم مساحة");const q=norm(raw),R=L[askL],fl=p=>R.floorN[p.floor],rn=p=>p[askL].split(' · ')[0];if(/can ?[' ]?t see|cant see|can t see|cannot see|covering (the |my )?(screen|view)|blocking (the |my )?(screen|view)|close (the |this )?chat|hide (the |this )?chat/.test(q))return {say:"",prio:1,act:()=>{try{askPeek(true)}catch(e){}}};
   const A=(say,o={})=>Object.assign({say},o),
    offA=()=>{const sp=has(q,/football|soccer|كوره|مباراه|لاعب|player|نادي|الهلال|النصر|الاتحاد|ميسي|رونالدو|messi|ronaldo|دوري|league/);
-     const ks=["off_fun","off","off2","off3","off4"].filter(x=>R[x]),k=sp&&R.off5?"off5":ks[(window._offN=(window._offN||0)+1)%ks.length];
+     const ks=["off_fun","off","off2","off3"].filter(x=>R[x]),k=sp&&R.off5?"off5":ks[(window._offN=(window._offN||0)+1)%ks.length];
      const to=k==="off5"||k==="off2"?"gf-living":k==="off4"?null:"gf-majlis";return A(R[k],to?{off:1,offer:{say:R.come,act:()=>goTell(to)}}:{off:1})},
    REG={label:R.reg,act:()=>{closeAsk();$("bReg").click()}},OPEN={label:R.open,href:ANARA_URL};
   const sz=p=>p.dims?N(area(p))+(askL==="ar"?" م²":" m²"):"";
@@ -1966,6 +1966,17 @@ function answer(raw){raw=yesFix(raw);if(!/شارع|عرض|طول|ارتفاع|st
   const tell=p=>BANK[askL]["room_"+p.id]||R.talk(rn(p),fl(p),p.dims?N(p.dims[0])+(askL==="ar"?" في ":" by ")+N(p.dims[1]):"",sz(p),(TRAIT[p.id]||TRAIT._)[askL==="ar"?1:0]);
   const rooms=findRooms(q),fq=floorIn(q);let room=rooms[0];if(room&&fq>=0&&room.floor!==fq){const kd=x=>/bath|wc/.test(x)?"b":/bed|guest-room/.test(x)?"r":/pantry|kitchen/.test(x)?"k":/living/.test(x)?"l":/wash/.test(x)?"w":x;const alt=P.find(p=>p.floor===fq&&kd(p.id)===kd(room.id));if(alt)room=alt}
 {const ar=askL==="ar",K=BANK[askL],cf=cur?cur.floor:0,FG=["gf-majlis-entrance","ff-living-2","sf-stairs"],an=a=>((a%360)+540)%360-180,NAV=/(^| )(خش|ادخل|دخلني|وديني|ودني|خذني|وريني|ورني|اوريني|روح|نروح|رحني|take|go|show|enter|bring)( |$)/;
+ /* no sound / why are you silent */
+ if(has(q,/ليش ما تتكلم|ليه ما تتكلم|ما تتكلم ليش|ما اسمعك|ما اسمع صوت|ما فيه صوت|ما يطلع صوت|وين الصوت|no sound|can.?t hear|cannot hear|why (don.?t|aren.?t) you (talk|speak)|i hear nothing/))return A(ar?"صوتي يطلع من سماعة جهازك طال عمرك. تأكد إن الجوال مو على الصامت، وارفع الصوت، وزر الصوت في الجولة مفعّل.":"My voice plays through your device speaker. Check that your phone isn't on silent, turn the volume up, and make sure the sound button in the tour is on.",{prio:1});
+ /* stop talking */
+ if(!rooms.length&&!NAV.test(q)&&!has(q,/ليش|ليه|why|صوت|اسمعك|ما اسمع/)&&has(q,/(^| )(وقف|اسكت|سكت|اصمت|خلاص اسكت|بس خلاص)( |$)|لا تتكلم|بلا كلام|وقف كلام|stop talking|be quiet|shut up|^stop$|^enough$/)){try{voStop()}catch(e){}return A(ar?"أبشر طال عمرك، أنا هنا إذا احتجتني.":"Sure, I'm here whenever you need me.",{prio:1})}
+ /* companies / developer */
+ if(has(q,/سعيدان|(^| )(شركه|شركة|الشركه|الشركة)( |$)/)&&!has(q,/(^| )سمو( |$)|sumou|مين المطور|من المطور|who (built|developed)|developer of/))return A(K.off3,{prio:1,off:1,offer:{say:K.come,act:()=>goTell("gf-majlis")}});
+ /* laundry */
+ if(has(q,/غسيل|غساله|غسالات|لاندري|laundry|washing machine/)&&!has(q,/كم|مساح|مقاس|size|how big|area/))return A(K.come,{prio:1,act:()=>goTell("gf-laundry")});
+ /* go up / down a floor */
+ {const up=has(q,/(^| )فوق( |$)|upstairs|up a floor|(^| )(نطلع|اطلع|طلعني|طلعنا)( |$)/),dn=has(q,/(^| )تحت( |$)|downstairs|down a floor|(^| )(ننزل|انزل|نزلني|نزلنا)( |$)/);
+  if((up||dn)&&up!==dn&&!rooms.length&&(NAV.test(q)||has(q,/وديني|ودينا|ودنا|خذنا|نروح|نطلع|ننزل|اطلع|انزل|طلعني|نزلني|طلعنا|نزلنا|take|go/))){const t=cf+(up?1:-1);if(t>=0&&t<=2)return A(K.come,{prio:1,act:()=>goTell(FG[t])});const on=K[["on_gf","on_ff","on_sf"][cf]];if(on)return A(on,{prio:1})}}
  /* pending choice: which wash basins */
  if(window.__pend==="wash"&&Date.now()-(window.__pendT||0)<90000){const g=has(q,/ضيوف|الضيوف|رجال|الرجال|المجلس|guest|men|majlis|الاولي|first/),w=has(q,/عائل|عايل|العائله|العايله|حريم|الحريم|نساء|family|women|ladies|الثانيه|second/);if(g!==w){window.__pend=0;return A(K.come,{prio:1,act:()=>goTell(g?"gf-wash":"gf-women-wash")})}}
  const WQ=K.wash_which,askWash=pre=>{window.__pend="wash";window.__pendT=Date.now();return A((pre?pre+" ":"")+WQ,{prio:1})};
@@ -1999,7 +2010,7 @@ function answer(raw){raw=yesFix(raw);if(!/شارع|عرض|طول|ارتفاع|st
  /* front street only / side street only */
  if(window.__plot&&has(q,/شارع|street/)&&has(q,/(^| )(فقط|بس|only|just)( |$)/)&&has(q,/عرض|wide|width|كم متر|امامي|قدام|front|جانبي|جنب|side/)){const PL=window.__plot;if(has(q,/جانب|جنب|side/)){if(PL.corner&&PL.side&&K["side_only_"+Math.round(PL.side)])return A(K["side_only_"+Math.round(PL.side)],{prio:1})}else if(K["st_"+Math.round(PL.front)])return A(K["st_"+Math.round(PL.front)],{prio:1})}
  /* sports courts / golf etc. */
- if(has(q,/ملعب|ملاعب|غولف|جولف|قولف|golf|تنس|tennis|بادل|padel|سكواش|squash|بولينج|bowling|basketball|سله|court/))return A(ar?"لا طال عمرك، ما فيه ملاعب في الفيلا. والمساحات الخارجية: الفناء المزروع، وتراس الدور الأول، وتراس السطح.":"No, there are no sports courts in the villa. The outdoor spaces are the planted courtyard, the first-floor terrace and the roof terrace.",{prio:1});
+ if(has(q,/ملعب|ملاعب|غولف|جولف|قولف|golf|تنس|tennis|بادل|padel|سكواش|squash|بولينج|bowling|basketball|(^| )(ال)?سله( |$)|court/))return A(ar?"لا طال عمرك، ما فيه ملاعب في الفيلا. والمساحات الخارجية: الفناء المزروع، وتراس الدور الأول، وتراس السطح.":"No, there are no sports courts in the villa. The outdoor spaces are the planted courtyard, the first-floor terrace and the roof terrace.",{prio:1});
  /* hate a country */
  if(has(q,/تكره|تكرهها|تكرههم|تكرهه|تبغض|hate|dislike/)&&has(q,/دوله|دول|بلد|شعب|country|countries|nation|people|احد|anyone/))return A(ar?"لا والله طال عمرك، ما أكره أحد. نحترم كل الشعوب والدول، والسعودية ديرتنا وفخرنا.":"Not at all, I don't hate anyone. I respect every country and its people, and Saudi Arabia is home.",{prio:1});
  /* say that again in the other language */
