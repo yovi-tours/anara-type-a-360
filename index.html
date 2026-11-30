@@ -696,9 +696,10 @@ body.touring:has(#floorCard:not([hidden]):not(.out)) #cap,body.touring:has(#floo
 #askMic[hidden]{display:none}
 #askGo{color:#fff}
 #askSub{color:#ffffffa6!important}
-body.asking #mini,body:has(#regPop:not([hidden])) #mini,body:has(#factsPop:not([hidden])) #mini{opacity:0;pointer-events:none}
+body:has(#regPop:not([hidden])) #mini,body:has(#factsPop:not([hidden])) #mini{opacity:0;pointer-events:none}
 #rooms{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent)}
 body.asking #cap{display:none!important}
+@media (min-width:700px){body.asking #mini{bottom:auto;top:calc(var(--gr) + 8px);transition:top .3s,opacity .3s}}
 @media (max-width:640px){#askPop{inset-inline:8px!important;width:auto!important;bottom:calc(var(--bot) + 64px);max-height:calc(100vh - 220px)}}
 @media (max-width:640px){
  #sharePop{inset-inline:8px!important;width:auto!important;top:auto!important;bottom:calc(var(--bot) + 64px)!important;transform:none!important}
