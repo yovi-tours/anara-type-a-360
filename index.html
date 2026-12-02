@@ -1326,7 +1326,7 @@ function screenDir(cx,cy){return new THREE.Vector3(cx/innerWidth*2-1,-(cy/innerH
 function pickFloor(cx,cy,wide){const d=screenDir(cx,cy);if(d.y>.06){if(!wide||d.y>.5)return null;const az0=Math.atan2(d.z,d.x)*R2D;let bb=null,bd=1e9;spots.forEach(s=>{if(byId[s.to]&&cur&&byId[s.to].floor!==cur.floor)return;const da=Math.abs(norm(s.lo-az0));if(da<9&&da<bd){bd=da;bb=s}});pickFloor.near=false;return bb}const az=Math.atan2(d.z,d.x)*R2D;
   const el=Math.asin(Math.min(1,Math.max(1e-3,-d.y))),de=Math.min(20,Math.max(.3,EYE/Math.tan(el)));
   pickFloor.near=false;let best=null,bs=1e9;spots.forEach(s=>{if(byId[s.to]&&cur&&byId[s.to].floor!==cur.floor)return;const da=Math.abs(norm(s.lo-az));if(da>(wide?34:18))return;const ds=EYE/Math.tan(Math.max(.02,-s.la*D2R));
-    if(d.y<-.02&&de<ds*.45){pickFloor.near=true;return}const sc=(da/14)**2+(d.y<-.02?(Math.log(de/ds)/.5)**2:0);if(sc<bs){bs=sc;best=s}});return best}
+    if(d.y<-.02&&de<ds*.45){pickFloor.near=true;return}const sc=(da/14)**2+(d.y<-.02&&de<ds?(Math.log(de/ds)/.5)**2:0);if(sc<bs){bs=sc;best=s}});return best}
 function hoverAt(cx,cy){hoverSpot=busy||measuring||tourOn?null:pickFloor(cx,cy);
   stage.classList.toggle("go",!!hoverSpot);hov.classList.toggle("on",!!hoverSpot);
   if(hoverSpot){hov.textContent=spotLabel(hoverSpot.to);hov.style.transform=`translate(${cx+16}px,${cy+18}px)`}}
