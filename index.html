@@ -1832,7 +1832,8 @@ const hashId=hm&&byId[hm[1]]?hm[1]:null;const hLon=hm&&hm[2]!=null?+hm[2]:undefi
 const start=hashId||"gf-porch";
 /* branded loading screen until the first view (and its neighbours) are ready */
 let bootP=.08;const bootTick=setInterval(()=>{bootP=Math.min(.9,bootP+.04);$("bootFill").style.width=bootP*100+"%"},180);
-function bootDone(){clearInterval(bootTick);$("bootFill").style.width="100%";setTimeout(()=>{$("boot").classList.add("out");setTimeout(()=>$("boot").hidden=true,800)},350)}
+const BOOT_T0=performance.now();/* the ANARA by SUMOU loading screen stays at least 3 s so the lockup is seen */
+function bootDone(){clearInterval(bootTick);{const r=3000-(performance.now()-BOOT_T0);if(r>500)$("bootFill").style.transition="width "+Math.round(r-300)+"ms cubic-bezier(.4,0,.2,1)"}$("bootFill").style.width="100%";setTimeout(()=>{$("boot").classList.add("out");setTimeout(()=>$("boot").hidden=true,800)},Math.max(350,3000-(performance.now()-BOOT_T0)))}
 setTimeout(bootDone,9000);
 go(start,{first:true,lon:hLon??(start==="gf-porch"?-90:undefined),lat:hLat}).then(()=>Promise.race([Promise.all((SPOTS[start]||[]).slice(0,2).map(x=>tex("pano_"+x[2]+".jpg").catch(()=>{}))),wait(2500)])).then(()=>{bootDone();if(hashId){$("intro").hidden=true;toast(t("hint"));setTimeout(()=>{try{if(!tourOn&&cur)floorIntro(cur.floor)}catch(e){}},900)}});
 function enterHome(then){const it=$("intro");it.classList.add("out");setTimeout(()=>it.hidden=true,900);targetFov=FOV0;
