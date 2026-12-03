@@ -68,8 +68,7 @@ function roadTags(){const vw=map.clientWidth,vh=map.clientHeight,I=ins(),inV=q=>
   const z=v.s>.06;rtD.style.display=rtR.style.display=rname.style.display=z?"":"none";if(!z)return;
   const aD=pick(1),aR=pick(-1);
   // the arrow points along the road toward its destination: toward Dammam = increasing distance (+), toward Riyadh = (-)
-  if(aD){put(rtD,aD,T[lang].toDmm)}else rtD.style.opacity=0;
-  if(aR){put(rtR,aR,T[lang].toRyd)}else rtR.style.opacity=0;
+  rtD.style.display=rtR.style.display="none";
   {const hc=D.homeEl&&D.homeEl.querySelector('.hc');if(hc){const a0=hc.getBoundingClientRect(),pu=D.homeEl.querySelector('.pulse').getBoundingClientRect(),a={left:Math.min(a0.left,pu.left-24),right:Math.max(a0.right,pu.right+24),top:a0.top,bottom:pu.bottom+24};[rtD,rtR].forEach(el=>{const b=el.firstChild.getBoundingClientRect();if(b.right>a.left-6&&b.left<a.right+6&&b.bottom>a.top-6&&b.top<a.bottom+6)el.style.opacity=0})}}
   const n=along(-Math.min(380,110/v.s));let g=n.ang*180/Math.PI;if(g>90||g<-90)g+=180;const q=P(n.p),nx=Math.sin(g*Math.PI/180),ny=-Math.cos(g*Math.PI/180);
   rname.style.opacity=inV(q)?1:0;rname.style.transform=`translate(${(q[0]+nx*16).toFixed(1)}px,${(q[1]+ny*16).toFixed(1)}px)`;rname.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`}
