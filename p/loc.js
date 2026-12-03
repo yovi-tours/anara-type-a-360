@@ -34,7 +34,7 @@ function go(to,ms,done){cancelAnimationFrame(anim);const sv={...v};Object.assign
     v.x=map.clientWidth/2-cxw*v.s;v.y=map.clientHeight/2-cyw*v.s;dirty=1;if(k<1)anim=requestAnimationFrame(st);else{Object.assign(v,T2);dirty=1;done&&done()}};anim=requestAnimationFrame(st)}
 function zoomAt(f,x,y,ms){const s=Math.max(minS,Math.min(maxS,v.s*f)),wx=(x-v.x)/v.s,wy=(y-v.y)/v.s;go({s,x:x-wx*s,y:y-wy*s},ms||0)}
 const TL={};
-function tiles(){const s=v.s*(Math.min(devicePixelRatio||1,2));const L=s>.55?3:s>.26?2:s>.13?1:0;if(!L)return;const f=L===3?1:L===2?2:4,T=512*f,vw=map.clientWidth,vh=map.clientHeight;
+function tiles(){const s=v.s*(Math.min(devicePixelRatio||1,2));const L=s>.55?3:s>.26?2:s>.16?1:0;if(!L)return;const f=L===3?1:L===2?2:4,T=512*f,vw=map.clientWidth,vh=map.clientHeight;
   const x0=Math.max(0,Math.floor(-v.x/v.s/T)),y0=Math.max(0,Math.floor(-v.y/v.s/T)),x1=Math.min(Math.ceil(W/T)-1,Math.floor((vw-v.x)/v.s/T)),y1=Math.min(Math.ceil(H/T)-1,Math.floor((vh-v.y)/v.s/T));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=L+"_"+x+"_"+y;if(TL[id])continue;const el=new Image();el.decoding="async";el.style.cssText=`left:${x*T}px;top:${y*T}px;width:${Math.min(T,W-x*T)}px;height:${Math.min(T,H-y*T)}px;z-index:${L};visibility:hidden`;el.onload=()=>el.style.visibility="";el.src=`loc/${L}/${x}_${y}.webp`;$("#ltiles").appendChild(el);TL[id]=el}lprune()}
 const LCAP=matchMedia("(pointer:coarse)").matches?36:110;
@@ -134,6 +134,9 @@ addEventListener("keydown",e=>{if(e.key==="Escape")unpick()});
 (async()=>{render();const bi=$("#boot .bar i");bi.style.width="40%";D=await (await fetch("loc/loc.json")).json();W=D.w;H=D.h;w.style.width=W+"px";w.style.height=H+"px";
   const b=$("#lb0");b.style.cssText=`left:0;top:0;width:${W}px;height:${H}px`;await new Promise(r=>{b.onload=r;b.onerror=r;b.src="loc/b.webp"});bi.style.width="100%";
   build();render();C=Compass($("#lcmp"),{lang:()=>lang,onMode:c=>{dirty=1;c._was=c._prev>0;c._prev=c.mode;document.body.classList.toggle("cmpon",c.mode>0);if(c.mode>0&&!c._was){if(sel>=0)unpick(1);const vw=map.clientWidth,vh=map.clientHeight;go({s:v.s,x:vw*.46-D.site.p[0]*v.s,y:vh*.44-D.site.p[1]*v.s},800)}}});
-  Object.assign(v,apView());clamp();dirty=1;frame();
-  setTimeout(()=>{$("#boot").classList.add("out");setTimeout(()=>go(firstView(),1600),700)},250);
+  {const f=firstView(),k=1.15,S=D.site.p,sx=S[0]*f.s+f.x,sy=S[1]*f.s+f.y;Object.assign(v,{s:f.s*k,x:sx-S[0]*f.s*k,y:sy-S[1]*f.s*k})}clamp();dirty=1;frame();
+  setTimeout(()=>{$("#boot").classList.add("out");setTimeout(()=>go(firstView(),1400),700)},250);
   const q=new URLSearchParams(location.search).get("place");if(q){const i=D.places.findIndex(p=>p.c===q);if(i>=0)setTimeout(()=>pick(i),3600)}})();
+
+$("#pcS").onclick=()=>{const p=D.places[sel];if(!p)return;const ar=lang==="ar";const url=`${location.origin}${location.pathname}?place=${p.c}&lang=${lang}`;
+ const title=ar?`${p.n.ar} · ${p.t} دقيقة من أنارا`:`${p.n.en} · ${p.t} min from Anara`;AnaraShare({url,title,text:title+(ar?` (${p.m} كم)`:` (${p.m} km)`),img:"img/loc_teaser.webp"})};

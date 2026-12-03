@@ -2,7 +2,7 @@ const T3=!matchMedia('(pointer:coarse)').matches;
 "use strict";
 /* Anara masterplan · canvas-drawn plot shells over deep-zoom renders */
 const TOUR_A="../",TEL="920028029";
-const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhuha",beds:4,img:"dhuha",tour:null},F:{ar:"فجر",en:"Fajr",beds:5,img:"fajr",tour:null,duplex:1}};
+const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhuha",beds:4,img:"v_dhuha",tour:null},F:{ar:"فجر",en:"Fajr",beds:5,img:"v_fajr",tour:null,duplex:1}};
 const FACE={N:["North","الشمال"],NE:["North-east","الشمال الشرقي"],E:["East","الشرق"],SE:["South-east","الجنوب الشرقي"],S:["South","الجنوب"],SW:["South-west","الجنوب الغربي"],W:["West","الغرب"],NW:["North-west","الشمال الغربي"]};
 const ZN={NW:["North-West","الشمال الغربي"],SE:["South-East","الجنوب الشرقي"]};
 const ST={a:"#8fbf6a",r:"#e0a948",s:"#c2654f"};
@@ -161,18 +161,19 @@ $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if
 const card=$("#card");
 function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}
   if(picking&&!cmp.includes(u.n)){cmp.push(u.n);trayDraw();picking=0;hint(null);sel=u.n;frame();setTimeout(()=>{openCmp();sel=null;frame()},350);return}sel=u.n;hov=null;document.body.classList.add("sel");cardFill(u);
-  if(u.p){const s=Math.max(view.s,Math.min(maxS,mob()?.5:.6));const {w,h}=vp();const ch=card.offsetHeight||420;const cy=mob()?(h-ch)*.5+40:Math.min(h-90,74+ch+26+(u.c[1]-u.top)*IW*s);go({s,x:w/2-u.c[0]*IW*s,y:cy-u.c[1]*IW*s},o.fast?500:1000)}
+  if(u.p){const s=Math.max(view.s,Math.min(maxS,mob()?.5:.6));const {w,h}=vp();const ch=card.offsetHeight||420;const cy=mob()?(h-ch)*.5+40:Math.min(h-90,150+ch+26+(u.c[1]-u.top)*IW*s);go({s,x:w/2-u.c[0]*IW*s,y:cy-u.c[1]*IW*s},o.fast?500:1000)}
   card.classList.remove("on");clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){cardPos();card.classList.add("on")}},o.fast?250:620);frame();
   try{const q=new URLSearchParams(location.search);q.set("plot",u.n);q.set("view",VW);history.replaceState(null,"","?"+q)}catch(e){}}
 function deselect(){sel=null;document.body.classList.remove("sel");card.classList.remove("on");frame();try{const q=new URLSearchParams(location.search);q.delete("plot");history.replaceState(null,"",location.pathname+(q+""?"?"+q:""))}catch(e){}}
 function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;const {w,h}=vp();const x=u.c[0]*IW*view.s+view.x,yt=u.top*IW*view.s+view.y,yc=u.c[1]*IW*view.s+view.y;const ch=card.offsetHeight,cw=card.offsetWidth;
-  let below=yt-ch-18<70;let y=below?yc+30:yt-ch-14;let X=Math.max(12,Math.min(w-cw-12,x-cw/2));card.classList.toggle("below",below);card.querySelector('.wrap').style.transformOrigin=`${Math.max(24,Math.min(cw-24,x-X))}px ${below?'0':'100%'}`;card.style.transform=`translate(${X}px,${y}px)`;card.querySelector(".tip").style.left=Math.max(24,Math.min(cw-24,x-X))+"px"}
+  let below=yt-ch-18<(mob()?70:150);let y=below?yc+30:yt-ch-14;let X=Math.max(12,Math.min(w-cw-12,x-cw/2));card.classList.toggle("below",below);card.querySelector('.wrap').style.transformOrigin=`${Math.max(24,Math.min(cw-24,x-X))}px ${below?'0':'100%'}`;card.style.transform=`translate(${X}px,${y}px)`;card.querySelector(".tip").style.left=Math.max(24,Math.min(cw-24,x-X))+"px"}
 function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
   $("#cBadges").innerHTML=`<span class="pill glass dark"><i style="background:${ST[u.st]}"></i>${t("st")[u.st]}</span>`+(v.tour?`<span class="pill glass dark">${t("has360")}</span>`:"");
   $("#cEy").innerHTML=`${t("plotN")(`<span class="num">${u.n}</span>`)} · ${t("dist")(ZN[u.z][ar?1:0])}`;
   $("#cName").textContent=t("villaN")(v[lang]);
-  $("#cPrice").innerHTML=u.st==="s"?"":u.price?`<span class="num">${fmt(u.price)}</span><small>${t("sar")}</small>`:`<small>${t("onReq")}</small>`;
-  $("#cKf").innerHTML=[[fA(u.area),t("land")+" "+t("m2")],[fA(u.nsa),t("nsa")+" "+t("m2")],[v.beds,t("beds")],[u.face?FACE[u.face][ar?1:0]:"—",t("face")]].map(k=>`<div><b class="${/^[\d.]+$/.test(k[0])?"num":""}">${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  $("#cPrice").innerHTML=u.st==="s"?`<small>${t("st").s}</small>`:u.price?`<span class="num">${fmt(u.price)}</span> <small>${t("sar")}</small>`:`<small>${t("onReq")}</small>`;$("#cSt").textContent="";
+  const KI={land:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/>',nsa:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',beds:'<path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M7 9V6h10v3"/>',face:'<circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-5 1.5-1.5 5 5-1.5z"/>'};
+  $("#cKf").innerHTML=[["land",fA(u.area),t("land")+" ("+t("m2")+")"],["nsa",fA(u.nsa),t("nsa")+" ("+t("m2")+")"],["beds",v.beds,t("beds")],["face",u.face?FACE[u.face][ar?1:0]:"—",t("face")]].map(k=>`<div><svg viewBox="0 0 24 24">${KI[k[0]]}</svg><span><b class="${/^[\d.,]+$/.test(k[1])?"num":""}">${k[1]}</b><span>${k[2]}</span></span></div>`).join("");
   const more=[];if(u.front)more.push(`${t("front")} <span class="num">${fA(u.front)}</span> ${t("m")}`);if(u.side)more.push(`${t("side")} <span class="num">${fA(u.side)}</span> ${t("m")}`);else if(u.corner)more.push(t("corner"));more.push(t("park")(`<span class="num">${u.park}</span>`));if(u.land)more.push(t("special"));if(v.duplex)more.push(t("duplex"));
   $("#cMore").innerHTML=more.map(x=>`<span>${x}</span>`).join("");
   const tb=$("#cTour");if(v.tour){tb.href=`${v.tour}?plot=${u.n}&lang=${lang}`;tb.innerHTML=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>${t("step")}`;tb.removeAttribute("aria-disabled")}else{tb.removeAttribute("href");tb.textContent=t("soon");tb.setAttribute("aria-disabled","true")}
@@ -180,8 +181,8 @@ function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}
 $("#cClose").onclick=deselect;
 $("#cSave").onclick=()=>{const n=sel,i=saved.indexOf(n);i<0?saved.push(n):saved.splice(i,1);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}$("#cSave").setAttribute("aria-pressed",saved.includes(n));svN();layerDirty=1;frame()};
 function svN(){layerDirty=1;$("#svN").textContent=saved.length||""}
-$("#cShare").onclick=async()=>{const u=byN[sel];const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(V[u.ty][lang])} · ${t("plotN")(u.n)} · Anara`;
-  if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title,url})}catch(e){}return}try{await navigator.clipboard.writeText(url);toast(t("copied"))}catch(e){prompt("",url)}};
+$("#cShare").onclick=()=>{const u=byN[sel],v=V[u.ty],ar=lang==="ar";const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(v[lang])} · ${t("plotN")(u.n)} · ${ar?"أنارا":"Anara"}`;
+  const text=`${title}\n${u.st!=="s"&&u.price?fmt(u.price)+" "+t("sar")+" · ":""}${fA(u.area)} ${t("m2")} · ${v.beds} ${t("beds")}`;AnaraShare({url,title,text,img:`img/${v.img}.webp`})};
 function cmpBtn(u){const on=cmp.includes(u.n);$("#cCmp").textContent=on?t("cmpOn"):t("cmpAdd");$("#cCmp").setAttribute("aria-pressed",on);$("#cCmp").style.background=on?"#ffffff24":""}
 let picking=0;
 $("#cCmp").onclick=()=>{const n=sel,i=cmp.indexOf(n);if(i>=0){cmp.splice(i,1);cmpBtn(byN[n]);trayDraw();return}if(cmp.length>=3){toast(t("cmpMax"));return}cmp.push(n);trayDraw();
@@ -261,6 +262,7 @@ addEventListener("resize",()=>{setMin();frame()});
   U=ud.u.map(a=>({n:a[0],ty:a[1],st:a[2],z:a[3],area:a[4],nsa:a[5],price:a[6],park:a[7],land:a[8],corner:a[9],face:a[11],front:a[13],side:a[14],on:1}));U.forEach(u=>byN[u.n]=u);
   const pr=U.filter(u=>u.price).map(u=>u.price),ar=U.map(u=>u.area);LIM.pr=[Math.floor(Math.min(...pr)/1e4)*1e4,Math.ceil(Math.max(...pr)/1e4)*1e4];LIM.ar=[Math.floor(Math.min(...ar)),Math.ceil(Math.max(...ar))];F.pr=[...LIM.pr];F.ar=[...LIM.ar];
   try{const s=JSON.parse(sessionStorage.getItem("anara-f")||"null");if(s){F.st=new Set(s.st);F.ty=new Set(s.ty);F.zn=s.zn;F.pr=s.pr;F.ar=s.ar;F.fc=new Set(s.fc);F.corner=s.corner;F.land=s.land;F.park=s.park}}catch(e){}
+  {const fx=q.get("f");if(fx)fDec(fx)}
   C=Compass($("#cmp"),{lang:()=>lang,onMode:()=>{frame();crisp=0}});
   setMin();render();VW="";await setView(v0);svN();
   bar.style.width="100%";requestAnimationFrame(loop);
@@ -281,3 +283,9 @@ function fpPlace(){const f=$("#fp"),b=$("#fOpen").getBoundingClientRect(),bar=$(
  f.style.setProperty("--tx",(b.left+b.width/2-x)+"px")}
 addEventListener("resize",()=>{if(!mob()&&!$("#fp").classList.contains("hide"))fpPlace()});
 document.addEventListener("pointerdown",e=>{const f=$("#fp");if(mob()||f.classList.contains("hide"))return;if(!f.contains(e.target)&&!e.target.closest("#fOpen"))fp(false)});
+
+function fEnc(){const o={st:[...F.st].join(""),ty:[...F.ty].join(""),zn:F.zn||"",pr:F.pr,ar:F.ar,fc:[...F.fc],c:+F.corner,l:+F.land,p:+F.park};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,"")}
+function fDec(x){try{const o=JSON.parse(decodeURIComponent(escape(atob(x))));F.st=new Set(o.st.split(""));F.ty=new Set(o.ty.split(""));F.zn=o.zn||"";F.pr=o.pr;F.ar=o.ar;F.fc=new Set(o.fc||[]);F.corner=!!o.c;F.land=!!o.l;F.park=!!o.p;return 1}catch(e){return 0}}
+function shareFilters(){const ar=lang==="ar";const m=U.filter(u=>u.on).length,av=U.filter(u=>u.on&&u.st==="a").length;const url=`${location.origin}${location.pathname}?f=${fEnc()}&view=${VW}&lang=${lang}`;
+ const title=ar?`مختارات أنارا · ${m} وحدة`:`Anara selection · ${m} homes`;const text=ar?`${title} (${av} متاحة)`:`${title} (${av} available)`;AnaraShare({url,title,text,img:"img/hero2.webp"})}
+$("#fShare").onclick=shareFilters;

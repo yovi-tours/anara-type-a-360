@@ -36,7 +36,7 @@ const hi=new Image();hi.onload=hi.onerror=ready;hi.src=innerWidth>900?"img/hero2
  const on='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',off='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';
  b.onclick=()=>{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else rq.call(d)};
  const u=()=>{b.querySelector("svg").innerHTML=(document.fullscreenElement||document.webkitFullscreenElement)?on:off};document.addEventListener("fullscreenchange",u);document.addEventListener("webkitfullscreenchange",u)})();
-(function(){const t=document.querySelector(".dmsvg textPath");if(!t)return;const f=()=>t.setAttribute("startOffset",innerWidth<=900?"955":"1000");f();addEventListener("resize",f)})();
+(function(){const t=document.querySelector(".dmsvg textPath");if(!t)return;const f=()=>t.setAttribute("startOffset",innerWidth<=900?"1035":"1000");f();addEventListener("resize",f)})();
 /* keep full screen when moving between pages: while full screen, open location/masterplan in an in-page layer */
 (function(){const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);let fr=null;
  const close=()=>{if(!fr)return;fr.style.opacity=0;setTimeout(()=>{fr&&fr.remove();fr=null;document.documentElement.style.overflow=""},350)};
@@ -44,3 +44,6 @@ const hi=new Image();hi.onload=hi.onerror=ready;hi.src=innerWidth>900?"img/hero2
  const open=u=>{if(!fr){fr=document.createElement("iframe");fr.allow="fullscreen";fr.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:500;background:#0f1208;opacity:0;transition:opacity .35s";document.body.appendChild(fr);fr.addEventListener("load",hook)}document.documentElement.style.overflow="hidden";fr.src=u;requestAnimationFrame(()=>fr.style.opacity=1)};
  document.addEventListener("click",e=>{if(!fsOn())return;const a=e.target.closest("a[href]");if(!a||a.target==="_blank")return;const h=a.getAttribute("href")||"";if(/^(location|masterplan)\.html/.test(h)){e.preventDefault();open(h)}},true);
  const ex=()=>{if(!fsOn()&&fr){location.href=fr.contentWindow.location.href}};document.addEventListener("fullscreenchange",ex);document.addEventListener("webkitfullscreenchange",ex)})();
+
+(function(){const b=document.getElementById("shH");if(!b)return;b.onclick=()=>{const ar=document.documentElement.lang==="ar";const u=location.origin+location.pathname.replace(/index\.html$/,"")+"?lang="+(ar?"ar":"en");
+ AnaraShare({url:u,title:ar?"أنارا من سمو · فلل في شرق الرياض":"Anara by Sumou · Villas in east Riyadh",text:ar?"أنارا من سمو: مجتمع متكامل على طريق الدمام. استكشف المخطط واختر فيلتك.":"Anara by Sumou: an integrated community on Dammam Road. Explore the masterplan and find your villa.",img:"img/hero2.webp"})}})();
