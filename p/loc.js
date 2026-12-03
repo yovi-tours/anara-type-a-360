@@ -1,5 +1,10 @@
 /* Anara · Location: full-screen map on the licensed satellite image */
-const ICO={airport:'<path d="M2 16l20-6-20-6 4 6zM6 10h8"/>',education:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>',shopping:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',health:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',landmark:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5"/>',leisure:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>'};
+const ICO={airport:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+education:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/>',
+shopping:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
+health:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="M3.2 12H9l1-1.5 2 4 2-6 1.5 3.5h5.3"/>',
+landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/>',
+leisure:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>'};
 const CAT={ar:{all:"الكل",airport:"مطار",education:"تعليم",shopping:"تسوّق",health:"صحة",landmark:"معلم",leisure:"ترفيه"},en:{all:"All",airport:"Airport",education:"Education",shopping:"Shopping",health:"Health",landmark:"Landmark",leisure:"Leisure"}};
 const hrefL=k=>k==="home"?`./?lang=${lang}`:href(k);
 const map=$("#lmap"),w=$("#lw"),svg=$("#lsvg"),ov=$("#lov"),cv=$("#lcv"),cx2=cv.getContext("2d"),NS="http://www.w3.org/2000/svg";
@@ -29,7 +34,7 @@ function build(){svg.setAttribute("width",W);svg.setAttribute("height",H);svg.se
   D.site.o.forEach(p=>s+=`<path d="${pd(p)}Z" fill="#e4dfd0" fill-opacity=".3" stroke="#fffbe8" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`);
   s+=`<g id="route"><path id="rc" d="" fill="none" stroke="#0f1208" stroke-opacity=".65" stroke-linecap="round" stroke-linejoin="round"/><path id="rl" d="" fill="none" stroke="#e9cf86" stroke-linecap="round" stroke-linejoin="round"/><path id="rf" d="" fill="none" stroke="#fff8e1" stroke-linecap="round" opacity="0"></path><circle id="rdot" r="0" fill="#fff8e1" stroke="#e9cf86"/></g>`;
   svg.innerHTML=s;DM=D.roads[0].r.reduce((a,b)=>a.length>b.length?a:b);
-  ov.innerHTML="";D.places.forEach((p,i)=>{const d=document.createElement("div");d.className="poi";d.dataset.i=i;d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24">${ICO[p.k]||ICO.landmark}</svg></div><div class="hv glass card"><span class="ic"><svg viewBox="0 0 24 24">${ICO[p.k]||ICO.landmark}</svg></span><span><b></b><small></small></span></div>`;d.onclick=e=>{e.stopPropagation();pick(i)};ov.appendChild(d);p.el=d});
+  ov.innerHTML="";D.places.forEach((p,i)=>{const d=document.createElement("div");d.className="poi";d.dataset.i=i;d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]||ICO.landmark}</svg></div><div class="hv glass card"><span class="ic"><svg viewBox="0 0 24 24">${ICO[p.k]||ICO.landmark}</svg></span><span><b></b><small></small></span></div>`;d.onclick=e=>{e.stopPropagation();pick(i)};ov.appendChild(d);p.el=d});
   const h=document.createElement("div");h.className="ahome";h.innerHTML=`<span class="pulse"></span><span class="beam"></span><a class="hc glass card">${$(".hdr .home .logo").outerHTML}<img src="img/by_sumou_white.png" alt=""><small><span data-x="openPlan"></span><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></a>`;ov.appendChild(h);D.homeEl=h;
   rname=document.createElement("div");rname.className="rname";rname.innerHTML='<div class="in"></div>';ov.appendChild(rname);
   rtD=document.createElement("div");rtD.className="rtag";rtD.innerHTML='<div class="in"></div>';ov.appendChild(rtD);
@@ -47,16 +52,18 @@ function along(d){const a=DM;if(near<0){let bd=1e18;a.forEach((p,i)=>{const q=(p
   let i=near,rem=Math.abs(d);const dir=d>0?-1:1;
   while(true){const j=i+dir;if(j<0||j>=a.length)return{p:a[i],ang:Math.atan2(a[i][1]-a[i-dir][1],a[i][0]-a[i-dir][0]),end:1};const L=Math.hypot(a[j][0]-a[i][0],a[j][1]-a[i][1]);
     if(L>=rem){const f=rem/L;return{p:[a[i][0]+(a[j][0]-a[i][0])*f,a[i][1]+(a[j][1]-a[i][1])*f],ang:Math.atan2(a[j][1]-a[i][1],a[j][0]-a[i][0])}}rem-=L;i=j}}
-function roadTags(){const vw=map.clientWidth,vh=map.clientHeight,I=ins(),inV=q=>q[0]>I.l+60&&q[0]<vw-I.r-60&&q[1]>I.t+20&&q[1]<vh-I.b-20;
-  const far=dir=>{let best=null;const step=Math.max(30,70/v.s);for(let d=step;d<9000;d+=step){const a=along(dir*d);const q=P(a.p);if(inV(q))best=a;else if(best)break;if(a.end)break}return best};
-  const put=(el,a,txt,arrowFwd)=>{if(!a){el.style.opacity=0;return}el.style.opacity=1;let g=a.ang*180/Math.PI;let flip=false;if(g>90||g<-90){g+=180;flip=true}
-    const q=P(a.p),nx=-Math.sin(g*Math.PI/180),ny=Math.cos(g*Math.PI/180);el.style.transform=`translate(${(q[0]+nx*20).toFixed(1)}px,${(q[1]+ny*20).toFixed(1)}px)`;
-    const fwd=arrowFwd!==flip;const ar=`<svg viewBox="0 0 24 24" style="transform:scaleX(${fwd?1:-1})"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-    el.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`;el.firstChild.innerHTML=fwd?`<span>${txt}</span>${ar}`:`${ar}<span>${txt}</span>`};
+function roadTags(){const vw=map.clientWidth,vh=map.clientHeight,I=ins(),inV=q=>q[0]>I.l+90&&q[0]<vw-I.r-90&&q[1]>I.t+30&&q[1]<vh-I.b-30;
+  const pick=dir=>{const want=Math.min(vw,vh)*.3/v.s;let d=want,a=along(dir*d);for(let k=0;k<14&&!inV(P(a.p));k++){d*=.82;a=along(dir*d)}return inV(P(a.p))?a:null};
+  const put=(el,a,txt)=>{if(!a){el.style.opacity=0;return}el.style.opacity=1;let g=a.ang*180/Math.PI,fwd=true;if(g>90||g<-90){g+=180;fwd=false}
+    const q=P(a.p),nx=-Math.sin(g*Math.PI/180),ny=Math.cos(g*Math.PI/180);el.style.transform=`translate(${(q[0]+nx*22).toFixed(1)}px,${(q[1]+ny*22).toFixed(1)}px)`;
+    const ar=`<svg viewBox="0 0 24 24" style="transform:scaleX(${fwd?1:-1})"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;el.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`;el.firstChild.innerHTML=fwd?`<span>${txt}</span>${ar}`:`${ar}<span>${txt}</span>`};
   const z=v.s>.06;rtD.style.display=rtR.style.display=rname.style.display=z?"":"none";if(!z)return;
-  put(rtD,far(1),T[lang].toDmm,true);put(rtR,far(-1),T[lang].toRyd,true);
-  const n=along(-Math.min(380,130/v.s));let g=n.ang*180/Math.PI;if(g>90||g<-90)g+=180;const q=P(n.p),nx=Math.sin(g*Math.PI/180),ny=-Math.cos(g*Math.PI/180);
-  rname.style.transform=`translate(${(q[0]+nx*16).toFixed(1)}px,${(q[1]+ny*16).toFixed(1)}px)`;rname.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`}
+  const aD=pick(1),aR=pick(-1);
+  // the arrow points along the road toward its destination: toward Dammam = increasing distance (+), toward Riyadh = (-)
+  if(aD){put(rtD,aD,T[lang].toDmm)}else rtD.style.opacity=0;
+  if(aR){const r={p:aR.p,ang:aR.ang+Math.PI};put(rtR,r,T[lang].toRyd)}else rtR.style.opacity=0;
+  const n=along(-Math.min(380,110/v.s));let g=n.ang*180/Math.PI;if(g>90||g<-90)g+=180;const q=P(n.p),nx=Math.sin(g*Math.PI/180),ny=-Math.cos(g*Math.PI/180);
+  rname.style.opacity=inV(q)?1:0;rname.style.transform=`translate(${(q[0]+nx*16).toFixed(1)}px,${(q[1]+ny*16).toFixed(1)}px)`;rname.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`}
 let rT0=0,rDur=1800,RL=0;
 function frame(){requestAnimationFrame(frame);if(!D||(!dirty&&!rT0))return;dirty=0;clamp();w.style.transform=`translate3d(${v.x}px,${v.y}px,0) scale(${v.s})`;tiles();
   D.places.forEach(p=>{const q=P(p.p);p.el.style.transform=`translate(${q[0]}px,${q[1]}px)`});const h=P(D.site.p);D.homeEl.style.transform=`translate(${h[0]}px,${h[1]}px)`;
@@ -67,16 +74,23 @@ function frame(){requestAnimationFrame(frame);if(!D||(!dirty&&!rT0))return;dirty
   if(RL&&!rT0){$("#rf").style.strokeDashoffset=-((performance.now()/1000*40)%16)*sw;dirty=1}
   guides()}
 function guides(){const dpr=devicePixelRatio||1,Wc=cv.clientWidth,Hc=cv.clientHeight;if(cv.width!==Wc*dpr||cv.height!==Hc*dpr){cv.width=Wc*dpr;cv.height=Hc*dpr}
-  cx2.setTransform(1,0,0,1,0,0);cx2.clearRect(0,0,cv.width,cv.height);if(!C||!C.mode)return;cx2.setTransform(dpr,0,0,dpr,0,0);const h=P(D.site.p);drawGuides(cx2,C,h[0],h[1],0,Wc,Hc,getComputedStyle(document.body).fontFamily)}
+  cx2.setTransform(1,0,0,1,0,0);cx2.clearRect(0,0,cv.width,cv.height);if(!C||!C.mode)return;cx2.setTransform(dpr,0,0,dpr,0,0);const h=P(D.site.p);{const I=ins();drawGuides(cx2,C,h[0],h[1],0,Wc,Hc,getComputedStyle(document.body).fontFamily,{l:Math.max(I.l,96),r:I.r,t:I.t,b:I.b});if(C.mode>=2)dirty=1}}
 function pick(i){sel=i;const p=D.places[i];D.places.forEach((q,j)=>q.el.classList.toggle("on",j===i));$$("#places li").forEach(l=>l.classList.toggle("on",+l.dataset.i===i));
   $("#pcard").classList.remove("on");cardFill();const d=pd(p.r);["rc","rl","rf"].forEach(k=>$("#"+k).setAttribute("d",d));RL=$("#rl").getTotalLength();["rl","rc"].forEach(k=>{$("#"+k).style.strokeDasharray=RL+" "+RL;$("#"+k).style.strokeDashoffset=RL});$("#rf").style.opacity=0;
   const xs=p.r.map(q=>q[0]),ys=p.r.map(q=>q[1]);const b=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],pad=180;
   if(mob()){$("#lpanel").classList.add("min");document.body.classList.add("pmin")}
   setTimeout(()=>{const len=p.r.reduce((a,q,k)=>k?a+Math.hypot(q[0]-p.r[k-1][0],q[1]-p.r[k-1][1]):0,0);rDur=Math.max(1400,Math.min(2800,len*.45));
     go(fitT([b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad],ins(210),.94),1300,()=>{rT0=performance.now();dirty=1})},mob()?350:0)}
-function cardFill(){const p=D.places[sel];$("#pcI").innerHTML=`<svg viewBox="0 0 24 24">${ICO[p.k]||ICO.landmark}</svg>`;$("#pcI").title=CAT[lang][p.k];$("#pcN").textContent=p.n[lang];$("#pcT").textContent=p.t;$("#pcK").textContent=p.m;$("#pcG").href=p.u}
-function cardPos(){const p=D.places[sel],c=$("#pcard"),q=P(p.p),cw=c.offsetWidth||280,ch=c.firstChild.offsetHeight||190,vw=map.clientWidth,vh=map.clientHeight;
-  const below=q[1]-ch-40<70;c.classList.toggle("below",below);const x=Math.max(cw/2+12,Math.min(vw-cw/2-12,q[0]));c.style.transform=`translate(${x}px,${q[1]}px)`;c.querySelector(".tp").style.left=`calc(50% + ${Math.max(-cw/2+22,Math.min(cw/2-22,q[0]-x))}px)`}
+function cardFill(){const p=D.places[sel];$("#pcI").innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]||ICO.landmark}</svg>`;$("#pcC").textContent=CAT[lang][p.k];$("#pcN").textContent=p.n[lang];$("#pcT").textContent=p.t;$("#pcK").textContent=p.m;$("#pcG").href=p.u}
+function cardPos(){const p=D.places[sel],c=$("#pcard"),q=P(p.p),cw=c.offsetWidth||300,ch=c.firstChild.offsetHeight||200,vw=map.clientWidth,vh=map.clientHeight,I=ins();
+  const R=p.r.map(P);const G=30;
+  const cand=[["up",q[0]-cw/2,q[1]-G-ch],["down",q[0]-cw/2,q[1]+G],["side-l",q[0]-G-cw,q[1]-ch/2],["side-r",q[0]+G,q[1]-ch/2]];
+  let best=null;cand.forEach(([k,x,y])=>{const X=Math.max(I.l+8,Math.min(vw-I.r-cw-8,x)),Y=Math.max(76,Math.min(vh-I.b-ch-8,y));let hit=0;
+    for(let n=1;n<R.length;n++){const a=R[n-1],b=R[n];for(let t=0;t<=1;t+=.2){const px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t;if(px>X-8&&px<X+cw+8&&py>Y-8&&py<Y+ch+8)hit++}}
+    const drift=Math.abs(X-x)+Math.abs(Y-y);const sc=hit*50+drift+(k==="up"?0:k==="down"?15:25);if(!best||sc<best.sc)best={k,x,y,X,Y,sc}});
+  c.classList.remove("below","side-l","side-r");if(best.k==="down")c.classList.add("below");if(best.k[0]==="s")c.classList.add(best.k);
+  let ax,ay;if(best.k==="up"){ax=best.X+cw/2;ay=best.Y+ch+G}else if(best.k==="down"){ax=best.X+cw/2;ay=best.Y-G}else if(best.k==="side-l"){ax=best.X+cw+G;ay=best.Y+ch/2}else{ax=best.X-G;ay=best.Y+ch/2}
+  c.style.transform=`translate(${ax}px,${ay}px)`;if(best.k==="up"||best.k==="down")c.querySelector(".tp").style.left=`calc(50% + ${Math.max(-cw/2+22,Math.min(cw/2-22,q[0]-ax))}px)`}
 function unpick(){sel=-1;$("#pcard").classList.remove("on");D.places.forEach(q=>q.el.classList.remove("on"));$$("#places li").forEach(l=>l.classList.remove("on"));["rc","rl","rf"].forEach(k=>$("#"+k).setAttribute("d",""));RL=0;rT0=0;dirty=1}
 $("#pcX").onclick=unpick;
 $("#places").addEventListener("click",e=>{const l=e.target.closest("li");if(l)pick(+l.dataset.i)});
@@ -94,6 +108,7 @@ map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e
 const up=e=>{pts.delete(e.pointerId);map.classList.remove("drag");if(pts.size<2)pn=null;dg=null};map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
 map.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(anim);zoomAt(Math.exp(-(e.ctrlKey?e.deltaY*3:e.deltaY)*.0018),e.clientX,e.clientY)},{passive:false});
 addEventListener("resize",()=>dirty=1);
+const fsT=()=>{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)};$("#fsB").onclick=fsT;document.addEventListener("fullscreenchange",()=>{$("#fsB").setAttribute("aria-pressed",!!document.fullscreenElement);setTimeout(()=>dirty=1,100)});
 $$(".lang .chip").forEach(b=>b.onclick=()=>{if(lang===b.dataset.l)return;lang=b.dataset.l;try{localStorage.setItem("anara-lang",lang)}catch(e){}render();setTimeout(()=>dirty=1,50)});
 addEventListener("keydown",e=>{if(e.key==="Escape")unpick()});
 (async()=>{render();const bi=$("#boot .bar i");bi.style.width="40%";D=await (await fetch("loc/loc.json")).json();W=D.w;H=D.h;w.style.width=W+"px";w.style.height=H+"px";

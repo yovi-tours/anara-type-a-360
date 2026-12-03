@@ -55,3 +55,4 @@ Object.assign(T.ar,{locPT:"الموقع | أنارا من سمو",dmm:"طريق 
 Object.assign(T.en,{locPT:"Location | ANARA by SUMOU",dmm:"Dammam Road",toDmm:"To Dammam",toRyd:"To Riyadh",locTeaser:"On Dammam Road in east Riyadh, minutes from the airport, universities and the city's major destinations. Explore the actual routes on a licensed satellite image.",
  hoverDrive:"by car",home:"Home",nLoc:"Location"});
 
+Object.assign(T.ar,{gmaps:"الاتجاهات في خرائط Google",tour360s:"جولة ٣٦٠°",fs:"ملء الشاشة"});Object.assign(T.en,{gmaps:"Directions in Google Maps",tour360s:"360° tour",fs:"Full screen"});
