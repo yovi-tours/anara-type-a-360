@@ -9,7 +9,7 @@ const ST={a:"#8fbf6a",r:"#e0a948",s:"#c2654f"};
 const AMI={mosque:'<path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4V2M9 21v-4a3 3 0 0 1 6 0v4"/>',spine:'<path d="M12 22V12M12 12c0-5 4-8 8-8 0 5-4 8-8 8zM12 15c0-4-3-6-7-6 0 4 3 6 7 6z"/>',hub:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',wadi:'<path d="M3 17c3-3 5 1 9-2s5-7 9-7M3 21c3-3 5 1 9-2s5-6 9-6"/>',club:'<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 14V5a2 2 0 0 1 4 0M13 14V5a2 2 0 0 1 4 0M7 9h6"/>',retail:'<path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/>'};
 const T={
 ar:{home:"الرئيسية",nLoc:"الموقع",nPlan:"المخطط العام",tour360s:"جولة ٣٦٠°",viewD:"عرض الحي",all2:"كل الأحياء",title:"المخطط العام | أنارا من سمو",views:[["من طريق الدمام","01"],["من الشمال","02"],["من الغرب","03"],["من الأعلى","04"]],search:"رقم القطعة",saved:"المحفوظة",filters:"تصفية",
-fT:"تصفية الوحدات",fZone:"الحي",fPrice:"السعر (ر.س)",fArea:"مساحة الأرض (م²)",fFace:"اتجاه المدخل",fCorner:"القطع الركنية فقط",fLand:"تنسيق مميز فقط",fPark:"موقفان أو أكثر",fList:"الوحدات المطابقة",reset:"إعادة الضبط",show:"عرض على المخطط",all:"الكل",
+fT:"تصفية الوحدات",fZone:"الحي",fPrice:"السعر (ر.س)",fArea:"مساحة الأرض (م²)",fFace:"اتجاه المدخل",fSw:"عرض الشارع الأمامي",fCorner:"القطع الركنية فقط",fLand:"تنسيق مميز فقط",fPark:"موقفان أو أكثر",fList:"الوحدات المطابقة",reset:"إعادة الضبط",show:"عرض على المخطط",all:"الكل",
 match:(m,t)=>`<b class="num">${m}</b> من <span class="num">${t}</span> وحدة`,st:{a:"متاحة",r:"محجوزة",s:"مباعة"},plotN:n=>`قطعة ${n}`,villaN:v=>`فيلا ${v}`,dist:z=>`الحي ${z}`,has360:"جولة ٣٦٠°",
 land:"الأرض",nsa:"البيعية",beds:"غرف",face:"المدخل",front:"الشارع الأمامي",side:"الجانبي",corner:"قطعة ركنية",duplex:"دوبلكس",special:"تنسيق مميز",park:n=>`${n} موقف`,m2:"م²",m:"م",sar:"ر.س",onReq:"السعر عند الطلب",
 step:"ادخل الفيلا بجولة ٣٦٠°",soon:"جولة ٣٦٠° قريباً",register:"سجّل اهتمامك",cmpAdd:"قارن",cmpOn:"في المقارنة",compare:"المقارنة",compareGo:"قارن الآن",
@@ -18,7 +18,7 @@ regT:"سجّل اهتمامك",rName:"الاسم",rPhone:"رقم الجوال",r
 notFound:n=>`لا توجد قطعة برقم ${n}`,copied:"تم نسخ الرابط",open:"افتح",remove:"إزالة",more:n=>`و${n} وحدة أخرى`,none:"لا توجد وحدات مطابقة. خفّف التصفية.",
 am:{mosque:"مسجد",spine:"الممر الأخضر",hub:"المركز المجتمعي",wadi:"ممشى الوادي",club:"النادي والمسبح",retail:"الوجهة التجارية"},zone:"الحي",avail:n=>`${n} متاحة`,price:"السعر",status:"الحالة",villa:"الفيلا",plot:"القطعة",landS:"التنسيق",standard:"قياسي",parking:"المواقف",area:"مساحة الأرض",nsaL:"المساحة البيعية",bedsL:"غرف النوم",faceL:"اتجاه المدخل"},
 en:{home:"Home",nLoc:"Location",nPlan:"Masterplan",tour360s:"360° tour",viewD:"View district",all2:"All districts",title:"Masterplan | ANARA by SUMOU",views:[["From Dammam Road","01"],["From the north","02"],["From the west","03"],["Top view","04"]],search:"Plot number",saved:"Saved",filters:"Filters",
-fT:"Filter homes",fZone:"District",fPrice:"Price (SAR)",fArea:"Land area (m²)",fFace:"Entrance faces",fCorner:"Corner plots only",fLand:"Special landscape only",fPark:"Two or more parking",fList:"Matching homes",reset:"Reset",show:"Show on map",all:"All",
+fT:"Filter homes",fZone:"District",fPrice:"Price (SAR)",fArea:"Land area (m²)",fFace:"Entrance faces",fSw:"Front street width",fCorner:"Corner plots only",fLand:"Special landscape only",fPark:"Two or more parking",fList:"Matching homes",reset:"Reset",show:"Show on map",all:"All",
 match:(m,t)=>`<b class="num">${m}</b> of <span class="num">${t}</span> homes`,st:{a:"Available",r:"Reserved",s:"Sold"},plotN:n=>`Plot ${n}`,villaN:v=>`${v} Villa`,dist:z=>`${z} district`,has360:"360° tour",
 land:"Land",nsa:"Saleable",beds:"Beds",face:"Faces",front:"Front street",side:"Side street",corner:"Corner plot",duplex:"Duplex",special:"Special landscape",park:n=>`${n} parking`,m2:"m²",m:"m",sar:"SAR",onReq:"Price on request",
 step:"Step inside in 360°",soon:"360° tour coming soon",register:"Register interest",cmpAdd:"Compare",cmpOn:"In compare",compare:"Compare",compareGo:"Compare now",
@@ -34,7 +34,7 @@ const sM=p=>(p/1e6).toFixed(2)+"M";
 
 /* data */
 let U=[],byN={},SH={},S=null,VW="01",LIM={};
-const F={st:new Set(["a","r","s"]),ty:new Set(["A","D","F"]),zn:"",pr:[0,0],ar:[0,0],fc:new Set(),corner:0,land:0,park:0};
+const F={st:new Set(["a","r","s"]),ty:new Set(["A","D","F"]),zn:"",pr:[0,0],ar:[0,0],fc:new Set(),sw:new Set(),corner:0,land:0,park:0};
 let saved=(()=>{try{return JSON.parse(localStorage.getItem("anara-saved")||"[]")}catch(e){return[]}})(),cmp=[],sel=null,hov=null;
 
 /* view */
@@ -147,10 +147,11 @@ map.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(anim);c
 map.addEventListener("dblclick",e=>{const r=map.getBoundingClientRect();zoomAt(1.8,e.clientX-r.left,e.clientY-r.top,450)});
 
 /* filters */
-function match(u){return F.st.has(u.st)&&F.ty.has(u.ty)&&(!F.zn||u.z===F.zn)&&(!u.price||(u.price>=F.pr[0]&&u.price<=F.pr[1]))&&u.area>=F.ar[0]-.01&&u.area<=F.ar[1]+.01&&(!F.fc.size||F.fc.has(u.face))&&(!F.corner||u.corner)&&(!F.land||u.land)&&(!F.park||u.park>=2)}
+const swK=w=>!w?"":w<=18?"18":w<=20?"20":"21";
+function match(u){return F.st.has(u.st)&&F.ty.has(u.ty)&&(!F.zn||u.z===F.zn)&&(!u.price||(u.price>=F.pr[0]&&u.price<=F.pr[1]))&&u.area>=F.ar[0]-.01&&u.area<=F.ar[1]+.01&&(!F.fc.size||F.fc.has(u.face))&&(!F.sw.size||F.sw.has(swK(u.front)))&&(!F.corner||u.corner)&&(!F.land||u.land)&&(!F.park||u.park>=2)}
 function applyF(light){layerDirty=1;let m=0;U.forEach(u=>{u.on=match(u);if(u.on)m++});if(S&&!light)pinsBuild();frame();$("#fCount").innerHTML=t("match")(m,U.length);
-  const act=(!!F.zn)+(F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1])+(F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1])+(F.fc.size>0)+F.corner+F.land+F.park;{const any=act>0||F.st.size<3||F.ty.size<3;const sb=$("#fShare");if(sb)sb.classList.toggle("off",!any);const pr=F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1],ar=F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1];$("#rPr")&&$("#rPr").closest(".fg").classList.toggle("act",pr);$("#rAr")&&$("#rAr").closest(".fg").classList.toggle("act",ar);$("#fCorner").closest(".tg").classList.toggle("act",!!F.corner);$("#fLand").closest(".tg").classList.toggle("act",!!F.land);const pk=$("#fPark");if(pk)pk.closest(".tg").classList.toggle("act",!!F.park)}$("#fN").textContent=act||"";
-  if(!light){barDraw();listDraw()}frame();try{sessionStorage.setItem("anara-f",JSON.stringify({st:[...F.st],ty:[...F.ty],zn:F.zn,pr:F.pr,ar:F.ar,fc:[...F.fc],corner:F.corner,land:F.land,park:F.park}))}catch(e){}}
+  const act=(!!F.zn)+(F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1])+(F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1])+(F.fc.size>0)+(F.sw.size>0)+F.corner+F.land+F.park;{const any=act>0||F.st.size<3||F.ty.size<3;const sb=$("#fShare");if(sb)sb.classList.toggle("off",!any);const pr=F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1],ar=F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1];$("#rPr")&&$("#rPr").closest(".fg").classList.toggle("act",pr);$("#rAr")&&$("#rAr").closest(".fg").classList.toggle("act",ar);$("#fCorner").closest(".tg").classList.toggle("act",!!F.corner);$("#fLand").closest(".tg").classList.toggle("act",!!F.land);const pk=$("#fPark");if(pk)pk.closest(".tg").classList.toggle("act",!!F.park)}$("#fN").textContent=act||"";
+  if(!light){barDraw();listDraw()}frame();try{sessionStorage.setItem("anara-f",JSON.stringify({st:[...F.st],ty:[...F.ty],zn:F.zn,pr:F.pr,ar:F.ar,fc:[...F.fc],sw:[...F.sw],corner:F.corner,land:F.land,park:F.park}))}catch(e){}}
 function barDraw(){const c=(k,v)=>U.filter(u=>u[k]===v).length;
   $("#zc").innerHTML="";{let z=$("#zsw");if(!z){z=document.createElement("div");z.id="zsw";z.className="glass dark";document.body.appendChild(z);z.addEventListener("click",e=>{const b=e.target.closest("[data-zk]");if(b)goZone(b.dataset.zk)})}
    const ar=lang==="ar"?1:0;z.innerHTML=`<button class="chip" data-zk="" aria-pressed="${!F.zn}">${t("all")}</button>`+["NW","SE"].map(k=>`<button class="chip" data-zk="${k}" aria-pressed="${F.zn===k}">${ZN[k][ar]}</button>`).join("");z.classList.toggle("on",!!F.zn||!zTags)}
@@ -159,9 +160,9 @@ function barDraw(){const c=(k,v)=>U.filter(u=>u[k]===v).length;
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const S_=F[b.dataset.k],v=b.dataset.v;if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);applyF()});
 function chips(){const ar=lang==="ar"?1:0;
   $("#fZn").innerHTML=`<button class="chip" data-z="" aria-pressed="${!F.zn}">${t("all")}</button>`+["NW","SE"].map(k=>`<button class="chip" data-z="${k}" aria-pressed="${F.zn===k}">${ZN[k][ar]}</button>`).join("");
-  $("#fFc").innerHTML=["N","NE","E","SE","S","SW","W","NW"].filter(f=>U.some(u=>u.face===f)).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${F.fc.has(k)}">${FACE[k][ar]}</button>`).join("");
+  $("#fSw").innerHTML=[["18",ar?"18 م":"18 m"],["20",ar?"20 م":"20 m"],["21",ar?"أعرض من 20 م":"Wider than 20 m"]].filter(k=>U.some(u=>swK(u.front)===k[0])).map(k=>`<button class="chip" data-sw="${k[0]}" aria-pressed="${F.sw.has(k[0])}">${k[1]}</button>`).join("");$("#fFc").innerHTML=["N","NE","E","SE","S","SW","W","NW"].filter(f=>U.some(u=>u.face===f)).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${F.fc.has(k)}">${FACE[k][ar]}</button>`).join("");
   $("#fCorner").checked=!!F.corner;$("#fLand").checked=!!F.land;$("#fPark").checked=!!F.park}
-$("#fp").addEventListener("click",e=>{const z=e.target.closest("[data-z]"),f=e.target.closest("[data-f]");if(z){F.zn=z.dataset.z;chips();applyF()}if(f){const v=f.dataset.f;F.fc.has(v)?F.fc.delete(v):F.fc.add(v);chips();applyF()}});
+$("#fp").addEventListener("click",e=>{{const w=e.target.closest("[data-sw]");if(w){const v=w.dataset.sw;F.sw.has(v)?F.sw.delete(v):F.sw.add(v);chips();applyF();return}}const z=e.target.closest("[data-z]"),f=e.target.closest("[data-f]");if(z){F.zn=z.dataset.z;chips();applyF()}if(f){const v=f.dataset.f;F.fc.has(v)?F.fc.delete(v):F.fc.add(v);chips();applyF()}});
 [["fCorner","corner"],["fLand","land"],["fPark","park"]].forEach(([id,k])=>$("#"+id).addEventListener("change",e=>{F[k]=e.target.checked?1:0;applyF()}));
 function range(box,val,lim,key,step,fv){box.innerHTML=`<div class="tr"></div><div class="fl"></div><i class="th" tabindex="0" role="slider"></i><i class="th" tabindex="0" role="slider"></i>`;
   const th=[...box.querySelectorAll(".th")],fl=box.querySelector(".fl"),span=lim[1]-lim[0];let v=[...F[key]],act=-1,raf=0,tmr=0;
@@ -177,7 +178,7 @@ function range(box,val,lim,key,step,fv){box.innerHTML=`<div class="tr"></div><di
   th.forEach((t,k)=>t.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();v[k]=snap(v[k]+d*step*(e.shiftKey?10:Math.max(1,Math.round(span/step/100))));paint();commit(1)});
   paint()}
 function ranges(){range($("#rPr"),$("#vPr"),LIM.pr,"pr",5000,sM);range($("#rAr"),$("#vAr"),LIM.ar,"ar",1,v=>fmt(Math.round(v)))}
-$("#fReset").onclick=()=>{F.st=new Set(["a","r","s"]);F.ty=new Set(["A","D","F"]);F.zn="";F.pr=[...LIM.pr];F.ar=[...LIM.ar];F.fc.clear();F.corner=F.land=F.park=0;chips();ranges();applyF()};
+$("#fReset").onclick=()=>{F.st=new Set(["a","r","s"]);F.ty=new Set(["A","D","F"]);F.zn="";F.pr=[...LIM.pr];F.ar=[...LIM.ar];F.fc.clear();F.sw.clear();F.corner=F.land=F.park=0;chips();ranges();applyF()};
 $("#fDone").onclick=()=>{const on=U.filter(u=>u.on&&u.p);fp(false);if(on.length)go(fitBox(bbox(on)),900)};
 function fp(v){if(v&&!mob())fpPlace();$("#fp").classList.toggle("hide",!v);$("#fOpen").setAttribute("aria-expanded",!!v);$("#fOpen").classList.toggle("on",!!v);if(v&&sel&&mob())deselect()}
 $("#fOpen").onclick=()=>fp($("#fp").classList.contains("hide"));$("#fClose").onclick=()=>fp(false);
@@ -264,7 +265,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=rw9`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=rw10`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
@@ -304,7 +305,7 @@ addEventListener("resize",()=>{setMin();frame()});
   const [ud]=await Promise.all([fetch("mp/units.json").then(r=>r.json()),loadView(v0)]);bar.style.width="70%";
   U=ud.u.map(a=>({n:a[0],ty:a[1],st:a[2],z:a[3],area:a[4],nsa:a[5],price:a[6],park:a[7],land:a[8],corner:a[9],face:a[11],front:a[13],side:a[14],on:1}));U.forEach(u=>byN[u.n]=u);
   const pr=U.filter(u=>u.price).map(u=>u.price),ar=U.map(u=>u.area);LIM.pr=[Math.floor(Math.min(...pr)/1e4)*1e4,Math.ceil(Math.max(...pr)/1e4)*1e4];LIM.ar=[Math.floor(Math.min(...ar)),Math.ceil(Math.max(...ar))];F.pr=[...LIM.pr];F.ar=[...LIM.ar];
-  try{const s=JSON.parse(sessionStorage.getItem("anara-f")||"null");if(s){F.st=new Set(s.st);F.ty=new Set(s.ty);F.zn=s.zn;F.pr=s.pr;F.ar=s.ar;F.fc=new Set(s.fc);F.corner=s.corner;F.land=s.land;F.park=s.park}}catch(e){}
+  try{const s=JSON.parse(sessionStorage.getItem("anara-f")||"null");if(s){F.st=new Set(s.st);F.ty=new Set(s.ty);F.zn=s.zn;F.pr=s.pr;F.ar=s.ar;F.fc=new Set(s.fc);F.sw=new Set(s.sw||[]);F.corner=s.corner;F.land=s.land;F.park=s.park}}catch(e){}
   {const fx=q.get("f");if(fx)fDec(fx)}
   C=Compass($("#cmp"),{lang:()=>lang,onMode:()=>{frame();crisp=0}});
   setMin();render();VW="";await setView(v0);svN();
@@ -327,8 +328,8 @@ function fpPlace(){const f=$("#fp"),b=$("#fOpen").getBoundingClientRect(),bar=$(
 addEventListener("resize",()=>{if(!mob()&&!$("#fp").classList.contains("hide"))fpPlace()});
 document.addEventListener("pointerdown",e=>{const f=$("#fp");if(mob()||f.classList.contains("hide"))return;if(!f.contains(e.target)&&!e.target.closest("#fOpen"))fp(false)});
 
-function fEnc(){const o={st:[...F.st].join(""),ty:[...F.ty].join(""),zn:F.zn||"",pr:F.pr,ar:F.ar,fc:[...F.fc],c:+F.corner,l:+F.land,p:+F.park};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,"")}
-function fDec(x){try{const o=JSON.parse(decodeURIComponent(escape(atob(x))));F.st=new Set(o.st.split(""));F.ty=new Set(o.ty.split(""));F.zn=o.zn||"";F.pr=o.pr;F.ar=o.ar;F.fc=new Set(o.fc||[]);F.corner=!!o.c;F.land=!!o.l;F.park=!!o.p;return 1}catch(e){return 0}}
+function fEnc(){const o={st:[...F.st].join(""),ty:[...F.ty].join(""),zn:F.zn||"",pr:F.pr,ar:F.ar,fc:[...F.fc],sw:[...F.sw],c:+F.corner,l:+F.land,p:+F.park};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,"")}
+function fDec(x){try{const o=JSON.parse(decodeURIComponent(escape(atob(x))));F.st=new Set(o.st.split(""));F.ty=new Set(o.ty.split(""));F.zn=o.zn||"";F.pr=o.pr;F.ar=o.ar;F.fc=new Set(o.fc||[]);F.sw=new Set(o.sw||[]);F.corner=!!o.c;F.land=!!o.l;F.park=!!o.p;return 1}catch(e){return 0}}
 function shareFilters(){const ar=lang==="ar";const m=U.filter(u=>u.on).length,av=U.filter(u=>u.on&&u.st==="a").length;const url=`${location.origin}${location.pathname}?f=${fEnc()}&view=${VW}&lang=${lang}`;
  const title=ar?`مختارات · ${m} وحدة`:`Selection · ${m} homes`;const text=ar?`${title} (${av} متاحة)`:`${title} (${av} available)`;AnaraShare({url,title,text,img:"img/hero2.webp"})}
 $("#fShare").onclick=shareFilters;
