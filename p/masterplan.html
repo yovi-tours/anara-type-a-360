@@ -17,7 +17,8 @@ html,body{height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #map{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#1d1c14}
 #map.drag{cursor:grabbing}#map.hot{cursor:pointer}
-#world{position:absolute;left:0;top:0;width:8000px;height:4500px;transform-origin:0 0;will-change:transform}
+#world{position:absolute;left:0;top:0;width:8000px;height:4500px;transform-origin:0 0}
+@media (pointer:fine){#world{will-change:transform}}
 #world img{position:absolute;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #base,#base2{left:0;top:0;width:8000px;height:4500px;transition:opacity .5s}
 #cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -258,6 +259,6 @@ table.cmpT td.best{color:var(--gold-200)}
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=9"></script>
-<script src="mp.js?v=13"></script>
+<script src="mp.js?v=14"></script>
 </body>
 </html>

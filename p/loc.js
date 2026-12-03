@@ -1,3 +1,4 @@
+const T3=!matchMedia('(pointer:coarse)').matches;
 /* Anara · Location: full-screen map on the licensed satellite image */
 const ICO={airport:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
 education:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/>',
@@ -69,7 +70,7 @@ function roadTags(){const vw=map.clientWidth,vh=map.clientHeight,I=ins(),inV=q=>
   const n=along(-Math.min(380,110/v.s));let g=n.ang*180/Math.PI;if(g>90||g<-90)g+=180;const q=P(n.p),nx=Math.sin(g*Math.PI/180),ny=-Math.cos(g*Math.PI/180);
   rname.style.opacity=inV(q)?1:0;rname.style.transform=`translate(${(q[0]+nx*16).toFixed(1)}px,${(q[1]+ny*16).toFixed(1)}px)`;rname.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`}
 let rT0=0,rDur=1800,RL=0;
-function frame(){requestAnimationFrame(frame);if(!D||(!dirty&&!rT0))return;dirty=0;clamp();w.style.transform=`translate3d(${v.x}px,${v.y}px,0) scale(${v.s})`;tiles();
+function frame(){requestAnimationFrame(frame);if(!D||(!dirty&&!rT0))return;dirty=0;clamp();w.style.transform=`translate${T3?'3d':''}(${v.x}px,${v.y}px${T3?',0':''}) scale(${v.s})`;tiles();
   D.places.forEach(p=>{const q=P(p.p);p.el.style.transform=`translate(${q[0]}px,${q[1]}px)`});const h=P(D.site.p);D.homeEl.style.transform=`translate(${h[0]}px,${h[1]}px)`;
   roadTags();if(sel>=0)cardPos();
   const sw=1/v.s;$("#rc").style.strokeWidth=11*sw;$("#rl").style.strokeWidth=4.5*sw;$("#rf").style.strokeWidth=2*sw;$("#rf").style.strokeDasharray=`${2*sw} ${14*sw}`;

@@ -1,3 +1,4 @@
+const T3=!matchMedia('(pointer:coarse)').matches;
 "use strict";
 /* Anara masterplan · canvas-drawn plot shells over deep-zoom renders */
 const TOUR_A="../",TEL="920028029";
@@ -44,7 +45,7 @@ const mob=()=>innerWidth<=860;
 function setMin(){const {w,h}=vp();minS=Math.max(w/IW,h/IH);if(view.s<minS)view.s=minS}
 function clamp(){const {w,h}=vp();view.s=Math.max(minS,Math.min(maxS,view.s));view.x=Math.min(0,Math.max(w-IW*view.s,view.x));view.y=Math.min(0,Math.max(h-IH*view.s,view.y))}
 function frame(){need=1}
-function loop(){if(!need&&!crisp&&performance.now()-movedAt>140)need=1;if(need){need=0;clamp();world.style.transform=`translate3d(${view.x}px,${view.y}px,0) scale(${view.s})`;draw();tiles();pins();cardPos()}requestAnimationFrame(loop)}
+function loop(){if(!need&&!crisp&&performance.now()-movedAt>140)need=1;if(need){need=0;clamp();world.style.transform=`translate${T3?'3d':''}(${view.x}px,${view.y}px${T3?',0':''}) scale(${view.s})`;draw();tiles();pins();cardPos()}requestAnimationFrame(loop)}
 function fitBox(b,pad=.94){const {w,h}=vp();const I=insets();const aw=w-I.l-I.r,ah=h-I.t-I.b;const bw=(b[2]-b[0])*IW,bh=(b[3]-b[1])*IW;const s=Math.max(minS,Math.min(maxS,Math.min(aw/bw,ah/bh)*pad));const cx=(b[0]+b[2])/2*IW,cy=(b[1]+b[3])/2*IW;return{s,x:I.l+aw/2-cx*s,y:I.t+ah/2-cy*s}}
 function insets(){return{l:0,r:0,t:mob()?110:80,b:mob()?70:76}}
 function go(to,ms=900){cancelAnimationFrame(anim);const fr={...view},t0=performance.now(),e=x=>1-Math.pow(1-x,3);

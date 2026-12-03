@@ -15,8 +15,8 @@
 <style>
 html{scroll-behavior:smooth}
 body{overflow-x:hidden}
-.hdr{transition:transform .5s var(--ease)}
-.hdr.hide{transform:translateY(-120%)}
+.hdr{transition:transform .5s var(--ease),opacity .4s}
+.hdr.hide{transform:translateY(-160%);opacity:0}
 .hdr .cta{height:48px;padding:0 18px;font-size:13.5px}
 @media (max-width:1080px){.hdr nav{display:none}}
 @media (max-width:560px){.hdr .cta{display:none}}
@@ -274,7 +274,7 @@ footer .lockf img{align-self:flex-start}
 .lpin .lc{position:absolute;left:0;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;height:54px;padding:0 18px;white-space:nowrap;transition:transform .45s var(--swell)}
 .lpin:hover .lc{transform:translateX(-50%) translateY(-3px) scale(1.04)}
 .lpin .lc .logo{height:38px;width:54px;flex:none}.lpin .lc .by{height:9px;width:auto;padding-inline-start:12px;border-inline-start:1px solid #ffffff38}
-.dlab{position:absolute;left:52.9%;top:82.6%;transform:translate(-50%,-50%) rotate(-51.5deg);font-size:13px;font-weight:600;letter-spacing:.1em;color:#f6dd95;text-shadow:0 1px 8px #000,0 0 2px #000;white-space:nowrap;z-index:2}
+.dlab{position:absolute;left:69%;top:48.2%;transform:translate(-50%,-50%) rotate(-37deg);font-size:14px;font-weight:600;letter-spacing:0;color:#f6dd95;background:#12150ad9;box-shadow:0 0 0 1px #f0d68e66;padding:3px 12px;border-radius:999px;white-space:nowrap;z-index:2;line-height:1.5}
 #location::after{background:linear-gradient(90deg,#0f1208e6 0%,#0f120899 30%,#0f120800 55%),linear-gradient(0deg,#0f1208cc,#0f120800 35%)!important;pointer-events:none;z-index:1}
 [dir=rtl] #location::after{background:linear-gradient(270deg,#0f1208e6 0%,#0f120899 30%,#0f120800 55%),linear-gradient(0deg,#0f1208cc,#0f120800 35%)!important}
 #location .in{z-index:4;pointer-events:none}#location .in>*{pointer-events:auto}
@@ -284,6 +284,10 @@ footer .lockf .dv{width:1px;height:30px;background:#ffffff38}
 footer .lockf .by-f{height:11px!important;width:auto!important;opacity:.9}
 
 /* --- audit fixes --- */
+.panel .row span{line-height:1.35;display:block;margin-top:4px}
+@media (max-width:900px){.dlab{left:69.2%!important;top:47%!important;font-size:12px;transform:translate(-50%,-50%) rotate(-40deg)!important}
+ #plan::after{background:linear-gradient(0deg,#0f1208 0%,#0f1208f2 35%,#0f1208b3 60%,#0f120840 85%,#0f120899)!important}
+ html[dir] body #location::after{content:"";position:absolute;inset:0;z-index:3!important;pointer-events:none;background:linear-gradient(0deg,#0f1208f5 0%,#0f1208e0 45%,#0f120899 60%,#0f120800 72%)!important}}
 @media (max-width:900px){.stats{padding:6px 0!important;border-radius:22px}
  .stats div{padding:16px 10px 14px!important;text-align:center;border:0!important;position:relative}
  [dir=rtl] .stats b,.stats b{text-align:center!important;font-size:28px;font-weight:300;letter-spacing:.01em}

@@ -14,7 +14,8 @@ html,body{height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #lmap{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#151510}
 #lmap.drag{cursor:grabbing}
-#lw{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#lw{position:absolute;left:0;top:0;transform-origin:0 0}
+@media (pointer:fine){#lw{will-change:transform}}
 #lw img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
 #lsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:10}
 #lcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
