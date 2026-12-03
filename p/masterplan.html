@@ -225,6 +225,7 @@ table.cmpT td.best{color:var(--gold-200)}
 }
 #zsw{position:fixed;z-index:65;top:128px;inset-inline-start:var(--g);display:flex;gap:2px;padding:4px;border-radius:14px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
 #zsw.on{opacity:1;transform:none;pointer-events:auto}
+body:has(#fp:not(.hide)) #zsw,body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!important}
 #zsw .chip{height:32px;border-radius:10px;font-size:12.5px}
 @media (max-width:860px){#zsw{top:92px;padding:3px}#zsw .chip{height:28px;font-size:11.5px;padding:0 10px}
  #bar{background:#1a1f0ed9!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}#bar::before,#bar::after{display:none}}
