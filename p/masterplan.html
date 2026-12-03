@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="mp/units.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="a.css?v=11">
+<link rel="stylesheet" href="a.css?v=12">
 <style>
 html,body{height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -191,7 +191,7 @@ table.cmpT td.best{color:var(--gold-200)}
   .search{width:auto;flex:1;max-width:190px;height:44px}
   #bar{left:auto;inset-inline-start:var(--g);transform:none;max-width:calc(100% - 2*var(--g) - 66px)}
   #ctrl{bottom:calc(var(--g) + 2px)}
-  #ctrl .cmp{width:54px;height:54px}#ctrl .cmp svg{width:48px;height:48px}
+  #ctrl .cmp{width:54px;height:54px}#ctrl .cmp svg.dial{width:48px;height:48px}
   #fp{top:auto;bottom:0;inset-inline:0;width:auto;max-height:78svh;border-radius:24px 24px 0 0}
   #fp.hide{transform:translateY(105%)!important}
   #card{left:0!important;top:auto!important;bottom:0;width:100%;transform:none!important}
@@ -215,7 +215,7 @@ table.cmpT td.best{color:var(--gold-200)}
  .lang{height:38px!important;padding:3px!important}.lang .chip{height:32px!important;padding:0 9px!important;font-size:11.5px!important}
  .hdr .views{top:54px!important;padding:3px!important;height:auto!important}.hdr .views .chip{height:28px!important;font-size:11.5px!important;padding:0 9px!important;border-radius:9px!important}
  #bar{padding:3px!important;bottom:10px!important;border-radius:14px}#bar .chip{height:30px!important;font-size:12px!important;padding:0 9px!important;border-radius:10px!important;gap:5px}#bar .chip small{font-size:10.5px}#bar .sep{height:16px;margin:0 2px}#bar .chip .dot{width:7px;height:7px}
- #ctrl{gap:6px!important;bottom:10px!important}#ctrl .cmp{width:40px!important;height:40px!important}#ctrl .cmp svg{width:36px!important;height:36px!important}
+ #ctrl{gap:6px!important;bottom:10px!important}#ctrl .cmp{width:40px!important;height:40px!important}#ctrl .cmp svg.dial{width:36px!important;height:36px!important}
  #ctrl .zb{padding:2px!important;border-radius:14px!important}#ctrl .zb .ib{width:34px;height:34px}#ctrl .zb .ib svg{width:15px;height:15px}#fsB{display:none!important}
  #bar{max-width:calc(100% - 2*var(--g) - 52px)!important}
  .zl .in{height:34px!important;gap:6px!important;padding:0 10px 0 4px!important;border-radius:12px!important}[dir=rtl] .zl .in{padding:0 4px 0 10px!important}
@@ -286,7 +286,7 @@ body:has(#fp:not(.hide)) #zsw,body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!i
 <div id="hint" class="glass dark"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span></span><button class="ib" id="hintX" aria-label="Cancel"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
-<script src="c.js?v=11"></script>
+<script src="c.js?v=12"></script>
 <script src="mp.js?v=23"></script>
 </body>
 </html>

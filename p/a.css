@@ -75,7 +75,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 
 /* compass (directions · qibla · sun), shared by the location map and the masterplan */
 .cmp{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;position:relative}
-.cmp svg{width:56px;height:56px;overflow:visible}
+.cmp svg.dial{width:56px;height:56px;overflow:visible}
 .cmp .rose{transition:transform .7s var(--ease)}
 .cmp .tag{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;white-space:nowrap;padding:6px 12px;font-size:12px;border-radius:12px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
 .cmp .tag small{display:block;color:var(--ink-3);font-size:11px}
@@ -145,3 +145,20 @@ body.past .pwc{opacity:0;pointer-events:none}
 }
 
 .hdr .home.lock{direction:ltr}
+
+/* compass v2: clean dial + mode menu */
+.cmp{border-radius:50%!important}
+.cmp .tag{display:none!important}
+.cmp svg.dial{width:88%!important;height:88%!important;transition:transform .5s var(--ease)}
+.cmp.act svg.dial circle:first-child{stroke-opacity:1}
+.cmp .mi{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(160deg,#d9cfa6,#b3a674);color:#12150a;display:none;place-items:center;box-shadow:0 2px 8px #0008}
+.cmp.act .mi{display:grid}.cmp .mi svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cmp .cmenu{position:absolute;top:50%;inset-inline-end:calc(100% + 10px);transform:translateY(-50%) translateX(8px) scale(.96);display:flex;flex-direction:column;gap:2px;padding:5px;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--swell);min-width:150px}
+[dir=rtl] .cmp .cmenu{transform:translateY(-50%) translateX(-8px) scale(.96)}
+.cmp.start .cmenu{inset-inline-end:auto;inset-inline-start:calc(100% + 10px)}
+.cmp.open .cmenu{opacity:1;pointer-events:auto;transform:translateY(-50%)}
+.cmp .ci{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:11px;font-size:13px;color:var(--ink);white-space:nowrap;transition:background .2s}
+.cmp .ci:hover{background:#ffffff14}
+.cmp .ci[aria-checked=true]{background:linear-gradient(180deg,#d9cfa6,#b3a674);color:#12150a;font-weight:600}
+.cmp .ci svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:860px){.cmp .cmenu,.cmp.start .cmenu{inset-inline-start:auto!important;inset-inline-end:auto!important;right:calc(100% + 10px)!important;left:auto!important}.cmp .ci{height:36px;font-size:12.5px}}

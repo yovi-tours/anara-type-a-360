@@ -133,7 +133,7 @@ $$(".lang .chip").forEach(b=>b.onclick=()=>{if(lang===b.dataset.l)return;lang=b.
 addEventListener("keydown",e=>{if(e.key==="Escape")unpick()});
 (async()=>{render();const bi=$("#boot .bar i");bi.style.width="40%";D=await (await fetch("loc/loc.json")).json();W=D.w;H=D.h;w.style.width=W+"px";w.style.height=H+"px";
   const b=$("#lb0");b.style.cssText=`left:0;top:0;width:${W}px;height:${H}px`;await new Promise(r=>{b.onload=r;b.onerror=r;b.src="loc/b.webp"});bi.style.width="100%";
-  build();render();C=Compass($("#lcmp"),{lang:()=>lang,onMode:c=>{dirty=1;document.body.classList.toggle("cmpon",c.mode>0);if(c.mode===1){if(sel>=0)unpick(1);const vw=map.clientWidth,vh=map.clientHeight;go({s:v.s,x:vw*.46-D.site.p[0]*v.s,y:vh*.44-D.site.p[1]*v.s},800)}}});
+  build();render();C=Compass($("#lcmp"),{lang:()=>lang,onMode:c=>{dirty=1;c._was=c._prev>0;c._prev=c.mode;document.body.classList.toggle("cmpon",c.mode>0);if(c.mode>0&&!c._was){if(sel>=0)unpick(1);const vw=map.clientWidth,vh=map.clientHeight;go({s:v.s,x:vw*.46-D.site.p[0]*v.s,y:vh*.44-D.site.p[1]*v.s},800)}}});
   Object.assign(v,apView());clamp();dirty=1;frame();
   setTimeout(()=>{$("#boot").classList.add("out");setTimeout(()=>go(firstView(),1600),700)},250);
   const q=new URLSearchParams(location.search).get("place");if(q){const i=D.places.findIndex(p=>p.c===q);if(i>=0)setTimeout(()=>pick(i),3600)}})();

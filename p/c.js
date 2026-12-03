@@ -12,25 +12,28 @@ function sun(){const n=new Date(),d=Math.floor((n-new Date(n.getFullYear(),0,0))
 const L={ar:{n:"ش",e:"ق",s:"ج",w:"غ",N:"الشمال",E:"الشرق",S:"الجنوب",W:"الغرب",m:["البوصلة","الاتجاهات","القبلة","الشمس اليوم"],next:["اضغط لإظهار الاتجاهات","اضغط لإظهار القبلة","اضغط لإظهار الشروق والغروب","اضغط للإخفاء"],rise:"الشروق",set:"الغروب",q:"القبلة",mk:"مكة المكرمة",am:"ص",pm:"م"},
          en:{n:"N",e:"E",s:"S",w:"W",N:"North",E:"East",S:"South",W:"West",m:["Compass","Directions","Qibla","Today's sun"],next:["Tap to show directions","Tap to show the qibla","Tap for sunrise and sunset","Tap to hide"],rise:"Sunrise",set:"Sunset",q:"Qibla",mk:"Makkah",am:"am",pm:"pm"}};
 window.Compass=function(el,opt){
-  let mode=0,north=0;const S=sun();
-  el.classList.add("cmp");el.innerHTML=`<svg viewBox="-30 -30 60 60"><circle r="27" fill="#12150acc" stroke="#ffffff38"/><g class="rose"></g><g class="lt" style="font-family:var(--f)"></g><circle r="2.4" fill="#f3f1e7"/></svg><span class="tag glass dark"><b class="t1"></b><small class="t2"></small></span>`;
+  let mode=0,north=0,open=0;const S=sun();
+  const IC={1:'<path d="M12 3l3 9-3 9-3-9z" fill="currentColor" stroke="none" opacity=".95"/><circle cx="12" cy="12" r="9.2"/>',
+    2:'<path d="M5 8.5 12 5l7 3.5v7L12 19l-7-3.5z"/><path d="M5 11l7 3.5 7-3.5"/>',
+    3:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'};
+  el.classList.add("cmp");el.innerHTML=`<svg class="dial" viewBox="-30 -30 60 60"><circle r="25" fill="none" stroke="#e9d9a6" stroke-opacity=".55" stroke-width=".9"/><circle r="21.5" fill="none" stroke="#e9d9a6" stroke-opacity=".18" stroke-width=".7"/><g class="rose"></g></svg><span class="mi"></span><div class="cmenu glass dark" role="menu"></div>`;
   el.setAttribute("role","button");el.tabIndex=0;
-  function draw(){const lg=L[opt.lang()],g=el.querySelector(".rose");let s="",t="";
-    for(let i=0;i<72;i++){const l=i%18===0?5:i%2?1.5:3;s+=`<line x1="0" y1="-25" x2="0" y2="${-25+l}" stroke="#ffffff${i%18?"40":"99"}" stroke-width="${i%18?.6:1}" transform="rotate(${i*5})"/>`}
-    [["n",0],["e",90],["s",180],["w",270]].forEach(([k,a])=>{const r=(a+north)*R;t+=`<text x="${(Math.sin(r)*14.5).toFixed(2)}" y="${(-Math.cos(r)*14.5).toFixed(2)}" font-size="${k==="n"?8:6.4}" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="${k==="n"?"#e4dfd0":"#f3f1e7b0"}">${lg[k]}</text>`});
-    s+=`<path d="M0-21 3.4 0 0 2.5-3.4 0z" fill="${mode===1?"#e4dfd0":"#e4dfd0"}"/><path d="M0 21 3.4 0 0-2.5-3.4 0z" fill="#ffffff40"/>`;
-    if(mode===2)s+=`<g transform="rotate(${QIBLA})"><path d="M0-21 0-6" stroke="#d9b862" stroke-width="2"/><rect x="-3.4" y="-28" width="6.8" height="6.8" rx=".8" fill="#0b0b0b" stroke="#d9b862" stroke-width=".9"/><path d="M-3.4-25.6h6.8" stroke="#d9b862" stroke-width="1"/></g>`;
-    if(mode===3)[[S.rise,"#f0c46a"],[S.set,"#e0784a"]].forEach(([a,c])=>s+=`<circle cx="${(Math.sin(a*R)*22).toFixed(2)}" cy="${(-Math.cos(a*R)*22).toFixed(2)}" r="3.2" fill="${c}"/>`);
-    g.innerHTML=s;g.setAttribute("transform",`rotate(${north})`);el.querySelector(".lt").innerHTML=t;
-    el.querySelector(".t1").textContent=lg.m[mode];el.querySelector(".t2").textContent=lg.next[mode];el.setAttribute("aria-label",lg.m[mode]+". "+lg.next[mode])}
-  const flash=()=>{el.classList.add("flash");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("flash"),1800)};
-  const step=()=>{mode=(mode+1)%4;draw();flash();opt.onMode&&opt.onMode(api)};
-  el.addEventListener("click",step);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();step()}});
-  const api={get mode(){return mode},QIBLA,SUN:S,setNorth(n){north=n;draw()},redraw:draw,labels:()=>L[opt.lang()],
-    /* guides for the page to draw: [{az,col,label,sub}] */
-    guides(){const lg=L[opt.lang()];if(mode===1)return[[0,lg.N],[90,lg.E],[180,lg.S],[270,lg.W]].map(([az,l])=>({az,col:az?"#f3f1e7":"#e4dfd0",label:l,dash:!!az}));
-      if(mode===2)return[{az:QIBLA,col:"#9fd08a",label:lg.q,sub:Math.round(QIBLA)+"°"}];
-      if(mode===3)return[{az:S.rise,col:"#f0c46a",label:lg.rise,sub:S.riseT+" "+lg.am},{az:S.set,col:"#e0784a",label:lg.set,sub:S.setT+" "+lg.pm}];return[]}};
+  function draw(){const lg=L[opt.lang()],g=el.querySelector(".rose");let s="";
+    [0,90,180,270].forEach(a=>s+=`<line x1="0" y1="-25" x2="0" y2="-21.5" stroke="#e9d9a6" stroke-opacity="${a?.45:.95}" stroke-width="${a?.8:1.2}" transform="rotate(${a})"/>`);
+    s+=`<text x="0" y="-15.2" font-size="6.6" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#e9d9a6" style="font-family:var(--f)">${lg.n}</text>`;
+    s+=`<path d="M0-10 2.6 0 0 1.6-2.6 0z" fill="#e9d9a6"/><path d="M0 12 2.6 0 0-1.6-2.6 0z" fill="#f3f1e7" fill-opacity=".28"/><circle r="1.5" fill="#151a0c" stroke="#e9d9a6" stroke-width=".6"/>`;
+    if(mode===2)s+=`<g transform="rotate(${QIBLA})"><path d="M0-3 0-19" stroke="#e9d9a6" stroke-width="1" stroke-dasharray="1.2 1.6"/><circle cx="0" cy="-22" r="2" fill="#e9d9a6"/></g>`;
+    if(mode===3)[[S.rise,"#f2c86a"],[S.set,"#e8875a"]].forEach(([a,c])=>s+=`<circle cx="${(Math.sin(a*R)*23).toFixed(2)}" cy="${(-Math.cos(a*R)*23).toFixed(2)}" r="2.2" fill="${c}"/>`);
+    g.innerHTML=s;g.setAttribute("transform",`rotate(${north})`);
+    el.querySelector(".mi").innerHTML=mode?`<svg viewBox="0 0 24 24">${IC[mode]}</svg>`:"";el.classList.toggle("act",mode>0);
+    el.querySelector(".cmenu").innerHTML=[1,2,3].map(k=>`<button class="ci" role="menuitemradio" aria-checked="${mode===k}" data-m="${k}"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${lg.m[k]}</span></button>`).join("");
+    el.setAttribute("aria-label",lg.m[mode])}
+  const set=m=>{mode=m;draw();opt.onMode&&opt.onMode(api)};
+  const tog=v=>{open=v;el.classList.toggle("open",!!v)};
+  el.addEventListener("click",e=>{const b=e.target.closest(".ci");if(b){e.stopPropagation();const m=+b.dataset.m;set(mode===m?0:m);tog(0);return}tog(!open)});
+  document.addEventListener("pointerdown",e=>{if(open&&!el.contains(e.target))tog(0)});
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog(!open)}if(e.key==="Escape")tog(0)});
+  const api={get mode(){return mode},QIBLA,SUN:S,setNorth(n){north=n;draw()},redraw:draw,labels:()=>L[opt.lang()],setMode:set,guides(){return[]}};
   draw();return api};
 /* shared renderer: guides drawn on a 2D canvas around a centre point. safe = {l,r,t,b} keeps labels clear of panels */
 function pill(ctx,x,y,lab,sub,col,font,icon){ctx.font=`600 15px ${font}`;const w1=ctx.measureText(lab).width;ctx.font=`400 12px ${font}`;const w2=sub?ctx.measureText(sub).width:0;const iw=icon?32:0;const bw=Math.max(w1,w2)+32+iw,bh=sub?52:38;
