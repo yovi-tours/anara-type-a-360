@@ -120,7 +120,7 @@ const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0
 #pano .vb .mp svg{width:19px;height:19px;fill:none;stroke:#f1d98a;stroke-width:1.7;stroke-linejoin:round}
 #pano .ms{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#07080599;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
 #pano .ms.on{opacity:1;pointer-events:auto}
-#pano .ms .pn{position:relative;width:min(92vw,64vh,560px);padding:14px;border-radius:28px;transform:scale(.96);transition:transform .4s cubic-bezier(.2,.9,.25,1.2)}#pano .ms.on .pn{transform:none}
+#pano .ms .pn{position:relative;width:min(92vw,70vh,720px);padding:14px;border-radius:28px;transform:scale(.96);transition:transform .4s cubic-bezier(.2,.9,.25,1.2)}#pano .ms.on .pn{transform:none}
 #pano .ms .hd{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 12px}
 #pano .ms .hd b{font-weight:500;font-size:15px}#pano .ms .hd small{display:block;font-size:11.5px;color:#f3f1e799;margin-top:2px}
 #pano .ms .cl{width:38px;height:38px;border-radius:12px;background:#ffffff12;border:0;color:#fff;display:grid;place-items:center;cursor:pointer}#pano .ms .cl svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
