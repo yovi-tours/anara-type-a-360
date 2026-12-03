@@ -12,7 +12,7 @@ fT:"تصفية الوحدات",fZone:"الحي",fPrice:"السعر (ر.س)",fAre
 match:(m,t)=>`<b class="num">${m}</b> من <span class="num">${t}</span> وحدة`,st:{a:"متاحة",r:"محجوزة",s:"مباعة"},plotN:n=>`قطعة ${n}`,villaN:v=>`فيلا ${v}`,dist:z=>`الحي ${z}`,has360:"جولة ٣٦٠°",
 land:"الأرض",nsa:"البيعية",beds:"غرف",face:"المدخل",front:"الشارع الأمامي",side:"الجانبي",corner:"قطعة ركنية",duplex:"دوبلكس",special:"تنسيق مميز",park:n=>`${n} موقف`,m2:"م²",m:"م",sar:"ر.س",onReq:"السعر عند الطلب",
 step:"ادخل الفيلا بجولة ٣٦٠°",soon:"جولة ٣٦٠° قريباً",register:"سجّل اهتمامك",cmpAdd:"قارن",cmpOn:"في المقارنة",compare:"المقارنة",compareGo:"قارن الآن",
-soldNote:"مباعة",savedT:"الوحدات المحفوظة",savedE:"اضغط النجمة في بطاقة الوحدة لتحفظها هنا. تُحفظ على هذا الجهاز فقط.",cmpT:"مقارنة الوحدات",cmpMax:"يمكنك مقارنة ٣ وحدات كحد أقصى",cmpMin:"أضف وحدة أخرى للمقارنة",
+soldNote:"مباعة",savedT:"الوحدات المحفوظة",savedE:"اضغط النجمة في بطاقة الوحدة لتحفظها هنا. تُحفظ على هذا الجهاز فقط.",cmpT:"مقارنة الوحدات",cmpMax:"يمكنك مقارنة ٣ وحدات كحد أقصى",cmpMin:"أضف وحدة أخرى للمقارنة",cmpPick:"اختر فيلا أخرى على المخطط لمقارنتها",sugg:"قطع مقترحة",range:(a,b)=>`القطع من ${a} إلى ${b}`,
 regT:"سجّل اهتمامك",rName:"الاسم",rPhone:"رقم الجوال",rPrefs:["حجز زيارة","اتصلوا بي"],rWa:"إرسال عبر واتساب",rCall:"اتصل بنا",rErr:"أضف اسمك ورقم جوال صحيح.",rMsg:(n,v,p)=>`مرحباً أنارا، أنا ${n}. مهتم ب${v}، القطعة ${p}.`,
 notFound:n=>`لا توجد قطعة برقم ${n}`,copied:"تم نسخ الرابط",open:"افتح",remove:"إزالة",more:n=>`و${n} وحدة أخرى`,none:"لا توجد وحدات مطابقة. خفّف التصفية.",
 am:{mosque:"مسجد",spine:"الممر الأخضر",hub:"المركز المجتمعي",wadi:"ممشى الوادي",club:"النادي والمسبح",retail:"الوجهة التجارية"},zone:"الحي",avail:n=>`${n} متاحة`,price:"السعر",status:"الحالة",villa:"الفيلا",plot:"القطعة",landS:"التنسيق",standard:"قياسي",parking:"المواقف",area:"مساحة الأرض",nsaL:"المساحة البيعية",bedsL:"غرف النوم",faceL:"اتجاه المدخل"},
@@ -21,7 +21,7 @@ fT:"Filter homes",fZone:"District",fPrice:"Price (SAR)",fArea:"Land area (m²)",
 match:(m,t)=>`<b class="num">${m}</b> of <span class="num">${t}</span> homes`,st:{a:"Available",r:"Reserved",s:"Sold"},plotN:n=>`Plot ${n}`,villaN:v=>`${v} Villa`,dist:z=>`${z} district`,has360:"360° tour",
 land:"Land",nsa:"Saleable",beds:"Beds",face:"Faces",front:"Front street",side:"Side street",corner:"Corner plot",duplex:"Duplex",special:"Special landscape",park:n=>`${n} parking`,m2:"m²",m:"m",sar:"SAR",onReq:"Price on request",
 step:"Step inside in 360°",soon:"360° tour coming soon",register:"Register interest",cmpAdd:"Compare",cmpOn:"In compare",compare:"Compare",compareGo:"Compare now",
-soldNote:"Sold",savedT:"Saved homes",savedE:"Tap the star on a home's card to save it here. Saved on this device only.",cmpT:"Compare homes",cmpMax:"You can compare up to 3 homes",cmpMin:"Add one more home to compare",
+soldNote:"Sold",savedT:"Saved homes",savedE:"Tap the star on a home's card to save it here. Saved on this device only.",cmpT:"Compare homes",cmpMax:"You can compare up to 3 homes",cmpMin:"Add one more home to compare",cmpPick:"Pick another villa on the map to compare",sugg:"Suggested plots",range:(a,b)=>`Plots ${a} to ${b}`,
 regT:"Register interest",rName:"Name",rPhone:"Mobile number",rPrefs:["Book a visit","Call me back"],rWa:"Send on WhatsApp",rCall:"Call us",rErr:"Please add your name and a valid mobile number.",rMsg:(n,v,p)=>`Hello Anara, I'm ${n}. I'm interested in the ${v}, plot ${p}.`,
 notFound:n=>`There is no plot ${n}`,copied:"Link copied",open:"Open",remove:"Remove",more:n=>`and ${n} more`,none:"No homes match. Loosen the filters.",
 am:{mosque:"Mosque",spine:"Green spine",hub:"Community hub",wadi:"Wadi Walk",club:"Clubhouse & pool",retail:"Retail"},zone:"District",avail:n=>`${n} available`,price:"Price",status:"Status",villa:"Villa",plot:"Plot",landS:"Landscape",standard:"Standard",parking:"Parking",area:"Land area",nsaL:"Saleable area",bedsL:"Bedrooms",faceL:"Entrance faces"}};
@@ -72,7 +72,7 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
 const layer=document.createElement("canvas");layer.width=4000;layer.height=2250;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
 function shells(c,k,ox,oy,px,clip){c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";const fa=view.s<.25?.5:.4;
   for(const u of U){if(!u.p)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;
-    if(u.on){c.globalAlpha=fa;c.fillStyle=ST[u.st];c.fill(u.p);c.globalAlpha=.35;c.strokeStyle="#0f1208";c.lineWidth=px;c.stroke(u.p)}else{c.globalAlpha=.1;c.fillStyle="#0f1208";c.fill(u.p)}}
+    if(u.on){c.globalAlpha=fa;c.fillStyle=ST[u.st];c.fill(u.p);c.globalAlpha=.22;c.strokeStyle="#0f1208";c.lineWidth=px*.8;c.stroke(u.p)}else{c.globalAlpha=.1;c.fillStyle="#0f1208";c.fill(u.p)}}
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
 function draw(){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!S)return;
@@ -83,23 +83,19 @@ function draw(){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight
   if(rest||view.s*dpr<=.5){shells(ctx,k,view.x*dpr,view.y*dpr,px,[vx0,vy0,vx1,vy1]);if(rest)crisp=1}
   else{ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr)}
   ctx.globalAlpha=1;
-  const em=(n,a,lw,glow)=>{const u=byN[n];if(!u||!u.p)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=ST[u.st];ctx.fill(u.p);ctx.globalAlpha=1;ctx.shadowColor="#ffffffb0";ctx.shadowBlur=glow*dpr;ctx.strokeStyle="#ffffff";ctx.lineWidth=px*lw;ctx.stroke(u.p);ctx.restore()};
-  if(hov&&hov!==sel)em(hov,.62,1.4,6);if(sel)em(sel,.72,2,14);
+  const em=(n,a,lw,glow)=>{const u=byN[n];if(!u||!u.p)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=ST[u.st];ctx.fill(u.p);ctx.globalAlpha=1;ctx.shadowColor="#fff8e0";ctx.shadowBlur=glow*1.6*dpr;ctx.strokeStyle="#fffdf3d0";ctx.lineWidth=px*lw;ctx.stroke(u.p);ctx.restore()};
+  if(hov&&hov!==sel)em(hov,.58,1,6);if(sel)em(sel,.66,1.3,12);
   // plot numbers
   if(view.s>=.42&&rest){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font=`600 ${view.s>.8?12:10.5}px ${ff()}`;ctx.textAlign="center";ctx.textBaseline="middle";
     for(const u of U){if(!u.p||!u.on)continue;const x=u.c[0]*IW*view.s+view.x,y=u.c[1]*IW*view.s+view.y;if(x<-20||y<-20||x>W+20||y>H+20)continue;ctx.fillStyle="#0f1208b0";ctx.fillText(u.n,x+.8,y+.8);ctx.fillStyle="#fff";ctx.fillText(u.n,x,y)}}
   // guides from the compass (qibla / sun) through the community
-  if(C&&(C.mode===1||C.mode===2)){ctx.setTransform(dpr,0,0,dpr,0,0);const c=[(S.box[0]+S.box[2])/2*IW*view.s+view.x,(S.box[1]+S.box[3])/2*IW*view.s+view.y];const L_=Math.hypot(W,H);
-    const ray=(az,col,lab)=>{const a=(az+S.north)*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(c[0]+dx*L_,c[1]+dy*L_);ctx.stroke();ctx.setLineDash([]);
-      const r=Math.min(W,H)*.32,lx=c[0]+dx*r,ly=c[1]+dy*r;ctx.font=`500 13px ${ff()}`;const tw=ctx.measureText(lab).width+22;ctx.fillStyle="#12150ad0";ctx.beginPath();ctx.roundRect(lx-tw/2,ly-15,tw,30,15);ctx.fill();ctx.fillStyle=col;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(lab,lx,ly)};
-    const lb=C.labels();if(C.mode===1)ray(C.QIBLA,"#9fd08a",lb.q);else{ray(C.SUN.rise,"#f0c46a",lb.rise);ray(C.SUN.set,"#e0784a",lb.set)}}}
-
+  if(C&&C.mode){ctx.setTransform(dpr,0,0,dpr,0,0);{const sc=sel&&byN[sel]&&byN[sel].c?byN[sel].c:[(S.box[0]+S.box[2])/2,(S.box[1]+S.box[3])/2];let gx=sc[0]*IW*view.s+view.x,gy=sc[1]*IW*view.s+view.y;gx=Math.max(160,Math.min(W-160,gx));gy=Math.max(140,Math.min(H-140,gy));drawGuides(ctx,C,gx,gy,S.north,W,H,ff())}}}
 /* amenity and district markers */
 let PE=[];
 function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
-  Object.entries(S.am||{}).forEach(([k,arr])=>arr.forEach(q=>{const d=document.createElement("div");d.className="am";d.innerHTML=`<div class="in glass dark"><span class="ic"><svg viewBox="0 0 24 24">${AMI[k]}</svg></span><span>${t("am")[k]}</span></div>`;box.appendChild(d);PE.push({el:d,p:q,k:"am"})}));
+  Object.entries(S.am||{}).forEach(([k,arr])=>arr.forEach(q=>{const d=document.createElement("div");d.className="am";d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24">${AMI[k]}</svg></div><div class="hc glass card"><span class="ic"><svg viewBox="0 0 24 24">${AMI[k]}</svg></span><b>${t("am")[k]}</b></div>`;box.appendChild(d);PE.push({el:d,p:q,k:"am"})}));
   (S.z||[]).forEach(z=>{const c=U.filter(u=>u.z===z.c&&u.st==="a").length;const d=document.createElement("div");d.className="zl";d.innerHTML=`<div class="in glass dark">${t("dist")(ZN[z.c][lang==="ar"?1:0])}<small>${t("avail")(`<span class="num">${c}</span>`)}</small></div>`;d.firstChild.style.pointerEvents="auto";d.firstChild.style.cursor="pointer";d.onclick=()=>{F.zn=z.c;chips();applyF();const on=U.filter(u=>u.z===z.c&&u.c);go(fitBox(bbox(on)),900)};box.appendChild(d);PE.push({el:d,p:z.l,k:"z"})})}
-function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?ov:mid;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";o.el.style.transform=`translate(${x}px,${y}px)`})}
+function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?ov:s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";o.el.style.transform=`translate(${x}px,${y}px)`})}
 const bbox=L=>{const b=L.reduce((b,u)=>[Math.min(b[0],u.bb[0]),Math.min(b[1],u.bb[1]),Math.max(b[2],u.bb[2]),Math.max(b[3],u.bb[3])],[9,9,-9,-9]);return[b[0]-.01,b[1]-.01,b[2]+.01,b[3]+.01]};
 
 /* hit test */
@@ -150,13 +146,14 @@ $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if
 
 /* plot card, popping out of the plot */
 const card=$("#card");
-function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}sel=u.n;hov=null;document.body.classList.add("sel");cardFill(u);
+function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}
+  if(picking&&!cmp.includes(u.n)){cmp.push(u.n);trayDraw();picking=0;hint(null);sel=u.n;frame();setTimeout(()=>{openCmp();sel=null;frame()},350);return}sel=u.n;hov=null;document.body.classList.add("sel");cardFill(u);
   if(u.p){const s=Math.max(view.s,Math.min(maxS,mob()?.5:.6));const {w,h}=vp();const ch=card.offsetHeight||420;const cy=mob()?(h-ch)*.5+40:Math.min(h-90,74+ch+26+(u.c[1]-u.top)*IW*s);go({s,x:w/2-u.c[0]*IW*s,y:cy-u.c[1]*IW*s},o.fast?500:1000)}
-  card.classList.remove("on");void card.offsetWidth;card.classList.add("on");frame();
+  card.classList.remove("on");clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){cardPos();card.classList.add("on")}},o.fast?250:620);frame();
   try{const q=new URLSearchParams(location.search);q.set("plot",u.n);q.set("view",VW);history.replaceState(null,"","?"+q)}catch(e){}}
 function deselect(){sel=null;document.body.classList.remove("sel");card.classList.remove("on");frame();try{const q=new URLSearchParams(location.search);q.delete("plot");history.replaceState(null,"",location.pathname+(q+""?"?"+q:""))}catch(e){}}
 function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;const {w,h}=vp();const x=u.c[0]*IW*view.s+view.x,yt=u.top*IW*view.s+view.y,yc=u.c[1]*IW*view.s+view.y;const ch=card.offsetHeight,cw=card.offsetWidth;
-  let below=yt-ch-18<70;let y=below?yc+30:yt-ch-14;let X=Math.max(12,Math.min(w-cw-12,x-cw/2));card.classList.toggle("below",below);card.style.transform=`translate(${X}px,${y}px)`;card.querySelector(".tip").style.left=Math.max(24,Math.min(cw-24,x-X))+"px"}
+  let below=yt-ch-18<70;let y=below?yc+30:yt-ch-14;let X=Math.max(12,Math.min(w-cw-12,x-cw/2));card.classList.toggle("below",below);card.querySelector('.wrap').style.transformOrigin=`${Math.max(24,Math.min(cw-24,x-X))}px ${below?'0':'100%'}`;card.style.transform=`translate(${X}px,${y}px)`;card.querySelector(".tip").style.left=Math.max(24,Math.min(cw-24,x-X))+"px"}
 function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
   $("#cBadges").innerHTML=`<span class="pill glass dark"><i style="background:${ST[u.st]}"></i>${t("st")[u.st]}</span>`+(v.tour?`<span class="pill glass dark">${t("has360")}</span>`:"");
   $("#cEy").innerHTML=`${t("plotN")(`<span class="num">${u.n}</span>`)} · ${t("dist")(ZN[u.z][ar?1:0])}`;
@@ -173,10 +170,15 @@ function svN(){layerDirty=1;$("#svN").textContent=saved.length||""}
 $("#cShare").onclick=async()=>{const u=byN[sel];const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(V[u.ty][lang])} · ${t("plotN")(u.n)} · Anara`;
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title,url})}catch(e){}return}try{await navigator.clipboard.writeText(url);toast(t("copied"))}catch(e){prompt("",url)}};
 function cmpBtn(u){const on=cmp.includes(u.n);$("#cCmp").textContent=on?t("cmpOn"):t("cmpAdd");$("#cCmp").setAttribute("aria-pressed",on);$("#cCmp").style.background=on?"#ffffff24":""}
-$("#cCmp").onclick=()=>{const n=sel,i=cmp.indexOf(n);if(i>=0)cmp.splice(i,1);else{if(cmp.length>=3){toast(t("cmpMax"));return}cmp.push(n)}cmpBtn(byN[n]);trayDraw();if(cmp.length===1)toast(t("cmpMin"))};
+let picking=0;
+$("#cCmp").onclick=()=>{const n=sel,i=cmp.indexOf(n);if(i>=0){cmp.splice(i,1);cmpBtn(byN[n]);trayDraw();return}if(cmp.length>=3){toast(t("cmpMax"));return}cmp.push(n);trayDraw();
+  if(cmp.length===1){picking=1;deselect();hint(t("cmpPick"))}else{deselect();openCmp()}};
+function hint(s){const h=$("#hint");if(!s){h.classList.remove("on");return}h.querySelector("span").textContent=s;h.classList.add("on")}
+$("#hintX").onclick=()=>{picking=0;cmp=[];trayDraw();hint(null)};
 function trayDraw(){$("#tray").classList.toggle("on",cmp.length>0);$("#trayC").innerHTML=cmp.map(n=>`<span class="c"><span class="num">${n}</span><button data-rm="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`).join("");$("#trayGo").disabled=cmp.length<2}
 $("#trayC").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cmp=cmp.filter(n=>n!==+b.dataset.rm);trayDraw();if(sel)cmpBtn(byN[sel])});
-$("#trayGo").addEventListener("click",()=>{if(cmp.length<2){toast(t("cmpMin"));return}const L=cmp.map(n=>byN[n]),ar=lang==="ar";
+$("#trayGo").addEventListener("click",()=>openCmp());
+function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));return}const L=cmp.map(n=>byN[n]),ar=lang==="ar";
   const best=(f,hi)=>{const v=L.map(f).filter(x=>x!=null&&x!==0);if(v.length<2)return()=>false;const b=hi?Math.max(...v):Math.min(...v);return u=>f(u)===b};
   const row=(h,f,b)=>`<tr><th>${h}</th>${L.map(u=>`<td class="${b&&b(u)?"best":""}">${f(u)}</td>`).join("")}</tr>`;
   modal(t("cmpT"),`<table class="cmpT"><thead><tr><th></th>${L.map(u=>`<td><img src="img/${V[u.ty].img}.webp" alt=""><small>${t("plotN")(`<span class="num">${u.n}</span>`)}</small>${t("villaN")(V[u.ty][lang])}</td>`).join("")}</tr></thead><tbody>
@@ -186,7 +188,7 @@ $("#trayGo").addEventListener("click",()=>{if(cmp.length<2){toast(t("cmpMin"));r
   ${row(t("bedsL"),u=>`<span class="num">${V[u.ty].beds}</span>`)}${row(t("parking"),u=>`<span class="num">${u.park}</span>`)}
   ${row(t("faceL"),u=>u.face?FACE[u.face][ar?1:0]:"—")}${row(t("front"),u=>u.front?`<span class="num">${fA(u.front)}</span> ${t("m")}`:"—")}${row(t("side"),u=>u.side?`<span class="num">${fA(u.side)}</span> ${t("m")}`:"—")}
   ${row(t("landS"),u=>u.land?t("special"):t("standard"))}${row(t("zone"),u=>ZN[u.z][ar?1:0])}
-  ${row("",u=>`<button class="btn line" style="height:36px;font-size:13px" data-go="${u.n}">${t("open")}</button>`)}</tbody></table>`)});
+  ${row("",u=>`<button class="btn line" style="height:36px;font-size:13px" data-go="${u.n}">${t("open")}</button>`)}</tbody></table>`)}
 
 $("#svOpen").onclick=()=>modal(t("savedT"),saved.filter(n=>byN[n]).length?`<div class="svl">${saved.filter(n=>byN[n]).map(n=>{const u=byN[n];return `<div class="it"><button class="go" data-go="${n}"><img src="img/${V[u.ty].img}.webp" alt=""><span>${t("villaN")(V[u.ty][lang])}<small>${t("plotN")(`<span class="num">${n}</span>`)} · ${t("st")[u.st]}${u.price&&u.st!=="s"?` · <span class="num">${fmt(u.price)}</span> ${t("sar")}`:""}</small></span></button><button class="ib" data-uns="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`}).join("")}</div>`:`<p class="empty">${t("savedE")}</p>`);
 $("#cReg").onclick=()=>{const u=byN[sel];let pref=0;
@@ -200,6 +202,15 @@ const modalOff=()=>$("#modal").classList.remove("on");
 $("#mX").onclick=modalOff;
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){modalOff();return}const g=e.target.closest("[data-go]");if(g){modalOff();select(+g.dataset.go);return}
   const r=e.target.closest("[data-uns]");if(r){saved=saved.filter(n=>n!==+r.dataset.uns);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}svN();frame();$("#svOpen").click();if(sel)$("#cSave").setAttribute("aria-pressed",saved.includes(sel))}});
+const sIn=$("#sIn"),sug=$("#sug");
+const digits=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+function sugDraw(){const q=digits(sIn.value);if(!q){sug.classList.remove("on");return}
+  let L=U.filter(u=>String(u.n).startsWith(q));if(L.length<8)L=L.concat(U.filter(u=>!String(u.n).startsWith(q)&&String(u.n).includes(q)));
+  let head=t("sugg");if(!L.length){const n=+q;L=[...U].sort((a,b)=>Math.abs(a.n-n)-Math.abs(b.n-n)).slice(0,8).sort((a,b)=>a.n-b.n);head=t("range")(L[0].n,L[L.length-1].n)}
+  const o={a:0,r:1,s:2};L=L.slice(0,8);
+  sug.innerHTML=`<div class="sh">${head}</div>`+L.map(u=>`<button type="button" data-go="${u.n}"><i style="background:${ST[u.st]}"></i><b class="num">${u.n}</b><span>${V[u.ty][lang]} · ${t("st")[u.st]}</span><small class="num">${u.price&&u.st!=="s"?sM(u.price):""}</small></button>`).join("");sug.classList.add("on")}
+sIn.addEventListener("input",sugDraw);sIn.addEventListener("focus",sugDraw);sIn.addEventListener("blur",()=>setTimeout(()=>sug.classList.remove("on"),180));
+sug.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();sIn.value="";sug.classList.remove("on");sIn.blur();select(+b.dataset.go)}});
 $("#sForm").onsubmit=e=>{e.preventDefault();const n=parseInt($("#sIn").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),10);if(!n)return;$("#sIn").blur();if(byN[n]){select(n);$("#sIn").value=""}else toast(t("notFound")(n))};
 const ctr=()=>{const {w,h}=vp();return[w/2,h/2]};
 $("#zIn").onclick=()=>zoomAt(1.6,...ctr(),350);$("#zOut").onclick=()=>zoomAt(1/1.6,...ctr(),350);$("#zFit").onclick=()=>{deselect();fitSite(900)};
@@ -235,7 +246,7 @@ addEventListener("resize",()=>{setMin();frame()});
   U=ud.u.map(a=>({n:a[0],ty:a[1],st:a[2],z:a[3],area:a[4],nsa:a[5],price:a[6],park:a[7],land:a[8],corner:a[9],face:a[11],front:a[13],side:a[14],on:1}));U.forEach(u=>byN[u.n]=u);
   const pr=U.filter(u=>u.price).map(u=>u.price),ar=U.map(u=>u.area);LIM.pr=[Math.floor(Math.min(...pr)/1e4)*1e4,Math.ceil(Math.max(...pr)/1e4)*1e4];LIM.ar=[Math.floor(Math.min(...ar)),Math.ceil(Math.max(...ar))];F.pr=[...LIM.pr];F.ar=[...LIM.ar];
   try{const s=JSON.parse(sessionStorage.getItem("anara-f")||"null");if(s){F.st=new Set(s.st);F.ty=new Set(s.ty);F.zn=s.zn;F.pr=s.pr;F.ar=s.ar;F.fc=new Set(s.fc);F.corner=s.corner;F.land=s.land;F.park=s.park}}catch(e){}
-  C=Compass($("#cmp"),{lang:()=>lang,onMode:frame});
+  C=Compass($("#cmp"),{lang:()=>lang,onMode:()=>{frame();crisp=0}});
   setMin();render();VW="";await setView(v0);svN();
   bar.style.width="100%";requestAnimationFrame(loop);
   setTimeout(()=>{$("#boot").classList.add("out");const pn=+q.get("plot");if(pn&&byN[pn])setTimeout(()=>select(pn),500)},350)})();

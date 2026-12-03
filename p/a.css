@@ -83,3 +83,10 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 
 @media (max-width:860px){:root{--g:12px}.hdr{top:10px;gap:6px}.hdr nav{display:none}.hdr .home{height:44px;padding:0 12px}.hdr .home .logo{width:50px}.lang .chip{height:32px;padding:0 10px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cmp.start .tag{inset-inline-end:auto;inset-inline-start:0}
+.cmp .tag{width:max-content;max-width:240px;white-space:normal}
+.hdr .home.lock{flex-direction:column;justify-content:center;gap:4px;height:auto;padding:9px 16px 8px}
+.hdr .home.lock .logo{width:62px;height:auto}
+.hdr .home.lock .by{height:8.5px;width:auto;opacity:.9}
+.hdr .pw{height:48px;padding:0 16px}
+@media (max-width:860px){.hdr .home.lock .logo{width:52px}.hdr .home.lock{padding:7px 12px 6px}}
