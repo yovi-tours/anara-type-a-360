@@ -124,3 +124,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .steps a[aria-current=page] b{background:var(--gold-300);color:#12150a}
 .steps .sep{width:14px;height:1px;background:#ffffff30}
 @media (max-width:860px){.hdr .home.lock{height:42px;padding:0 12px;gap:9px}.hdr .home.lock .logo{height:28px;width:40px}.hdr .home.lock .by{height:7.5px;padding-inline-start:9px}.steps,.hdr nav,.lang{height:42px}.steps a{height:34px;padding:0 9px}.steps a span{display:none}.steps .sep{width:6px}.pwc{display:none}}
+/* powered-by badge: physical sides (its own text is always LTR) */
+.pwc{inset-inline-start:auto;inset-inline-end:auto;right:16px;left:auto}
+[dir=rtl] .pwc{right:auto;left:16px}
+.pwc.opp{right:auto;left:16px}[dir=rtl] .pwc.opp{left:auto;right:16px}
