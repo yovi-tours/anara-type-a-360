@@ -104,7 +104,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 #pcard .r small{font-size:11px;color:var(--ink-3)}
 #pcard .gm{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-radius:14px;background:#f3f1e7;color:#12150a;font-size:13px;font-weight:500;white-space:nowrap;transition:transform .3s var(--swell)}
 #pcard .gm:hover{transform:translateY(-1px)}
-#pcard .gm span{flex:1}#pcard .gm .gmi{width:18px;height:18px}
+#pcard .gm span{flex:1}#pcard .gm .gmi{width:18px!important;height:18px!important;min-width:18px;flex:none}
 [dir=rtl] #pcard .gm .arr{transform:scaleX(-1)}
 #pcard.side-l .w{transform:translate(calc(-100% - 30px),-50%) scale(.7);transform-origin:100% 50%}#pcard.side-l.on .w{transform:translate(calc(-100% - 30px),-50%)}
 #pcard.side-r .w{transform:translate(30px,-50%) scale(.7);transform-origin:0 50%}#pcard.side-r.on .w{transform:translate(30px,-50%)}
@@ -113,7 +113,27 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
   #lpanel{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));inset-inline:12px;width:auto;max-height:44svh;border-radius:22px}
   #lpanel.min{max-height:56px}#lpanel .hd{min-height:56px;padding-block:8px!important}
   .lctrl{bottom:calc(44svh + 24px + env(safe-area-inset-bottom));transition:bottom .5s var(--ease)}body.pmin .lctrl{bottom:calc(80px + env(safe-area-inset-bottom))}
-  #pcard{width:250px}.lnote{display:none}
+  .lnote{display:none}
+  /* compact map furniture */
+  .poi .dot{width:30px;height:30px}.poi .dot svg{width:14px;height:14px}
+  .ahome .hc{flex-direction:row;width:max-content;gap:9px;padding:7px 12px;bottom:18px;border-radius:14px}
+  .ahome .hc .logo{width:44px;height:31px;flex:none}.ahome .hc img{height:7px;padding-inline-start:9px;border-inline-start:1px solid #ffffff38}
+  .ahome .hc small{display:none}.ahome .beam{height:18px}
+  .rtag .in{height:24px;padding:0 9px;font-size:11px;gap:5px}.rtag .in svg{width:12px;height:12px}
+  .rname .in{font-size:11px}
+  .lctrl{gap:8px}.lctrl .cmp{width:48px;height:48px}.lctrl .cmp svg{width:42px;height:42px}
+  .lctrl .zb .ib{width:36px;height:36px}.lctrl .zb .ib svg{width:16px;height:16px}
+  /* destination card becomes a bottom sheet */
+  #pcard{position:fixed!important;left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom));width:auto!important;transform:none!important;z-index:40}
+  #pcard .w,#pcard.on .w,#pcard.below .w,#pcard.below.on .w,#pcard.side-l .w,#pcard.side-r .w,#pcard.side-l.on .w,#pcard.side-r.on .w{transform:translateY(16px)!important;transition:transform .45s var(--ease)!important;padding:14px}
+  #pcard.on .w{transform:none!important}
+  #pcard .tp{display:none}
+  #pcard .hd{margin-bottom:10px}#pcard .hd .ic{width:34px;height:34px;border-radius:10px}#pcard h4{font-size:14px}
+  #pcard .r{margin-bottom:10px}#pcard .r>div{padding:8px 10px;gap:8px}#pcard .r b{font-size:17px;color:var(--ink)}#pcard .r small{font-size:10.5px;white-space:nowrap}
+  #pcard .gm{height:40px;font-size:12.5px}
+  body.pcon #lpanel{opacity:0;pointer-events:none;transform:translateY(20px)}
+  #lpanel{transition:max-height .5s var(--ease),opacity .3s,transform .4s var(--ease)}
+  body.pcon .lctrl{bottom:calc(230px + env(safe-area-inset-bottom))}
   .hdr .pw{display:none}
 }
 </style>
