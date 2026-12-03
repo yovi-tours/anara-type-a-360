@@ -358,7 +358,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 
 /* ---- phone/tablet layout v2: one View button, tidy bottom bar ---- */
 .ddb,.ddm{display:none}
-@media (max-width:860px){
+@media (max-width:1500px){
  .hdr .views{display:none!important}#zsw{display:none!important}
  .ddb{display:flex;align-items:center;justify-content:center;gap:2px;height:40px;width:50px;padding:0!important;border-radius:20px;font:inherit;font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;isolation:isolate;flex:none;max-width:118px}
  .ddb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -405,6 +405,29 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 @media (max-width:860px){.hdr:has(.search.open) .search.open{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;min-width:0!important;flex:none!important}.hdr:has(.search.open)>*:has(.search.open){flex:none!important;min-width:0!important}}
 @media (min-width:600px) and (max-width:860px){#fp{max-height:calc(100svh - 140px)!important}}
 .px .st,.px .b{transition:none!important}.px.pxhide{opacity:0!important;pointer-events:none!important}
+
+/* laptops/desktops up to 1500: header uses the View/Zone buttons; tidy one-row bar */
+@media (min-width:861px) and (max-width:1500px){
+ .ddb{width:auto!important;padding:0 12px!important;gap:7px!important;height:46px!important;border-radius:16px!important;font-size:13px}
+ .ddb span{display:inline!important}
+ .hdr .lang .chip[aria-pressed=true]{display:inline-flex!important}
+ #svOpen span,#fOpen span{display:none}#fOpen,#svOpen{padding:0 12px!important}
+ #bar{max-width:calc(100% - 2*var(--g) - 150px)!important}
+ .pwc{display:none!important}
+}
+@media (min-width:861px) and (max-width:1180px){#stc .chip small,#tyc .chip small{display:none}}
+/* phone turned sideways: short screens */
+@media (max-height:500px) and (orientation:landscape){
+ #bar{display:flex!important;grid-template-areas:none!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:auto!important;max-width:calc(100% - 140px)!important;bottom:8px!important;padding:3px!important;overflow-x:auto!important}
+ #stc,#tyc{display:flex!important;flex:none!important}#stc .chip,#tyc .chip{flex:none!important;height:32px!important;padding:0 9px!important;font-size:12px!important}
+ #stc .chip small,#tyc .chip small{display:none}#bar .sep{display:block!important}
+ #ctrl{bottom:8px!important;gap:6px!important}#ctrl .cmp{width:40px!important;height:40px!important}
+ .hdr{top:6px!important}.ddb{height:36px!important}.hdr .home{transform:scale(.85);transform-origin:left center}
+ #card .wrap{max-height:calc(100svh - 70px)!important;overflow:auto}
+ #card{width:min(380px,48vw)!important;left:auto!important;right:8px!important;bottom:8px!important}
+ #card .wrap{border-radius:22px!important}#card .ph{height:96px!important}
+ #fp{max-height:calc(100svh - 70px)!important;width:min(420px,60vw)!important;inset-inline-start:auto!important;right:8px!important;left:auto!important;border-radius:22px!important;bottom:8px!important}
+}
 </style>
 </head>
 <body>
@@ -467,6 +490,6 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <script src="c.js?v=14"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=6"></script>
 <script src="pano.js?v=17"></script>
-<script src="mp.js?v=60"></script>
+<script src="mp.js?v=61"></script>
 </body>
 </html>
