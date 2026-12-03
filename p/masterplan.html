@@ -28,7 +28,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 .am .dot{transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#12150ad9;box-shadow:0 0 0 1.5px #e4dfd099,0 6px 16px -4px #000c;transition:transform .35s var(--swell)}
 .am .dot svg,.am .ic svg{width:15px;height:15px;stroke:#e4dfd0;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .am{width:0;height:0}
-.am .hc{position:absolute;left:0;bottom:24px;transform:translateX(-50%) translateY(8px) scale(.9);opacity:0;pointer-events:none;width:250px;padding:6px;white-space:nowrap;font-size:13px;transition:opacity .25s,transform .4s var(--swell);transform-origin:50% 100%}
+.am .hc{position:absolute;left:var(--hx,0px);bottom:var(--hb,24px);transform:translateX(-50%) translateY(8px) scale(.9);opacity:0;pointer-events:none;width:250px;padding:6px;white-space:nowrap;font-size:13px;transition:opacity .25s,transform .4s var(--swell);transform-origin:50% 100%}
 .am .hc img{width:238px;height:147px;object-fit:cover;border-radius:14px;display:block;background:#1a1f0e}
 .am .hc .t{display:flex;align-items:center;gap:8px;padding:8px 6px 4px}
 .am .hc b{font-weight:500}
@@ -287,6 +287,6 @@ body:has(#fp:not(.hide)) #zsw,body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!i
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=13"></script>
-<script src="mp.js?v=23"></script>
+<script src="mp.js?v=24"></script>
 </body>
 </html>
