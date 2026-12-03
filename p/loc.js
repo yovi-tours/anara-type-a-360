@@ -24,9 +24,11 @@ function go(to,ms,done){cancelAnimationFrame(anim);const sv={...v};Object.assign
     v.x=map.clientWidth/2-cxw*v.s;v.y=map.clientHeight/2-cyw*v.s;dirty=1;if(k<1)anim=requestAnimationFrame(st);else{Object.assign(v,T2);dirty=1;done&&done()}};anim=requestAnimationFrame(st)}
 function zoomAt(f,x,y,ms){const s=Math.max(minS,Math.min(maxS,v.s*f)),wx=(x-v.x)/v.s,wy=(y-v.y)/v.s;go({s,x:x-wx*s,y:y-wy*s},ms||0)}
 const TL={};
-function tiles(){const s=v.s*(devicePixelRatio||1);const L=s>.55?3:s>.26?2:s>.13?1:0;if(!L)return;const f=L===3?1:L===2?2:4,T=512*f,vw=map.clientWidth,vh=map.clientHeight;
+function tiles(){const s=v.s*(Math.min(devicePixelRatio||1,2));const L=s>.55?3:s>.26?2:s>.13?1:0;if(!L)return;const f=L===3?1:L===2?2:4,T=512*f,vw=map.clientWidth,vh=map.clientHeight;
   const x0=Math.max(0,Math.floor(-v.x/v.s/T)),y0=Math.max(0,Math.floor(-v.y/v.s/T)),x1=Math.min(Math.ceil(W/T)-1,Math.floor((vw-v.x)/v.s/T)),y1=Math.min(Math.ceil(H/T)-1,Math.floor((vh-v.y)/v.s/T));
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=L+"_"+x+"_"+y;if(TL[id])continue;const el=new Image();el.decoding="async";el.style.cssText=`left:${x*T}px;top:${y*T}px;width:${Math.min(T,W-x*T)}px;height:${Math.min(T,H-y*T)}px;z-index:${L};visibility:hidden`;el.onload=()=>el.style.visibility="";el.src=`loc/${L}/${x}_${y}.webp`;$("#ltiles").appendChild(el);TL[id]=el}}
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=L+"_"+x+"_"+y;if(TL[id])continue;const el=new Image();el.decoding="async";el.style.cssText=`left:${x*T}px;top:${y*T}px;width:${Math.min(T,W-x*T)}px;height:${Math.min(T,H-y*T)}px;z-index:${L};visibility:hidden`;el.onload=()=>el.style.visibility="";el.src=`loc/${L}/${x}_${y}.webp`;$("#ltiles").appendChild(el);TL[id]=el}lprune()}
+const LCAP=matchMedia("(pointer:coarse)").matches?36:110;
+function lprune(){const ks=Object.keys(TL);if(ks.length<=LCAP)return;const vw=map.clientWidth,vh=map.clientHeight;ks.forEach(id=>{const [L,x,y]=id.split("_").map(Number),T=512*(L===3?1:L===2?2:4),m=T*v.s;const X=x*T*v.s+v.x,Y=y*T*v.s+v.y;if(X>vw+m||Y>vh+m||X+2*m<0||Y+2*m<0){TL[id].remove();delete TL[id]}})}
 const P=p=>[p[0]*v.s+v.x,p[1]*v.s+v.y];
 const pd=a=>"M"+a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L");
 let DM=[],rname,rtD,rtR;
@@ -75,7 +77,7 @@ function frame(){requestAnimationFrame(frame);if(!D||(!dirty&&!rT0))return;dirty
   if(rT0){const k=Math.min(1,(performance.now()-rT0)/rDur),q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;$("#rl").style.strokeDashoffset=RL*(1-q);$("#rc").style.strokeDashoffset=RL*(1-q);const pt=$("#rl").getPointAtLength(RL*q);rd.setAttribute("cx",pt.x);rd.setAttribute("cy",pt.y);if(k>=1){rT0=0;$("#rf").style.opacity=.9;$("#pcard").classList.add("on");dirty=1}}
   if(RL&&!rT0){$("#rf").style.strokeDashoffset=-((performance.now()/1000*40)%16)*sw;dirty=1}
   guides()}
-function guides(){const dpr=devicePixelRatio||1,Wc=cv.clientWidth,Hc=cv.clientHeight;if(cv.width!==Wc*dpr||cv.height!==Hc*dpr){cv.width=Wc*dpr;cv.height=Hc*dpr}
+function guides(){const dpr=Math.min(devicePixelRatio||1,2),Wc=cv.clientWidth,Hc=cv.clientHeight;if(cv.width!==Wc*dpr||cv.height!==Hc*dpr){cv.width=Wc*dpr;cv.height=Hc*dpr}
   cx2.setTransform(1,0,0,1,0,0);cx2.clearRect(0,0,cv.width,cv.height);if(!C||!C.mode)return;cx2.setTransform(dpr,0,0,dpr,0,0);const h=P(D.site.p);{const I=ins(),k=$('.lctrl').getBoundingClientRect(),sf={l:I.l,r:I.r,t:I.t,b:I.b};if(k.left<Wc/2)sf.l=Math.max(sf.l,k.right+8);else sf.r=Math.max(sf.r,Wc-k.left+8);drawGuides(cx2,C,h[0],h[1],0,Wc,Hc,getComputedStyle(document.body).fontFamily,sf);if(C.mode>=2)dirty=1}}
 function pick(i){sel=i;const p=D.places[i];D.places.forEach((q,j)=>q.el.classList.toggle("on",j===i));$$("#places li").forEach(l=>l.classList.toggle("on",+l.dataset.i===i));
   $("#pcard").classList.remove("on");cardFill();const d=pd(p.r);["rc","rl","rf"].forEach(k=>$("#"+k).setAttribute("d",d));RL=$("#rl").getTotalLength();["rl","rc"].forEach(k=>{$("#"+k).style.strokeDasharray=RL+" "+RL;$("#"+k).style.strokeDashoffset=RL});$("#rf").style.opacity=0;

@@ -56,12 +56,14 @@ const fitSite=ms=>go(fitBox(S.box),ms);
 
 /* tiles: 2000 px base always under; 4000 and 8000 px tiles fill in, never removed, no fades = no flicker */
 let TL={};
-function tiles(){const s=view.s*(devicePixelRatio||1);const L=s>.6?3:s>.3?2:0;if(!L)return;
+function tiles(){const s=view.s*(Math.min(devicePixelRatio||1,2));const L=s>.6?3:s>.3?2:0;if(!L)return;
   const {w,h}=vp(),need3=L===3;
   [2,need3?3:0].forEach(Lv=>{if(!Lv)return;const f=Lv===3?1:2,T=512*f;
     const x0=Math.max(0,Math.floor(-view.x/view.s/T)),y0=Math.max(0,Math.floor(-view.y/view.s/T)),x1=Math.min(Math.ceil(IW/T)-1,Math.floor((w-view.x)/view.s/T)),y1=Math.min(Math.ceil(IH/T)-1,Math.floor((h-view.y)/view.s/T));
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=VW+"_"+Lv+"_"+x+"_"+y;if(TL[id])continue;const el=new Image();el.decoding="async";el.style.cssText=`left:${x*T}px;top:${y*T}px;width:${Math.min(T,IW-x*T)}px;height:${Math.min(T,IH-y*T)}px;z-index:${Lv};visibility:hidden`;
-      el.onload=()=>{el.style.visibility=""};el.src=`mp/${VW}/${Lv}/${x}_${y}.webp`;$("#tiles").appendChild(el);TL[id]=el}})}
+      el.onload=()=>{el.style.visibility=""};el.src=`mp/${VW}/${Lv}/${x}_${y}.webp`;$("#tiles").appendChild(el);TL[id]=el}});prune()}
+const TCAP=matchMedia("(pointer:coarse)").matches?36:110;
+function prune(){const ks=Object.keys(TL);if(ks.length<=TCAP)return;const {w,h}=vp();ks.forEach(id=>{const [vw_,Lv,x,y]=id.split("_").map(Number),T=512*(Lv===3?1:2),m=T*view.s;const X=x*T*view.s+view.x,Y=y*T*view.s+view.y;if(X>w+m||Y>h+m||X+2*m<0||Y+2*m<0){TL[id].remove();delete TL[id]}})}
 
 /* shells */
 const P2={};let FF='';const ff=()=>FF||(FF=getComputedStyle(document.body).fontFamily);
@@ -69,19 +71,19 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
   for(const pl of v[0]){let x=0,y=0;for(let i=0;i<pl.length;i+=2){x+=pl[i];y+=pl[i+1];const X=x/IW,Y=y/IW;i?p.lineTo(X,Y):p.moveTo(X,Y);if(X<a)a=X;if(X>c)c=X;if(Y<b)b=Y;if(Y>d)d=Y}p.closePath()}
   u.p=p;u.c=[v[1][0]/IW,v[1][1]/IW];u.top=v[2]/IW;u.bb=[a,b,c,d]});layerDirty=1}
 /* cached shell layer: drawn once, blitted while panning/zooming; crisp vectors redrawn at rest */
-const layer=document.createElement("canvas");layer.width=4000;layer.height=2250;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
+const layer=document.createElement("canvas");const LW=matchMedia('(pointer:coarse)').matches?2400:4000,LH=LW*9/16;layer.width=LW;layer.height=LH;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
 function shells(c,k,ox,oy,px,clip){c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";const fa=view.s<.25?.5:.4;
   for(const u of U){if(!u.p)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;
     if(F.zn&&u.z!==F.zn)continue;
     if(hz&&u.z!==hz){c.globalAlpha=.06;c.fillStyle="#0f1208";c.fill(u.p);continue}
     if(u.on){c.globalAlpha=hz?.62:fa;c.fillStyle=ST[u.st];c.fill(u.p);c.globalAlpha=.22;c.strokeStyle="#0f1208";c.lineWidth=px*.8;c.stroke(u.p)}else{c.globalAlpha=.1;c.fillStyle="#0f1208";c.fill(u.p)}}
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
-function draw(){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
+function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!S)return;
   const vx0=-view.x/view.s/IW,vy0=-view.y/view.s/IW,vx1=vx0+W/view.s/IW,vy1=vy0+H/view.s/IW;const k=view.s*IW*dpr,px=1/(view.s*IW);
   const vk=view.s.toFixed(4)+","+view.x.toFixed(1)+","+view.y.toFixed(1),now=performance.now();if(vk!==lastV){lastV=vk;movedAt=now;crisp=0}
   const rest=now-movedAt>140;
-  if(layerDirty){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,4000,2250);shells(lctx,4000,0,0,1/4000,null);layerDirty=0}
+  if(layerDirty){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,LW,LH);shells(lctx,LW,0,0,1/LW,null);layerDirty=0}
   if(rest||view.s*dpr<=.5){shells(ctx,k,view.x*dpr,view.y*dpr,px,[vx0,vy0,vx1,vy1]);if(rest)crisp=1}
   else{ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr)}
   ctx.globalAlpha=1;
