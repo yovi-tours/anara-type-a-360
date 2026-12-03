@@ -295,6 +295,48 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 .px .pv img{width:100%;height:86px;object-fit:cover;border-radius:11px;display:block}
 .px .pv .t{padding:7px 5px 3px;line-height:1.3}.px .pv b{display:block;font-size:12.5px;font-weight:500}.px .pv small{font-size:10.5px;color:var(--ink-3)}
 @media (max-width:860px){.px .b{width:34px;height:34px}.px .pv{display:none}}
+
+/* ---- villa card v4 ---- */
+#card{width:352px}
+#card .wrap{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#191d10f2,#11140af5);box-shadow:0 0 0 1px #e9d9a62b,0 30px 60px -24px #000e,0 8px 24px -12px #000a}
+#card .wrap::after{display:none}
+#card .ph{height:168px;border-radius:0}
+#card .ph::after{background:linear-gradient(180deg,#0b0d0780 0%,#0b0d0700 30%,#0b0d0700 52%,#11140af7 100%)!important}
+#card .tl{top:12px;inset-inline:12px}
+#card .tl .ib{width:34px;height:34px;border-radius:50%;background:#0b0d0773!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #ffffff26}
+#card .tl .ib::before,#card .tl .ib::after{display:none}
+#card .tl .badges{position:static}
+#card .pno{height:34px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#12150a;background:linear-gradient(160deg,#f1e3b4,#c9b67c);box-shadow:0 6px 16px -6px #000c}
+#card .ov{inset-inline:20px;bottom:14px}
+#card .ov .ey{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#e9d9a6;opacity:.9}
+#card .ov .ey .num{letter-spacing:.04em}
+#card .ov h3{font-size:24px;font-weight:300;letter-spacing:.005em;margin-top:3px}
+#card .ct{padding:14px 20px 0}
+#card .pr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#card .price{font-size:22px;font-weight:300;color:#f4efe0;letter-spacing:.01em}
+#card .price small{font-size:11px;letter-spacing:.12em;color:#e9d9a6b3;margin-inline-start:4px}
+#card .pr .st{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:999px;font-size:11.5px;color:#f3f1e7;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1a}
+#card .pr .st i{width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px currentColor}
+#card .kf{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 12px;padding:12px 0;border-top:1px solid #e9d9a61f!important;border-bottom:1px solid #e9d9a61f!important}
+#card .kf div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px;background:none;box-shadow:none;border-radius:0;text-align:center}
+#card .kf div+div{border-inline-start:1px solid #e9d9a614!important}
+#card .kf b{font-size:16px;font-weight:400;color:#f4efe0;white-space:nowrap}
+#card .kf b small{font-size:10px;color:#e9d9a6a6;margin-inline-start:2px;font-weight:400}
+#card .kf span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#f3f1e780;white-space:nowrap}
+#card .more{gap:6px;margin:0 0 2px;justify-content:center}
+#card .more>span{height:auto;padding:0;background:none;font-size:11.5px;color:#f3f1e799}
+#card .more>span+span::before{content:"·";margin-inline-end:6px;color:#e9d9a666}
+#card .acts{padding:14px 20px 20px;gap:8px}
+#card .acts .btn.big{height:50px;border-radius:16px;font-size:14.5px;font-weight:500;gap:10px;letter-spacing:.01em;background:linear-gradient(180deg,#efe2b6,#c8b57b);color:#12150a;box-shadow:inset 0 1px 0 #fff9,0 14px 28px -14px #c8b57b99}
+#card .acts .btn.big svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#card .acts .r .btn{height:42px;border-radius:14px;font-size:13px;box-shadow:inset 0 0 0 1px #e9d9a633;color:#f3f1e7}
+#card .acts .r .btn:hover{background:#e9d9a614}
+#card .tip{background:#11140a!important;border-color:#e9d9a62b!important}
+@media (max-width:860px){
+ #card .wrap{border-radius:26px 26px 0 0;max-height:62svh;overflow:auto}
+ #card .wrap::before{content:"";position:absolute;z-index:5;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#ffffff59}
+ #card .ph{height:124px}#card .ov h3{font-size:21px}#card .ct{padding:12px 18px 0}#card .pr{margin-bottom:10px}#card .kf{padding:10px 0;margin-bottom:8px}#card .acts{padding:12px 18px calc(16px + env(safe-area-inset-bottom))}#card .acts .btn.big{height:48px}
+}
 </style>
 </head>
 <body>
@@ -355,7 +397,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=13"></script>
 <script src="share.js?v=3"></script>
-<script src="pano.js?v=12"></script>
-<script src="mp.js?v=42"></script>
+<script src="pano.js?v=13"></script>
+<script src="mp.js?v=43"></script>
 </body>
 </html>
