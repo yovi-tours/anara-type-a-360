@@ -94,7 +94,7 @@ function frame(){requestAnimationFrame(frame);if(!D||(!dirty&&!rT0))return;dirty
   guides()}
 function guides(){const dpr=Math.min(devicePixelRatio||1,2),Wc=cv.clientWidth,Hc=cv.clientHeight;if(cv.width!==Wc*dpr||cv.height!==Hc*dpr){cv.width=Wc*dpr;cv.height=Hc*dpr}
   cx2.setTransform(1,0,0,1,0,0);cx2.clearRect(0,0,cv.width,cv.height);if(!C||!C.mode)return;cx2.setTransform(dpr,0,0,dpr,0,0);const h=P(D.site.p);{const I=ins(),k=$('.lctrl').getBoundingClientRect(),sf={l:I.l,r:I.r,t:I.t,b:I.b};if(k.left<Wc/2)sf.l=Math.max(sf.l,k.right+8);else sf.r=Math.max(sf.r,Wc-k.left+8);drawGuides(cx2,C,h[0],h[1],0,Wc,Hc,getComputedStyle(document.body).fontFamily,sf);if(C.mode>=2)dirty=1}}
-function pick(i){sel=i;const p=D.places[i];D.places.forEach((q,j)=>q.el.classList.toggle("on",j===i));$$("#places li").forEach(l=>l.classList.toggle("on",+l.dataset.i===i));
+function pick(i){if(i===sel)return;sel=i;const p=D.places[i];D.places.forEach((q,j)=>q.el.classList.toggle("on",j===i));$$("#places li").forEach(l=>l.classList.toggle("on",+l.dataset.i===i));
   $("#pcard").classList.remove("on");cardFill();const d=pd(p.r);["rc","rl","rf"].forEach(k=>$("#"+k).setAttribute("d",d));RL=$("#rl").getTotalLength();["rl","rc"].forEach(k=>{$("#"+k).style.strokeDasharray=RL+" "+RL;$("#"+k).style.strokeDashoffset=RL});$("#rf").style.opacity=0;
   const xs=p.r.map(q=>q[0]),ys=p.r.map(q=>q[1]);const b=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],pad=180;
   if(mob()){$("#lpanel").classList.add("min");document.body.classList.add("pmin","pcon")}
@@ -125,7 +125,7 @@ map.addEventListener("pointerdown",e=>{if(e.target.closest(".poi,.ahome"))return
 map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pn&&pts.size>=2){const [a,b]=[...pts.values()];const s=Math.max(minS,Math.min(maxS,pn.s*Math.hypot(a.x-b.x,a.y-b.y)/pn.d)),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;const wx=(pn.cx-pn.vx)/pn.s,wy=(pn.cy-pn.vy)/pn.s;v.s=s;v.x=cx-wx*s;v.y=cy-wy*s;dirty=1;return}
   if(dg){const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(!mv&&Math.hypot(dx,dy)>5){mv=1;map.classList.add("drag")}if(mv){v.x=dg.vx+dx;v.y=dg.vy+dy;dirty=1}}});
-const up=e=>{pts.delete(e.pointerId);map.classList.remove("drag");if(pts.size<2)pn=null;dg=null};map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
+const up=e=>{if(e.type==="pointerup"&&dg&&!mv&&!pn&&pts.size===1&&sel>=0&&!e.target.closest("#pcard,#lpanel,.lctrl,.hdr"))unpick();pts.delete(e.pointerId);map.classList.remove("drag");if(pts.size<2)pn=null;dg=null};map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
 map.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(anim);zoomAt(Math.exp(-(e.ctrlKey?e.deltaY*3:e.deltaY)*.0018),e.clientX,e.clientY)},{passive:false});
 addEventListener("resize",()=>dirty=1);
 const fsT=()=>{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)};$("#fsB").onclick=fsT;document.addEventListener("fullscreenchange",()=>{$("#fsB").setAttribute("aria-pressed",!!document.fullscreenElement);setTimeout(()=>dirty=1,100)});
