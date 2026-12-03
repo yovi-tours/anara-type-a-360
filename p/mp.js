@@ -181,7 +181,7 @@ function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}
 $("#cClose").onclick=deselect;
 $("#cSave").onclick=()=>{const n=sel,i=saved.indexOf(n);i<0?saved.push(n):saved.splice(i,1);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}$("#cSave").setAttribute("aria-pressed",saved.includes(n));svN();layerDirty=1;frame()};
 function svN(){layerDirty=1;$("#svN").textContent=saved.length||""}
-$("#cShare").onclick=()=>{const u=byN[sel],v=V[u.ty],ar=lang==="ar";const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(v[lang])} · ${t("plotN")(u.n)} · ${ar?"أنارا":"Anara"}`;
+$("#cShare").onclick=()=>{const u=byN[sel],v=V[u.ty],ar=lang==="ar";const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(v[lang])} · ${t("plotN")(u.n)}`;
   const text=`${title}\n${u.st!=="s"&&u.price?fmt(u.price)+" "+t("sar")+" · ":""}${fA(u.area)} ${t("m2")} · ${v.beds} ${t("beds")}`;AnaraShare({url,title,text,img:`img/${v.img}.webp`})};
 function cmpBtn(u){const on=cmp.includes(u.n);$("#cCmp").textContent=on?t("cmpOn"):t("cmpAdd");$("#cCmp").setAttribute("aria-pressed",on);$("#cCmp").style.background=on?"#ffffff24":""}
 let picking=0;
@@ -287,5 +287,5 @@ document.addEventListener("pointerdown",e=>{const f=$("#fp");if(mob()||f.classLi
 function fEnc(){const o={st:[...F.st].join(""),ty:[...F.ty].join(""),zn:F.zn||"",pr:F.pr,ar:F.ar,fc:[...F.fc],c:+F.corner,l:+F.land,p:+F.park};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,"")}
 function fDec(x){try{const o=JSON.parse(decodeURIComponent(escape(atob(x))));F.st=new Set(o.st.split(""));F.ty=new Set(o.ty.split(""));F.zn=o.zn||"";F.pr=o.pr;F.ar=o.ar;F.fc=new Set(o.fc||[]);F.corner=!!o.c;F.land=!!o.l;F.park=!!o.p;return 1}catch(e){return 0}}
 function shareFilters(){const ar=lang==="ar";const m=U.filter(u=>u.on).length,av=U.filter(u=>u.on&&u.st==="a").length;const url=`${location.origin}${location.pathname}?f=${fEnc()}&view=${VW}&lang=${lang}`;
- const title=ar?`مختارات أنارا · ${m} وحدة`:`Anara selection · ${m} homes`;const text=ar?`${title} (${av} متاحة)`:`${title} (${av} available)`;AnaraShare({url,title,text,img:"img/hero2.webp"})}
+ const title=ar?`مختارات · ${m} وحدة`:`Selection · ${m} homes`;const text=ar?`${title} (${av} متاحة)`:`${title} (${av} available)`;AnaraShare({url,title,text,img:"img/hero2.webp"})}
 $("#fShare").onclick=shareFilters;
