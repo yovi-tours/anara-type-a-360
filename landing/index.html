@@ -745,12 +745,12 @@ const FAQ={ar:[["أين يقع مشروع أنارا؟","في شرق الريا�
 en:[["Where is Anara?","In east Riyadh on Dammam Road, close to Prince Mohammed bin Salman Road and about 25 minutes from King Khalid International Airport."],["What types of units are there?","Three villa models: Shurooq (5 bedrooms, 388.88 m²), Dhuha (4 bedrooms, 274.78 m²) and the Fajr duplex (5 bedrooms, 346.13 m²), plus mixed-use residential and retail buildings."],["How can I explore the masterplan?","On the interactive masterplan: browse the districts, filter available units and pick a plot to see its location and details."],["Can I explore the project virtually?","Yes. A 360° tour inside the Shurooq villa is live now, with a guided tour and an assistant that answers your questions. Dhuha and Fajr tours are coming soon."],["How do I enquire about a unit?","Pick the unit on the masterplan and register your interest, or call the sales team on 920028029."],["How do I find prices and availability?","Available units are shown on the masterplan. For prices and the latest details, contact the sales team."]]};
 let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;const s=localStorage.getItem("anara-lang");if(s)return s}catch(e){}return /\/en(\/|$)/.test(location.pathname)?"en":"ar"})();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const href=k=>k==="masterplan"?`${STAGING}/${lang}/masterplan`:k==="location"?`${STAGING}/${lang}/location`:k==="tourA"?`${TOUR_A}?lang=${lang}`:"#";
+const href=k=>k==="masterplan"?`masterplan.html?lang=${lang}`:k==="location"?`#location`:k==="tourA"?`${TOUR_A}?lang=${lang}`:"#";
 const arr='<svg class="arr" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
 function render(){
   const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
   $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(v!=null)e.textContent=v});
-  $$("[data-href]").forEach(a=>{a.href=href(a.dataset.href);if(a.dataset.href!=="masterplan"||true){a.target=a.dataset.href.startsWith("tour")||a.dataset.href==="masterplan"||a.dataset.href==="location"?"_blank":"";a.rel="noopener"}});
+  $$("[data-href]").forEach(a=>{a.href=href(a.dataset.href);if(a.dataset.href!=="masterplan"||true){a.target=a.dataset.href.startsWith("tour")?"_blank":"";a.rel="noopener"}});
   $$(".lang .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
   renderLoc();
   $("#infra").innerHTML=INFRA[lang].map(x=>`<span class="chip">${x}</span>`).join("");
@@ -759,7 +759,7 @@ function render(){
     <div class="bd"><h3><small>${lang==="ar"?"فلل":"VILLA"}</small>${lang==="ar"?v.ar:v.en}</h3>
     <div class="facts"><div><b>${v.area}</b><span>${D.area}</span></div><div><b>${v.beds}</b><span>${D.beds}</span></div><div><b>${v.plots}</b><span>${D.nplots}</span></div></div>
     <div class="floors">${v.fl.map(f=>`<div><b>${f[0]}</b><span>${D[f[1]]} · ${lang==="ar"?"م²":"m²"}</span></div>`).join("")}</div>
-    <div class="acts">${v.tour?`<a class="btn solid" href="${href(v.tour)}" target="_blank" rel="noopener">${D.tour360}${arr}</a>`:`<span class="btn line soon">${D.soon}</span>`}<a class="btn line" href="${href("masterplan")}" target="_blank" rel="noopener">${D.onPlan}</a></div></div></article>`).join("");
+    <div class="acts">${v.tour?`<a class="btn solid" href="${href(v.tour)}" target="_blank" rel="noopener">${D.tour360}${arr}</a>`:`<span class="btn line soon">${D.soon}</span>`}<a class="btn line" href="${href("masterplan")}" rel="noopener">${D.onPlan}</a></div></div></article>`).join("");
   $("#faqs").innerHTML=FAQ[lang].map(([q,a],i)=>`<details${i?"":" open"}><summary>${q}<i></i></summary><div class="a">${a}</div></details>`).join("");
   observe();
 }
