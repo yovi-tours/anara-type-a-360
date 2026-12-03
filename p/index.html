@@ -284,6 +284,8 @@ footer .lockf .dv{width:1px;height:30px;background:#ffffff38}
 footer .lockf .by-f{height:11px!important;width:auto!important;opacity:.9}
 
 /* --- audit fixes --- */
+.fsb{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}.fsb svg{width:18px;height:18px}.fsb[hidden]{display:none}
+@media (max-width:900px){.fsb{width:42px;height:42px}}
 .panel .row .lk{display:flex;align-items:center;gap:7px}.panel .row .lk i{width:8px;height:8px;border-radius:50%;flex:none}.panel .row .lk span{margin:0;display:inline}
 .panel .row span{line-height:1.35;display:block;margin-top:4px}
 @media (max-width:900px){.dlab{left:69.2%!important;top:47%!important;font-size:12px;transform:translate(-50%,-50%) rotate(-40deg)!important}
@@ -329,6 +331,7 @@ body.atfoot .pwc{opacity:0;pointer-events:none}
   </nav>
   <div class="sp"></div>
   <a class="btn glass dark hov cta" data-href="mp" href="masterplan.html"><span data-t="find"></span></a>
+  <button class="fsb glass dark" id="fsH" aria-label="Full screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <div class="lang glass dark" role="group" aria-label="Language"><button class="chip" data-l="en">EN</button><button class="chip" data-l="ar" lang="ar">العربية</button></div>
 </header>
 
@@ -444,6 +447,6 @@ body.atfoot .pwc{opacity:0;pointer-events:none}
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=9"></script>
 <script src="strings.js?v=6"></script>
-<script src="home.js?v=10"></script>
+<script src="home.js?v=11"></script>
 </body>
 </html>

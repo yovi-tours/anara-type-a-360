@@ -106,7 +106,8 @@ function cardPos(){const p=D.places[sel],c=$("#pcard"),q=P(p.p),cw=c.offsetWidth
   const cand=[["up",q[0]-cw/2,q[1]-G-ch],["down",q[0]-cw/2,q[1]+G],["side-l",q[0]-G-cw,q[1]-ch/2],["side-r",q[0]+G,q[1]-ch/2]];
   let best=null;cand.forEach(([k,x,y])=>{const X=Math.max(I.l+8,Math.min(vw-I.r-cw-8,x)),Y=Math.max(76,Math.min(vh-I.b-ch-8,y));let hit=0;
     for(let n=1;n<R.length;n++){const a=R[n-1],b=R[n];for(let t=0;t<=1;t+=.2){const px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t;if(px>X-8&&px<X+cw+8&&py>Y-8&&py<Y+ch+8)hit++}}
-    const drift=Math.abs(X-x)+Math.abs(Y-y);const pr=mob()&&sel>=0?(()=>{const pl=D.places[sel],ys=pl.r.map(q=>q[1]);return pl.p[1]>=(Math.min(...ys)+Math.max(...ys))/2?"down":"up"})():"up";const sc=hit*50+drift+(k===pr?0:k[0]==="s"?40:15);if(!best||sc<best.sc)best={k,x,y,X,Y,sc}});
+    const drift=Math.abs(X-x)+Math.abs(Y-y);if(q[0]>X-34&&q[0]<X+cw+34&&q[1]>Y-34&&q[1]<Y+ch+34)hit+=1000;const pr=mob()&&sel>=0?(()=>{const pl=D.places[sel],ys=pl.r.map(q=>q[1]);return pl.p[1]>=(Math.min(...ys)+Math.max(...ys))/2?"down":"up"})():"up";const sc=hit*50+drift+(k===pr?0:k[0]==="s"?40:15);if(!best||sc<best.sc)best={k,x,y,X,Y,sc}});
+  if(best.sc>=50000&&!cardPos._n&&c.classList.contains("on")&&!rT0){cardPos._n=1;setTimeout(()=>cardPos._n=0,1500);const dx=best.k==="side-l"?(best.X+cw+40-q[0]):best.k==="side-r"?(best.X-40-q[0]):0;if(dx){go({s:v.s,x:v.x+dx,y:v.y},500)}else cardPos._n=0}
   c.classList.remove("below","side-l","side-r");if(best.k==="down")c.classList.add("below");if(best.k[0]==="s")c.classList.add(best.k);
   let ax,ay;if(best.k==="up"){ax=best.X+cw/2;ay=best.Y+ch+G}else if(best.k==="down"){ax=best.X+cw/2;ay=best.Y-G}else if(best.k==="side-l"){ax=best.X+cw+G;ay=best.Y+ch/2}else{ax=best.X-G;ay=best.Y+ch/2}
   c.style.transform=`translate(${ax}px,${ay}px)`;if(best.k==="up"||best.k==="down")c.querySelector(".tp").style.left=`calc(50% + ${Math.max(-cw/2+22,Math.min(cw/2-22,q[0]-ax))}px)`}
