@@ -83,7 +83,7 @@ function build(){const st=document.createElement("style");st.textContent=css;doc
  el.querySelector(".x").onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&el.classList.contains("on"))close()});
  el.querySelector(".sh").onclick=()=>{const p=PTS[cur],l=lang();const u=new URL(location.href);u.search="";u.searchParams.set("p360",p.id);u.searchParams.set("lang",l);
   window.AnaraShare&&AnaraShare({url:u+"",title:(l==="ar"?"مشهد ٣٦٠° · ":"360° view · ")+p[l],text:(l==="ar"?"تجوّل في ":"Look around ")+p[l],img:`pano/x${p.id}_s.webp`})};
- el.querySelector(".strip").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i,L=(LINKS[PTS[cur].id]||[]).find(x=>x[0]===PTS[i].id);if(L)fly(i,L[1],L[2]);else go(i)});
+ el.querySelector(".strip").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i,L=(LINKS[PTS[cur].id]||[]).find(x=>x[0]===PTS[i].id);if(L)fly(i,L[1],L[2]);else go(i,lon-OFF[PTS[cur].id]+OFF[PTS[i].id])});
  addEventListener("resize",size);size();requestAnimationFrame(loop)}
 function size(){if(!R)return;const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;
  // keep the horizontal view natural on portrait screens instead of a tall, stretched view
@@ -98,7 +98,7 @@ let flying=0;
 async function fly(i,u,v){if(flying||i===cur)return;flying=1;auto=0;const from=PTS[cur].id,to=PTS[i].id;const l0=lon,a0=lat,f0=fov,l1=u*360+Math.round((lon-u*360)/360)*360,a1=(.5-v)*180*.6,t0=performance.now(),D=1100;
  const pre=texFor(i);
  await new Promise(r=>{const st=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;lon=l0+(l1-l0)*e;lat=a0+(a1-a0)*e;fov=f0+(34-f0)*e*e;if(k<1)requestAnimationFrame(st);else r()};requestAnimationFrame(st)});
- await pre;const back=(LINKS[to]||[]).find(x=>x[0]===from);const head=back?(back[1]*360+180):PTS[i].yaw*360;
+ await pre;const head=lon-OFF[from]+OFF[to];
  await go(i,head);fov=40;const t1=performance.now(),f1=innerWidth<760?78:70;await new Promise(r=>{const st=t=>{const k=Math.min(1,(t-t1)/900),e=1-Math.pow(1-k,3);fov=40+(f1-40)*e;if(k<1)requestAnimationFrame(st);else r()};requestAnimationFrame(st)});
  flying=0;idle=performance.now()}
 async function go(i,head){if(i===cur)return;const f=el.querySelector(".fade");f.classList.add("on");const t=await texFor(i);await new Promise(r=>setTimeout(r,cur<0?0:300));
