@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Anara · Outline editor</title>
+<style>
+:root{--bg:#0e1009;--pn:#171a10;--ln:#ffffff1a;--ink:#f3f1e7;--ink2:#f3f1e7a6;--gold:#f1d98a;--red:#e0705a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#cv{position:fixed;inset:0 320px 0 0;width:calc(100% - 320px);height:100%;cursor:default;touch-action:none}
+#cv.pan{cursor:grabbing}#cv.draw{cursor:crosshair}
+aside{position:fixed;top:0;right:0;bottom:0;width:320px;background:var(--pn);border-left:1px solid var(--ln);display:flex;flex-direction:column}
+.sec{padding:14px 16px;border-bottom:1px solid var(--ln)}
+h1{font-size:15px;font-weight:600;margin:0 0 2px}h1 small{display:block;font-weight:400;color:var(--ink2);font-size:12px;margin-top:2px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,input{font:inherit;color:var(--ink)}
+button{background:#ffffff0f;border:1px solid var(--ln);border-radius:9px;height:32px;padding:0 11px;cursor:pointer}
+button:hover{background:#ffffff1c}button.on{background:var(--gold);color:#12150a;border-color:var(--gold)}
+button.pri{background:var(--gold);color:#12150a;border-color:var(--gold);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+input{background:#00000040;border:1px solid var(--ln);border-radius:9px;height:32px;padding:0 10px;width:110px}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.big{font-size:22px;font-weight:300}.big b{color:var(--gold);font-weight:500}
+.prog{height:6px;border-radius:6px;background:#ffffff14;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--gold);width:0}
+.help{color:var(--ink2);font-size:12px;line-height:1.55}.help kbd{font:11px ui-monospace,monospace;background:#ffffff14;border:1px solid var(--ln);border-radius:5px;padding:0 5px}
+#list{flex:1;overflow:auto;padding:8px 10px}
+#list div{display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;cursor:pointer}#list div:hover{background:#ffffff0f}
+#list span.e{color:var(--gold)}#list span.ok{color:#8fd18a}
+#toast{position:fixed;left:calc(50% - 160px);bottom:22px;transform:translateX(-50%);background:#12150af0;border:1px solid var(--ln);padding:9px 14px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+#hud{position:fixed;left:14px;top:14px;background:#12150ad9;border:1px solid var(--ln);border-radius:10px;padding:8px 12px;pointer-events:none}
+#hud b{color:var(--gold)}
+</style></head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud">Villa: <b id="hSel">—</b> <span id="hMode"></span></div>
+<aside>
+ <div class="sec"><h1>Outline editor<small>Anara masterplan · fix any villa outline, then export</small></h1></div>
+ <div class="sec"><div class="lbl">View</div><div class="row" id="views">
+  <button data-v="01">Aerial</button><button data-v="02">From the north</button><button data-v="03">From the west</button><button data-v="04">Top view</button></div></div>
+ <div class="sec"><div class="lbl">Villa</div>
+  <div class="row"><input id="q" placeholder="Plot no." inputmode="numeric"><button id="go">Go</button><button id="prev" title="Previous villa ([)">‹</button><button id="next" title="Next villa (])">›</button></div>
+  <div class="row" style="margin-top:8px"><button id="ok" title="Mark as correct (Enter)">✓ Looks right</button><button id="redraw" title="Draw a new outline (R)">Redraw</button><button id="reset" title="Back to the original outline">Reset</button><button id="undo" title="Undo (Ctrl+Z)">Undo</button></div></div>
+ <div class="sec"><div class="lbl">Progress in this view</div><div class="big"><b id="pDone">0</b> / <span id="pAll">0</span> checked · <b id="pEd">0</b> edited</div><div class="prog"><i id="pBar"></i></div>
+  <div class="row" style="margin-top:10px"><button class="pri" id="exp">Export fixes</button><button id="imp">Import</button><input type="file" id="file" accept="application/json" hidden></div></div>
+ <div class="sec help">
+  <b>Select</b> click a villa · <b>Move a corner</b> drag it · <b>Add a corner</b> double-click an edge · <b>Delete a corner</b> click it, then <kbd>Del</kbd><br>
+  <b>Redraw</b> <kbd>R</kbd>, click the corners, <kbd>Enter</kbd> to finish, <kbd>Esc</kbd> to cancel<br>
+  <b>Pan</b> drag empty space or hold <kbd>Space</kbd> · <b>Zoom</b> scroll · <b>Next / previous</b> <kbd>]</kbd> <kbd>[</kbd> · <b>Looks right</b> <kbd>Enter</kbd><br>
+  Your work saves in this browser automatically. Export sends a file with every change.</div>
+ <div id="list"></div>
+</aside>
+<div id="toast"></div>
+<script>
+(()=>{const $=s=>document.querySelector(s),cv=$("#cv"),ctx=cv.getContext("2d");const IW=8000,IH=4500;
+let VW="01",S=null,ORIG={},view={s:.15,x:0,y:0},sel=null,vSel=-1,mode="",drawPts=[],dragV=null,pan=null,space=false,tiles={},base=null,order=[];
+const KEY="anaraOutlineFixes_v1";let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
+// ST[view] = {edits:{plot:[[x,y]...][]}, ok:{plot:1}, hist:[]}
+const vs=()=>ST[VW]||(ST[VW]={edits:{},ok:{}});const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1800)};
+const dec=pl=>{const o=[];let x=0,y=0;for(let i=0;i<pl.length;i+=2){x+=pl[i];y+=pl[i+1];o.push([x,y])}return o};
+let H=[];const push=()=>{if(!sel)return;H.push([VW,sel,JSON.stringify(cur(sel)),!!vs().edits[sel]]);if(H.length>200)H.shift()};
+const cur=n=>vs().edits[n]||ORIG[n].p;
+async function load(v){VW=v;document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+ S=await (await fetch(`mp/s2_${v}.json?v=${Date.now()}`)).json();ORIG={};for(const [k,e] of Object.entries(S.u))ORIG[k]={p:e[0].map(dec),c:e[1]};
+ order=Object.keys(ORIG).sort((a,b)=>+a-+b);base=new Image();base.src=`mp/${v}/b.webp`;base.onload=()=>dirty=1;tiles={};sel=null;vSel=-1;
+ const r=cv.getBoundingClientRect();view.s=Math.min(r.width/IW,r.height/IH)*1.6;view.x=r.width/2-IW*view.s/2;view.y=r.height/2-IH*view.s/2;stats();list();dirty=1}
+function tile(L,x,y){const id=L+"_"+x+"_"+y;if(tiles[id])return tiles[id];const im=new Image();im.onload=()=>dirty=1;im.src=`mp/${VW}/${L}/${x}_${y}.webp`;return tiles[id]=im}
+let dirty=1;function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;draw()}requestAnimationFrame(frame);
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);dirty=1}addEventListener("resize",size);
+function draw(){const r=cv.getBoundingClientRect(),W=r.width,Hh=r.height;ctx.fillStyle="#0e1009";ctx.fillRect(0,0,W,Hh);if(!S)return;
+ ctx.save();ctx.translate(view.x,view.y);ctx.scale(view.s,view.s);
+ if(base&&base.complete)ctx.drawImage(base,0,0,IW,IH);
+ const L=view.s>.45?3:view.s>.2?2:0;if(L){const T=L===3?512:1024;const x0=Math.max(0,Math.floor(-view.x/view.s/T)),y0=Math.max(0,Math.floor(-view.y/view.s/T)),x1=Math.min(Math.ceil(IW/T)-1,Math.floor((W-view.x)/view.s/T)),y1=Math.min(Math.ceil(IH/T)-1,Math.floor((Hh-view.y)/view.s/T));
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const im=tile(L,x,y);if(im.complete&&im.naturalWidth)ctx.drawImage(im,x*T,y*T,Math.min(T,IW-x*T),Math.min(T,IH-y*T))}}
+ const lw=1/view.s,E=vs().edits,OK=vs().ok;
+ for(const n of order){const ps=cur(n);ctx.beginPath();ps.forEach(p=>{p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()});
+  if(n===sel)continue;ctx.fillStyle=E[n]?"#f1d98a2e":OK[n]?"#8fd18a1f":"#5ad2ff14";ctx.fill();ctx.lineWidth=lw*(E[n]?1.6:1);ctx.strokeStyle=E[n]?"#f1d98a":OK[n]?"#8fd18acc":"#5ad2ffcc";ctx.stroke()}
+ if(sel){const ps=cur(sel);ctx.beginPath();ps.forEach(p=>{p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()});ctx.fillStyle="#f1d98a26";ctx.fill();ctx.lineWidth=lw*2;ctx.strokeStyle="#f1d98a";ctx.stroke();
+  // original as dashed for reference
+  if(E[sel]){ctx.beginPath();ORIG[sel].p.forEach(p=>{p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()});ctx.setLineDash([4*lw,4*lw]);ctx.lineWidth=lw;ctx.strokeStyle="#ffffff80";ctx.stroke();ctx.setLineDash([])}
+  let k=0;ps.forEach(p=>p.forEach(q=>{const on=k===vSel;ctx.beginPath();ctx.arc(q[0],q[1],(on?6:4.5)*lw,0,7);ctx.fillStyle=on?"#e0705a":"#12150a";ctx.fill();ctx.lineWidth=lw*1.6;ctx.strokeStyle=on?"#fff":"#f1d98a";ctx.stroke();k++}))}
+ if(mode==="draw"&&drawPts.length){ctx.beginPath();drawPts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(mouse)ctx.lineTo(mouse[0],mouse[1]);ctx.lineWidth=lw*2;ctx.strokeStyle="#e0705a";ctx.stroke();drawPts.forEach(q=>{ctx.beginPath();ctx.arc(q[0],q[1],4*lw,0,7);ctx.fillStyle="#e0705a";ctx.fill()})}
+ if(view.s>.25){ctx.font=`${11/view.s}px system-ui`;ctx.textAlign="center";ctx.textBaseline="middle";for(const n of order){const c=ORIG[n].c;ctx.fillStyle=n===sel?"#f1d98a":"#ffffffcc";ctx.fillText(n,c[0],c[1])}}
+ ctx.restore();$("#hSel").textContent=sel||"—";$("#hMode").textContent=mode==="draw"?"· drawing: click corners, Enter to finish":""}
+let mouse=null;const w2=(e)=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-view.x)/view.s,(e.clientY-r.top-view.y)/view.s]};
+function inPoly(pt,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function hitVilla(pt){let best=null;for(const n of order){if(cur(n).some(p=>inPoly(pt,p))){const c=ORIG[n].c,d=Math.hypot(c[0]-pt[0],c[1]-pt[1]);if(!best||d<best[1])best=[n,d]}}return best&&best[0]}
+function vIndex(pt){if(!sel)return -1;let k=0,best=-1,bd=9/view.s;cur(sel).forEach(p=>p.forEach(q=>{const d=Math.hypot(q[0]-pt[0],q[1]-pt[1]);if(d<bd){bd=d;best=k}k++}));return best}
+function vRef(k){let i=0;for(const p of cur(sel)){if(k<i+p.length)return[p,k-i];i+=p.length}return null}
+function editable(){const E=vs().edits;if(!E[sel])E[sel]=JSON.parse(JSON.stringify(ORIG[sel].p));return E[sel]}
+function select(n,fly){sel=n;vSel=-1;if(fly&&n){const c=ORIG[n].c,r=cv.getBoundingClientRect();view.s=Math.max(view.s,1.1);view.x=r.width/2-c[0]*view.s;view.y=r.height/2-c[1]*view.s}$("#q").value=n||"";dirty=1}
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);const pt=w2(e);
+ if(space||e.button===1){pan={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};cv.classList.add("pan");return}
+ if(mode==="draw"){drawPts.push(pt);dirty=1;return}
+ const k=vIndex(pt);if(k>=0){vSel=k;push();editable();dragV={k};dirty=1;return}
+ const n=hitVilla(pt);if(n){select(n);return}
+ pan={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,click:1};cv.classList.add("pan")});
+cv.addEventListener("pointermove",e=>{mouse=w2(e);if(pan){view.x=pan.vx+e.clientX-pan.x;view.y=pan.vy+e.clientY-pan.y;if(Math.abs(e.clientX-pan.x)+Math.abs(e.clientY-pan.y)>4)pan.click=0;dirty=1;return}
+ if(dragV){const r=vRef(dragV.k);if(r){r[0][r[1]][0]=Math.round(mouse[0]);r[0][r[1]][1]=Math.round(mouse[1]);dirty=1}return}if(mode==="draw")dirty=1});
+cv.addEventListener("pointerup",e=>{if(pan&&pan.click&&mode!=="draw"){sel=null;vSel=-1;dirty=1}pan=null;cv.classList.remove("pan");if(dragV){dragV=null;mark();}});
+cv.addEventListener("dblclick",e=>{if(!sel||mode==="draw")return;const pt=w2(e);let best=null;const ps=cur(sel);ps.forEach((p,pi)=>p.forEach((a,i)=>{const b=p[(i+1)%p.length],vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((pt[0]-a[0])*vx+(pt[1]-a[1])*vy)/L)),d=Math.hypot(a[0]+vx*t-pt[0],a[1]+vy*t-pt[1]);if(!best||d<best[0])best=[d,pi,i]}));
+ if(best&&best[0]<12/view.s){push();const E=editable();E[best[1]].splice(best[2]+1,0,[Math.round(pt[0]),Math.round(pt[1])]);mark();toast("Corner added")}});
+cv.addEventListener("wheel",e=>{e.preventDefault();const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=Math.exp(-e.deltaY*.0015),s=Math.max(.05,Math.min(4,view.s*f));view.x=mx-(mx-view.x)*s/view.s;view.y=my-(my-view.y)*s/view.s;view.s=s;dirty=1},{passive:false});
+function mark(){const E=vs().edits;if(sel&&E[sel]&&JSON.stringify(E[sel])===JSON.stringify(ORIG[sel].p))delete E[sel];if(sel)delete vs().ok[sel];save();stats();list();dirty=1}
+function finishDraw(){if(drawPts.length<3){toast("Need at least 3 corners");return}push();vs().edits[sel]=[drawPts.map(q=>[Math.round(q[0]),Math.round(q[1])])];drawPts=[];mode="";cv.classList.remove("draw");$("#redraw").classList.remove("on");mark();toast("New outline saved")}
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"){if(e.key==="Enter")$("#go").click();return}
+ if(e.code==="Space"){space=true;e.preventDefault()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();undo();return}
+ if(mode==="draw"){if(e.key==="Enter")finishDraw();if(e.key==="Escape"){mode="";drawPts=[];cv.classList.remove("draw");$("#redraw").classList.remove("on");dirty=1}if(e.key==="Backspace"){drawPts.pop();dirty=1}return}
+ if((e.key==="Delete"||e.key==="Backspace")&&sel&&vSel>=0){const r=vRef(vSel);if(r&&r[0].length>3){push();const E=editable();const rr=vRef(vSel);rr[0].splice(rr[1],1);vSel=-1;mark();toast("Corner deleted")}e.preventDefault()}
+ if(e.key==="]")step(1);if(e.key==="[")step(-1);if(e.key==="Enter"&&sel)okSel();if(e.key.toLowerCase()==="r"&&sel)startDraw()});
+addEventListener("keyup",e=>{if(e.code==="Space")space=false});
+function undo(){const h=H.pop();if(!h){toast("Nothing to undo");return}const [v,n,p,had]=h;if(v!==VW){toast("Undo is for this view");return}if(had)ST[v].edits[n]=JSON.parse(p);else delete ST[v].edits[n];sel=n;vSel=-1;save();stats();list();dirty=1}
+function step(d){if(!order.length)return;const i=sel?order.indexOf(sel):-1;select(order[(i+d+order.length)%order.length],1)}
+function okSel(){if(!sel)return;vs().ok[sel]=1;save();stats();list();step(1)}
+function startDraw(){mode="draw";drawPts=[];cv.classList.add("draw");$("#redraw").classList.add("on");dirty=1}
+function stats(){const ed=Object.keys(vs().edits).length,ok=Object.keys(vs().ok).filter(k=>!vs().edits[k]).length;$("#pDone").textContent=ok+ed;$("#pAll").textContent=order.length;$("#pEd").textContent=ed;$("#pBar").style.width=(order.length?(ok+ed)/order.length*100:0)+"%"}
+function list(){const E=vs().edits,OK=vs().ok;const ks=Object.keys(E).sort((a,b)=>+a-+b);$("#list").innerHTML=ks.length?ks.map(k=>`<div data-k="${k}"><span>Plot ${k}</span><span class="e">edited</span></div>`).join(""):`<div style="color:#f3f1e780;cursor:default">No edits yet in this view.</div>`}
+$("#list").onclick=e=>{const d=e.target.closest("[data-k]");if(d)select(d.dataset.k,1)};
+$("#views").onclick=e=>{const b=e.target.closest("[data-v]");if(b)load(b.dataset.v)};
+$("#go").onclick=()=>{const n=$("#q").value.trim();if(ORIG[n])select(n,1);else toast("No plot "+n+" in this view")};
+$("#next").onclick=()=>step(1);$("#prev").onclick=()=>step(-1);$("#ok").onclick=okSel;$("#redraw").onclick=()=>sel?startDraw():toast("Select a villa first");$("#undo").onclick=undo;
+$("#reset").onclick=()=>{if(!sel)return;push();delete vs().edits[sel];mark();toast("Back to the original")};
+$("#exp").onclick=()=>{const out={app:"anara-outline-fixes",version:1,exported:new Date().toISOString(),views:{}};for(const [v,o] of Object.entries(ST)){out.views[v]={edits:o.edits,checked:Object.keys(o.ok)}}
+ const n=Object.values(ST).reduce((a,o)=>a+Object.keys(o.edits).length,0);const b=new Blob([JSON.stringify(out)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`anara_outline_fixes_${new Date().toISOString().slice(0,10)}.json`;a.click();toast(`Exported ${n} edited villa${n===1?"":"s"}`)};
+$("#imp").onclick=()=>$("#file").click();$("#file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());for(const [v,o] of Object.entries(j.views||{})){const t=ST[v]||(ST[v]={edits:{},ok:{}});Object.assign(t.edits,o.edits||{});(o.checked||[]).forEach(k=>t.ok[k]=1)}save();stats();list();dirty=1;toast("Imported")}catch(_){toast("That file couldn't be read")}};
+size();load(new URLSearchParams(location.search).get("view")||"01").then(()=>{const p=new URLSearchParams(location.search).get("plot");if(p&&ORIG[p])select(p,1)});
+})();
+</script>
+</body></html>

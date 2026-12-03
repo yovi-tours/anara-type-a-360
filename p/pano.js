@@ -105,7 +105,7 @@ const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0
 @media (max-width:1100px){#pano .tape{width:calc(100vw - 300px);min-width:0}}
 @media (max-width:760px){#pano .tape{width:calc(100vw - 20px);bottom:10px;height:78px;border-radius:18px}#pano .tape .ti .th{width:34px;height:34px;border-radius:10px}#pano .hint{bottom:100px!important}}
 #pano .hs.act .lb{opacity:1;transform:translate(-50%,0)}
-#pano .tape,#pano .mm,#pano .mtip{display:none!important}
+#pano .tape,#pano .mm,#pano .mtip,#pano .hs{display:none!important}
 #pano .vb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:22px;z-index:4;isolation:isolate;max-width:calc(100vw - 20px)}
 #pano .vb button{background:none;border:0;color:#f4efe0;font:inherit;cursor:pointer;display:grid;place-items:center;border-radius:16px;transition:background .2s,transform .2s}
 #pano .vb button:hover{background:#ffffff14}#pano .vb button:active{transform:scale(.95)}
@@ -114,7 +114,7 @@ const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0
 #pano .vb .cu{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;min-width:0;cursor:pointer;height:52px}[dir=rtl] #pano .vb .cu{padding:4px 4px 4px 14px}
 #pano .vb .cu img{width:56px;height:44px;border-radius:12px;object-fit:cover;flex:none;box-shadow:0 0 0 1.5px #f1d98a88}
 #pano .vb .cu span{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-align:start}
-#pano .vb .cu small{font-size:10.5px;letter-spacing:.1em;color:#f1d98a}
+#pano .vb .cu small{font-size:10.5px;letter-spacing:.1em;color:#f1d98a;white-space:nowrap}
 #pano .vb .cu b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 #pano .vb .mp{height:52px;padding:0 16px;display:flex!important;gap:8px;font-size:13px;border-inline-start:1px solid #ffffff1f;border-radius:0 16px 16px 0}[dir=rtl] #pano .vb .mp{border-radius:16px 0 0 16px}
 #pano .vb .mp svg{width:19px;height:19px;fill:none;stroke:#f1d98a;stroke-width:1.7;stroke-linejoin:round}
