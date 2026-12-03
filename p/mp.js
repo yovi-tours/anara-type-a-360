@@ -274,17 +274,20 @@ async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;try{vbDraw()}ca
   setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0;lastV="";frame()}},520);try{sessionStorage.setItem("anara-view",k)}catch(e){}}
 let C=null;
 
-const VICO='<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>';
-function vbDraw(){const D=T[lang];let b=$("#vBtn"),m=$("#vMenu");
- if(!b){b=document.createElement("button");b.id="vBtn";b.className="glass dark";b.setAttribute("aria-haspopup","true");document.body.appendChild(b);
-  m=document.createElement("div");m.id="vMenu";m.className="glass dark";m.setAttribute("role","menu");document.body.appendChild(m);
-  b.addEventListener("click",e=>{e.stopPropagation();m.classList.toggle("on");b.setAttribute("aria-expanded",m.classList.contains("on"))});
-  m.addEventListener("click",e=>{const x=e.target.closest("[data-v]");if(!x)return;m.classList.remove("on");setView(x.dataset.v).then(vbDraw)});
-  document.addEventListener("pointerdown",e=>{if(!e.target.closest("#vMenu,#vBtn"))m.classList.remove("on")})}
- const cur=D.views.find(v=>v[1]===VW)||D.views[0];
- b.innerHTML=`${VICO}<span>${cur[0]}</span><svg class="cv" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>`;b.setAttribute("aria-label",(lang==="ar"?"تغيير المنظر: ":"Change view: ")+cur[0]);
- m.innerHTML=`<div class="mh">${lang==="ar"?"المنظر":"View"}</div>`+D.views.map(v=>`<button data-v="${v[1]}" role="menuitemradio" aria-checked="${v[1]===VW}"><img src="mp/${v[1]}/p.webp" alt=""><span>${v[0]}</span>${v[1]===VW?'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>':''}</button>`).join("");
- requestAnimationFrame(()=>document.documentElement.style.setProperty("--vbw",b.offsetWidth+"px"))}
+const VICO='<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>',ZICO='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',CV='<svg class="cv" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>',OK_='<svg class="ok" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+function ddMake(id,onPick){let b=$("#"+id+"Btn"),m=$("#"+id+"Menu");if(b)return[b,m];
+ b=document.createElement("button");b.id=id+"Btn";b.className="ddb glass dark";b.setAttribute("aria-haspopup","true");const h=$(".hdr"),prev=h&&(h.querySelector(".ddb:last-of-type")||h.querySelector(".home"));if(prev)prev.after(b);else document.body.appendChild(b);
+ m=document.createElement("div");m.id=id+"Menu";m.className="ddm glass dark";m.setAttribute("role","menu");document.body.appendChild(m);
+ b.addEventListener("click",e=>{e.stopPropagation();const on=!m.classList.contains("on");$$(".ddm.on").forEach(x=>x.classList.remove("on"));$$(".ddb").forEach(x=>x.setAttribute("aria-expanded","false"));if(on){const r=b.getBoundingClientRect();m.style.top=(r.bottom+8)+"px";if(document.documentElement.dir==="rtl"){m.style.right=Math.max(8,innerWidth-r.right)+"px";m.style.left="auto"}else{m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+"px";m.style.right="auto"}m.classList.add("on");b.setAttribute("aria-expanded","true")}});
+ m.addEventListener("click",e=>{const x=e.target.closest("[data-k]");if(!x)return;m.classList.remove("on");b.setAttribute("aria-expanded","false");onPick(x.dataset.k)});
+ document.addEventListener("pointerdown",e=>{if(!e.target.closest(".ddm,.ddb")){m.classList.remove("on");b.setAttribute("aria-expanded","false")}});return[b,m]}
+function vbDraw(){const D=T[lang],ar=lang==="ar";
+ const [b,m]=ddMake("v",k=>setView(k).then(vbDraw));const cur=D.views.find(v=>v[1]===VW)||D.views[0];
+ b.innerHTML=`${VICO}${CV}`;b.title=cur[0];b.setAttribute("aria-label",(ar?"تغيير المنظر: ":"Change view: ")+cur[0]);
+ m.innerHTML=`<div class="mh">${ar?"المنظر":"View"}</div>`+D.views.map(v=>`<button data-k="${v[1]}" role="menuitemradio" aria-checked="${v[1]===VW}"><img src="mp/${v[1]}/p.webp" alt=""><span>${v[0]}</span>${v[1]===VW?OK_:""}</button>`).join("");
+ const [zb,zm]=ddMake("z",k=>{goZone(k);setTimeout(vbDraw,50)});const zs=[["",t("all"),"all"],["NW",ZN.NW[ar?1:0],"NW"],["SE",ZN.SE[ar?1:0],"SE"]],zc=zs.find(z=>z[0]===(F.zn||""));
+ zb.innerHTML=`${ZICO}${CV}`;zb.title=zc[0]?zc[1]:(ar?"المنطقة":"Zone");zb.setAttribute("aria-label",(ar?"المنطقة: ":"Zone: ")+(zc[0]?zc[1]:(ar?"كل المجتمع":"Whole community")));zb.classList.toggle("act",!!zc[0]);
+ zm.innerHTML=`<div class="mh">${ar?"المنطقة":"Zone"}</div>`+zs.map(z=>`<button data-k="${z[0]}" role="menuitemradio" aria-checked="${z[0]===(F.zn||"")}"><img src="img/zone_${z[2]}.webp" alt=""><span>${z[0]?z[1]:(ar?"كل المجتمع":"Whole community")}</span>${z[0]===(F.zn||"")?OK_:""}</button>`).join("")}
 function render(){const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
   $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(typeof v==="string")e.textContent=v});$("#sIn").placeholder=D.search;$("#sIn").setAttribute("aria-label",D.search);
   $("#views").innerHTML=D.views.map(v=>`<button class="chip" data-v="${v[1]}" aria-pressed="${v[1]===VW}">${v[0]}</button>`).join("");vbDraw();
@@ -312,7 +315,7 @@ addEventListener("resize",()=>{setMin();frame()});
 (function(){const f=$("#sForm"),i=$("#sIn");if(!f)return;f.addEventListener("click",e=>{if(!mob())return;if(!f.classList.contains("open")){e.preventDefault();f.classList.add("open");setTimeout(()=>i.focus(),50)}},true);
  i.addEventListener("blur",()=>{if(mob()&&!i.value)setTimeout(()=>f.classList.remove("open"),150)})})();
 
-function goZone(k){hz=null;F.zn=k||"";if(sel)deselect&&deselect();chips();applyF();if(k)go(fitBox(bbox(U.filter(u=>u.z===k&&u.p)),.9),1300);else{fitSite(1000);flashTags()}}
+function goZone(k){hz=null;F.zn=k||"";try{vbDraw()}catch(_){}if(sel)deselect&&deselect();chips();applyF();if(k)go(fitBox(bbox(U.filter(u=>u.z===k&&u.p)),.9),1300);else{fitSite(1000);flashTags()}}
 
 function mNZ(u){const z=F.zn;F.zn="";const r=match(u);F.zn=z;return r}
 
