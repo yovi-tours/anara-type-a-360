@@ -29,13 +29,13 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 .am .dot svg,.am .ic svg{width:15px;height:15px;stroke:#e4dfd0;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .am{width:0;height:0}
 .am .hc{position:absolute;left:0;bottom:24px;transform:translateX(-50%) translateY(8px) scale(.9);opacity:0;pointer-events:none;width:250px;padding:6px;white-space:nowrap;font-size:13px;transition:opacity .25s,transform .4s var(--swell);transform-origin:50% 100%}
-.am .hc img{width:100%;height:auto;aspect-ratio:560/345;object-fit:cover;border-radius:14px;display:block}
+.am .hc img{width:238px;height:147px;object-fit:cover;border-radius:14px;display:block;background:#1a1f0e}
 .am .hc .t{display:flex;align-items:center;gap:8px;padding:8px 6px 4px}
 .am .hc b{font-weight:500}
 .am .ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#ffffff1f}
 .am:hover .dot{transform:translate(-50%,-50%) scale(1.15)}.am:hover .hc{opacity:1;transform:translateX(-50%)}
 .am .dot{border-radius:11px}
-.zl{position:absolute;left:0;top:0;width:0;height:0;white-space:nowrap;transition:opacity .3s}
+.zl{position:absolute;left:0;top:0;width:0;height:0;white-space:nowrap;transition:opacity .8s var(--ease)}
 .zl .in{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:11px;height:56px;padding:0 14px 0 9px;border-radius:18px;cursor:pointer;pointer-events:auto;transition:transform .45s var(--swell)}
 [dir=rtl] .zl .in{padding:0 9px 0 14px}
 .zl .in:hover{transform:translate(-50%,-50%) scale(1.05)}
@@ -223,7 +223,7 @@ table.cmpT td.best{color:var(--gold-200)}
  .am .dot{transform:translate(-50%,-50%) scale(.72)!important}
  .pwc{display:none!important}
 }
-#zsw{position:fixed;z-index:41;top:128px;inset-inline-start:var(--g);display:flex;gap:2px;padding:4px;border-radius:14px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+#zsw{position:fixed;z-index:65;top:128px;inset-inline-start:var(--g);display:flex;gap:2px;padding:4px;border-radius:14px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
 #zsw.on{opacity:1;transform:none;pointer-events:auto}
 #zsw .chip{height:32px;border-radius:10px;font-size:12.5px}
 @media (max-width:860px){#zsw{top:92px;padding:3px}#zsw .chip{height:28px;font-size:11.5px;padding:0 10px}
@@ -286,6 +286,6 @@ table.cmpT td.best{color:var(--gold-200)}
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=9"></script>
-<script src="mp.js?v=19"></script>
+<script src="mp.js?v=23"></script>
 </body>
 </html>
