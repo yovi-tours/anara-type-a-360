@@ -264,3 +264,7 @@ addEventListener("resize",()=>{setMin();frame()});
   setMin();render();VW="";await setView(v0);svN();
   bar.style.width="100%";requestAnimationFrame(loop);
   setTimeout(()=>{$("#boot").classList.add("out");const pn=+q.get("plot");if(pn&&byN[pn])setTimeout(()=>select(pn),500)},350)})();
+
+/* phones: search collapses to an icon */
+(function(){const f=$("#sForm"),i=$("#sIn");if(!f)return;f.addEventListener("click",e=>{if(!mob())return;if(!f.classList.contains("open")){e.preventDefault();f.classList.add("open");setTimeout(()=>i.focus(),50)}},true);
+ i.addEventListener("blur",()=>{if(mob()&&!i.value)setTimeout(()=>f.classList.remove("open"),150)})})();
