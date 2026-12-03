@@ -79,7 +79,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 #lpanel{position:fixed;z-index:30;top:84px;inset-inline-end:var(--g);width:300px;max-height:calc(100% - 84px - 56px);display:flex;flex-direction:column;transition:max-height .5s var(--ease)}
 #lpanel .hd{display:flex;align-items:center;gap:8px;padding:10px 10px 6px 16px;cursor:pointer}
 [dir=rtl] #lpanel .hd{padding:10px 16px 6px 10px}
-#lpanel .hd b{flex:1;font-weight:500;font-size:14px}
+#lpanel .hd b{flex:1;font-weight:500;font-size:14px}#lpanel .hd .hcnt{color:var(--ink-3);font-weight:400}
 #lpanel .hd .ib svg{transition:transform .4s var(--ease)}
 #lpanel .hd .ib svg{transform:rotate(180deg)}#lpanel.min .hd .ib svg{transform:none}
 @media (max-width:860px){#lpanel .hd .ib svg{transform:none}#lpanel.min .hd .ib svg{transform:rotate(180deg)}}
@@ -158,7 +158,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
   <div class="sp"></div>
   <div class="lang glass dark" role="group" aria-label="Language"><button class="chip" data-l="en">EN</button><button class="chip" data-l="ar" lang="ar">العربية</button></div>
 </header>
-<aside id="lpanel" class="glass card min"><div class="hd" id="lpH"><b data-t="nearby"></b><button class="ib" aria-label="Toggle"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="body"><div class="cats" id="lcats"></div><ul id="places"></ul></div></aside>
+<aside id="lpanel" class="glass card min"><div class="hd" id="lpH"><b></b><button class="ib" aria-label="Toggle"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="body"><div class="cats" id="lcats"></div><ul id="places"></ul></div></aside>
 <div class="clipL" style="position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50"><div id="pcard"><div class="w glass card"><button class="ib x" id="pcX" aria-label="Close"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="hd"><span class="ic" id="pcI"></span><div><small id="pcC"></small><h4 id="pcN"></h4></div></div>
   <div class="r"><div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b class="num" id="pcT"></b><small data-t="minDrive"></small></span></div><div><svg class="i" viewBox="0 0 24 24"><path d="M5 21 9 3M19 21 15 3M12 6v2M12 11v2M12 16v2"/></svg><span><b class="num" id="pcK"></b><small data-t="kmRoad"></small></span></div></div>
@@ -169,6 +169,6 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 <a class="pwc glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <script src="c.js?v=9"></script>
 <script src="strings.js?v=6"></script>
-<script src="loc.js?v=9"></script>
+<script src="loc.js?v=21"></script>
 </body>
 </html>

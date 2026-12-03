@@ -56,6 +56,7 @@ function render(){const L=T[lang];document.documentElement.lang=lang;document.do
   if(!D)return;D.places.forEach(p=>{p.el.querySelector(".hv b").textContent=p.n[lang];p.el.querySelector(".hv small").innerHTML=`<span class="num">${p.t}</span> ${L.min} ${L.hoverDrive} · <span class="num">${p.m}</span> ${lang==="ar"?"كم":"km"}`});
   ov.querySelectorAll("[data-x]").forEach(e=>e.textContent=L[e.dataset.x]);D.homeEl.querySelector(".hc").href=href("mp");
   $("#lcats").innerHTML=`<button class="chip all" data-c="all" aria-pressed="${cat==="all"}">${CAT[lang].all}</button>`+[...new Set(D.places.map(p=>p.k))].map(k=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}" title="${CAT[lang][k]}" aria-label="${CAT[lang][k]}"><svg viewBox="0 0 24 24">${ICO[k]}</svg></button>`).join("");
+  {const n=cat==="all"?D.places.length:D.places.filter(q=>q.k===cat).length,hb=$("#lpH b");hb.innerHTML=T[lang].nearby+` <span class="hcnt">(${cat==="all"?"":CAT[lang][cat]+" · "}<span class="num">${n}</span>)</span>`}
   $("#places").innerHTML=D.places.map((p,i)=>`<li data-i="${i}" class="${i===sel?"on":""}" ${cat!=="all"&&p.k!==cat?"hidden":""}><span class="ic"><svg viewBox="0 0 24 24">${ICO[p.k]||ICO.landmark}</svg></span><span class="nm">${p.n[lang]}</span><span class="tm"><span class="num">${p.t}</span> ${L.min}</span></li>`).join("");
   rname.firstChild.textContent=L.dmm;if(sel>=0)cardFill();C&&C.redraw();dirty=1}
 /* points along Dammam Road, measured from the point nearest Anara; +d heads to Dammam (north-east) */
