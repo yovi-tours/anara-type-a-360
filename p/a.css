@@ -162,3 +162,4 @@ body.past .pwc{opacity:0;pointer-events:none}
 .cmp .ci[aria-checked=true]{background:linear-gradient(180deg,#d9cfa6,#b3a674);color:#12150a;font-weight:600}
 .cmp .ci svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (max-width:860px){.cmp .cmenu,.cmp.start .cmenu{inset-inline-start:auto!important;inset-inline-end:auto!important;right:calc(100% + 10px)!important;left:auto!important}.cmp .ci{height:36px;font-size:12.5px}}
+.cmp.still{cursor:default}.cmp.still .cmenu,.cmp.still .mi{display:none!important}

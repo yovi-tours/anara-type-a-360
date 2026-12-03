@@ -27,12 +27,10 @@ window.Compass=function(el,opt){
     g.innerHTML=s;g.setAttribute("transform",`rotate(${north})`);
     el.querySelector(".mi").innerHTML=mode?`<svg viewBox="0 0 24 24">${IC[mode]}</svg>`:"";el.classList.toggle("act",mode>0);
     el.querySelector(".cmenu").innerHTML=[1,2,3].map(k=>`<button class="ci" role="menuitemradio" aria-checked="${mode===k}" data-m="${k}"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${lg.m[k]}</span></button>`).join("");
-    el.setAttribute("aria-label",lg.m[mode])}
+    el.setAttribute("aria-label",lg.N)}
   const set=m=>{mode=m;draw();opt.onMode&&opt.onMode(api)};
   const tog=v=>{open=v;el.classList.toggle("open",!!v)};
-  el.addEventListener("click",e=>{const b=e.target.closest(".ci");if(b){e.stopPropagation();const m=+b.dataset.m;set(mode===m?0:m);tog(0);return}tog(!open)});
-  document.addEventListener("pointerdown",e=>{if(open&&!el.contains(e.target))tog(0)});
-  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog(!open)}if(e.key==="Escape")tog(0)});
+  el.removeAttribute("role");el.removeAttribute("tabindex");el.classList.add("still");
   const api={get mode(){return mode},QIBLA,SUN:S,setNorth(n){north=n;draw()},redraw:draw,labels:()=>L[opt.lang()],setMode:set,guides(){return[]}};
   draw();return api};
 /* shared renderer: guides drawn on a 2D canvas around a centre point. safe = {l,r,t,b} keeps labels clear of panels */
