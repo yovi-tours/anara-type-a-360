@@ -109,9 +109,9 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 #pcard.side-r .w{transform:translate(30px,-50%) scale(.7);transform-origin:0 50%}#pcard.side-r.on .w{transform:translate(30px,-50%)}
 #pcard.side-l .tp,#pcard.side-r .tp{display:none}
 @media (max-width:860px){
-  #lpanel{top:auto;bottom:0;inset-inline:0;width:auto;max-height:44svh;border-radius:24px 24px 0 0}
-  #lpanel.min{max-height:52px}
-  .lctrl{bottom:calc(44svh + 10px);transition:bottom .5s var(--ease)}body.pmin .lctrl{bottom:64px}
+  #lpanel{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));inset-inline:12px;width:auto;max-height:44svh;border-radius:22px}
+  #lpanel.min{max-height:56px}#lpanel .hd{min-height:56px;padding-block:8px!important}
+  .lctrl{bottom:calc(44svh + 24px + env(safe-area-inset-bottom));transition:bottom .5s var(--ease)}body.pmin .lctrl{bottom:calc(80px + env(safe-area-inset-bottom))}
   #pcard{width:250px}.lnote{display:none}
   .hdr .pw{display:none}
 }
@@ -136,7 +136,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 <div class="lnote" data-t="mapNote"></div>
 <a class="pwc glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <script src="c.js?v=8"></script>
-<script src="strings.js?v=5"></script>
-<script src="loc.js?v=9"></script>
+<script src="strings.js?v=6"></script>
+<script src="loc.js?v=10"></script>
 </body>
 </html>

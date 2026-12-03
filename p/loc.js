@@ -13,6 +13,8 @@ const mob=()=>innerWidth<=860;
 function ins(extraTop=0){const vw=map.clientWidth,vh=map.clientHeight,p=$("#lpanel").getBoundingClientRect();
   if(mob())return{l:20,r:20,t:84+extraTop,b:vh-p.top+16};const R=vw-p.left+16,Lp=p.right+16;return lang==="ar"?{l:Lp,r:20,t:90+extraTop,b:90}:{l:20,r:R,t:90+extraTop,b:90}}
 function clamp(){const vw=map.clientWidth,vh=map.clientHeight;minS=Math.max(vw/W,vh/H);v.s=Math.max(minS,Math.min(maxS,v.s));v.x=Math.min(0,Math.max(vw-W*v.s,v.x));v.y=Math.min(0,Math.max(vh-H*v.s,v.y))}
+function ovView(){const t=fitT(ov_(),ins(),.92);if(mob()){const vw=map.clientWidth,vh=map.clientHeight,s0=t.s;t.s=Math.max(t.s,vw/W,vh/H);const I=ins();t.x=vw/2-D.site.p[0]*t.s;t.y=I.t+(I.b>0?(vh-I.t-I.b):vh)*.45-D.site.p[1]*t.s}return t}
+function apView(){const t=fitT(D.ap,ins(120),.9);if(mob())t.x=map.clientWidth/2-D.site.p[0]*t.s;return t}
 function fitT(b,I,pad=.92){const vw=map.clientWidth,vh=map.clientHeight,aw=vw-I.l-I.r,ah=vh-I.t-I.b;const s=Math.min(aw/(b[2]-b[0]),ah/(b[3]-b[1]))*pad;return{s,x:I.l+aw/2-(b[0]+b[2])/2*s,y:I.t+ah/2-(b[1]+b[3])/2*s}}
 function go(to,ms,done){cancelAnimationFrame(anim);const sv={...v};Object.assign(v,to);clamp();const T2={...v};Object.assign(v,sv);const fr={...v},t0=performance.now(),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   // zoom out a little in the middle of long moves (fly-over), like a camera
@@ -79,8 +81,8 @@ function pick(i){sel=i;const p=D.places[i];D.places.forEach((q,j)=>q.el.classLis
   $("#pcard").classList.remove("on");cardFill();const d=pd(p.r);["rc","rl","rf"].forEach(k=>$("#"+k).setAttribute("d",d));RL=$("#rl").getTotalLength();["rl","rc"].forEach(k=>{$("#"+k).style.strokeDasharray=RL+" "+RL;$("#"+k).style.strokeDashoffset=RL});$("#rf").style.opacity=0;
   const xs=p.r.map(q=>q[0]),ys=p.r.map(q=>q[1]);const b=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],pad=180;
   if(mob()){$("#lpanel").classList.add("min");document.body.classList.add("pmin")}
-  setTimeout(()=>{const len=p.r.reduce((a,q,k)=>k?a+Math.hypot(q[0]-p.r[k-1][0],q[1]-p.r[k-1][1]):0,0);rDur=Math.max(1400,Math.min(2800,len*.45));
-    go(fitT([b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad],ins(210),.94),1300,()=>{rT0=performance.now();dirty=1})},mob()?350:0)}
+  setTimeout(()=>{const len=p.r.reduce((a,q,k)=>k?a+Math.hypot(q[0]-p.r[k-1][0],q[1]-p.r[k-1][1]):0,0);rDur=Math.max(800,Math.min(1500,len*.26));
+    go(fitT([b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad],ins(210),.94),850,()=>{rT0=performance.now();dirty=1})},mob()?350:0)}
 function cardFill(){const p=D.places[sel];$("#pcI").innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]||ICO.landmark}</svg>`;$("#pcC").textContent=CAT[lang][p.k];$("#pcN").textContent=p.n[lang];$("#pcT").textContent=p.t;$("#pcK").textContent=p.m;$("#pcG").href=p.u}
 function cardPos(){const p=D.places[sel],c=$("#pcard"),q=P(p.p),cw=c.offsetWidth||300,ch=c.firstChild.offsetHeight||200,vw=map.clientWidth,vh=map.clientHeight,I=ins();
   const R=p.r.map(P);const G=30;
@@ -98,7 +100,7 @@ $("#lcats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if
 $("#lpH").onclick=()=>{$("#lpanel").classList.toggle("min");document.body.classList.toggle("pmin",$("#lpanel").classList.contains("min"));setTimeout(()=>dirty=1,520)};
 const ctr=()=>[map.clientWidth/2,map.clientHeight/2];
 $("#lzI").onclick=()=>zoomAt(1.7,...ctr(),450);$("#lzO").onclick=()=>zoomAt(1/1.7,...ctr(),450);
-$("#lzA").onclick=()=>{unpick();go(fitT(D.ap,ins(120),.9),1400)};$("#lzF").onclick=()=>{unpick();go(fitT(ov_(),ins(),.92),1100)};
+$("#lzA").onclick=()=>{unpick();go(apView(),1100)};$("#lzF").onclick=()=>{unpick();go(ovView(),900)};
 const ov_=()=>[Math.min(D.ov[0],D.site.p[0]-600),D.ov[1],Math.max(D.ov[2],D.site.p[0]+1400),D.ov[3]];
 const pts=new Map();let dg=null,pn=null,mv=0;
 map.addEventListener("pointerdown",e=>{if(e.target.closest(".poi,.ahome"))return;map.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(anim);mv=0;if(pts.size===1)dg={x:e.clientX,y:e.clientY,vx:v.x,vy:v.y};else{const [a,b]=[...pts.values()];pn={d:Math.hypot(a.x-b.x,a.y-b.y),s:v.s,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,vx:v.x,vy:v.y};dg=null}});
@@ -114,6 +116,6 @@ addEventListener("keydown",e=>{if(e.key==="Escape")unpick()});
 (async()=>{render();const bi=$("#boot .bar i");bi.style.width="40%";D=await (await fetch("loc/loc.json")).json();W=D.w;H=D.h;w.style.width=W+"px";w.style.height=H+"px";
   const b=$("#lb0");b.style.cssText=`left:0;top:0;width:${W}px;height:${H}px`;await new Promise(r=>{b.onload=r;b.onerror=r;b.src="loc/b.webp"});bi.style.width="100%";
   build();render();C=Compass($("#lcmp"),{lang:()=>lang,onMode:()=>{dirty=1}});
-  Object.assign(v,fitT(D.ap,ins(120),.9));clamp();dirty=1;frame();
-  setTimeout(()=>{$("#boot").classList.add("out");setTimeout(()=>go(fitT(ov_(),ins(),.92),2400),700)},250);
+  Object.assign(v,apView());clamp();dirty=1;frame();
+  setTimeout(()=>{$("#boot").classList.add("out");setTimeout(()=>go(ovView(),1600),700)},250);
   const q=new URLSearchParams(location.search).get("place");if(q){const i=D.places.findIndex(p=>p.c===q);if(i>=0)setTimeout(()=>pick(i),3600)}})();

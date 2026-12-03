@@ -284,6 +284,12 @@ footer .lockf .dv{width:1px;height:30px;background:#ffffff38}
 footer .lockf .by-f{height:11px!important;width:auto!important;opacity:.9}
 
 /* --- audit fixes --- */
+@media (max-width:900px){.stats{padding:6px 0!important;border-radius:22px}
+ .stats div{padding:16px 10px 14px!important;text-align:center;border:0!important;position:relative}
+ [dir=rtl] .stats b,.stats b{text-align:center!important;font-size:28px;font-weight:300;letter-spacing:.01em}
+ .stats span{display:block;margin-top:2px;font-size:12px}
+ .stats div:nth-child(odd)::after{content:"";position:absolute;inset-inline-end:0;top:18%;bottom:18%;width:1px;background:var(--rule)}
+ .stats div:nth-child(-n+2)::before{content:"";position:absolute;bottom:0;inset-inline:16%;height:1px;background:var(--rule)}}
 :root{--g:var(--pad)!important}.hero .in{padding-inline:0!important}.hero .pw{inset-inline-end:var(--pad)}
 .home.lock,.lpin .lc,footer .lockf .fl{direction:ltr}
 [dir=rtl] .stats b{text-align:right}
