@@ -223,6 +223,11 @@ table.cmpT td.best{color:var(--gold-200)}
  .am .dot{transform:translate(-50%,-50%) scale(.72)!important}
  .pwc{display:none!important}
 }
+#zsw{position:fixed;z-index:41;top:128px;inset-inline-start:var(--g);display:flex;gap:2px;padding:4px;border-radius:14px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+#zsw.on{opacity:1;transform:none;pointer-events:auto}
+#zsw .chip{height:32px;border-radius:10px;font-size:12.5px}
+@media (max-width:860px){#zsw{top:92px;padding:3px}#zsw .chip{height:28px;font-size:11.5px;padding:0 10px}
+ #bar{background:#1a1f0ed9!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}#bar::before,#bar::after{display:none}}
 </style>
 </head>
 <body>
@@ -281,6 +286,6 @@ table.cmpT td.best{color:var(--gold-200)}
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=9"></script>
-<script src="mp.js?v=17"></script>
+<script src="mp.js?v=19"></script>
 </body>
 </html>

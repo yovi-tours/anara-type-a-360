@@ -100,12 +100,12 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.
 /* amenity and district markers */
 let PE=[],hz=null;
 function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
-  Object.entries(S.am||{}).forEach(([k,arr])=>arr.forEach((q,ii)=>{const d=document.createElement("div");d.className="am";d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24">${AMI[k]}</svg></div><div class="hc glass card"><img src="img/am2_${k}_${ii}.webp" alt="" loading="lazy"><div class="t"><span class="ic"><svg viewBox="0 0 24 24">${AMI[k]}</svg></span><b>${t("am")[k]}</b></div></div>`;box.appendChild(d);PE.push({el:d,p:q,k:"am"})}));
+  Object.entries(S.am||{}).forEach(([k,arr])=>arr.forEach((q,ii)=>{const d=document.createElement("div");d.className="am";d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24">${AMI[k]}</svg></div><div class="hc glass card"><img src="img/am3_${k}_${ii}.webp" alt="" loading="lazy"><div class="t"><span class="ic"><svg viewBox="0 0 24 24">${AMI[k]}</svg></span><b>${t("am")[k]}</b></div></div>`;box.appendChild(d);PE.push({el:d,p:q,k:"am"})}));
   (S.z||[]).forEach(z=>{const L=U.filter(u=>u.z===z.c),c={a:0,r:0,s:0};L.forEach(u=>c[u.st]++);const n=L.length;const d=document.createElement("div");d.className="zl";
     const pa=c.a/n*100,pr=pa+c.r/n*100;
     d.innerHTML=`<div class="in glass dark"><span class="dn" style="background:conic-gradient(${ST.a} 0 ${pa}%,${ST.r} 0 ${pr}%,${ST.s} 0 100%)"><i></i></span><span class="tx"><b>${t("dist")(ZN[z.c][lang==="ar"?1:0])}</b><small>${t("avail")(c.a)}</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>`;
     d.firstChild.onmouseenter=()=>{hz=z.c;layerDirty=1;frame()};d.firstChild.onmouseleave=()=>{hz=null;layerDirty=1;frame()};
-    d.firstChild.onclick=()=>{hz=null;F.zn=z.c;chips();applyF();go(fitBox(bbox(U.filter(u=>u.z===z.c&&u.p)),.9),1400)};box.appendChild(d);PE.push({el:d,p:z.l,k:"z"})})}
+    d.firstChild.onclick=()=>goZone(z.c);box.appendChild(d);PE.push({el:d,p:z.l,k:"z"})})}
 function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?(ov&&!F.zn):s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";let X=x,Y=y;if(o.k==="z"){const iw=(o.el.firstChild.offsetWidth||220)/2+10,ih=(o.el.firstChild.offsetHeight||80)/2+10,{w,h}=vp();X=Math.max(iw,Math.min(w-iw,x));Y=Math.max(ih+120,Math.min(h-ih-70,y))}o.el.style.transform=`translate(${X}px,${Y}px)`})}
 const bbox=L=>{const b=L.reduce((b,u)=>[Math.min(b[0],u.bb[0]),Math.min(b[1],u.bb[1]),Math.max(b[2],u.bb[2]),Math.max(b[3],u.bb[3])],[9,9,-9,-9]);return[b[0]-.01,b[1]-.01,b[2]+.01,b[3]+.01]};
 
@@ -135,7 +135,8 @@ function applyF(){layerDirty=1;let m=0;U.forEach(u=>{u.on=match(u);if(u.on)m++})
   const act=(!!F.zn)+(F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1])+(F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1])+(F.fc.size>0)+F.corner+F.land+F.park;$("#fN").textContent=act||"";
   barDraw();listDraw();frame();try{sessionStorage.setItem("anara-f",JSON.stringify({st:[...F.st],ty:[...F.ty],zn:F.zn,pr:F.pr,ar:F.ar,fc:[...F.fc],corner:F.corner,land:F.land,park:F.park}))}catch(e){}}
 function barDraw(){const c=(k,v)=>U.filter(u=>u[k]===v).length;
-  $("#zc").innerHTML=F.zn?`<button class="chip zchip" id="zX">${ZN[F.zn][lang==="ar"?1:0]}<svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="sep"></span>`:"";const zx=$("#zX");if(zx)zx.onclick=e=>{e.stopPropagation();F.zn="";chips();applyF();fitSite(900)};
+  $("#zc").innerHTML="";{let z=$("#zsw");if(!z){z=document.createElement("div");z.id="zsw";z.className="glass dark";document.body.appendChild(z);z.addEventListener("click",e=>{const b=e.target.closest("[data-zk]");if(b)goZone(b.dataset.zk)})}
+   const ar=lang==="ar"?1:0;z.innerHTML=`<button class="chip" data-zk="" aria-pressed="${!F.zn}">${t("all")}</button>`+["NW","SE"].map(k=>`<button class="chip" data-zk="${k}" aria-pressed="${F.zn===k}">${ZN[k][ar]}</button>`).join("");z.classList.toggle("on",!!F.zn)}
   $("#stc").innerHTML=["a","r","s"].map(k=>`<button class="chip" data-k="st" data-v="${k}" aria-pressed="${F.st.has(k)}"><i class="dot" style="background:${ST[k]}"></i>${t("st")[k]} <small class="num">${c("st",k)}</small></button>`).join("");
   $("#tyc").innerHTML=["A","D","F"].map(k=>`<button class="chip" data-k="ty" data-v="${k}" aria-pressed="${F.ty.has(k)}">${V[k][lang]} <small class="num">${c("ty",k)}</small></button>`).join("")}
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const S_=F[b.dataset.k],v=b.dataset.v;if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);applyF()});
@@ -268,3 +269,5 @@ addEventListener("resize",()=>{setMin();frame()});
 /* phones: search collapses to an icon */
 (function(){const f=$("#sForm"),i=$("#sIn");if(!f)return;f.addEventListener("click",e=>{if(!mob())return;if(!f.classList.contains("open")){e.preventDefault();f.classList.add("open");setTimeout(()=>i.focus(),50)}},true);
  i.addEventListener("blur",()=>{if(mob()&&!i.value)setTimeout(()=>f.classList.remove("open"),150)})})();
+
+function goZone(k){hz=null;F.zn=k||"";if(sel)deselect&&deselect();chips();applyF();if(k)go(fitBox(bbox(U.filter(u=>u.z===k&&u.p)),.9),1300);else fitSite(1000)}
