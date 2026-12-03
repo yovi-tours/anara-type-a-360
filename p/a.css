@@ -165,3 +165,10 @@ body.past .pwc{opacity:0;pointer-events:none}
 .cmp .ci svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (max-width:860px){.cmp .cmenu,.cmp.start .cmenu{inset-inline-start:auto!important;inset-inline-end:auto!important;right:calc(100% + 10px)!important;left:auto!important}.cmp .ci{height:36px;font-size:12.5px}}
 .cmp.still{cursor:default}.cmp.still .cmenu,.cmp.still .mi{display:none!important}
+
+/* ---- kiosk mode: scale the controls, keep the map full size ---- */
+html.kiosk .hdr>*,html.kiosk #bar,html.kiosk #ctrl,html.kiosk #zsw,html.kiosk #lpanel,html.kiosk .lctrl,html.kiosk #tray,html.kiosk #pano .top,html.kiosk #pano .vb,html.kiosk #pano .ms .pn,html.kiosk #modal>*,html.kiosk #shs .bx,html.kiosk #ahint,html.kiosk .pwc{zoom:var(--kz)}
+html.kiosk #card{left:auto!important;right:calc(76px*var(--kz))!important;top:50%!important;transform:translateY(-50%)!important;zoom:var(--kz)}
+html.kiosk #card .tip{display:none}
+html.kiosk #fp{left:auto!important;right:24px!important;top:110px!important;bottom:auto!important;width:360px!important;max-height:calc((100vh - 140px*var(--kz))/var(--kz))!important;zoom:var(--kz)}
+html.kiosk #fp .tip{display:none}

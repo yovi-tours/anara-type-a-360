@@ -1,3 +1,8 @@
+/* kiosk: big touch screens (or ?kiosk=1) get larger controls */
+(function(){try{const q=new URLSearchParams(location.search).get("kiosk");if(q==="1")sessionStorage.setItem("anaraKiosk","1");if(q==="0")sessionStorage.removeItem("anaraKiosk")}catch(e){}
+ function k(){let on=false;try{on=sessionStorage.getItem("anaraKiosk")==="1"}catch(e){}on=on||(innerWidth>=1700&&matchMedia("(pointer:coarse)").matches);
+  const r=document.documentElement;r.classList.toggle("kiosk",on);if(on)r.style.setProperty("--kz",Math.max(1.15,Math.min(2.2,Math.min(innerWidth/1420,innerHeight/800))).toFixed(3))}
+ k();addEventListener("resize",k)})();
 /* Compass: off → directions → qibla → sun. Shared by the location map and the masterplan.
    The compass itself only shows north; the guides are drawn on the map by the page (onMode). */
 (function(){

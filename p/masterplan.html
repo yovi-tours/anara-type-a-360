@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="mp/units.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="a.css?v=15">
+<link rel="stylesheet" href="a.css?v=17">
 <style>
 html,body{height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -379,12 +379,16 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
  body:has(#vMenu.on) #zsw{opacity:0!important;pointer-events:none!important}
  /* bottom bar: full width, no scrolling */
  #bar{inset-inline:var(--g)!important;left:var(--g)!important;right:var(--g)!important;transform:none!important;max-width:none!important;width:auto!important;justify-content:space-between;overflow:visible!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:4px!important;border-radius:16px!important;gap:2px}
- #tyc,#tyc+.sep{display:none!important}
- #stc{flex:1;justify-content:flex-start}
+ #bar{display:grid!important;grid-template-columns:1fr auto auto;grid-template-areas:"st st st" "ty fo sv";row-gap:3px}
+ #bar .sep{display:none!important}
+ #stc{grid-area:st;justify-content:space-between}#stc .chip{flex:1;justify-content:center}
+ #tyc{grid-area:ty;display:flex!important;gap:2px}#tyc .chip{flex:1;justify-content:center}
+ #fOpen{grid-area:fo}#svOpen{grid-area:sv}
+ #ctrl{bottom:calc(104px + env(safe-area-inset-bottom))!important}
  #svOpen span{display:none}
  #bar .chip{height:36px!important}
  /* map controls: above the bar, compass + show all only (pinch to zoom) */
- #ctrl{bottom:calc(66px + env(safe-area-inset-bottom))!important;gap:8px!important}
+ #ctrl{bottom:calc(112px + env(safe-area-inset-bottom))!important;gap:8px!important}
  #zIn,#zOut{display:none!important}
  #ctrl .zb{padding:3px!important;border-radius:14px!important}
  /* search: one clean circle like the other header pills */
@@ -392,7 +396,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
  .search:not(.open) .go{background:none!important;width:40px!important;height:40px!important}
  .search .go svg{width:18px;height:18px}
 }
-@media (max-width:430px){#stc .chip small{display:none}#stc .chip{padding:0 10px!important;gap:6px;font-size:12px!important}#fOpen span{display:none}#fOpen{padding:0 10px!important}}
+@media (max-width:430px){#stc .chip,#tyc .chip{padding:0 6px!important;gap:5px;font-size:12px!important}#fOpen span{display:none}#fOpen{padding:0 10px!important}}
 @media (max-width:860px){body:has(.search.open) #vBtn{opacity:0;pointer-events:none}}
 </style>
 </head>
@@ -452,7 +456,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <div id="hint" class="glass dark"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span></span><button class="ib" id="hintX" aria-label="Cancel"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
-<script src="c.js?v=13"></script>
+<script src="c.js?v=14"></script>
 <script src="share.js?v=3"></script>
 <script src="pano.js?v=17"></script>
 <script src="mp.js?v=47"></script>
