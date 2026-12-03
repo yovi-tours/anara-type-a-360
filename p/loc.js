@@ -12,8 +12,8 @@ const map=$("#lmap"),w=$("#lw"),svg=$("#lsvg"),ov=$("#lov"),cv=$("#lcv"),cx2=cv.
 let D=null,W=0,H=0,minS=.02,maxS=1.2,anim=0,dirty=1,sel=-1,cat="all",C=null;const v={s:.1,x:0,y:0};
 const mob=()=>innerWidth<=860;
 function ins(extraTop=0){const vw=map.clientWidth,vh=map.clientHeight,p=$("#lpanel").getBoundingClientRect();
-  if(mob()){const pc=$("#pcard");const bt=sel>=0?vh-170:p.top;return sel>=0?{l:24,r:24,t:150+extraTop,b:vh-bt+24}:{l:20,r:20,t:84+extraTop,b:vh-bt+16}}if($("#lpanel").classList.contains("min"))return{l:96,r:20,t:150+extraTop,b:60};const R=vw-p.left+16,Lp=p.right+16;return lang==="ar"?{l:Lp,r:20,t:90+extraTop,b:90}:{l:20,r:R,t:90+extraTop,b:90}}
-function clamp(){const vw=map.clientWidth,vh=map.clientHeight,ms=mob()&&sel>=0;minS=Math.max(vw/W,vh/H);v.s=Math.max(minS,Math.min(maxS,v.s));const ex=ms?170:0;v.x=W*v.s<vw?(vw-W*v.s)/2:Math.min(0,Math.max(vw-W*v.s,v.x));v.y=H*v.s<vh-ex?(vh-ex-H*v.s)/2:Math.min(0,Math.max(vh-H*v.s-ex,v.y))}
+  if(mob()){const pc=$("#pcard");const bt=sel>=0?vh-170:p.top;if(sel>=0){const pl=D.places[sel],ys=pl.r.map(q=>q[1]),mid=(Math.min(...ys)+Math.max(...ys))/2,low=pl.p[1]>=mid;return low?{l:36,r:36,t:96,b:230}:{l:36,r:36,t:290,b:40}}return{l:20,r:20,t:84+extraTop,b:vh-bt+16}}if($("#lpanel").classList.contains("min"))return{l:96,r:20,t:150+extraTop,b:60};const R=vw-p.left+16,Lp=p.right+16;return lang==="ar"?{l:Lp,r:20,t:90+extraTop,b:90}:{l:20,r:R,t:90+extraTop,b:90}}
+function clamp(){const vw=map.clientWidth,vh=map.clientHeight,ms=mob()&&sel>=0;minS=Math.max(vw/W,vh/H);v.s=Math.max(minS,Math.min(maxS,v.s));const ex=0;v.x=W*v.s<vw?(vw-W*v.s)/2:Math.min(0,Math.max(vw-W*v.s,v.x));v.y=H*v.s<vh-ex?(vh-ex-H*v.s)/2:Math.min(0,Math.max(vh-H*v.s-ex,v.y))}
 function firstBox(){const S=D.site.p,P_=D.places.filter(q=>q.t<=22).map(q=>q.p).concat([S]);const xs=P_.map(q=>q[0]),ys=P_.map(q=>q[1]);return[Math.min(...xs)-250,Math.min(...ys)-250,Math.max(...xs,S[0]+900)+250,Math.max(...ys)+250]}
 function firstView(){if(mob()){const t=ovView(),vw=map.clientWidth,vh=map.clientHeight;t.x=vw*.66-D.site.p[0]*t.s;t.y=vh*.3-D.site.p[1]*t.s;return t}return fitT(firstBox(),ins(),.96)}
 function ovView(){const t=fitT(ov_(),ins(),.92);if(mob()){const vw=map.clientWidth,vh=map.clientHeight,s0=t.s;t.s=Math.max(t.s,vw/W,vh/H);const I=ins();t.x=vw/2-D.site.p[0]*t.s;t.y=I.t+(I.b>0?(vh-I.t-I.b):vh)*.45-D.site.p[1]*t.s}return t}
@@ -90,12 +90,12 @@ function pick(i){sel=i;const p=D.places[i];D.places.forEach((q,j)=>q.el.classLis
   setTimeout(()=>{const len=p.r.reduce((a,q,k)=>k?a+Math.hypot(q[0]-p.r[k-1][0],q[1]-p.r[k-1][1]):0,0);rDur=Math.max(800,Math.min(1500,len*.26));
     go(keepDest(fitT([b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad],ins(mob()?0:210),.9),p),850,()=>{rT0=performance.now();dirty=1})},mob()?350:0)}
 function cardFill(){const p=D.places[sel];$("#pcI").innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]||ICO.landmark}</svg>`;$("#pcC").textContent=CAT[lang][p.k];$("#pcN").textContent=p.n[lang];$("#pcT").textContent=p.t;$("#pcK").textContent=p.m;$("#pcG").href=p.u}
-function cardPos(){const p=D.places[sel],c=$("#pcard"),q=P(p.p),cw=c.offsetWidth||300,ch=c.firstChild.offsetHeight||200,vw=map.clientWidth,vh=map.clientHeight,I=ins();
+function cardPos(){const p=D.places[sel],c=$("#pcard"),q=P(p.p),cw=c.offsetWidth||300,ch=c.firstChild.offsetHeight||200,vw=map.clientWidth,vh=map.clientHeight,I=mob()?{l:4,r:4,t:76,b:16}:ins();
   const R=p.r.map(P);const G=30;
   const cand=[["up",q[0]-cw/2,q[1]-G-ch],["down",q[0]-cw/2,q[1]+G],["side-l",q[0]-G-cw,q[1]-ch/2],["side-r",q[0]+G,q[1]-ch/2]];
   let best=null;cand.forEach(([k,x,y])=>{const X=Math.max(I.l+8,Math.min(vw-I.r-cw-8,x)),Y=Math.max(76,Math.min(vh-I.b-ch-8,y));let hit=0;
     for(let n=1;n<R.length;n++){const a=R[n-1],b=R[n];for(let t=0;t<=1;t+=.2){const px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t;if(px>X-8&&px<X+cw+8&&py>Y-8&&py<Y+ch+8)hit++}}
-    const drift=Math.abs(X-x)+Math.abs(Y-y);const sc=hit*50+drift+(k==="up"?0:k==="down"?15:25);if(!best||sc<best.sc)best={k,x,y,X,Y,sc}});
+    const drift=Math.abs(X-x)+Math.abs(Y-y);const pr=mob()&&sel>=0?(()=>{const pl=D.places[sel],ys=pl.r.map(q=>q[1]);return pl.p[1]>=(Math.min(...ys)+Math.max(...ys))/2?"down":"up"})():"up";const sc=hit*50+drift+(k===pr?0:k[0]==="s"?40:15);if(!best||sc<best.sc)best={k,x,y,X,Y,sc}});
   c.classList.remove("below","side-l","side-r");if(best.k==="down")c.classList.add("below");if(best.k[0]==="s")c.classList.add(best.k);
   let ax,ay;if(best.k==="up"){ax=best.X+cw/2;ay=best.Y+ch+G}else if(best.k==="down"){ax=best.X+cw/2;ay=best.Y-G}else if(best.k==="side-l"){ax=best.X+cw+G;ay=best.Y+ch/2}else{ax=best.X-G;ay=best.Y+ch/2}
   c.style.transform=`translate(${ax}px,${ay}px)`;if(best.k==="up"||best.k==="down")c.querySelector(".tp").style.left=`calc(50% + ${Math.max(-cw/2+22,Math.min(cw/2-22,q[0]-ax))}px)`}
