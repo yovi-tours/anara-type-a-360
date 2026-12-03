@@ -329,6 +329,15 @@ body.atfoot .pwc{opacity:0;pointer-events:none}
 }
 @media (max-width:900px){.lmapw{left:50%!important;right:auto!important;top:19%!important;transform:translate(-66.5%,-50%)!important}.hero{height:auto;min-height:100svh;padding-top:100px}.hloc{margin-bottom:14px}}
 .lpin .lc{width:max-content}
+
+.hero .ctas.c3 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (min-width:901px){.hero .ctas.c3{display:flex!important;gap:10px}.hero .ctas.c3 .btn{height:50px;padding:0 20px}}
+@media (max-width:900px){.hero .ctas.c3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+ .hero .ctas.c3 .btn{height:auto!important;min-height:74px;padding:10px 6px!important;flex-direction:column;gap:6px;border-radius:18px;font-size:12.5px!important;line-height:1.25;text-align:center;white-space:normal}
+ .hero .ctas.c3 svg{width:21px;height:21px}
+ .hero .hloc{display:none}}
+@media (max-width:900px) and (max-height:700px){.hero .bg{height:44svh!important;min-height:250px!important}.hero h1{font-size:28px!important}.hero .lede{font-size:13px!important;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}}
+@media (max-width:360px){#fsH{display:none!important}}
 </style>
 </head>
 <body>
@@ -354,7 +363,7 @@ body.atfoot .pwc{opacity:0;pointer-events:none}
       <a class="hloc glass dark hov rv d1" data-href="loc" href="location.html"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t="heroLoc"></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <h1 class="rv d2" data-t="heroT"></h1>
       <p class="sub rv d3" data-t="heroS"></p>
-      <div class="ctas rv d4"><a class="btn gold" data-href="mp" href="masterplan.html"><span data-t="find"></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn pri" data-href="tourA" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span data-t="enter360"></span></a></div>
+      <div class="ctas c3 rv d4"><a class="btn pri" data-href="loc" href="location.html"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span data-t="cLoc"></span></a><a class="btn gold" data-href="mp" href="masterplan.html"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span data-t="cMp"></span></a><a class="btn pri" data-href="tourA" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11"/><path d="M3 21h18"/><path d="M10 13.5 12.5 16 10 18.5"/><path d="M8 16h4.3"/></svg><span data-t="c360"></span></a></div>
     </div>
     <div class="stats glass dark rv d4">
       <div><b class="num" data-count="748022">0</b><span data-t="sArea"></span></div>
@@ -457,7 +466,7 @@ body.atfoot .pwc{opacity:0;pointer-events:none}
 <a class="pwc glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=14"></script>
-<script src="strings.js?v=6"></script>
+<script src="strings.js?v=7"></script>
 <script src="share.js?v=3"></script>
 <script src="home.js?v=21"></script>
 </body>

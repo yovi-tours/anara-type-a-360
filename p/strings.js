@@ -2,7 +2,7 @@
 const T={
 ar:{loading:"جارٍ التحضير",nAbout:"عن أنارا",nPlan:"المخطط العام",nLoc:"الموقع",nVillas:"الفلل",nTour:"جولة ٣٦٠°",nFaq:"الأسئلة",find:"ابحث عن وحدتك",
 eyebrow:"أنارا · شرق الرياض",heroT:"هنا، تجتمع تفاصيل الحياة.",heroS:"أنارا من سمو. مجتمع متكامل على طريق الدمام، يجمع المساكن والمساحات الخضراء والوجهات التجارية ضمن رؤية تمنح الحياة اليومية مساحة أوسع.",
-sArea:"مساحة المشروع (م²)",sGreen:"مساحات خضراء",sPlots:"فيلا سكنية",sModels:"نماذج فلل",enter360:"ادخل الجولة ٣٦٠°",
+sArea:"مساحة المشروع (م²)",sGreen:"مساحات خضراء",sPlots:"فيلا سكنية",sModels:"نماذج فلل",enter360:"ادخل الجولة ٣٦٠°",cLoc:"استكشف الموقع",cMp:"استكشف المخطط",c360:"تجوّل ٣٦٠°",
 aboutT:"حياة لم تعهدها من قبل.",aboutP1:"أنارا، الأيقونة الأكبر من نوعها لسمو العقارية في الرياض، مجتمع متكامل يجمع السكني والتجاري والإداري، ويعيد تعريف التناغم بين المعيشة والأعمال والرفاهية.",aboutP2:"مساحات سكنية عصرية، ووجهات تجارية حيوية، ومرافق ترفيهية ومساحات خضراء طبيعية، تنسج معًا مفهومًا أكثر ثراءً للحياة اليومية.",kvUnits:"وحدة سكنية",kvDist:"حيّان",kvAvail:"وحدة متاحة الآن",plots:"قطعة",
 planT:"شاهد الصورة كاملة.",planP:"استكشف أنارا عبر المخطط العام التفاعلي: تعرّف على الأحياء السكنية والوجهات التجارية، واختر وحدتك لتطّلع على موقعها وتفاصيلها، ثم ادخل الفيلا بجولة ٣٦٠°.",planCta:"استكشف المخطط التفاعلي",
 greenT:"مساحات خضراء تنبض في قلب الوجهة.",greenP:"ممشى الوادي يمتد بهدوء بين الحدائق والمسطحات الخضراء، وممرات المشاة والمناطق الترفيهية تقرّب الجيرة وتمنح كل يوم لحظة استرخاء خارج حدود المنزل.",f1:"حدائق ومسطحات خضراء",f2:"ممشى الوادي",f3:"ممرات مشاة",f4:"مناطق ترفيهية",f5:"مراكز تجارية",c1:"ممشى الوادي",c2:"الوادي من الأعلى",c3:"شوارع هادئة بين الفلل",
@@ -19,7 +19,7 @@ disc:"الصور والتصوّرات المعمارية لأغراض توضيح
 title:"أنارا من سمو | فلل ومجتمع سكني في الرياض"},
 en:{loading:"PREPARING",nAbout:"About",nPlan:"Masterplan",nLoc:"Location",nVillas:"Villas",nTour:"360° tour",nFaq:"FAQ",find:"Find your home",
 eyebrow:"Anara · East Riyadh",heroT:"Where life comes together.",heroS:"Anara by Sumou. An integrated community on Dammam Road, bringing homes, green spaces and retail together in a plan that gives everyday life more room.",
-sArea:"Masterplan area (m²)",sGreen:"green spaces",sPlots:"villas",sModels:"villa models",enter360:"Step inside in 360°",
+sArea:"Masterplan area (m²)",sGreen:"green spaces",sPlots:"villas",sModels:"villa models",enter360:"Step inside in 360°",cLoc:"Explore the location",cMp:"Explore the masterplan",c360:"Step inside in 360°",
 aboutT:"A life you have not known before.",aboutP1:"Anara is Sumou's largest landmark in Riyadh: an integrated community of homes, retail and offices that redefines the balance between living, working and leisure.",aboutP2:"Contemporary homes, lively retail, leisure facilities and natural green spaces, woven into a richer everyday life.",kvUnits:"homes",kvDist:"districts",kvAvail:"units available now",plots:"plots",
 planT:"See the whole picture.",planP:"Explore Anara on the interactive masterplan: discover its districts and retail destinations, pick a unit to see its location and details, then step inside the villa in 360°.",planCta:"Explore the masterplan",
 greenT:"Green spaces at the heart of the community.",greenP:"The Wadi Walk winds quietly through gardens and lawns, while walkways and leisure areas bring neighbours closer and give every day a moment outdoors.",f1:"Gardens and lawns",f2:"Wadi Walk",f3:"Walkways",f4:"Leisure areas",f5:"Retail centres",c1:"The Wadi Walk",c2:"The wadi from above",c3:"Quiet streets between the villas",
