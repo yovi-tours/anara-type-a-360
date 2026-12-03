@@ -40,7 +40,7 @@ window.AnaraShare=function(o){const l=L[lang()],ar=lang()==="ar",url=o.url||loca
  const nat=!!navigator.share;
  const lg=document.querySelector(".hdr .home .logo");const lock=`<span class="lk">${lg?lg.outerHTML:""}<i></i><img src="img/by_sumou_white.png" alt="by SUMOU"></span>`;
  el.innerHTML=`<div class="bx"><div class="hd">${lock}<b>${l.t}</b><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div class="pv">${o.img?`<img src="${o.img}" alt="">`:""}<div class="tx"><b>${title}</b><small>${url.replace(/^https?:\/\//,"")}</small></div></div>
+ <div class="pv"><img src="img/sq_brand.jpg" alt=""><div class="tx"><b>${title}</b><small>${url.replace(/^https?:\/\//,"")}</small></div></div>
  <div class="gr">${it.map(([k,n,h])=>`<a class="${k}" href="${h}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24">${I[k]}</svg></i>${n}</a>`).join("")}${nat?`<button class="mo"><i><svg viewBox="0 0 24 24">${I.more}</svg></i>${l.more}</button>`:`<button class="cpb"><i><svg viewBox="0 0 24 24">${I.copy}</svg></i>${l.copy}</button>`}</div>
  <div class="cp"><span>${url}</span><button>${l.copy}</button></div></div>`;
  el.querySelector(".cp button").onclick=e=>copy(url,e.currentTarget);const cb=el.querySelector(".cpb");if(cb)cb.onclick=()=>copy(url,el.querySelector(".cp button"));

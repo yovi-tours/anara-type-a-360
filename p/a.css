@@ -172,3 +172,6 @@ html.kiosk #card{left:auto!important;right:calc(76px*var(--kz))!important;top:50
 html.kiosk #card .tip{display:none}
 html.kiosk #fp{left:auto!important;right:24px!important;top:110px!important;bottom:auto!important;width:360px!important;max-height:calc((100vh - 140px*var(--kz))/var(--kz))!important;zoom:var(--kz)}
 html.kiosk #fp .tip{display:none}
+
+/* Arabic letters must stay joined: no letter-spacing on Arabic text anywhere */
+html[lang=ar] body *:not(.num):not(svg *){letter-spacing:0!important}

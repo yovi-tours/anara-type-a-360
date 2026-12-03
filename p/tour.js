@@ -4,8 +4,8 @@ const TYPES=[
  {k:"A",en:"Shurooq",ar:"شروق",img:"img/shurooq.webp",beds:5,url:"../"},
  {k:"D",en:"Dhuha",ar:"ضي",img:"img/v_dhuha.webp",beds:4,url:null},
  {k:"F",en:"Fajr",ar:"فجر",img:"img/v_fajr.webp",beds:5,url:null}];
-const L={en:{t:"Step inside in 360°",s:"Choose a villa to walk through",go:"Enter the tour",soon:"Coming soon",beds:"bedrooms",villa:"Villa",close:"Close",back:"All villas"},
- ar:{t:"تجوّل ٣٦٠°",s:"اختر الفيلا التي تريد التجول فيها",go:"ادخل الجولة",soon:"قريباً",beds:"غرف نوم",villa:"فيلا",close:"إغلاق",back:"كل الفلل"}};
+const L={en:{t:"Explore villa models",s:"Choose a villa and step inside in 360°",go:"Enter the tour",soon:"Coming soon",beds:"bedrooms",villa:"Villa",close:"Close",back:"All villas"},
+ ar:{t:"استكشف نماذج الفلل",s:"اختر الفيلا وتجوّل بداخلها ٣٦٠°",go:"ادخل الجولة",soon:"قريباً",beds:"غرف نوم",villa:"فيلا",close:"إغلاق",back:"كل الفلل"}};
 const lg=()=>document.documentElement.lang==="ar"?"ar":"en";
 let el=null,fr=null,pushed=false;
 const css=`
