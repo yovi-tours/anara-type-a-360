@@ -143,3 +143,5 @@ body.past .pwc{opacity:0;pointer-events:none}
 .steps:not(:hover):not(:focus-within) .sep:has(+ a[aria-current]){max-width:14px;opacity:1}
 .steps:not(:hover):not(:focus-within) a:first-child[aria-current] ~ .sep{max-width:0}
 }
+
+.hdr .home.lock{direction:ltr}

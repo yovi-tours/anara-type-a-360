@@ -12,8 +12,10 @@ const map=$("#lmap"),w=$("#lw"),svg=$("#lsvg"),ov=$("#lov"),cv=$("#lcv"),cx2=cv.
 let D=null,W=0,H=0,minS=.02,maxS=1.2,anim=0,dirty=1,sel=-1,cat="all",C=null;const v={s:.1,x:0,y:0};
 const mob=()=>innerWidth<=860;
 function ins(extraTop=0){const vw=map.clientWidth,vh=map.clientHeight,p=$("#lpanel").getBoundingClientRect();
-  if(mob()){const pc=$("#pcard");const bt=sel>=0?vh-250:p.top;return{l:20,r:20,t:84+extraTop,b:vh-bt+16}}const R=vw-p.left+16,Lp=p.right+16;return lang==="ar"?{l:Lp,r:20,t:90+extraTop,b:90}:{l:20,r:R,t:90+extraTop,b:90}}
+  if(mob()){const pc=$("#pcard");const bt=sel>=0?vh-250:p.top;return{l:20,r:20,t:84+extraTop,b:vh-bt+16}}if($("#lpanel").classList.contains("min"))return{l:96,r:20,t:150+extraTop,b:60};const R=vw-p.left+16,Lp=p.right+16;return lang==="ar"?{l:Lp,r:20,t:90+extraTop,b:90}:{l:20,r:R,t:90+extraTop,b:90}}
 function clamp(){const vw=map.clientWidth,vh=map.clientHeight;minS=Math.max(vw/W,vh/H);v.s=Math.max(minS,Math.min(maxS,v.s));v.x=Math.min(0,Math.max(vw-W*v.s,v.x));v.y=Math.min(0,Math.max(vh-H*v.s-(mob()&&sel>=0?250:0),v.y))}
+function firstBox(){const S=D.site.p,P_=D.places.filter(q=>q.t<=22).map(q=>q.p).concat([S]);const xs=P_.map(q=>q[0]),ys=P_.map(q=>q[1]);return[Math.min(...xs)-250,Math.min(...ys)-250,Math.max(...xs,S[0]+900)+250,Math.max(...ys)+250]}
+function firstView(){if(mob()){const t=ovView(),vw=map.clientWidth,vh=map.clientHeight;t.x=vw*.66-D.site.p[0]*t.s;t.y=vh*.3-D.site.p[1]*t.s;return t}return fitT(firstBox(),ins(),.96)}
 function ovView(){const t=fitT(ov_(),ins(),.92);if(mob()){const vw=map.clientWidth,vh=map.clientHeight,s0=t.s;t.s=Math.max(t.s,vw/W,vh/H);const I=ins();t.x=vw/2-D.site.p[0]*t.s;t.y=I.t+(I.b>0?(vh-I.t-I.b):vh)*.45-D.site.p[1]*t.s}return t}
 function apView(){const t=fitT(D.ap,ins(120),.9);if(mob())t.x=map.clientWidth/2-D.site.p[0]*t.s;return t}
 function keepDest(t,p){const I=ins(210),vh=map.clientHeight,vw=map.clientWidth,dx=p.p[0]*t.s+t.x,dy=p.p[1]*t.s+t.y;if(dy>vh-I.b-30)t.y-=dy-(vh-I.b-30);if(dy<I.t-150)t.y+=I.t-150-dy;if(dx<40)t.x+=40-dx;if(dx>vw-40)t.x-=dx-(vw-40);return t}
@@ -68,7 +70,7 @@ function roadTags(){const vw=map.clientWidth,vh=map.clientHeight,I=ins(),inV=q=>
   // the arrow points along the road toward its destination: toward Dammam = increasing distance (+), toward Riyadh = (-)
   if(aD){put(rtD,aD,T[lang].toDmm)}else rtD.style.opacity=0;
   if(aR){put(rtR,aR,T[lang].toRyd)}else rtR.style.opacity=0;
-  {const hc=D.homeEl&&D.homeEl.querySelector('.hc');if(hc){const a=hc.getBoundingClientRect();[rtD,rtR].forEach(el=>{const b=el.firstChild.getBoundingClientRect();if(b.right>a.left-6&&b.left<a.right+6&&b.bottom>a.top-6&&b.top<a.bottom+6)el.style.opacity=0})}}
+  {const hc=D.homeEl&&D.homeEl.querySelector('.hc');if(hc){const a0=hc.getBoundingClientRect(),pu=D.homeEl.querySelector('.pulse').getBoundingClientRect(),a={left:Math.min(a0.left,pu.left-24),right:Math.max(a0.right,pu.right+24),top:a0.top,bottom:pu.bottom+24};[rtD,rtR].forEach(el=>{const b=el.firstChild.getBoundingClientRect();if(b.right>a.left-6&&b.left<a.right+6&&b.bottom>a.top-6&&b.top<a.bottom+6)el.style.opacity=0})}}
   const n=along(-Math.min(380,110/v.s));let g=n.ang*180/Math.PI;if(g>90||g<-90)g+=180;const q=P(n.p),nx=Math.sin(g*Math.PI/180),ny=-Math.cos(g*Math.PI/180);
   rname.style.opacity=inV(q)?1:0;rname.style.transform=`translate(${(q[0]+nx*16).toFixed(1)}px,${(q[1]+ny*16).toFixed(1)}px)`;rname.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`}
 let rT0=0,rDur=1800,RL=0;
@@ -122,5 +124,5 @@ addEventListener("keydown",e=>{if(e.key==="Escape")unpick()});
   const b=$("#lb0");b.style.cssText=`left:0;top:0;width:${W}px;height:${H}px`;await new Promise(r=>{b.onload=r;b.onerror=r;b.src="loc/b.webp"});bi.style.width="100%";
   build();render();C=Compass($("#lcmp"),{lang:()=>lang,onMode:()=>{dirty=1}});
   Object.assign(v,apView());clamp();dirty=1;frame();
-  setTimeout(()=>{$("#boot").classList.add("out");setTimeout(()=>go(ovView(),1600),700)},250);
+  setTimeout(()=>{$("#boot").classList.add("out");setTimeout(()=>go(firstView(),1600),700)},250);
   const q=new URLSearchParams(location.search).get("place");if(q){const i=D.places.findIndex(p=>p.c===q);if(i>=0)setTimeout(()=>pick(i),3600)}})();
