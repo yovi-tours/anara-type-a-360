@@ -35,13 +35,17 @@ const LCAP=matchMedia("(pointer:coarse)").matches?36:110;
 function lprune(){const ks=Object.keys(TL);if(ks.length<=LCAP)return;const vw=map.clientWidth,vh=map.clientHeight;ks.forEach(id=>{const [L,x,y]=id.split("_").map(Number),T=512*(L===3?1:L===2?2:4),m=T*v.s;const X=x*T*v.s+v.x,Y=y*T*v.s+v.y;if(X>vw+m||Y>vh+m||X+2*m<0||Y+2*m<0){TL[id].remove();delete TL[id]}})}
 const P=p=>[p[0]*v.s+v.x,p[1]*v.s+v.y];
 const pd=a=>"M"+a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L");
-let DM=[],rname,rtD,rtR;
+let DM=[],DMat=0,rname,rtD,rtR;
 function build(){svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);let s="";
   D.roads[1].r.forEach(p=>s+=`<path d="${pd(p)}" fill="none" stroke="#e4dfd0" stroke-opacity=".35" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
   D.roads[0].r.forEach(p=>s+=`<path d="${pd(p)}" fill="none" stroke="#f0d68e" stroke-opacity=".22" stroke-width="12" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/><path d="${pd(p)}" fill="none" stroke="#f6dd95" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
   D.site.o.forEach(p=>s+=`<path d="${pd(p)}Z" fill="#e4dfd0" fill-opacity=".3" stroke="#fffbe8" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`);
   s+=`<g id="route"><path id="rc" d="" fill="none" stroke="#0f1208" stroke-opacity=".65" stroke-linecap="round" stroke-linejoin="round"/><path id="rl" d="" fill="none" stroke="#e9cf86" stroke-linecap="round" stroke-linejoin="round"/><path id="rf" d="" fill="none" stroke="#fff8e1" stroke-linecap="round" opacity="0"></path><circle id="rdot" r="0" fill="#fff8e1" stroke="#e9cf86"/></g>`;
-  svg.innerHTML=s;DM=D.roads[0].r.reduce((a,b)=>a.length>b.length?a:b);
+  DM=D.roads[0].r.reduce((a,b)=>a.length>b.length?a:b);
+  {let a=DM.slice();if(a[0][0]>a[a.length-1][0])a.reverse();for(let it=0;it<3;it++){const o=[a[0]];for(let i=0;i<a.length-1;i++){const p0=a[i],p1=a[i+1];o.push([p0[0]*.75+p1[0]*.25,p0[1]*.75+p1[1]*.25],[p0[0]*.25+p1[0]*.75,p0[1]*.25+p1[1]*.75])}o.push(a[a.length-1]);a=o}
+   let L=0,best=1e18,at=0;for(let i=1;i<a.length;i++){L+=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);const d=(a[i][0]-D.site.p[0])**2+(a[i][1]-D.site.p[1])**2;if(d<best){best=d;at=L}}DMat=at;
+   s+=`<path id="dmp" d="${pd(a)}" fill="none" stroke="none"/><text id="dmt" dy=".35em" style="font-family:var(--f);font-weight:600;letter-spacing:.06em" fill="#f6e3a6" stroke="#14180b" stroke-opacity=".85" stroke-linejoin="round" paint-order="stroke"><textPath href="#dmp" text-anchor="middle"></textPath></text>`}
+  svg.innerHTML=s;
   ov.innerHTML="";D.places.forEach((p,i)=>{const d=document.createElement("div");d.className="poi";d.dataset.i=i;d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]||ICO.landmark}</svg></div><div class="hv glass card"><span class="ic"><svg viewBox="0 0 24 24">${ICO[p.k]||ICO.landmark}</svg></span><span><b></b><small></small></span></div>`;d.onclick=e=>{e.stopPropagation();pick(i)};ov.appendChild(d);p.el=d});
   const h=document.createElement("div");h.className="ahome";h.innerHTML=`<span class="pulse"></span><span class="beam"></span><a class="hc glass card">${$(".hdr .home .logo").outerHTML}<img src="img/by_sumou_white.png" alt=""><small><span data-x="openPlan"></span><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></a>`;ov.appendChild(h);D.homeEl=h;
   rname=document.createElement("div");rname.className="rname";rname.innerHTML='<div class="in"></div>';ov.appendChild(rname);
@@ -71,7 +75,7 @@ function roadTags(){const vw=map.clientWidth,vh=map.clientHeight,I=ins(),inV=q=>
   rtD.style.display=rtR.style.display="none";
   {const hc=D.homeEl&&D.homeEl.querySelector('.hc');if(hc){const a0=hc.getBoundingClientRect(),pu=D.homeEl.querySelector('.pulse').getBoundingClientRect(),a={left:Math.min(a0.left,pu.left-24),right:Math.max(a0.right,pu.right+24),top:a0.top,bottom:pu.bottom+24};[rtD,rtR].forEach(el=>{const b=el.firstChild.getBoundingClientRect();if(b.right>a.left-6&&b.left<a.right+6&&b.bottom>a.top-6&&b.top<a.bottom+6)el.style.opacity=0})}}
   const n=along(-Math.min(380,110/v.s));let g=n.ang*180/Math.PI;if(g>90||g<-90)g+=180;const q=P(n.p);
-  rname.style.opacity=inV(q)?1:0;rname.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`;rname.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`}
+  rname.style.display="none";{const t=$("#dmt");if(t){const fs=(mob()?12:13.5)/v.s;t.setAttribute("font-size",fs.toFixed(1));t.setAttribute("stroke-width",(3.2/v.s).toFixed(1));const tp=t.firstChild;tp.setAttribute("startOffset",(DMat-(mob()?105:150)/v.s).toFixed(0));if(tp.textContent!==T[lang].dmm)tp.textContent=T[lang].dmm}}}
 let rT0=0,rDur=1800,RL=0;
 function frame(){requestAnimationFrame(frame);if(!D||(!dirty&&!rT0))return;dirty=0;clamp();w.style.transform=`translate${T3?'3d':''}(${v.x}px,${v.y}px${T3?',0':''}) scale(${v.s})`;tiles();
   D.places.forEach(p=>{const q=P(p.p);p.el.style.transform=`translate(${q[0]}px,${q[1]}px)`});const h=P(D.site.p);D.homeEl.style.transform=`translate(${h[0]}px,${h[1]}px)`;

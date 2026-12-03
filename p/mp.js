@@ -45,7 +45,7 @@ const mob=()=>innerWidth<=860;
 function setMin(){const {w,h}=vp();minS=Math.max(w/IW,h/IH);if(view.s<minS)view.s=minS}
 function clamp(){const {w,h}=vp();view.s=Math.max(minS,Math.min(maxS,view.s));view.x=Math.min(0,Math.max(w-IW*view.s,view.x));view.y=Math.min(0,Math.max(h-IH*view.s,view.y))}
 function frame(){need=1}
-function loop(){if(!need&&!crisp&&performance.now()-movedAt>140)need=1;if(need){need=0;clamp();world.style.transform=`translate${T3?'3d':''}(${view.x}px,${view.y}px${T3?',0':''}) scale(${view.s})`;draw();tiles();pins();cardPos()}requestAnimationFrame(loop)}
+function loop(){if(!need&&!crisp&&performance.now()-movedAt>140)need=1;if(need){need=0;clamp();if(T3)world.style.transform=`translate3d(${view.x}px,${view.y}px,0) scale(${view.s})`;draw();tiles();pins();cardPos()}requestAnimationFrame(loop)}
 function fitBox(b,pad=.94){const {w,h}=vp();const I=insets();const aw=w-I.l-I.r,ah=h-I.t-I.b;const bw=(b[2]-b[0])*IW,bh=(b[3]-b[1])*IW;const s=Math.max(minS,Math.min(maxS,Math.min(aw/bw,ah/bh)*pad));const cx=(b[0]+b[2])/2*IW,cy=(b[1]+b[3])/2*IW;return{s,x:I.l+aw/2-cx*s,y:I.t+ah/2-cy*s}}
 function insets(){return{l:0,r:0,t:mob()?110:80,b:mob()?70:76}}
 function go(to,ms=900){cancelAnimationFrame(anim);const fr={...view},t0=performance.now(),e=x=>1-Math.pow(1-x,3);
@@ -62,7 +62,7 @@ function tiles(){const s=view.s*(Math.min(devicePixelRatio||1,2));const L=s>.6?3
   [2,need3?3:0].forEach(Lv=>{if(!Lv)return;const f=Lv===3?1:2,T=512*f;
     const x0=Math.max(0,Math.floor(-view.x/view.s/T)),y0=Math.max(0,Math.floor(-view.y/view.s/T)),x1=Math.min(Math.ceil(IW/T)-1,Math.floor((w-view.x)/view.s/T)),y1=Math.min(Math.ceil(IH/T)-1,Math.floor((h-view.y)/view.s/T));
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=VW+"_"+Lv+"_"+x+"_"+y;if(TL[id])continue;const el=new Image();el.decoding="async";el.style.cssText=`left:${x*T}px;top:${y*T}px;width:${Math.min(T,IW-x*T)}px;height:${Math.min(T,IH-y*T)}px;z-index:${Lv};visibility:hidden`;
-      el.onload=()=>{el.style.visibility=""};el.src=`mp/${VW}/${Lv}/${x}_${y}.webp`;$("#tiles").appendChild(el);TL[id]=el}});prune()}
+      el._r=[x*T,y*T,Math.min(T,IW-x*T),Math.min(T,IH-y*T),Lv];el.onload=()=>{el.style.visibility="";if(!T3){lastV="";frame()}};el.src=`mp/${VW}/${Lv}/${x}_${y}.webp`;$("#tiles").appendChild(el);TL[id]=el}});prune()}
 const TCAP=matchMedia("(pointer:coarse)").matches?36:110;
 function prune(){const ks=Object.keys(TL);if(ks.length<=TCAP)return;const {w,h}=vp();ks.forEach(id=>{const [vw_,Lv,x,y]=id.split("_").map(Number),T=512*(Lv===3?1:2),m=T*view.s;const X=x*T*view.s+view.x,Y=y*T*view.s+view.y;if(X>w+m||Y>h+m||X+2*m<0||Y+2*m<0){TL[id].remove();delete TL[id]}})}
 
@@ -81,6 +81,8 @@ function shells(c,k,ox,oy,px,clip){c.setTransform(k,0,0,k,ox,oy);c.lineJoin="rou
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
 function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!S)return;
+  if(!T3){ctx.imageSmoothingEnabled=true;const b1=$("#base"),b2=$("#base2"),bw=IW*view.s*dpr,bh=IH*view.s*dpr,bx=view.x*dpr,by=view.y*dpr;if(b1.complete&&b1.naturalWidth)ctx.drawImage(b1,bx,by,bw,bh);if(b2.style.opacity=="1"&&b2.complete&&b2.naturalWidth)ctx.drawImage(b2,bx,by,bw,bh);
+    const vw_=cv.width,vh_=cv.height;Object.values(TL).sort((p,q)=>p._r[4]-q._r[4]).forEach(el=>{if(!el.complete||!el.naturalWidth)return;const r=el._r,x=bx+r[0]*view.s*dpr,y=by+r[1]*view.s*dpr,w_=r[2]*view.s*dpr,h_=r[3]*view.s*dpr;if(x>vw_||y>vh_||x+w_<0||y+h_<0)return;ctx.drawImage(el,x,y,w_+.5,h_+.5)})}
   const vx0=-view.x/view.s/IW,vy0=-view.y/view.s/IW,vx1=vx0+W/view.s/IW,vy1=vy0+H/view.s/IW;const k=view.s*IW*dpr,px=1/(view.s*IW);
   const vk=view.s.toFixed(4)+","+view.x.toFixed(1)+","+view.y.toFixed(1),now=performance.now();if(vk!==lastV){lastV=vk;movedAt=now;crisp=0}
   const rest=now-movedAt>140;
@@ -239,7 +241,7 @@ async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;$$("#views .chi
   const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${k}/b.webp`});
   b2.style.opacity=1;S=s2;paths();$("#tiles").innerHTML="";TL={};pinsBuild();C&&C.setNorth(S.north);
   if(sel&&byN[sel].p)select(sel,{fast:1});else fitSite(prev?700:0);frame();
-  setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0}},520);try{sessionStorage.setItem("anara-view",k)}catch(e){}}
+  setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0;lastV="";frame()}},520);try{sessionStorage.setItem("anara-view",k)}catch(e){}}
 let C=null;
 function render(){const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
   $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(typeof v==="string")e.textContent=v});$("#sIn").placeholder=D.search;$("#sIn").setAttribute("aria-label",D.search);
