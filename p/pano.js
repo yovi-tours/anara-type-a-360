@@ -106,16 +106,16 @@ const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0
 @media (max-width:760px){#pano .tape{width:calc(100vw - 20px);bottom:10px;height:78px;border-radius:18px}#pano .tape .ti .th{width:34px;height:34px;border-radius:10px}#pano .hint{bottom:100px!important}}
 #pano .hs.act .lb{opacity:1;transform:translate(-50%,0)}
 #pano .tape,#pano .mm,#pano .mtip,#pano .hs{display:none!important}
-#pano .vb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:22px;z-index:4;isolation:isolate;max-width:calc(100vw - 20px)}
+#pano .vb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:grid;grid-template-columns:44px minmax(0,auto) 44px auto;align-items:center;gap:2px;width:max-content;padding:6px;border-radius:22px;z-index:4;isolation:isolate;max-width:calc(100vw - 20px)}
 #pano .vb button{background:none;border:0;color:#f4efe0;font:inherit;cursor:pointer;display:grid;place-items:center;border-radius:16px;transition:background .2s,transform .2s}
-#pano .vb button:hover{background:#ffffff14}#pano .vb button:active{transform:scale(.95)}
+@media (hover:hover){#pano .vb button:hover,#pano .vb .cu:hover{background:#ffffff14}}#pano .vb button,#pano .vb .cu{-webkit-tap-highlight-color:transparent}#pano .vb button:active{transform:scale(.95)}
 #pano .vb .ar{width:44px;height:52px}#pano .vb .ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 [dir=rtl] #pano .vb .ar svg{transform:scaleX(-1)}
-#pano .vb .cu{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;min-width:0;cursor:pointer;height:52px}[dir=rtl] #pano .vb .cu{padding:4px 4px 4px 14px}
+#pano .vb .cu{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;min-width:0;overflow:hidden;cursor:pointer;height:52px;border-radius:16px}[dir=rtl] #pano .vb .cu{padding:4px 4px 4px 14px}
 #pano .vb .cu img{width:56px;height:44px;border-radius:12px;object-fit:cover;flex:none;box-shadow:0 0 0 1.5px #f1d98a88}
-#pano .vb .cu span{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-align:start}
+#pano .vb .cu span{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1;overflow:hidden;text-align:start}
 #pano .vb .cu small{font-size:10.5px;letter-spacing:.1em;color:#f1d98a;white-space:nowrap}
-#pano .vb .cu b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+#pano .vb .cu b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;display:block}
 #pano .vb .mp{height:52px;padding:0 16px;display:flex!important;gap:8px;font-size:13px;border-inline-start:1px solid #ffffff1f;border-radius:0 16px 16px 0}[dir=rtl] #pano .vb .mp{border-radius:16px 0 0 16px}
 #pano .vb .mp svg{width:19px;height:19px;fill:none;stroke:#f1d98a;stroke-width:1.7;stroke-linejoin:round}
 #pano .ms{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#07080599;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -129,12 +129,12 @@ const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0
 #pano .ms .mapw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #pano .ms .vp{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;color:#f4efe0;cursor:pointer}
 #pano .ms .vp i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:600;background:#12150ae6;box-shadow:0 0 0 2px #f1d98a,0 6px 14px -4px #000;color:#f1d98a;flex:none;transition:transform .25s cubic-bezier(.2,.9,.25,1.4)}
-#pano .ms .vp span{font-size:11px;font-weight:500;padding:3px 8px;border-radius:7px;background:#12150ae6;white-space:nowrap;position:absolute;left:50%;top:26px;transform:translateX(-50%) translateY(-3px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}#pano .ms .vp:hover span,#pano .ms .vp.on span,#pano .ms .vp.hl span{opacity:1;transform:translateX(-50%)}#pano .ms .vp.hl i{transform:scale(1.25)}
-#pano .ms .vp:hover i{transform:scale(1.15)}
+#pano .ms .vp span{font-size:11px;font-weight:500;padding:3px 8px;border-radius:7px;background:#12150ae6;white-space:nowrap;position:absolute;left:50%;top:26px;transform:translateX(-50%) translateY(-3px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}#pano .ms .vp.on span,#pano .ms .vp.hl span{opacity:1;transform:translateX(-50%)}#pano .ms .vp.hl i{transform:scale(1.25)}
+@media (hover:hover){#pano .ms .vp:hover i{transform:scale(1.15)}#pano .ms .vp:hover span{opacity:1;transform:translateX(-50%)}}#pano .ms .vp,#pano .ms .tc{-webkit-tap-highlight-color:transparent}
 #pano .ms .vp.on i{background:#f1d98a;color:#12150a;box-shadow:0 0 0 4px #f1d98a55,0 6px 14px -4px #000}
 #pano .ms .vp.on span{background:#f1d98a;color:#12150a}
 #pano .ms .vp.on::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #f1d98a;animation:hsb 2.4s ease-out infinite}
-@media (max-width:760px){#pano .vb{bottom:12px;gap:2px;padding:5px}#pano .vb .ar{width:40px}#pano .vb .cu img{width:46px;height:38px}#pano .vb .cu b{font-size:13px;max-width:36vw}#pano .vb .mp span{display:none}#pano .vb .mp{padding:0 14px}#pano .ms .pn{padding:10px;border-radius:24px}}
+@media (max-width:760px){#pano .vb{bottom:12px;gap:2px;padding:5px}#pano .vb .ar{width:40px}#pano .vb .cu img{width:46px;height:38px}#pano .vb{grid-template-columns:40px minmax(0,1fr) 40px auto;width:calc(100vw - 20px)}#pano .vb .cu b{font-size:13px;max-width:none}#pano .vb .mp span{display:none}#pano .vb .mp{padding:0 14px}#pano .ms .pn{padding:10px;border-radius:24px}}
 #pano .ms .th{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 2px 2px;scroll-snap-type:x mandatory}#pano .ms .th::-webkit-scrollbar{display:none}
 #pano .ms .tc{flex:none;width:112px;scroll-snap-align:start;background:none;border:0;padding:0;color:#f4efe0;font:inherit;text-align:start;cursor:pointer;opacity:.75;transition:opacity .2s}
 #pano .ms .tc:hover,#pano .ms .tc.on{opacity:1}

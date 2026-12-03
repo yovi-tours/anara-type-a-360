@@ -1,3 +1,4 @@
+*{-webkit-tap-highlight-color:transparent}
 /* Anara platform · shared tokens and liquid glass (same language as the villa tours) */
 :root{
   --night:#0f1208;--night-2:#151a0c;--olive-900:#262b16;--olive-800:#3f4727;--olive-600:#5f654a;--olive-400:#80856e;
