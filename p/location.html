@@ -171,6 +171,17 @@ body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.aho
 #pcard .brand{padding-inline-end:28px;display:flex;align-items:center;gap:6px;margin:-2px 0 8px;font-size:9.5px;letter-spacing:.22em;color:var(--gold-300);opacity:.85;text-transform:uppercase}
 #pcard .brand .star{width:12px;height:12px;color:var(--gold-300)}
 .ahome .tl{position:absolute;left:calc(50% - var(--sh,0px));bottom:-6px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:inherit;border-right:1px solid #ffffff26;border-bottom:1px solid #ffffff26;border-radius:0 0 3px 0;background:#141a0bee}
+/* compact place card on every screen size */
+  /* compact destination card that pops beside its point */
+  #pcard{width:256px!important}
+  #pcard .w{padding:10px 12px!important}
+  #pcard .hd{margin:0 0 8px;gap:9px;padding-inline-end:24px}#pcard .hd .ic{width:30px;height:30px;border-radius:9px}#pcard .hd .ic svg{width:15px;height:15px}#pcard h4{font-size:13.5px;line-height:1.3}#pcard .hd small{font-size:10.5px}
+  #pcard .x{top:5px;inset-inline-end:5px;width:26px;height:26px}
+  #pcard .r{display:flex;gap:5px;margin:0 0 8px}#pcard .r>div{flex:1;padding:0 8px;height:32px;gap:5px;border-radius:9px}#pcard .r svg{width:13px;height:13px}
+  #pcard .r>div>span{display:flex;align-items:baseline;gap:3px;white-space:nowrap}#pcard .r b{font-size:14px;display:inline;color:var(--ink)}#pcard .r small{font-size:10px}
+  #pcard .gm{height:32px;padding:0 10px;font-size:12px;gap:6px;border-radius:9px}#pcard .gm .gmi{width:15px!important;height:15px!important;min-width:15px}
+  #pcard .tp{display:block}
+  #pcard .brand{margin:-2px 0 6px;font-size:9px}#pcard .w>.star{width:90px;height:90px}
 </style>
 </head>
 <body class="pmin">
@@ -194,6 +205,6 @@ body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.aho
 <a class="pwc glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <script src="c.js?v=13"></script>
 <script src="strings.js?v=6"></script>
-<script src="loc.js?v=28"></script>
+<script src="loc.js?v=29"></script>
 </body>
 </html>
