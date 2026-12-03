@@ -265,11 +265,23 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 #card .kf b{font-size:14px;font-weight:500;line-height:1.2;white-space:nowrap}
 #card .kf span{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.25}
 #card .more{gap:5px;margin:0 0 2px}
-#card .more>span{height:24px;padding:0 9px;border-radius:8px;display:inline-flex;align-items:center;background:#ffffff0c;font-size:11px;color:var(--ink-2)}
+#card .more>span{gap:4px;height:24px;padding:0 9px;border-radius:8px;display:inline-flex;align-items:center;background:#ffffff0c;font-size:11px;color:var(--ink-2)}
 #card .acts{padding:10px 16px 16px}
 #card .pill{height:24px;font-size:11.5px}
 @media (max-width:860px){#card{width:100%!important}#card .ph{height:150px}#card .ov h3{font-size:20px}}
 #fp .ft .btn.ic{flex:none;width:42px;padding:0}
+/* active filter factors stand out */
+#fp .row .chip[aria-pressed=true]:not([data-z=""]){background:linear-gradient(180deg,#d9cfa6,#b3a674)!important;color:#12150a!important;font-weight:600;box-shadow:0 6px 16px -8px #000c,inset 0 1px 0 #ffffff80!important}
+#fp .row .chip[aria-pressed=true][data-z=""]{background:#ffffff1f!important}
+#fp .fg.act>h3,#fp .tg.act>span{color:var(--gold-300)!important}
+#fp .fg.act>h3::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold-300);margin-inline-start:8px;vertical-align:middle}
+#fp .fg.act .rv2{color:var(--gold-200);font-weight:600}
+#fp .tg{transition:background .25s,box-shadow .25s}#fp .tg.act{background:#d3ccb314;border-radius:12px;box-shadow:inset 0 0 0 1px #d3ccb340;padding-inline:12px;margin-inline:-12px}
+#fp .fg.act>h3{color:var(--gold-300)!important}
+#fShare{transition:opacity .25s,width .3s,margin .3s}
+#fShare.off{opacity:0;pointer-events:none;width:0!important;margin:0 -4px;overflow:hidden;border:0}
+#card.side .tip{display:none}
+@media (max-height:780px) and (min-width:861px){#card .ph{height:136px}#card .kf div{padding:6px 9px}#card .acts{padding:8px 16px 12px}#card .acts .btn.big{height:40px}#card .acts .r .btn{height:34px}}
 </style>
 </head>
 <body>
@@ -330,6 +342,6 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=13"></script>
 <script src="share.js?v=3"></script>
-<script src="mp.js?v=27"></script>
+<script src="mp.js?v=31"></script>
 </body>
 </html>
