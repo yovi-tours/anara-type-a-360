@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="mp/units.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="a.css?v=7">
+<link rel="stylesheet" href="a.css?v=8">
 <style>
 html,body{height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -65,7 +65,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 #ctrl .zb{display:flex;flex-direction:column;padding:4px;border-radius:26px}
 
 /* filters panel */
-#fp{position:fixed;z-index:45;top:78px;inset-inline-start:var(--g);bottom:78px;width:320px;display:flex;flex-direction:column;transition:transform .55s var(--ease),opacity .3s}
+#fp{position:fixed;z-index:45;top:124px;inset-inline-start:var(--g);bottom:78px;width:320px;display:flex;flex-direction:column;transition:transform .55s var(--ease),opacity .3s}
 #fp.hide{opacity:0;pointer-events:none;transform:translateX(-24px)}
 [dir=rtl] #fp.hide{transform:translateX(24px)}
 #fp .hd{padding:18px 20px 8px;display:flex;align-items:flex-start;gap:10px}
@@ -82,7 +82,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 .rng input{position:absolute;left:-9px;width:calc(100% + 18px);top:0;height:28px;-webkit-appearance:none;appearance:none;background:none;pointer-events:none;direction:ltr}
 .rng input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#f3f1e7;box-shadow:0 2px 8px #000a;cursor:grab}
 .rng input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border:0;border-radius:50%;background:#f3f1e7;box-shadow:0 2px 8px #000a}
-.rv2{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:2px}
+.rv2{direction:ltr;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:2px}
 .tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;font-size:13.5px;cursor:pointer}
 .tg input{appearance:none;-webkit-appearance:none;width:36px;height:22px;border-radius:999px;background:#ffffff24;position:relative;cursor:pointer;transition:background .2s;flex:none}
 .tg input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:inset .25s var(--ease)}
@@ -255,7 +255,7 @@ table.cmpT td.best{color:var(--gold-200)}
 <div id="hint" class="glass dark"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span></span><button class="ib" id="hintX" aria-label="Cancel"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
-<script src="c.js?v=5"></script>
-<script src="mp.js?v=9"></script>
+<script src="c.js?v=8"></script>
+<script src="mp.js?v=10"></script>
 </body>
 </html>

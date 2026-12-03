@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero_s.webp" media="(max-width:900px)"><link rel="preload" as="image" href="img/hero.webp" media="(min-width:901px)">
-<link rel="stylesheet" href="a.css?v=7">
+<link rel="stylesheet" href="a.css?v=8">
 <style>
 html{scroll-behavior:smooth}
 body{overflow-x:hidden}
@@ -254,9 +254,6 @@ main .glass.card::after{background:linear-gradient(160deg,#ffffff14,#ffffff05 40
 #location.moving .glass::after{background:#12150ae0}
 
 /* header lockup: Anara with by SUMOU beneath, one place, always */
-.hdr .home.lock{flex-direction:column;justify-content:center;gap:4px;height:auto;padding:9px 16px 8px}
-.hdr .home.lock .logo{width:62px}
-.hdr .home.lock .by{height:8.5px;width:auto;align-self:center;opacity:.9}
 .hdr .pw{height:48px;padding:0 16px}
 @media (max-width:1180px){.hdr .pw{display:none}}
 .eyebrow::before{display:none}
@@ -285,6 +282,20 @@ footer .lockf .fl{display:flex;align-items:center;gap:14px}
 footer .lockf .fl .logo{height:52px;width:74px;flex:none}
 footer .lockf .dv{width:1px;height:30px;background:#ffffff38}
 footer .lockf .by-f{height:11px!important;width:auto!important;opacity:.9}
+
+/* --- audit fixes --- */
+.panel .btn span{color:inherit;font-size:inherit}
+@media (max-width:900px){.hero::after{background:linear-gradient(0deg,#0f1208 0%,#0f1208e6 40%,#0f120880 65%,#0f120833 100%)!important}}
+#invest{padding-bottom:clamp(50px,6vw,80px)}#sumou{padding-top:clamp(60px,7vw,100px)}
+.smlogo{height:48px}
+#faq{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:clamp(24px,5vw,80px);align-items:start}
+#faq h2{position:sticky;top:110px}
+@media (max-width:900px){#faq{grid-template-columns:1fr}#faq h2{position:static}}
+footer .lockf .fl{align-items:center}
+footer .lockf .fl .by-f{align-self:center}
+body.atfoot .pwc{opacity:0;pointer-events:none}
+@media (max-width:900px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:0}.stats div{padding:10px 12px}.stats div+div{border-inline-start:0}.stats div:nth-child(even){border-inline-start:1px solid var(--rule)}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}
+ .lpin{left:50%!important}.lmapw{left:auto!important;transform:translateY(-50%)!important}}
 </style>
 </head>
 <body>
@@ -410,8 +421,8 @@ footer .lockf .by-f{height:11px!important;width:auto!important;opacity:.9}
 </footer>
 <a class="pwc glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
-<script src="c.js?v=6"></script>
+<script src="c.js?v=8"></script>
 <script src="strings.js?v=6"></script>
-<script src="home.js?v=6"></script>
+<script src="home.js?v=8"></script>
 </body>
 </html>

@@ -90,7 +90,7 @@ function draw(){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight
   if(view.s>=.42&&rest){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font=`600 ${view.s>.8?12:10.5}px ${ff()}`;ctx.textAlign="center";ctx.textBaseline="middle";
     for(const u of U){if(!u.p||!u.on)continue;const x=u.c[0]*IW*view.s+view.x,y=u.c[1]*IW*view.s+view.y;if(x<-20||y<-20||x>W+20||y>H+20)continue;ctx.fillStyle="#0f1208b0";ctx.fillText(u.n,x+.8,y+.8);ctx.fillStyle="#fff";ctx.fillText(u.n,x,y)}}
   // guides from the compass (qibla / sun) through the community
-  if(C&&C.mode){ctx.setTransform(dpr,0,0,dpr,0,0);{const sc=sel&&byN[sel]&&byN[sel].c?byN[sel].c:[(S.box[0]+S.box[2])/2,(S.box[1]+S.box[3])/2];let gx=sc[0]*IW*view.s+view.x,gy=sc[1]*IW*view.s+view.y;gx=Math.max(160,Math.min(W-160,gx));gy=Math.max(140,Math.min(H-140,gy));drawGuides(ctx,C,gx,gy,S.north,W,H,ff(),{l:20,r:90,t:120,b:80});if(C.mode>=2)need=1}}}
+  if(C&&C.mode){ctx.setTransform(dpr,0,0,dpr,0,0);{const sc=sel&&byN[sel]&&byN[sel].c?byN[sel].c:[(S.box[0]+S.box[2])/2,(S.box[1]+S.box[3])/2];let gx=sc[0]*IW*view.s+view.x,gy=sc[1]*IW*view.s+view.y;gx=Math.max(160,Math.min(W-160,gx));gy=Math.max(140,Math.min(H-140,gy));drawGuides(ctx,C,gx,gy,S.north,W,H,ff(),(()=>{const k=$('#ctrl').getBoundingClientRect(),sf={l:20,r:20,t:130,b:80};if(k.left<W/2)sf.l=k.right+8;else sf.r=W-k.left+8;return sf})());if(C.mode>=2)need=1}}}
 /* amenity and district markers */
 let PE=[],hz=null;
 function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
@@ -99,7 +99,7 @@ function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
     d.innerHTML=`<div class="in glass card"><div class="h"><span>${t("dist")(ZN[z.c][lang==="ar"?1:0])}</span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div><div class="bar">${["a","r","s"].map(k=>`<i style="width:${c[k]/n*100}%;background:${ST[k]}"></i>`).join("")}</div><div class="lg">${["a","r","s"].map(k=>`<span><em style="background:${ST[k]}"></em><span class="num">${c[k]}</span> ${t("st")[k]}</span>`).join("")}</div></div>`;
     d.firstChild.onmouseenter=()=>{hz=z.c;layerDirty=1;frame()};d.firstChild.onmouseleave=()=>{hz=null;layerDirty=1;frame()};
     d.firstChild.onclick=()=>{hz=null;F.zn=z.c;chips();applyF();go(fitBox(bbox(U.filter(u=>u.z===z.c&&u.p))),1000)};box.appendChild(d);PE.push({el:d,p:z.l,k:"z"})})}
-function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?ov:s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";o.el.style.transform=`translate(${x}px,${y}px)`})}
+function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?ov:s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";let X=x,Y=y;if(o.k==="z"){const iw=(o.el.firstChild.offsetWidth||220)/2+10,ih=(o.el.firstChild.offsetHeight||80)/2+10,{w,h}=vp();X=Math.max(iw,Math.min(w-iw,x));Y=Math.max(ih+120,Math.min(h-ih-70,y))}o.el.style.transform=`translate(${X}px,${Y}px)`})}
 const bbox=L=>{const b=L.reduce((b,u)=>[Math.min(b[0],u.bb[0]),Math.min(b[1],u.bb[1]),Math.max(b[2],u.bb[2]),Math.max(b[3],u.bb[3])],[9,9,-9,-9]);return[b[0]-.01,b[1]-.01,b[2]+.01,b[3]+.01]};
 
 /* hit test */
