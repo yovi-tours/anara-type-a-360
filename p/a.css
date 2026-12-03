@@ -128,3 +128,8 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .pwc{inset-inline-start:auto;inset-inline-end:auto;right:16px;left:auto}
 [dir=rtl] .pwc{right:auto;left:16px}
 .pwc.opp{right:auto;left:16px}[dir=rtl] .pwc.opp{left:auto;right:16px}
+/* numbers follow the reading side of their container */
+[dir=rtl] .num{text-align:right}[dir=rtl] .villa .facts .num,[dir=rtl] #cta .num,[dir=rtl] .kf .num,[dir=rtl] .steps .num{text-align:center}
+.rtag .in{direction:ltr}
+#toast{top:auto;bottom:96px;transform:translate(-50%,16px)}#toast.on{transform:translate(-50%,0)}
+body.past .pwc{opacity:0;pointer-events:none}

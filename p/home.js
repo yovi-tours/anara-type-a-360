@@ -13,7 +13,7 @@ function render(){const D=T[lang];document.documentElement.lang=lang;document.do
 $$(".lang .chip").forEach(b=>b.onclick=()=>{if(lang===b.dataset.l)return;lang=b.dataset.l;try{localStorage.setItem("anara-lang",lang)}catch(e){}render()});
 
 /* header: one logo, always visible; hides while scrolling down, returns on scroll up */
-let ly=0;addEventListener("scroll",()=>{const y=scrollY,h=$("#hdr");if(y>ly+6&&y>120)h.classList.add("hide");else if(y<ly-6)h.classList.remove("hide");ly=y;
+let ly=0;addEventListener("scroll",()=>{const y=scrollY,h=$("#hdr");document.body.classList.toggle("past",y>innerHeight*.5);if(y>ly+6&&y>120)h.classList.add("hide");else if(y<ly-6)h.classList.remove("hide");ly=y;
   $$("[data-par]").forEach(e=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.style.transform=`translate3d(0,${(r.top*+e.dataset.par).toFixed(1)}px,0)`})},{passive:true});
 
 /* live availability for the masterplan teaser */

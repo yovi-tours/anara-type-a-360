@@ -33,7 +33,7 @@ function build(){svg.setAttribute("width",W);svg.setAttribute("height",H);svg.se
   D.roads[0].r.forEach(p=>s+=`<path d="${pd(p)}" fill="none" stroke="#f0d68e" stroke-opacity=".22" stroke-width="12" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/><path d="${pd(p)}" fill="none" stroke="#f6dd95" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
   D.site.o.forEach(p=>s+=`<path d="${pd(p)}Z" fill="#e4dfd0" fill-opacity=".3" stroke="#fffbe8" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`);
   s+=`<g id="route"><path id="rc" d="" fill="none" stroke="#0f1208" stroke-opacity=".65" stroke-linecap="round" stroke-linejoin="round"/><path id="rl" d="" fill="none" stroke="#e9cf86" stroke-linecap="round" stroke-linejoin="round"/><path id="rf" d="" fill="none" stroke="#fff8e1" stroke-linecap="round" opacity="0"></path><circle id="rdot" r="0" fill="#fff8e1" stroke="#e9cf86"/></g>`;
-  svg.innerHTML=s;DM=D.roads[0].r.reduce((a,b)=>a.length>b.length?a:b);
+  svg.innerHTML=s;{const S=D.roads[0].s;if(S&&S.length>20){let k=0;S.forEach((q,i)=>{if(q[0]<S[k][0])k=i});DM=S.slice(0,k+1).map(q=>[q[0],q[1]])}else DM=D.roads[0].r.reduce((a,b)=>a.length>b.length?a:b)}
   ov.innerHTML="";D.places.forEach((p,i)=>{const d=document.createElement("div");d.className="poi";d.dataset.i=i;d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]||ICO.landmark}</svg></div><div class="hv glass card"><span class="ic"><svg viewBox="0 0 24 24">${ICO[p.k]||ICO.landmark}</svg></span><span><b></b><small></small></span></div>`;d.onclick=e=>{e.stopPropagation();pick(i)};ov.appendChild(d);p.el=d});
   const h=document.createElement("div");h.className="ahome";h.innerHTML=`<span class="pulse"></span><span class="beam"></span><a class="hc glass card">${$(".hdr .home .logo").outerHTML}<img src="img/by_sumou_white.png" alt=""><small><span data-x="openPlan"></span><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></a>`;ov.appendChild(h);D.homeEl=h;
   rname=document.createElement("div");rname.className="rname";rname.innerHTML='<div class="in"></div>';ov.appendChild(rname);
@@ -55,13 +55,13 @@ function along(d){const a=DM;if(near<0){let bd=1e18;a.forEach((p,i)=>{const q=(p
 function roadTags(){const vw=map.clientWidth,vh=map.clientHeight,I=ins(),inV=q=>q[0]>I.l+90&&q[0]<vw-I.r-90&&q[1]>I.t+30&&q[1]<vh-I.b-30;
   const pick=dir=>{const want=Math.min(vw,vh)*.3/v.s;let d=want,a=along(dir*d);for(let k=0;k<14&&!inV(P(a.p));k++){d*=.82;a=along(dir*d)}return inV(P(a.p))?a:null};
   const put=(el,a,txt)=>{if(!a){el.style.opacity=0;return}el.style.opacity=1;let g=a.ang*180/Math.PI,fwd=true;if(g>90||g<-90){g+=180;fwd=false}
-    const q=P(a.p),nx=-Math.sin(g*Math.PI/180),ny=Math.cos(g*Math.PI/180);el.style.transform=`translate(${(q[0]+nx*22).toFixed(1)}px,${(q[1]+ny*22).toFixed(1)}px)`;
-    const ar=`<svg viewBox="0 0 24 24" style="transform:scaleX(${fwd?1:-1})"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;el.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`;el.firstChild.innerHTML=fwd?`<span>${txt}</span>${ar}`:`${ar}<span>${txt}</span>`};
+    const q=P(a.p),dg=a.ang*180/Math.PI;el.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`;
+    const ar=`<svg viewBox="0 0 24 24" style="transform:rotate(${dg.toFixed(1)}deg)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;el.firstChild.style.transform=`translate(-50%,-50%)`;const east=Math.cos(a.ang)>0;el.firstChild.innerHTML=east?`<span>${txt}</span>${ar}`:`${ar}<span>${txt}</span>`};
   const z=v.s>.06;rtD.style.display=rtR.style.display=rname.style.display=z?"":"none";if(!z)return;
   const aD=pick(1),aR=pick(-1);
   // the arrow points along the road toward its destination: toward Dammam = increasing distance (+), toward Riyadh = (-)
   if(aD){put(rtD,aD,T[lang].toDmm)}else rtD.style.opacity=0;
-  if(aR){const r={p:aR.p,ang:aR.ang+Math.PI};put(rtR,r,T[lang].toRyd)}else rtR.style.opacity=0;
+  if(aR){put(rtR,aR,T[lang].toRyd)}else rtR.style.opacity=0;
   const n=along(-Math.min(380,110/v.s));let g=n.ang*180/Math.PI;if(g>90||g<-90)g+=180;const q=P(n.p),nx=Math.sin(g*Math.PI/180),ny=-Math.cos(g*Math.PI/180);
   rname.style.opacity=inV(q)?1:0;rname.style.transform=`translate(${(q[0]+nx*16).toFixed(1)}px,${(q[1]+ny*16).toFixed(1)}px)`;rname.firstChild.style.transform=`rotate(${g.toFixed(1)}deg) translate(-50%,-50%)`}
 let rT0=0,rDur=1800,RL=0;

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="mp/units.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="a.css?v=8">
+<link rel="stylesheet" href="a.css?v=9">
 <style>
 html,body{height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -45,7 +45,8 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 #bar .zchip{background:#ffffff24}
 /* header */
 .hdr .views{position:fixed;top:72px;inset-inline-start:var(--g);display:flex;gap:2px;padding:4px}
-.hdr .views .chip{height:34px}
+.hdr .views .chip{height:38px;font-size:13px;border-radius:12px}
+@media (min-width:861px){.hdr .views{top:70px;height:46px;align-items:center}}
 .search{display:flex;align-items:center;gap:6px;height:48px;padding:0 6px 0 16px;width:230px}
 [dir=rtl] .search{padding:0 16px 0 6px}
 .search input{flex:1;min-width:0;height:100%;outline:0;font-size:14px;direction:inherit}
