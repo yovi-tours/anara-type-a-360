@@ -111,7 +111,7 @@ function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
   Object.entries(S.am||{}).forEach(([k,arr])=>arr.forEach((q,ii)=>{const d=document.createElement("div");d.className="am";d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24">${AMI[k]}</svg></div><div class="hc glass card"><img src="img/am4_${k}_${ii}.webp" alt="" loading="lazy"><div class="t"><span class="ic"><svg viewBox="0 0 24 24">${AMI[k]}</svg></span><b>${t("am")[k]}</b></div></div>`;box.appendChild(d);PE.push({el:d,p:q,k:"am"})}));
   {const PP={"02": {"01": [0.26875, 0.338125], "02": [0.6037, 0.14947], "03": [0.73874, 0.31059], "04": [0.30602, 0.33832]}, "04": {"01": [0.43425, 0.26225], "02": [0.49088, 0.20586], "03": [0.57544, 0.25922], "04": [0.43995, 0.31952]}, "06": {"01": [0.397, 0.0895], "02": [0.5441, 0.41061], "03": [0.23383, 0.35738], "04": [0.57047, 0.07463]}, "07": {"01": [0.42625, 0.149875], "02": [0.50521, 0.32223], "03": [0.36944, 0.30792], "04": [0.52901, 0.17746]}, "09": {"01": [0.622375, 0.16325], "02": [0.31652, 0.30625], "03": [0.35243, 0.20039], "04": [0.63234, 0.27842]}};Object.entries(PP).forEach(([id,v])=>{const q=v[VW];if(!q)return;const pt=(window.Pano&&Pano.PTS.find(x=>x.id===id))||{en:"",ar:""};const d=document.createElement("div");d.className="px";
    d.innerHTML=`<button class="b" aria-label="360"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3.2v17.6" opacity=".5"/><path d="m17.6 14.6 2.9-1.3-.9 3"/></svg></button><span class="st"></span><div class="pv glass card"><img src="pano/x${id}_s.webp" alt="" loading="lazy"><div class="t"><b>${pt[lang]||""}</b><small>${lang==="ar"?"اضغط للتجول ٣٦٠°":"Tap to look around in 360°"}</small></div></div>`;
-   d.querySelector(".b").onclick=e=>{e.stopPropagation();window.Pano&&Pano.open(id)};box.appendChild(d);PE.push({el:d,p:[q[0],q[1]],k:"px"})})}
+   {const bb=d.querySelector(".b");bb.onclick=e=>{e.stopPropagation();window.Pano&&Pano.open(id)};bb.addEventListener("pointerenter",()=>window.Pano&&Pano.pre(id));bb.addEventListener("pointerdown",e=>{e.stopPropagation();window.Pano&&Pano.pre(id)})}box.appendChild(d);PE.push({el:d,p:[q[0],q[1]],k:"px"})})}
   (S.z||[]).forEach(z=>{const L=U.filter(u=>u.z===z.c&&mNZ(u)),c={a:0,r:0,s:0};L.forEach(u=>c[u.st]++);const n=Math.max(1,L.length);const d=document.createElement("div");d.className="zl";
     const pa=c.a/n*100,pr=pa+c.r/n*100;
     d.innerHTML=`<div class="in glass dark"><span class="dn" style="background:conic-gradient(${ST.a} 0 ${pa}%,${ST.r} 0 ${pr}%,${ST.s} 0 100%)"><i></i></span><span class="tx"><b>${t("dist")(ZN[z.c][lang==="ar"?1:0])}</b><small>${t("avail")(c.a)}</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>`;
@@ -260,7 +260,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=hx4`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=cl5`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
