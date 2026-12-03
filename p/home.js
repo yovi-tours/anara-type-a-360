@@ -5,7 +5,7 @@ let io;function observe(){const bo=new IntersectionObserver(es=>es.forEach(e=>{i
   $$(".rv,.clip,[data-count],.villa").forEach(e=>io.observe(e))}
 
 function render(){const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
-  $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(typeof v==="string")e.textContent=v});
+  $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(typeof v==="string")e.textContent=v});try{dmDraw()}catch(_){}
   $$("[data-href]").forEach(a=>a.href=href(a.dataset.href));$$(".lang .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
   $("#infra").innerHTML=INFRA[lang].map(x=>`<span class="chip">${x}</span>`).join("");
   $("#faqs").innerHTML=FAQ[lang].map(([q,a])=>`<details><summary>${q}<span class="pm"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>${a}</p></details>`).join("");
@@ -36,7 +36,11 @@ const hi=new Image();hi.onload=hi.onerror=ready;hi.src=innerWidth>900?"img/hero2
  const on='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',off='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';
  b.onclick=()=>{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else rq.call(d)};
  const u=()=>{b.querySelector("svg").innerHTML=(document.fullscreenElement||document.webkitFullscreenElement)?on:off};document.addEventListener("fullscreenchange",u);document.addEventListener("webkitfullscreenchange",u)})();
-(function(){const t=document.querySelector(".dmsvg textPath");if(!t)return;const f=()=>t.setAttribute("startOffset",innerWidth<=900?"1000":"1010");f();addEventListener("resize",f)})();
+function roadLabel(t,path,off,str,ar){/* Arabic on an SVG textPath breaks letter joining on iPhone: use a straight label rotated to the road */
+ let tp=t.querySelector("textPath");if(!ar){if(!tp){t.removeAttribute("transform");t.removeAttribute("x");t.removeAttribute("y");t.textContent="";tp=document.createElementNS("http://www.w3.org/2000/svg","textPath");tp.setAttribute("href","#"+path.id);tp.setAttribute("text-anchor","middle");t.appendChild(tp)}tp.setAttribute("startOffset",off);if(tp.textContent!==str)tp.textContent=str;return}
+ if(tp)tp.remove();const L=path.getTotalLength();if(!L)return;const o=Math.max(1,Math.min(L-1,+off)),a=path.getPointAtLength(Math.max(0,o-6)),b=path.getPointAtLength(Math.min(L,o+6)),p=path.getPointAtLength(o);let g=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;if(g>90)g-=180;if(g<-90)g+=180;
+ t.setAttribute("x",p.x.toFixed(1));t.setAttribute("y",p.y.toFixed(1));t.setAttribute("text-anchor","middle");t.setAttribute("direction","rtl");t.setAttribute("transform",`rotate(${g.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})`);if(t.textContent!==str)t.textContent=str}
+function dmDraw(){const t=document.querySelector(".dmsvg text"),pa=document.getElementById("dmr");if(!t||!pa)return;roadLabel(t,pa,innerWidth<=900?1000:1010,T[lang].dmm,lang==="ar")}dmDraw();addEventListener("resize",dmDraw);
 /* keep full screen when moving between pages: while full screen, open location/masterplan in an in-page layer */
 (function(){const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);let fr=null;
  const close=()=>{if(!fr)return;fr.style.opacity=0;setTimeout(()=>{fr&&fr.remove();fr=null;document.documentElement.style.overflow=""},350)};
