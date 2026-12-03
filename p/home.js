@@ -22,7 +22,7 @@ fetch("mp/units.json").then(r=>r.json()).then(d=>{const c={a:0,r:0,s:0};d.u.forE
 render();observe();
 const t0=performance.now();const bi=$("#boot .bar i");bi.style.width="60%";
 let rd=0;const ready=()=>{if(rd++)return;bi.style.width="100%";setTimeout(()=>{$("#boot").classList.add("out");document.body.classList.add("ready");$$(".hero .rv").forEach(e=>e.classList.add("on"));$$(".hero [data-count]").forEach(countUp)},Math.max(250,1400-(performance.now()-t0)))};
-const hi=new Image();hi.onload=hi.onerror=ready;hi.src=innerWidth>900?"img/hero2.webp":"img/hero2_p.webp";setTimeout(ready,3500);
+const hi=new Image();hi.onload=hi.onerror=ready;hi.src=innerWidth>900?"img/hero3.webp":"img/hero3_s.webp";setTimeout(ready,3500);
 
 /* location teaser: keep the 16:9 map covering the section so the Anara pin stays on the site */
 (function(){const w=document.getElementById("lmw"),sec=document.getElementById("location");if(!w)return;const f=()=>{const W=sec.clientWidth,H=sec.clientHeight;const k=Math.max(W/16,H/9)*(innerWidth<=900?1.5:1);w.style.width=k*16+"px";w.style.height=k*9+"px"};f();addEventListener("resize",f)})();
@@ -46,4 +46,4 @@ const hi=new Image();hi.onload=hi.onerror=ready;hi.src=innerWidth>900?"img/hero2
  const ex=()=>{if(!fsOn()&&fr){location.href=fr.contentWindow.location.href}};document.addEventListener("fullscreenchange",ex);document.addEventListener("webkitfullscreenchange",ex)})();
 
 (function(){const b=document.getElementById("shH");if(!b)return;b.onclick=()=>{const ar=document.documentElement.lang==="ar";const u=location.origin+location.pathname.replace(/index\.html$/,"")+"?lang="+(ar?"ar":"en");
- AnaraShare({url:u,title:ar?"أنارا من سمو · فلل في شرق الرياض":"Anara by Sumou · Villas in east Riyadh",text:ar?"أنارا من سمو: مجتمع متكامل على طريق الدمام. استكشف المخطط واختر فيلتك.":"Anara by Sumou: an integrated community on Dammam Road. Explore the masterplan and find your villa.",img:"img/hero2.webp"})}})();
+ AnaraShare({url:u,title:ar?"أنارا من سمو · فلل في شرق الرياض":"Anara by Sumou · Villas in east Riyadh",text:ar?"أنارا من سمو: مجتمع متكامل على طريق الدمام. استكشف المخطط واختر فيلتك.":"Anara by Sumou: an integrated community on Dammam Road. Explore the masterplan and find your villa.",img:"img/hero3.webp"})}})();

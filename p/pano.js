@@ -42,14 +42,12 @@ const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0
 #pano .tg i svg{width:14px;height:14px;stroke:#12150a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #pano .tg::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:18px;background:linear-gradient(#d3ccb3aa,#d3ccb300)}
 #pano .tg::before{content:"";position:absolute;left:50%;top:calc(100% + 18px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#f3f1e7;box-shadow:0 0 0 3px #f3f1e755}
-#pano .hs{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .35s;cursor:pointer;background:none;border:0;padding:0;color:#fff;font:inherit}
-#pano .hs .ring{width:66px;height:66px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,#e9d9a6,#b3a674,#e9d9a6);box-shadow:0 12px 30px -8px #000c;animation:hsb 2.6s ease-in-out infinite;transition:transform .35s var(--swell)}
-#pano .hs .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #12150a}
-#pano .hs:hover .ring{transform:scale(1.12)}
-#pano .hs .lb{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:12px;background:#12150ad9;box-shadow:0 0 0 1px #d3ccb340;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;line-height:1.25}
-#pano .hs .lb b{font-size:12.5px;font-weight:500}#pano .hs .lb small{font-size:10.5px;color:var(--gold-300)}
-@keyframes hsb{0%,100%{box-shadow:0 12px 30px -8px #000c,0 0 0 0 #e9d9a666}50%{box-shadow:0 12px 30px -8px #000c,0 0 0 12px #e9d9a600}}
-@media (max-width:760px){#pano .hs .ring{width:54px;height:54px}#pano .hs .lb b{font-size:11.5px}}
+#pano .hs{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;transition:opacity .35s;cursor:pointer;background:none;border:0;padding:0;color:#fff;font:inherit}
+#pano .hs .dot{width:14px;height:14px;border-radius:50%;background:#f3f1e7;box-shadow:0 0 0 3px #12150a99,0 0 0 4px #e9d9a6;flex:none;animation:hsb 2.4s ease-out infinite}
+#pano .hs .lb{order:2;font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:8px;background:#12150ab8;white-space:nowrap;opacity:.9;transition:opacity .2s,background .2s}
+#pano .hs:hover .lb{opacity:1;background:#12150af0}
+#pano .hs{transform-origin:7px 50%}
+@keyframes hsb{0%{box-shadow:0 0 0 3px #12150a99,0 0 0 4px #e9d9a6,0 0 0 4px #e9d9a688}100%{box-shadow:0 0 0 3px #12150a99,0 0 0 4px #e9d9a6,0 0 0 16px #e9d9a600}}
 #pano .strip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:20px;z-index:3;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
 #pano .strip button{flex:none;width:118px;border-radius:14px;overflow:hidden;position:relative;text-align:start;opacity:.72;transition:opacity .2s,box-shadow .2s}
 #pano .strip button:hover{opacity:1}
@@ -105,16 +103,16 @@ async function go(i,head){if(i===cur)return;const f=el.querySelector(".fade");f.
  cur=i;const p=PTS[i],l=lang();M.material.map=t;M.material.needsUpdate=true;lon=head!=null?head:p.yaw*360;lat=-3;if(head==null){fov=innerWidth<760?78:70;auto=1}
  el.querySelector(".ttl b").textContent=p[l];el.querySelector(".ttl small").textContent=p.sub[l];
  const tg=el.querySelector(".tags");tg.innerHTML="";const ls=(LINKS[p.id]||[]).map(x=>x.slice()).sort((a,b)=>a[1]-b[1]);
- for(let a=1;a<ls.length;a++){const d=Math.abs(ls[a][1]-ls[a-1][1]);if(d<.035||d>.965){const far=ls[a][3]>ls[a-1][3]?ls[a]:ls[a-1];far[2]-=.055}}
- tags=ls.map(([o,u,v,dist])=>{const q=PTS.find(x=>x.id===o);const d=document.createElement("button");d.className="hs";d.innerHTML=`<span class="ring"><img src="pano/x${o}_s.webp" alt=""></span><span class="lb"><b>${q[l]}</b><small>${l==="ar"?"انتقل ←":"Fly to →"}</small></span>`;
-  d.onclick=e=>{e.stopPropagation();fly(PTS.indexOf(q),u,v)};tg.appendChild(d);const ph=u*2*Math.PI,th=v*Math.PI;return{d,v:new THREE.Vector3(Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th)).multiplyScalar(400)}});
+ 
+ tags=ls.map(([o,u,v,dist])=>{const q=PTS.find(x=>x.id===o);const d=document.createElement("button");d.className="hs";d.innerHTML=`<span class="dot"></span><span class="lb">${q[l]}</span>`;
+  d.onclick=e=>{e.stopPropagation();fly(PTS.indexOf(q),u,v)};tg.appendChild(d);const ph=u*2*Math.PI,th=.5*Math.PI;return{d,v:new THREE.Vector3(Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th)).multiplyScalar(400)}});
  el.querySelector(".strip").innerHTML=PTS.map((q,k)=>`<button data-i="${k}" aria-current="${k===i}"><img src="pano/x${q.id}_s.webp" alt=""><span>${q[l]}</span></button>`).join("");
  try{const u=new URL(location.href);u.searchParams.set("p360",p.id);history.replaceState(null,"",u)}catch(e){}
  setTimeout(()=>f.classList.remove("on"),60);for(let k=1;k<=2;k++)texFor((i+k)%PTS.length)}
 function loop(t){requestAnimationFrame(loop);if(!el||!el.classList.contains("on"))return;const dt=Math.min(.05,(t-last)/1000||0);last=t;
  if(!auto&&!flying&&performance.now()-idle>5000)auto=1;if(auto)lon-=dt*3.2;
  const ph=(lon)*Math.PI/180,th=lat*Math.PI/180;C.fov=vfov();C.updateProjectionMatrix();const tt=Math.PI/2-th;C.lookAt(Math.cos(ph)*Math.sin(tt),Math.cos(tt),Math.sin(ph)*Math.sin(tt));R.render(S,C);
- const w=innerWidth,h=innerHeight;tags.forEach(o=>{const q=o.v.clone().project(C);const vis=q.z<1&&q.x>-1.1&&q.x<1.1&&q.y>-1&&q.y<1;o.d.style.opacity=vis&&!flying?1:0;o.d.style.pointerEvents=vis&&!flying?'auto':'none';if(vis)o.d.style.transform=`translate(${((q.x+1)/2*w).toFixed(1)}px,${((1-q.y)/2*h).toFixed(1)}px) translate(-50%,-50%)`})}
+ const w=innerWidth,h=innerHeight;tags.forEach(o=>{const q=o.v.clone().project(C);const vis=q.z<1&&q.x>-1.1&&q.x<1.1&&q.y>-1&&q.y<1;o.d.style.opacity=vis&&!flying?1:0;o.d.style.pointerEvents=vis&&!flying?'auto':'none';if(vis)o.d.style.transform=`translate(${((q.x+1)/2*w).toFixed(1)}px,${((1-q.y)/2*h).toFixed(1)}px) translate(-7px,-50%)`})}
 async function open(id){await load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");if(!el)build();const l=L[lang()];el.querySelector(".hint").textContent=l.hint;el.querySelector(".hint").style.opacity=1;
  el.querySelector(".x").setAttribute("aria-label",l.close);el.classList.add("on");cur=-1;size();await go(Math.max(0,PTS.findIndex(p=>p.id===id)));setTimeout(()=>{const h=el.querySelector(".hint");h&&(h.style.opacity=0)},3500)}
 function close(){el.classList.remove("on");try{const u=new URL(location.href);u.searchParams.delete("p360");history.replaceState(null,"",u)}catch(e){}}

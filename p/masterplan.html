@@ -284,19 +284,17 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 @media (max-height:780px) and (min-width:861px){#card .ph{height:136px}#card .kf div{padding:6px 9px}#card .acts{padding:8px 16px 12px}#card .acts .btn.big{height:40px}#card .acts .r .btn{height:34px}}
 /* 360 points */
 .px{position:absolute;left:0;top:0;width:0;height:0;z-index:4;transition:opacity .3s}
-.px .st{position:absolute;left:0;top:calc(-1 * var(--st,26px));width:2px;height:var(--st,26px);transition:height .3s,top .3s;margin-left:-1px;background:linear-gradient(#e9d9a6,#e9d9a600);pointer-events:none}
-.px .st::after{content:"";position:absolute;left:-3px;bottom:-3px;width:8px;height:8px;border-radius:50%;background:#e9d9a6;box-shadow:0 0 0 4px #e9d9a640}
-.px .b{position:absolute;left:0;bottom:var(--st,26px);transition:bottom .3s,transform .35s var(--swell);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:auto;cursor:pointer;transition:transform .35s var(--swell)}
-.px .b .th{width:42px;height:42px;border-radius:50%;padding:3px;background:conic-gradient(#e9d9a6,#b3a674,#e9d9a6);box-shadow:0 10px 24px -8px #000d}
-.px .b .th img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #12150a}
-.px .b .bd{margin-top:-8px;display:flex;align-items:center;height:17px;padding:0 6px;border-radius:999px;background:#12150a;color:#e9d9a6;font-size:10px;font-weight:600;letter-spacing:.02em;box-shadow:0 0 0 1px #e9d9a6;direction:ltr}
-.px .b .bd svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.px:hover .b{transform:translateX(-50%) translateY(-3px) scale(1.08)}
-.px .pv{position:absolute;left:0;bottom:104px;transform:translateX(-50%) translateY(8px) scale(.92);width:220px;padding:6px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .4s var(--swell)}
+.px .st{position:absolute;left:0;top:calc(-1 * var(--st,18px));width:1px;height:var(--st,18px);background:#e9d9a6aa;pointer-events:none;transition:height .3s,top .3s}
+.px .st::after{content:"";position:absolute;left:-2.5px;bottom:-2.5px;width:6px;height:6px;border-radius:50%;background:#e9d9a6}
+.px .b{position:absolute;left:0;bottom:var(--st,18px);transform:translateX(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;cursor:pointer;
+ background:linear-gradient(160deg,#ece0b4,#c2b27c);box-shadow:0 0 0 3px #12150a99,0 6px 16px -6px #000c;color:#12150a;transition:transform .3s var(--swell),background .2s,bottom .3s}
+.px .b svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.px:hover .b{transform:translateX(-50%) scale(1.12)}
+.px .pv{position:absolute;left:0;bottom:calc(var(--st,18px) + 40px);transform:translateX(-50%) translateY(6px) scale(.94);width:200px;padding:5px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .35s var(--swell)}
 .px:hover .pv{opacity:1;visibility:visible;transform:translateX(-50%)}
-.px .pv img{width:100%;height:96px;object-fit:cover;border-radius:12px;display:block}
-.px .pv .t{padding:8px 6px 4px;line-height:1.3}.px .pv b{display:block;font-size:13px;font-weight:500}.px .pv small{font-size:11px;color:var(--ink-3)}
-@media (max-width:860px){.px .b .th{width:40px;height:40px}.px .pv{display:none}}
+.px .pv img{width:100%;height:86px;object-fit:cover;border-radius:11px;display:block}
+.px .pv .t{padding:7px 5px 3px;line-height:1.3}.px .pv b{display:block;font-size:12.5px;font-weight:500}.px .pv small{font-size:10.5px;color:var(--ink-3)}
+@media (max-width:860px){.px .b{width:28px;height:28px}.px .pv{display:none}}
 </style>
 </head>
 <body>
@@ -357,7 +355,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=13"></script>
 <script src="share.js?v=3"></script>
-<script src="pano.js?v=5"></script>
-<script src="mp.js?v=39"></script>
+<script src="pano.js?v=6"></script>
+<script src="mp.js?v=40"></script>
 </body>
 </html>
