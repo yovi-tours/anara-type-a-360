@@ -12,13 +12,13 @@ const map=$("#lmap"),w=$("#lw"),svg=$("#lsvg"),ov=$("#lov"),cv=$("#lcv"),cx2=cv.
 let D=null,W=0,H=0,minS=.02,maxS=1.2,anim=0,dirty=1,sel=-1,cat="all",C=null;const v={s:.1,x:0,y:0};
 const mob=()=>innerWidth<=860;
 function ins(extraTop=0){const vw=map.clientWidth,vh=map.clientHeight,p=$("#lpanel").getBoundingClientRect();
-  if(mob()){const pc=$("#pcard");const bt=sel>=0?vh-250:p.top;return{l:20,r:20,t:84+extraTop,b:vh-bt+16}}if($("#lpanel").classList.contains("min"))return{l:96,r:20,t:150+extraTop,b:60};const R=vw-p.left+16,Lp=p.right+16;return lang==="ar"?{l:Lp,r:20,t:90+extraTop,b:90}:{l:20,r:R,t:90+extraTop,b:90}}
-function clamp(){const vw=map.clientWidth,vh=map.clientHeight;minS=Math.max(vw/W,vh/H);v.s=Math.max(minS,Math.min(maxS,v.s));v.x=Math.min(0,Math.max(vw-W*v.s,v.x));v.y=Math.min(0,Math.max(vh-H*v.s-(mob()&&sel>=0?250:0),v.y))}
+  if(mob()){const pc=$("#pcard");const bt=sel>=0?vh-170:p.top;return sel>=0?{l:24,r:24,t:150+extraTop,b:vh-bt+24}:{l:20,r:20,t:84+extraTop,b:vh-bt+16}}if($("#lpanel").classList.contains("min"))return{l:96,r:20,t:150+extraTop,b:60};const R=vw-p.left+16,Lp=p.right+16;return lang==="ar"?{l:Lp,r:20,t:90+extraTop,b:90}:{l:20,r:R,t:90+extraTop,b:90}}
+function clamp(){const vw=map.clientWidth,vh=map.clientHeight,ms=mob()&&sel>=0;minS=Math.max(vw/W,vh/H);v.s=Math.max(minS,Math.min(maxS,v.s));const ex=ms?170:0;v.x=W*v.s<vw?(vw-W*v.s)/2:Math.min(0,Math.max(vw-W*v.s,v.x));v.y=H*v.s<vh-ex?(vh-ex-H*v.s)/2:Math.min(0,Math.max(vh-H*v.s-ex,v.y))}
 function firstBox(){const S=D.site.p,P_=D.places.filter(q=>q.t<=22).map(q=>q.p).concat([S]);const xs=P_.map(q=>q[0]),ys=P_.map(q=>q[1]);return[Math.min(...xs)-250,Math.min(...ys)-250,Math.max(...xs,S[0]+900)+250,Math.max(...ys)+250]}
 function firstView(){if(mob()){const t=ovView(),vw=map.clientWidth,vh=map.clientHeight;t.x=vw*.66-D.site.p[0]*t.s;t.y=vh*.3-D.site.p[1]*t.s;return t}return fitT(firstBox(),ins(),.96)}
 function ovView(){const t=fitT(ov_(),ins(),.92);if(mob()){const vw=map.clientWidth,vh=map.clientHeight,s0=t.s;t.s=Math.max(t.s,vw/W,vh/H);const I=ins();t.x=vw/2-D.site.p[0]*t.s;t.y=I.t+(I.b>0?(vh-I.t-I.b):vh)*.45-D.site.p[1]*t.s}return t}
 function apView(){const t=fitT(D.ap,ins(120),.9);if(mob())t.x=map.clientWidth/2-D.site.p[0]*t.s;return t}
-function keepDest(t,p){const I=ins(210),vh=map.clientHeight,vw=map.clientWidth,dx=p.p[0]*t.s+t.x,dy=p.p[1]*t.s+t.y;if(dy>vh-I.b-30)t.y-=dy-(vh-I.b-30);if(dy<I.t-150)t.y+=I.t-150-dy;if(dx<40)t.x+=40-dx;if(dx>vw-40)t.x-=dx-(vw-40);return t}
+function keepDest(t,p){const I=ins(mob()?0:210),vh=map.clientHeight,vw=map.clientWidth,dx=p.p[0]*t.s+t.x,dy=p.p[1]*t.s+t.y;if(dy>vh-I.b-30)t.y-=dy-(vh-I.b-30);if(dy<I.t-150)t.y+=I.t-150-dy;if(dx<40)t.x+=40-dx;if(dx>vw-40)t.x-=dx-(vw-40);return t}
 function fitT(b,I,pad=.92){const vw=map.clientWidth,vh=map.clientHeight,aw=vw-I.l-I.r,ah=vh-I.t-I.b;const s=Math.max(vw/W,vh/H,Math.min(aw/(b[2]-b[0]),ah/(b[3]-b[1]))*pad);return{s,x:I.l+aw/2-(b[0]+b[2])/2*s,y:I.t+ah/2-(b[1]+b[3])/2*s}}
 function go(to,ms,done){cancelAnimationFrame(anim);const sv={...v};Object.assign(v,to);clamp();const T2={...v};Object.assign(v,sv);const fr={...v},t0=performance.now(),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   // zoom out a little in the middle of long moves (fly-over), like a camera
@@ -88,7 +88,7 @@ function pick(i){sel=i;const p=D.places[i];D.places.forEach((q,j)=>q.el.classLis
   const xs=p.r.map(q=>q[0]),ys=p.r.map(q=>q[1]);const b=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],pad=180;
   if(mob()){$("#lpanel").classList.add("min");document.body.classList.add("pmin","pcon")}
   setTimeout(()=>{const len=p.r.reduce((a,q,k)=>k?a+Math.hypot(q[0]-p.r[k-1][0],q[1]-p.r[k-1][1]):0,0);rDur=Math.max(800,Math.min(1500,len*.26));
-    go(keepDest(fitT([b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad],ins(210),.94),p),850,()=>{rT0=performance.now();dirty=1})},mob()?350:0)}
+    go(keepDest(fitT([b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad],ins(mob()?0:210),.9),p),850,()=>{rT0=performance.now();dirty=1})},mob()?350:0)}
 function cardFill(){const p=D.places[sel];$("#pcI").innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]||ICO.landmark}</svg>`;$("#pcC").textContent=CAT[lang][p.k];$("#pcN").textContent=p.n[lang];$("#pcT").textContent=p.t;$("#pcK").textContent=p.m;$("#pcG").href=p.u}
 function cardPos(){const p=D.places[sel],c=$("#pcard"),q=P(p.p),cw=c.offsetWidth||300,ch=c.firstChild.offsetHeight||200,vw=map.clientWidth,vh=map.clientHeight,I=ins();
   const R=p.r.map(P);const G=30;
