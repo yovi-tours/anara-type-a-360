@@ -27,7 +27,8 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .glass::after{background:var(--tint);box-shadow:inset 1.5px 1.5px 1px #ffffff47,inset -1px -1px 1px #ffffff1f,inset 0 0 0 1px #ffffff14}
 .glass.dark::after{background:var(--tint-dark)}
 .glass.card{border-radius:24px}.glass.card::after{background:var(--tint-strong)}
-.glass.hov:hover::before,.glass.hov:hover::after{inset:-2px}
+.glass.hov:hover::before,.glass.hov:hover::after,.hdr .glass:hover::before,.hdr .glass:hover::after,.fsb.glass:hover::before,.fsb.glass:hover::after{inset:-2px}
+.fsb{transition:transform .45s var(--swell)}.fsb:active{transform:scale(.94)}.fsb svg{transition:transform .45s var(--swell)}.fsb:hover svg{transform:scale(1.08)}
 
 .btn{height:46px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:500;white-space:nowrap;transition:transform .45s var(--swell),background .25s,opacity .2s}
 .btn:active{transform:scale(.97)}
