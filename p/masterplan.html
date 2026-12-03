@@ -296,6 +296,20 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 .px .pv .t{padding:7px 5px 3px;line-height:1.3}.px .pv b{display:block;font-size:12.5px;font-weight:500}.px .pv small{font-size:10.5px;color:var(--ink-3)}
 @media (max-width:860px){.px .b{width:34px;height:34px}.px .pv{display:none}}
 
+@media (max-width:860px){
+ .hdr:has(.search.open) .home,.hdr:has(.search.open) .lang{display:none!important}
+ .hdr:has(.search.open) .search.open{width:auto!important;flex:1 1 auto!important;max-width:none!important}
+ body:has(.search.open) #zsw,body:has(.search.open) #views{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+}
+#sug{z-index:90}
+/* range sliders: big touch area, instant thumbs */
+.rng{height:36px!important;margin:0 11px!important;cursor:pointer;touch-action:none}
+.rng .tr,.rng .fl{top:16px!important;height:4px!important}
+.rng .th{position:absolute;top:18px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#f3f1e7;box-shadow:0 2px 10px #000a,0 0 0 0 #e9d9a600;cursor:grab;transition:box-shadow .2s,transform .2s;outline:none;z-index:2}
+.rng .th::after{content:"";position:absolute;inset:-12px;border-radius:50%}
+.rng .th:focus-visible,.rng .th.on{box-shadow:0 2px 10px #000a,0 0 0 8px #e9d9a633;transform:scale(1.1)}
+.rng.drag{cursor:grabbing}.rng.drag .th.on{cursor:grabbing}
+@media (pointer:coarse){.rng .th{width:28px;height:28px;margin:-14px 0 0 -14px}}
 /* ---- villa card v4 ---- */
 #card{width:352px}
 #card .wrap{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#191d10f2,#11140af5);box-shadow:0 0 0 1px #e9d9a62b,0 30px 60px -24px #000e,0 8px 24px -12px #000a}
@@ -332,11 +346,54 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 #card .acts .r .btn{height:42px;border-radius:14px;font-size:13px;box-shadow:inset 0 0 0 1px #e9d9a633;color:#f3f1e7}
 #card .acts .r .btn:hover{background:#e9d9a614}
 #card .tip{background:#11140a!important;border-color:#e9d9a62b!important}
+#card .kf b{display:inline-flex;align-items:baseline;gap:3px}#card .kf b small{margin:0}
+#card .ph::after{background:linear-gradient(180deg,#0b0d0780 0%,#0b0d0700 26%,#0b0d0733 46%,#11140afa 92%)!important}
+#card .ov .ey,#card .ov h3{text-shadow:0 1px 10px #000c}
+#card .acts .btn.big[aria-disabled=true]{background:#ffffff0d;color:#f3f1e7b3;box-shadow:inset 0 0 0 1px #e9d9a633;cursor:default}
 @media (max-width:860px){
  #card .wrap{border-radius:26px 26px 0 0;max-height:62svh;overflow:auto}
  #card .wrap::before{content:"";position:absolute;z-index:5;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#ffffff59}
  #card .ph{height:124px}#card .ov h3{font-size:21px}#card .ct{padding:12px 18px 0}#card .pr{margin-bottom:10px}#card .kf{padding:10px 0;margin-bottom:8px}#card .acts{padding:12px 18px calc(16px + env(safe-area-inset-bottom))}#card .acts .btn.big{height:48px}
 }
+
+/* ---- phone/tablet layout v2: one View button, tidy bottom bar ---- */
+#vBtn,#vMenu{display:none}
+@media (max-width:860px){
+ .hdr .views{display:none!important}
+ #vBtn{position:fixed;z-index:45;top:62px;inset-inline-start:var(--g);display:flex;align-items:center;gap:7px;height:38px;padding:0 10px 0 12px;border-radius:13px;font:inherit;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;isolation:isolate}
+ [dir=rtl] #vBtn{padding:0 12px 0 10px}
+ #vBtn svg{width:16px;height:16px;fill:none;stroke:var(--gold-300,#d3ccb3);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+ #vBtn .cv{width:14px;height:14px;opacity:.7;transition:transform .3s}
+ #vBtn[aria-expanded=true] .cv{transform:rotate(180deg)}
+ #vMenu{display:block;position:fixed;z-index:85;top:106px;inset-inline-start:var(--g);width:236px;padding:6px;border-radius:18px;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .2s,transform .3s var(--ease);isolation:isolate}
+ [dir=rtl] #vMenu{transform-origin:top right}
+ #vMenu.on{opacity:1;transform:none;pointer-events:auto}
+ #vMenu .mh{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:6px 10px 6px}
+ #vMenu button{display:flex;align-items:center;gap:10px;width:100%;padding:6px;border-radius:12px;font:inherit;font-size:13.5px;color:var(--ink);text-align:start;background:none;border:0;cursor:pointer}
+ #vMenu button[aria-checked=true]{background:#ffffff14}
+ #vMenu img{width:46px;height:32px;border-radius:8px;object-fit:cover;flex:none}
+ #vMenu button span{flex:1}
+ #vMenu button svg{width:16px;height:16px;fill:none;stroke:#f1d98a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #zsw{top:62px!important;inset-inline-start:calc(var(--g) + var(--vbw,128px) + 8px)!important;padding:3px!important;border-radius:13px!important;height:38px;align-items:center}
+ #zsw .chip{height:32px!important;font-size:12px!important;padding:0 10px!important;border-radius:10px!important}
+ body:has(#vMenu.on) #zsw{opacity:0!important;pointer-events:none!important}
+ /* bottom bar: full width, no scrolling */
+ #bar{inset-inline:var(--g)!important;left:var(--g)!important;right:var(--g)!important;transform:none!important;max-width:none!important;width:auto!important;justify-content:space-between;overflow:visible!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:4px!important;border-radius:16px!important;gap:2px}
+ #tyc,#tyc+.sep{display:none!important}
+ #stc{flex:1;justify-content:flex-start}
+ #svOpen span{display:none}
+ #bar .chip{height:36px!important}
+ /* map controls: above the bar, compass + show all only (pinch to zoom) */
+ #ctrl{bottom:calc(66px + env(safe-area-inset-bottom))!important;gap:8px!important}
+ #zIn,#zOut{display:none!important}
+ #ctrl .zb{padding:3px!important;border-radius:14px!important}
+ /* search: one clean circle like the other header pills */
+ .search:not(.open){width:40px!important;height:40px!important;padding:0!important;border-radius:50%!important}
+ .search:not(.open) .go{background:none!important;width:40px!important;height:40px!important}
+ .search .go svg{width:18px;height:18px}
+}
+@media (max-width:430px){#stc .chip small{display:none}#stc .chip{padding:0 10px!important;gap:6px;font-size:12px!important}#fOpen span{display:none}#fOpen{padding:0 10px!important}}
+@media (max-width:860px){body:has(.search.open) #vBtn{opacity:0;pointer-events:none}}
 </style>
 </head>
 <body>
@@ -398,6 +455,6 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <script src="c.js?v=13"></script>
 <script src="share.js?v=3"></script>
 <script src="pano.js?v=15"></script>
-<script src="mp.js?v=44"></script>
+<script src="mp.js?v=46"></script>
 </body>
 </html>

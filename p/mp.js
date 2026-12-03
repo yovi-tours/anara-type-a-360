@@ -154,7 +154,7 @@ function applyF(light){layerDirty=1;let m=0;U.forEach(u=>{u.on=match(u);if(u.on)
 function barDraw(){const c=(k,v)=>U.filter(u=>u[k]===v).length;
   $("#zc").innerHTML="";{let z=$("#zsw");if(!z){z=document.createElement("div");z.id="zsw";z.className="glass dark";document.body.appendChild(z);z.addEventListener("click",e=>{const b=e.target.closest("[data-zk]");if(b)goZone(b.dataset.zk)})}
    const ar=lang==="ar"?1:0;z.innerHTML=`<button class="chip" data-zk="" aria-pressed="${!F.zn}">${t("all")}</button>`+["NW","SE"].map(k=>`<button class="chip" data-zk="${k}" aria-pressed="${F.zn===k}">${ZN[k][ar]}</button>`).join("");z.classList.toggle("on",!!F.zn||!zTags)}
-  $("#stc").innerHTML=["a","r","s"].map(k=>`<button class="chip" data-k="st" data-v="${k}" aria-pressed="${F.st.has(k)}"><i class="dot" style="background:${ST[k]}"></i>${t("st")[k]} <small class="num">${c("st",k)}</small></button>`).join("");
+  $("#stc").innerHTML=["a","r","s"].map(k=>`<button class="chip" data-k="st" data-v="${k}" aria-pressed="${F.st.has(k)}" title="${t("st")[k]}" aria-label="${t("st")[k]} ${c("st",k)}"><i class="dot" style="background:${ST[k]}"></i><span class="lb">${t("st")[k]}</span> <small class="num">${c("st",k)}</small></button>`).join("");
   $("#tyc").innerHTML=["A","D","F"].map(k=>`<button class="chip" data-k="ty" data-v="${k}" aria-pressed="${F.ty.has(k)}">${V[k][lang]} <small class="num">${c("ty",k)}</small></button>`).join("")}
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const S_=F[b.dataset.k],v=b.dataset.v;if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);applyF()});
 function chips(){const ar=lang==="ar"?1:0;
@@ -201,7 +201,7 @@ function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}
   $("#cName").textContent=t("villaN")(v[lang]);
   $("#cPrice").innerHTML=u.st==="s"?`<small>${t("st").s}</small>`:u.price?`<span class="num">${fmt(u.price)}</span> <small>${t("sar")}</small>`:`<small>${t("onReq")}</small>`;$("#cSt").innerHTML=`<i style="background:${ST[u.st]}"></i>${t("st")[u.st]}`;
   const KI={land:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/>',nsa:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',beds:'<path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M7 9V6h10v3"/>',face:'<circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-5 1.5-1.5 5 5-1.5z"/>'};
-  $("#cKf").innerHTML=[[fA(Math.round(u.area)),t("land"),t("m2")],[fA(Math.round(u.nsa)),t("nsa"),t("m2")],[v.beds,t("beds"),""],[u.face?FACE[u.face][ar?1:0]:"—",t("face"),""]].map(k=>`<div><b class="${/^[\d.,]+$/.test(String(k[0]))?"num":""}">${k[0]}${k[2]?`<small>${k[2]}</small>`:""}</b><span>${k[1]}</span></div>`).join("");
+  $("#cKf").innerHTML=[[fA(Math.round(u.area)),t("land"),t("m2")],[fA(Math.round(u.nsa)),t("nsa"),t("m2")],[v.beds,t("beds"),""],[u.face?FACE[u.face][ar?1:0]:"—",t("face"),""]].map(k=>`<div><b>${/^[\d.,]+$/.test(String(k[0]))?`<span class="num">${k[0]}</span>`:k[0]}${k[2]?`<small>${k[2]}</small>`:""}</b><span>${k[1]}</span></div>`).join("");
   const more=[];if(u.front)more.push(`${t("front")} <span class="num">${fA(u.front)}</span> ${t("m")}`);if(u.side)more.push(`${t("side")} <span class="num">${fA(u.side)}</span> ${t("m")}`);else if(u.corner)more.push(t("corner"));more.push(t("park")(`<span class="num">${u.park}</span>`));if(u.land)more.push(t("special"));if(v.duplex)more.push(t("duplex"));
   $("#cMore").innerHTML=more.map(x=>`<span>${x}</span>`).join("");
   const tb=$("#cTour");if(v.tour){tb.href=`${v.tour}?plot=${u.n}&lang=${lang}`;tb.innerHTML=`<svg viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11"/><path d="M3 21h18"/><path d="M10 13.5 12.5 16 10 18.5"/><path d="M8 16h4.3"/></svg><span>${t("step")}</span>`;tb.removeAttribute("aria-disabled")}else{tb.removeAttribute("href");tb.textContent=t("soon");tb.setAttribute("aria-disabled","true")}
@@ -265,7 +265,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 
 /* views */
 async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=cl7`)).json();return SH[k]}
-async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
+async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
   const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${k}/b.webp`});
@@ -273,9 +273,21 @@ async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;$$("#views .chi
   if(sel&&byN[sel].p)select(sel,{fast:1});else fitSite(prev?700:0);frame();
   setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0;lastV="";frame()}},520);try{sessionStorage.setItem("anara-view",k)}catch(e){}}
 let C=null;
+
+const VICO='<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>';
+function vbDraw(){const D=T[lang];let b=$("#vBtn"),m=$("#vMenu");
+ if(!b){b=document.createElement("button");b.id="vBtn";b.className="glass dark";b.setAttribute("aria-haspopup","true");document.body.appendChild(b);
+  m=document.createElement("div");m.id="vMenu";m.className="glass dark";m.setAttribute("role","menu");document.body.appendChild(m);
+  b.addEventListener("click",e=>{e.stopPropagation();m.classList.toggle("on");b.setAttribute("aria-expanded",m.classList.contains("on"))});
+  m.addEventListener("click",e=>{const x=e.target.closest("[data-v]");if(!x)return;m.classList.remove("on");setView(x.dataset.v).then(vbDraw)});
+  document.addEventListener("pointerdown",e=>{if(!e.target.closest("#vMenu,#vBtn"))m.classList.remove("on")})}
+ const cur=D.views.find(v=>v[1]===VW)||D.views[0];
+ b.innerHTML=`${VICO}<span>${cur[0]}</span><svg class="cv" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>`;b.setAttribute("aria-label",(lang==="ar"?"تغيير المنظر: ":"Change view: ")+cur[0]);
+ m.innerHTML=`<div class="mh">${lang==="ar"?"المنظر":"View"}</div>`+D.views.map(v=>`<button data-v="${v[1]}" role="menuitemradio" aria-checked="${v[1]===VW}"><img src="mp/${v[1]}/p.webp" alt=""><span>${v[0]}</span>${v[1]===VW?'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>':''}</button>`).join("");
+ requestAnimationFrame(()=>document.documentElement.style.setProperty("--vbw",b.offsetWidth+"px"))}
 function render(){const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
   $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(typeof v==="string")e.textContent=v});$("#sIn").placeholder=D.search;$("#sIn").setAttribute("aria-label",D.search);
-  $("#views").innerHTML=D.views.map(v=>`<button class="chip" data-v="${v[1]}" aria-pressed="${v[1]===VW}">${v[0]}</button>`).join("");
+  $("#views").innerHTML=D.views.map(v=>`<button class="chip" data-v="${v[1]}" aria-pressed="${v[1]===VW}">${v[0]}</button>`).join("");vbDraw();
   $$(".lang .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));$$(".hdr .home").forEach(a=>a.href="./?lang="+lang);
   $$("[data-href]").forEach(a=>{const k=a.dataset.href;a.href=k==="home"?`./?lang=${lang}`:k==="loc"?`location.html?lang=${lang}`:k==="tourA"?`${TOUR_A}?lang=${lang}`:a.href});
   if(U.length){barDraw();chips();ranges();applyF();if(S)pinsBuild();if(sel)cardFill(byN[sel]);trayDraw()}C&&C.redraw();frame()}
