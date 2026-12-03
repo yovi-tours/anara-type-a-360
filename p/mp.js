@@ -72,6 +72,7 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
 const layer=document.createElement("canvas");layer.width=4000;layer.height=2250;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
 function shells(c,k,ox,oy,px,clip){c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";const fa=view.s<.25?.5:.4;
   for(const u of U){if(!u.p)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;
+    if(F.zn&&u.z!==F.zn)continue;
     if(hz&&u.z!==hz){c.globalAlpha=.06;c.fillStyle="#0f1208";c.fill(u.p);continue}
     if(u.on){c.globalAlpha=hz?.62:fa;c.fillStyle=ST[u.st];c.fill(u.p);c.globalAlpha=.22;c.strokeStyle="#0f1208";c.lineWidth=px*.8;c.stroke(u.p)}else{c.globalAlpha=.1;c.fillStyle="#0f1208";c.fill(u.p)}}
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
@@ -96,10 +97,11 @@ let PE=[],hz=null;
 function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
   Object.entries(S.am||{}).forEach(([k,arr])=>arr.forEach((q,ii)=>{const d=document.createElement("div");d.className="am";d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24">${AMI[k]}</svg></div><div class="hc glass card"><img src="img/am_${k}_${ii}.webp" alt="" loading="lazy"><div class="t"><span class="ic"><svg viewBox="0 0 24 24">${AMI[k]}</svg></span><b>${t("am")[k]}</b></div></div>`;box.appendChild(d);PE.push({el:d,p:q,k:"am"})}));
   (S.z||[]).forEach(z=>{const L=U.filter(u=>u.z===z.c),c={a:0,r:0,s:0};L.forEach(u=>c[u.st]++);const n=L.length;const d=document.createElement("div");d.className="zl";
-    d.innerHTML=`<div class="in glass card"><div class="h"><span>${t("dist")(ZN[z.c][lang==="ar"?1:0])}</span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div><div class="bar">${["a","r","s"].map(k=>`<i style="width:${c[k]/n*100}%;background:${ST[k]}"></i>`).join("")}</div><div class="lg">${["a","r","s"].map(k=>`<span><em style="background:${ST[k]}"></em><span class="num">${c[k]}</span> ${t("st")[k]}</span>`).join("")}</div></div>`;
+    const pa=c.a/n*100,pr=pa+c.r/n*100;
+    d.innerHTML=`<div class="in glass dark"><span class="dn" style="background:conic-gradient(${ST.a} 0 ${pa}%,${ST.r} 0 ${pr}%,${ST.s} 0 100%)"><i></i></span><span class="tx"><b>${t("dist")(ZN[z.c][lang==="ar"?1:0])}</b><small>${t("avail")(c.a)}</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>`;
     d.firstChild.onmouseenter=()=>{hz=z.c;layerDirty=1;frame()};d.firstChild.onmouseleave=()=>{hz=null;layerDirty=1;frame()};
-    d.firstChild.onclick=()=>{hz=null;F.zn=z.c;chips();applyF();go(fitBox(bbox(U.filter(u=>u.z===z.c&&u.p))),1000)};box.appendChild(d);PE.push({el:d,p:z.l,k:"z"})})}
-function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?ov:s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";let X=x,Y=y;if(o.k==="z"){const iw=(o.el.firstChild.offsetWidth||220)/2+10,ih=(o.el.firstChild.offsetHeight||80)/2+10,{w,h}=vp();X=Math.max(iw,Math.min(w-iw,x));Y=Math.max(ih+120,Math.min(h-ih-70,y))}o.el.style.transform=`translate(${X}px,${Y}px)`})}
+    d.firstChild.onclick=()=>{hz=null;F.zn=z.c;chips();applyF();go(fitBox(bbox(U.filter(u=>u.z===z.c&&u.p)),.9),1400)};box.appendChild(d);PE.push({el:d,p:z.l,k:"z"})})}
+function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?(ov&&!F.zn):s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";let X=x,Y=y;if(o.k==="z"){const iw=(o.el.firstChild.offsetWidth||220)/2+10,ih=(o.el.firstChild.offsetHeight||80)/2+10,{w,h}=vp();X=Math.max(iw,Math.min(w-iw,x));Y=Math.max(ih+120,Math.min(h-ih-70,y))}o.el.style.transform=`translate(${X}px,${Y}px)`})}
 const bbox=L=>{const b=L.reduce((b,u)=>[Math.min(b[0],u.bb[0]),Math.min(b[1],u.bb[1]),Math.max(b[2],u.bb[2]),Math.max(b[3],u.bb[3])],[9,9,-9,-9]);return[b[0]-.01,b[1]-.01,b[2]+.01,b[3]+.01]};
 
 /* hit test */
@@ -109,7 +111,7 @@ function pick(cx,cy){const r=map.getBoundingClientRect();const wx=(cx-r.left-vie
 
 /* pointer */
 const pts=new Map();let drag=null,pinch=null,moved=0;
-map.addEventListener("pointerdown",e=>{if(e.button)return;map.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(anim);moved=0;
+map.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".zl .in,.am"))return;map.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(anim);moved=0;
   if(pts.size===1)drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};else if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:view.s,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,vx:view.x,vy:view.y};drag=null}});
 map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)){if(e.pointerType!=="touch"){const u=pick(e.clientX,e.clientY);const n=u?u.n:null;if(n!==hov){hov=n;map.classList.toggle("hot",!!n);frame()}}return}
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});

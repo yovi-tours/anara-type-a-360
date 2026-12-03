@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="mp/units.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="a.css?v=9">
+<link rel="stylesheet" href="a.css?v=10">
 <style>
 html,body{height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -34,14 +34,15 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 .am:hover .dot{transform:translate(-50%,-50%) scale(1.15)}.am:hover .hc{opacity:1;transform:translateX(-50%)}
 .am .dot{border-radius:11px}
 .zl{position:absolute;left:0;top:0;width:0;height:0;white-space:nowrap;transition:opacity .3s}
-.zl .in{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:14px 16px;min-width:200px;cursor:pointer;pointer-events:auto;transition:transform .4s var(--swell)}
-.zl .in:hover{transform:translate(-50%,-50%) scale(1.04)}
-.zl .h{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:500}
-.zl .h svg{width:16px;height:16px;color:var(--gold-300)}[dir=rtl] .zl .h svg{transform:scaleX(-1)}
-.zl .bar{display:flex;height:5px;border-radius:3px;overflow:hidden;background:#ffffff14}
-.zl .bar i{display:block;height:100%}
-.zl .lg{display:flex;gap:12px;font-size:11.5px;color:var(--ink-2)}
-.zl .lg span{display:flex;align-items:center;gap:5px}.zl .lg em{width:7px;height:7px;border-radius:50%}
+.zl .in{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:11px;height:56px;padding:0 14px 0 9px;border-radius:18px;cursor:pointer;pointer-events:auto;transition:transform .45s var(--swell)}
+[dir=rtl] .zl .in{padding:0 9px 0 14px}
+.zl .in:hover{transform:translate(-50%,-50%) scale(1.05)}
+.zl .dn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.zl .dn i{width:28px;height:28px;border-radius:50%;background:#14180c}
+.zl .tx{display:flex;flex-direction:column;line-height:1.25}
+.zl .tx b{font-size:14.5px;font-weight:500}
+.zl .tx small{font-size:12px;color:var(--ink-2)}.zl .tx .sl{color:var(--ink-3)}
+.zl .ch{width:16px;height:16px;color:var(--gold-300);opacity:.8}[dir=rtl] .zl .ch{transform:scaleX(-1)}
 #bar .zchip{background:#ffffff24}
 /* header */
 .hdr .views{position:fixed;top:72px;inset-inline-start:var(--g);display:flex;gap:2px;padding:4px}
@@ -256,7 +257,7 @@ table.cmpT td.best{color:var(--gold-200)}
 <div id="hint" class="glass dark"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span></span><button class="ib" id="hintX" aria-label="Cancel"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
-<script src="c.js?v=8"></script>
-<script src="mp.js?v=10"></script>
+<script src="c.js?v=9"></script>
+<script src="mp.js?v=11"></script>
 </body>
 </html>

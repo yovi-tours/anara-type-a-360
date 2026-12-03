@@ -133,3 +133,13 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .rtag .in{direction:ltr}
 #toast{top:auto;bottom:96px;transform:translate(-50%,16px)}#toast.on{transform:translate(-50%,0)}
 body.past .pwc{opacity:0;pointer-events:none}
+/* step bar: compact by default (start + current), opens on hover to pick any step */
+@media (min-width:861px) and (hover:hover){
+.steps a,.steps .sep{transition:max-width .45s var(--ease),opacity .3s,padding .45s var(--ease),margin .45s var(--ease)}
+.steps a{max-width:220px;overflow:hidden}
+.steps .sep{max-width:14px}
+.steps:not(:hover):not(:focus-within) a:not(:first-child):not([aria-current]){max-width:0;padding-inline:0;opacity:0}
+.steps:not(:hover):not(:focus-within) .sep{max-width:0;opacity:0;margin:0}
+.steps:not(:hover):not(:focus-within) .sep:has(+ a[aria-current]){max-width:14px;opacity:1}
+.steps:not(:hover):not(:focus-within) a:first-child[aria-current] ~ .sep{max-width:0}
+}
