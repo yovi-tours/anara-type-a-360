@@ -11,7 +11,7 @@ let el=null,fr=null,pushed=false;
 const css=`
 #tour{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:#07080599;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
 #tour.on{opacity:1;pointer-events:auto}
-#tour .pk{width:min(960px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;padding:22px;border-radius:28px;background:linear-gradient(180deg,#191d10f5,#11140af7);box-shadow:0 0 0 1px #e9d9a62b,0 40px 80px -30px #000;transform:translateY(12px) scale(.98);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}
+#tour .pk{width:min(760px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;padding:22px;border-radius:28px;background:linear-gradient(180deg,#191d10f5,#11140af7);box-shadow:0 0 0 1px #e9d9a62b,0 40px 80px -30px #000;transform:translateY(12px) scale(.98);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}
 #tour.on .pk{transform:none}
 #tour .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;color:#f4efe0}
 #tour .hd h3{margin:0;font-weight:300;font-size:24px}#tour .hd p{margin:4px 0 0;font-size:13px;color:#f3f1e799}
@@ -54,7 +54,7 @@ function build(){if(el)return;const s=document.createElement("style");s.textCont
  addEventListener("popstate",()=>{if(el.classList.contains("on")){pushed=false;close(true)}})}
 function fill(){const l=lg(),T=L[l];el.querySelector(".hd h3").textContent=T.t;el.querySelector(".hd p").textContent=T.s;el.querySelector(".c1").setAttribute("aria-label",T.close);
  el.querySelector(".bk span").textContent=T.back;el.querySelector(".c2 span").textContent=T.close;
- el.querySelector(".gr").innerHTML=TYPES.map(v=>`<button class="vc" data-k="${v.k}" ${v.url?"":"disabled"}><span class="im"><img src="${v.img}" alt="" loading="lazy">${v.url?"":`<span class="tg">${T.soon}</span>`}</span><span class="bd"><b>${l==="ar"?T.villa+" "+v.ar:v[l]+" "+T.villa}</b><small><span class="num">${v.beds}</span> ${T.beds}</small><span class="go">${v.url?DOOR+T.go:T.soon}</span></span></button>`).join("")}
+ el.querySelector(".gr").innerHTML=TYPES.map(v=>`<button class="vc" data-k="${v.k}" ${v.url?"":"disabled"}><span class="bd"><b>${l==="ar"?T.villa+" "+v.ar:v[l]+" "+T.villa}</b><small><span class="num">${v.beds}</span> ${T.beds}</small><span class="go">${v.url?DOOR+T.go:T.soon}</span></span></button>`).join("")}
 function mark(k){try{if(!pushed){const u=new URL(location.href);u.searchParams.set("tour",k||"1");history.pushState({tour:1},"",u);pushed=true}else{const u=new URL(location.href);u.searchParams.set("tour",k||"1");history.replaceState({tour:1},"",u)}}catch(e){}}
 function pick(keep){build();fill();if(fr){fr.remove();fr=null}el.classList.remove("full");el.classList.add("on");document.documentElement.style.overflow="hidden";mark("")}
 function open(k){build();fill();const v=TYPES.find(t=>t.k===k);if(!v||!v.url){pick();return}
@@ -70,3 +70,5 @@ document.addEventListener("click",e=>{const a=e.target.closest('[data-href="tour
 window.AnaraTours={pick,open,close};
 try{const q=new URLSearchParams(location.search).get("tour");if(q)addEventListener("load",()=>setTimeout(()=>{q==="1"?pick():open(q)},300))}catch(e){}
 })();
+
+(function(){const s=document.createElement("style");s.textContent=`#tour .vc .bd{padding:18px 18px 16px;gap:4px}#tour .vc b{font-size:20px}@media (max-width:760px){#tour .vc{flex-direction:column}#tour .vc .bd{padding:14px 16px}#tour .vc b{font-size:18px}}`;document.head.appendChild(s)})();
