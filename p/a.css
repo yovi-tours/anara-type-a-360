@@ -1,0 +1,85 @@
+/* Anara platform · shared tokens and liquid glass (same language as the villa tours) */
+:root{
+  --night:#0f1208;--night-2:#151a0c;--olive-900:#262b16;--olive-800:#3f4727;--olive-600:#5f654a;--olive-400:#80856e;
+  --gold-200:#e4dfd0;--gold-300:#d3ccb3;--gold-500:#b0a57a;--gold-600:#9b9265;
+  --ink:#f3f1e7;--ink-2:#f3f1e7b8;--ink-3:#f3f1e780;--ink-4:#f3f1e740;--rule:#f3f1e71f;
+  --tint:#1a1f0e52;--tint-dark:#12150a8a;--tint-strong:#12150acc;
+  --av:#8fbf6a;--rs:#e0a948;--sd:#c2654f;
+  --f:"IBM Plex Sans Arabic",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--swell:cubic-bezier(.34,1.56,.64,1);
+  --logo-star:#fff;--logo-word:#fff;--g:16px
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{cursor:pointer}
+::selection{background:var(--gold-500);color:var(--night)}
+.num{font-feature-settings:"tnum";direction:ltr;unicode-bidi:isolate}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* liquid glass */
+.glass{position:relative;isolation:isolate;border-radius:999px;box-shadow:0 18px 40px -18px #000c,0 2px 8px #0003}
+.glass::before,.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;transition:inset .6s var(--swell)}
+.glass::before{backdrop-filter:blur(20px) saturate(1.5) brightness(1.04);-webkit-backdrop-filter:blur(20px) saturate(1.5) brightness(1.04)}
+.glass::after{background:var(--tint);box-shadow:inset 1.5px 1.5px 1px #ffffff47,inset -1px -1px 1px #ffffff1f,inset 0 0 0 1px #ffffff14}
+.glass.dark::after{background:var(--tint-dark)}
+.glass.card{border-radius:24px}.glass.card::after{background:var(--tint-strong)}
+.glass.hov:hover::before,.glass.hov:hover::after{inset:-2px}
+
+.btn{height:46px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:500;white-space:nowrap;transition:transform .45s var(--swell),background .25s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(180deg,#ffffff2e,#ffffff12);box-shadow:inset 0 1px 0 #ffffff5c,inset 0 0 0 1px #ffffff26,0 14px 30px -14px #000c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn.pri:hover{background:linear-gradient(180deg,#ffffff3d,#ffffff1c)}
+.btn.gold{background:linear-gradient(180deg,#b9ae83e6,#8f8559e6);color:#12150a;box-shadow:inset 0 1px 0 #ffffff80,0 14px 30px -14px #000c}
+.btn.line{box-shadow:inset 0 0 0 1px #ffffff33}.btn.line:hover{background:#ffffff12}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .btn .arr{transform:scaleX(-1)}
+.chip{height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.chip:hover{background:#ffffff1a}
+.chip[aria-pressed=true],.chip[aria-current=page]{background:#ffffff2b;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 0 0 1px #ffffff26}
+.chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.chip small{font-size:11.5px;color:var(--ink-3);font-weight:400}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background .2s}
+.ib:hover{background:#ffffff1a}
+.ib[aria-pressed=true]{color:var(--gold-300)}.ib[aria-pressed=true] svg{fill:currentColor}
+
+/* boot */
+#boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#1d2311,var(--night) 72%);transition:opacity .8s var(--ease),visibility 0s .8s}
+#boot.out{opacity:0;visibility:hidden}
+#boot .b{display:flex;flex-direction:column;align-items:center;gap:18px}
+#boot .logo{width:min(150px,40vw);height:auto;animation:breathe 2.4s ease-in-out infinite}
+#boot .by{height:14px;opacity:.85}
+#boot .bar{width:150px;height:2px;border-radius:2px;background:#ffffff1a;overflow:hidden;margin-top:10px}
+#boot .bar i{display:block;height:100%;width:0;background:var(--gold-300);transition:width .6s var(--ease)}
+@keyframes breathe{50%{opacity:.7}}
+
+/* header */
+.hdr{position:fixed;z-index:60;top:14px;inset-inline:var(--g);display:flex;align-items:center;gap:10px;pointer-events:none}
+.hdr>*{pointer-events:auto}
+.hdr .home{display:flex;align-items:center;height:48px;padding:0 16px}
+.hdr .home .logo{width:58px;height:auto}
+.hdr nav{display:flex;gap:2px;padding:5px}
+.hdr .sp{flex:1;pointer-events:none}
+.lang{display:flex;gap:2px;padding:5px}
+.lang .chip{height:36px;padding:0 12px}
+
+.powered{direction:ltr;white-space:nowrap;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.22em;font-weight:500;color:var(--ink-2)}
+.powered img{height:12px;width:auto}
+
+#toast{position:fixed;z-index:120;left:50%;top:84px;transform:translate(-50%,-16px);padding:10px 18px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .3s,transform .45s var(--ease)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* compass (directions · qibla · sun), shared by the location map and the masterplan */
+.cmp{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;position:relative}
+.cmp svg{width:56px;height:56px;overflow:visible}
+.cmp .rose{transition:transform .7s var(--ease)}
+.cmp .tag{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;white-space:nowrap;padding:6px 12px;font-size:12px;border-radius:12px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
+.cmp .tag small{display:block;color:var(--ink-3);font-size:11px}
+.cmp:hover .tag,.cmp.flash .tag{opacity:1;transform:none}
+
+@media (max-width:860px){:root{--g:12px}.hdr{top:10px;gap:6px}.hdr nav{display:none}.hdr .home{height:44px;padding:0 12px}.hdr .home .logo{width:50px}.lang .chip{height:32px;padding:0 10px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

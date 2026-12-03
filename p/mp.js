@@ -1,0 +1,236 @@
+"use strict";
+/* Anara masterplan · canvas-drawn plot shells over deep-zoom renders */
+const TOUR_A="https://anara.yovistudios.com/",TEL="920028029";
+const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhuha",beds:4,img:"dhuha",tour:null},F:{ar:"فجر",en:"Fajr",beds:5,img:"fajr",tour:null,duplex:1}};
+const FACE={N:["North","الشمال"],NE:["North-east","الشمال الشرقي"],E:["East","الشرق"],SE:["South-east","الجنوب الشرقي"],S:["South","الجنوب"],SW:["South-west","الجنوب الغربي"],W:["West","الغرب"],NW:["North-west","الشمال الغربي"]};
+const ZN={NW:["North-West","الشمال الغربي"],SE:["South-East","الجنوب الشرقي"]};
+const ST={a:"#8fbf6a",r:"#e0a948",s:"#c2654f"};
+const AMI={mosque:'<path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4V2M9 21v-4a3 3 0 0 1 6 0v4"/>',spine:'<path d="M12 22V12M12 12c0-5 4-8 8-8 0 5-4 8-8 8zM12 15c0-4-3-6-7-6 0 4 3 6 7 6z"/>',hub:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',wadi:'<path d="M3 17c3-3 5 1 9-2s5-7 9-7M3 21c3-3 5 1 9-2s5-6 9-6"/>',club:'<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 14V5a2 2 0 0 1 4 0M13 14V5a2 2 0 0 1 4 0M7 9h6"/>',retail:'<path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/>'};
+const T={
+ar:{title:"المخطط العام | أنارا من سمو",views:[["منظر جوي","01"],["من الشمال","02"],["من الغرب","03"],["من الأعلى","04"]],search:"رقم القطعة",saved:"المحفوظة",filters:"تصفية",
+fT:"تصفية الوحدات",fZone:"الحي",fPrice:"السعر (ر.س)",fArea:"مساحة الأرض (م²)",fFace:"اتجاه المدخل",fCorner:"القطع الركنية فقط",fLand:"تنسيق مميز فقط",fPark:"موقفان أو أكثر",fList:"الوحدات المطابقة",reset:"إعادة الضبط",show:"عرض على المخطط",all:"الكل",
+match:(m,t)=>`<b class="num">${m}</b> من <span class="num">${t}</span> وحدة`,st:{a:"متاحة",r:"محجوزة",s:"مباعة"},plotN:n=>`قطعة ${n}`,villaN:v=>`فيلا ${v}`,dist:z=>`الحي ${z}`,has360:"جولة ٣٦٠°",
+land:"الأرض",nsa:"البيعية",beds:"غرف",face:"المدخل",front:"الشارع الأمامي",side:"الجانبي",corner:"قطعة ركنية",duplex:"دوبلكس",special:"تنسيق مميز",park:n=>`${n} موقف`,m2:"م²",m:"م",sar:"ر.س",onReq:"السعر عند الطلب",
+step:"ادخل الفيلا بجولة ٣٦٠°",soon:"جولة ٣٦٠° قريباً",register:"سجّل اهتمامك",cmpAdd:"قارن",cmpOn:"في المقارنة",compare:"المقارنة",compareGo:"قارن الآن",
+soldNote:"مباعة",savedT:"الوحدات المحفوظة",savedE:"اضغط النجمة في بطاقة الوحدة لتحفظها هنا. تُحفظ على هذا الجهاز فقط.",cmpT:"مقارنة الوحدات",cmpMax:"يمكنك مقارنة ٣ وحدات كحد أقصى",cmpMin:"أضف وحدة أخرى للمقارنة",
+regT:"سجّل اهتمامك",rName:"الاسم",rPhone:"رقم الجوال",rPrefs:["حجز زيارة","اتصلوا بي"],rWa:"إرسال عبر واتساب",rCall:"اتصل بنا",rErr:"أضف اسمك ورقم جوال صحيح.",rMsg:(n,v,p)=>`مرحباً أنارا، أنا ${n}. مهتم ب${v}، القطعة ${p}.`,
+notFound:n=>`لا توجد قطعة برقم ${n}`,copied:"تم نسخ الرابط",open:"افتح",remove:"إزالة",more:n=>`و${n} وحدة أخرى`,none:"لا توجد وحدات مطابقة. خفّف التصفية.",
+am:{mosque:"مسجد",spine:"الممر الأخضر",hub:"المركز المجتمعي",wadi:"ممشى الوادي",club:"النادي والمسبح",retail:"الوجهة التجارية"},zone:"الحي",avail:n=>`${n} متاحة`,price:"السعر",status:"الحالة",villa:"الفيلا",plot:"القطعة",landS:"التنسيق",standard:"قياسي",parking:"المواقف",area:"مساحة الأرض",nsaL:"المساحة البيعية",bedsL:"غرف النوم",faceL:"اتجاه المدخل"},
+en:{title:"Masterplan | ANARA by SUMOU",views:[["Aerial","01"],["From the north","02"],["From the west","03"],["Top view","04"]],search:"Plot number",saved:"Saved",filters:"Filters",
+fT:"Filter homes",fZone:"District",fPrice:"Price (SAR)",fArea:"Land area (m²)",fFace:"Entrance faces",fCorner:"Corner plots only",fLand:"Special landscape only",fPark:"Two or more parking",fList:"Matching homes",reset:"Reset",show:"Show on map",all:"All",
+match:(m,t)=>`<b class="num">${m}</b> of <span class="num">${t}</span> homes`,st:{a:"Available",r:"Reserved",s:"Sold"},plotN:n=>`Plot ${n}`,villaN:v=>`${v} Villa`,dist:z=>`${z} district`,has360:"360° tour",
+land:"Land",nsa:"Saleable",beds:"Beds",face:"Faces",front:"Front street",side:"Side street",corner:"Corner plot",duplex:"Duplex",special:"Special landscape",park:n=>`${n} parking`,m2:"m²",m:"m",sar:"SAR",onReq:"Price on request",
+step:"Step inside in 360°",soon:"360° tour coming soon",register:"Register interest",cmpAdd:"Compare",cmpOn:"In compare",compare:"Compare",compareGo:"Compare now",
+soldNote:"Sold",savedT:"Saved homes",savedE:"Tap the star on a home's card to save it here. Saved on this device only.",cmpT:"Compare homes",cmpMax:"You can compare up to 3 homes",cmpMin:"Add one more home to compare",
+regT:"Register interest",rName:"Name",rPhone:"Mobile number",rPrefs:["Book a visit","Call me back"],rWa:"Send on WhatsApp",rCall:"Call us",rErr:"Please add your name and a valid mobile number.",rMsg:(n,v,p)=>`Hello Anara, I'm ${n}. I'm interested in the ${v}, plot ${p}.`,
+notFound:n=>`There is no plot ${n}`,copied:"Link copied",open:"Open",remove:"Remove",more:n=>`and ${n} more`,none:"No homes match. Loosen the filters.",
+am:{mosque:"Mosque",spine:"Green spine",hub:"Community hub",wadi:"Wadi Walk",club:"Clubhouse & pool",retail:"Retail"},zone:"District",avail:n=>`${n} available`,price:"Price",status:"Status",villa:"Villa",plot:"Plot",landS:"Landscape",standard:"Standard",parking:"Parking",area:"Land area",nsaL:"Saleable area",bedsL:"Bedrooms",faceL:"Entrance faces"}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;const s=localStorage.getItem("anara-lang");if(s==="en"||s==="ar")return s}catch(e){}return "ar"})();
+const t=k=>T[lang][k];
+const fmt=n=>new Intl.NumberFormat("en-US").format(n),fA=n=>String(+(+n).toFixed(2));
+const sM=p=>(p/1e6).toFixed(2)+"M";
+
+/* data */
+let U=[],byN={},SH={},S=null,VW="01",LIM={};
+const F={st:new Set(["a","r","s"]),ty:new Set(["A","D","F"]),zn:"",pr:[0,0],ar:[0,0],fc:new Set(),corner:0,land:0,park:0};
+let saved=(()=>{try{return JSON.parse(localStorage.getItem("anara-saved")||"[]")}catch(e){return[]}})(),cmp=[],sel=null,hov=null;
+
+/* view */
+const map=$("#map"),world=$("#world"),cv=$("#cv"),ctx=cv.getContext("2d"),hit=document.createElement("canvas").getContext("2d");
+const IW=8000,IH=4500;const view={s:.2,x:0,y:0};let minS=.1,maxS=1.4,anim=0,need=1;
+const vp=()=>({w:map.clientWidth,h:map.clientHeight});
+const mob=()=>innerWidth<=860;
+function setMin(){const {w,h}=vp();minS=Math.max(w/IW,h/IH);if(view.s<minS)view.s=minS}
+function clamp(){const {w,h}=vp();view.s=Math.max(minS,Math.min(maxS,view.s));view.x=Math.min(0,Math.max(w-IW*view.s,view.x));view.y=Math.min(0,Math.max(h-IH*view.s,view.y))}
+function frame(){need=1}
+function loop(){if(need){need=0;clamp();world.style.transform=`translate3d(${view.x}px,${view.y}px,0) scale(${view.s})`;draw();tiles();pins();cardPos()}requestAnimationFrame(loop)}
+function fitBox(b,pad=.94){const {w,h}=vp();const I=insets();const aw=w-I.l-I.r,ah=h-I.t-I.b;const bw=(b[2]-b[0])*IW,bh=(b[3]-b[1])*IW;const s=Math.max(minS,Math.min(maxS,Math.min(aw/bw,ah/bh)*pad));const cx=(b[0]+b[2])/2*IW,cy=(b[1]+b[3])/2*IW;return{s,x:I.l+aw/2-cx*s,y:I.t+ah/2-cy*s}}
+function insets(){return{l:0,r:0,t:mob()?110:80,b:mob()?70:76}}
+function go(to,ms=900){cancelAnimationFrame(anim);const fr={...view},t0=performance.now(),e=x=>1-Math.pow(1-x,3);
+  // clamp the target first so the motion ends exactly where it rests
+  const sv={...view};Object.assign(view,to);clamp();const T2={...view};Object.assign(view,sv);
+  const st=n=>{const k=ms?Math.min(1,(n-t0)/ms):1,q=e(k);view.s=fr.s+(T2.s-fr.s)*q;view.x=fr.x+(T2.x-fr.x)*q;view.y=fr.y+(T2.y-fr.y)*q;frame();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+function zoomAt(f,cx,cy,ms){const s=Math.max(minS,Math.min(maxS,view.s*f));const wx=(cx-view.x)/view.s,wy=(cy-view.y)/view.s;const to={s,x:cx-wx*s,y:cy-wy*s};if(ms)go(to,ms);else{Object.assign(view,to);frame()}}
+const fitSite=ms=>go(fitBox(S.box),ms);
+
+/* tiles: 2000 px base always under; 4000 and 8000 px tiles fill in, never removed, no fades = no flicker */
+let TL={};
+function tiles(){const s=view.s*(devicePixelRatio||1);const L=s>.6?3:s>.3?2:0;if(!L)return;
+  const {w,h}=vp(),need3=L===3;
+  [2,need3?3:0].forEach(Lv=>{if(!Lv)return;const f=Lv===3?1:2,T=512*f;
+    const x0=Math.max(0,Math.floor(-view.x/view.s/T)),y0=Math.max(0,Math.floor(-view.y/view.s/T)),x1=Math.min(Math.ceil(IW/T)-1,Math.floor((w-view.x)/view.s/T)),y1=Math.min(Math.ceil(IH/T)-1,Math.floor((h-view.y)/view.s/T));
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=VW+"_"+Lv+"_"+x+"_"+y;if(TL[id])continue;const el=new Image();el.decoding="async";el.style.cssText=`left:${x*T}px;top:${y*T}px;width:${Math.min(T,IW-x*T)}px;height:${Math.min(T,IH-y*T)}px;z-index:${Lv};visibility:hidden`;
+      el.onload=()=>{el.style.visibility=""};el.src=`mp/${VW}/${Lv}/${x}_${y}.webp`;$("#tiles").appendChild(el);TL[id]=el}})}
+
+/* shells */
+const P2={};let FF='';const ff=()=>FF||(FF=getComputedStyle(document.body).fontFamily);
+function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}u.p=new Path2D(v[0]);u.c=v[1];u.top=v[2];
+  const m=v[0].match(/-?\d*\.?\d+/g).map(Number);let a=9,b=9,c=-9,d=-9;for(let i=0;i<m.length;i+=2){a=Math.min(a,m[i]);c=Math.max(c,m[i]);b=Math.min(b,m[i+1]);d=Math.max(d,m[i+1])}u.bb=[a,b,c,d]})}
+function draw(){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!S)return;
+  const k=view.s*IW*dpr;ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr);ctx.lineJoin="round";
+  const vx0=-view.x/view.s/IW,vy0=-view.y/view.s/IW,vx1=vx0+W/view.s/IW,vy1=vy0+H/view.s/IW;
+  const px=1/(view.s*IW);
+  const fillA=view.s<.25?.5:.4;
+  for(const u of U){if(!u.p||u.bb[2]<vx0||u.bb[0]>vx1||u.bb[3]<vy0||u.bb[1]>vy1)continue;
+    if(u.on){ctx.globalAlpha=fillA;ctx.fillStyle=ST[u.st];ctx.fill(u.p);ctx.globalAlpha=.35;ctx.strokeStyle="#0f1208";ctx.lineWidth=px*1;ctx.stroke(u.p)}
+    else{ctx.globalAlpha=.1;ctx.fillStyle="#0f1208";ctx.fill(u.p)}}
+  ctx.globalAlpha=1;
+  const em=(n,a,lw,glow)=>{const u=byN[n];if(!u||!u.p)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=ST[u.st];ctx.fill(u.p);ctx.globalAlpha=1;ctx.shadowColor="#ffffffb0";ctx.shadowBlur=glow*dpr;ctx.strokeStyle="#ffffff";ctx.lineWidth=px*lw;ctx.stroke(u.p);ctx.restore()};
+  saved.forEach(n=>{const u=byN[n];if(u&&u.p){ctx.strokeStyle="#e4dfd0";ctx.lineWidth=px*1.4;ctx.setLineDash([px*4,px*3]);ctx.stroke(u.p);ctx.setLineDash([])}});
+  if(hov&&hov!==sel)em(hov,.62,1.4,6);if(sel)em(sel,.72,2,14);
+  // plot numbers
+  if(view.s>=.42){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font=`600 ${view.s>.8?12:10.5}px ${ff()}`;ctx.textAlign="center";ctx.textBaseline="middle";
+    for(const u of U){if(!u.p||!u.on)continue;const x=u.c[0]*IW*view.s+view.x,y=u.c[1]*IW*view.s+view.y;if(x<-20||y<-20||x>W+20||y>H+20)continue;ctx.lineWidth=3;ctx.strokeStyle="#0f1208a0";ctx.strokeText(u.n,x,y);ctx.fillStyle="#fff";ctx.fillText(u.n,x,y)}}
+  // guides from the compass (qibla / sun) through the community
+  if(C&&(C.mode===1||C.mode===2)){ctx.setTransform(dpr,0,0,dpr,0,0);const c=[(S.box[0]+S.box[2])/2*IW*view.s+view.x,(S.box[1]+S.box[3])/2*IW*view.s+view.y];const L_=Math.hypot(W,H);
+    const ray=(az,col,lab)=>{const a=(az+S.north)*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(c[0]+dx*L_,c[1]+dy*L_);ctx.stroke();ctx.setLineDash([]);
+      const r=Math.min(W,H)*.32,lx=c[0]+dx*r,ly=c[1]+dy*r;ctx.font=`500 13px ${ff()}`;const tw=ctx.measureText(lab).width+22;ctx.fillStyle="#12150ad0";ctx.beginPath();ctx.roundRect(lx-tw/2,ly-15,tw,30,15);ctx.fill();ctx.fillStyle=col;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(lab,lx,ly)};
+    const lb=C.labels();if(C.mode===1)ray(C.QIBLA,"#9fd08a",lb.q);else{ray(C.SUN.rise,"#f0c46a",lb.rise);ray(C.SUN.set,"#e0784a",lb.set)}}}
+
+/* amenity and district markers */
+let PE=[];
+function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
+  Object.entries(S.am||{}).forEach(([k,arr])=>arr.forEach(q=>{const d=document.createElement("div");d.className="am";d.innerHTML=`<div class="in glass dark"><span class="ic"><svg viewBox="0 0 24 24">${AMI[k]}</svg></span><span>${t("am")[k]}</span></div>`;box.appendChild(d);PE.push({el:d,p:q,k:"am"})}));
+  (S.z||[]).forEach(z=>{const c=U.filter(u=>u.z===z.c&&u.st==="a").length;const d=document.createElement("div");d.className="zl";d.innerHTML=`<div class="in glass dark">${t("dist")(ZN[z.c][lang==="ar"?1:0])}<small>${t("avail")(`<span class="num">${c}</span>`)}</small></div>`;d.firstChild.style.pointerEvents="auto";d.firstChild.style.cursor="pointer";d.onclick=()=>{F.zn=z.c;chips();applyF();const on=U.filter(u=>u.z===z.c&&u.c);go(fitBox(bbox(on)),900)};box.appendChild(d);PE.push({el:d,p:z.l,k:"z"})})}
+function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?ov:mid;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";o.el.style.transform=`translate(${x}px,${y}px)`})}
+const bbox=L=>{const b=L.reduce((b,u)=>[Math.min(b[0],u.bb[0]),Math.min(b[1],u.bb[1]),Math.max(b[2],u.bb[2]),Math.max(b[3],u.bb[3])],[9,9,-9,-9]);return[b[0]-.01,b[1]-.01,b[2]+.01,b[3]+.01]};
+
+/* hit test */
+function pick(cx,cy){const r=map.getBoundingClientRect();const wx=(cx-r.left-view.x)/view.s/IW,wy=(cy-r.top-view.y)/view.s/IW;let best=null;
+  for(const u of U){if(!u.p||!u.on&&!F.showAll)continue;if(wx<u.bb[0]||wx>u.bb[2]||wy<u.bb[1]||wy>u.bb[3])continue;if(hit.isPointInPath(u.p,wx,wy)){if(!best||u.top>best.top)best=u}}
+  return best}
+
+/* pointer */
+const pts=new Map();let drag=null,pinch=null,moved=0;
+map.addEventListener("pointerdown",e=>{if(e.button)return;map.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(anim);moved=0;
+  if(pts.size===1)drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};else if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:view.s,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,vx:view.x,vy:view.y};drag=null}});
+map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)){if(e.pointerType!=="touch"){const u=pick(e.clientX,e.clientY);const n=u?u.n:null;if(n!==hov){hov=n;map.classList.toggle("hot",!!n);frame()}}return}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;const s=Math.max(minS,Math.min(maxS,pinch.s*d/pinch.d));const wx=(pinch.cx-pinch.vx)/pinch.s,wy=(pinch.cy-pinch.vy)/pinch.s;view.s=s;view.x=cx-wx*s;view.y=cy-wy*s;moved=9;frame();return}
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)>5){moved=1;map.classList.add("drag")}if(moved){view.x=drag.vx+dx;view.y=drag.vy+dy;frame()}}});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);map.classList.remove("drag");if(pinch){if(pts.size<2)pinch=null;drag=null;return}
+  if(drag&&!moved&&e.type==="pointerup"){const u=pick(e.clientX,e.clientY);if(u)select(u.n);else if(sel)deselect()}drag=null}
+map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
+map.addEventListener("pointerleave",()=>{if(hov){hov=null;frame()}});
+map.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(anim);const f=Math.exp(-(e.ctrlKey?e.deltaY*3:e.deltaY)*.0018);const r=map.getBoundingClientRect();zoomAt(f,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+map.addEventListener("dblclick",e=>{const r=map.getBoundingClientRect();zoomAt(1.8,e.clientX-r.left,e.clientY-r.top,450)});
+
+/* filters */
+function match(u){return F.st.has(u.st)&&F.ty.has(u.ty)&&(!F.zn||u.z===F.zn)&&(!u.price||(u.price>=F.pr[0]&&u.price<=F.pr[1]))&&u.area>=F.ar[0]-.01&&u.area<=F.ar[1]+.01&&(!F.fc.size||F.fc.has(u.face))&&(!F.corner||u.corner)&&(!F.land||u.land)&&(!F.park||u.park>=2)}
+function applyF(){let m=0;U.forEach(u=>{u.on=match(u);if(u.on)m++});$("#fCount").innerHTML=t("match")(m,U.length);
+  const act=(!!F.zn)+(F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1])+(F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1])+(F.fc.size>0)+F.corner+F.land+F.park;$("#fN").textContent=act||"";
+  barDraw();listDraw();frame();try{sessionStorage.setItem("anara-f",JSON.stringify({st:[...F.st],ty:[...F.ty],zn:F.zn,pr:F.pr,ar:F.ar,fc:[...F.fc],corner:F.corner,land:F.land,park:F.park}))}catch(e){}}
+function barDraw(){const c=(k,v)=>U.filter(u=>u[k]===v).length;
+  $("#stc").innerHTML=["a","r","s"].map(k=>`<button class="chip" data-k="st" data-v="${k}" aria-pressed="${F.st.has(k)}"><i class="dot" style="background:${ST[k]}"></i>${t("st")[k]} <small class="num">${c("st",k)}</small></button>`).join("");
+  $("#tyc").innerHTML=["A","D","F"].map(k=>`<button class="chip" data-k="ty" data-v="${k}" aria-pressed="${F.ty.has(k)}">${V[k][lang]} <small class="num">${c("ty",k)}</small></button>`).join("")}
+$("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const S_=F[b.dataset.k],v=b.dataset.v;if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);applyF()});
+function chips(){const ar=lang==="ar"?1:0;
+  $("#fZn").innerHTML=`<button class="chip" data-z="" aria-pressed="${!F.zn}">${t("all")}</button>`+["NW","SE"].map(k=>`<button class="chip" data-z="${k}" aria-pressed="${F.zn===k}">${ZN[k][ar]}</button>`).join("");
+  $("#fFc").innerHTML=["N","NE","E","SE","S","SW","W","NW"].filter(f=>U.some(u=>u.face===f)).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${F.fc.has(k)}">${FACE[k][ar]}</button>`).join("");
+  $("#fCorner").checked=!!F.corner;$("#fLand").checked=!!F.land;$("#fPark").checked=!!F.park}
+$("#fp").addEventListener("click",e=>{const z=e.target.closest("[data-z]"),f=e.target.closest("[data-f]");if(z){F.zn=z.dataset.z;chips();applyF()}if(f){const v=f.dataset.f;F.fc.has(v)?F.fc.delete(v):F.fc.add(v);chips();applyF()}});
+[["fCorner","corner"],["fLand","land"],["fPark","park"]].forEach(([id,k])=>$("#"+id).addEventListener("change",e=>{F[k]=e.target.checked?1:0;applyF()}));
+function range(box,val,lim,key,step,fv){box.innerHTML=`<div class="tr"></div><div class="fl"></div><input type="range"><input type="range">`;const [a,b]=box.querySelectorAll("input"),fl=box.querySelector(".fl");[a,b].forEach(i=>{i.min=lim[0];i.max=lim[1];i.step=step});a.value=F[key][0];b.value=F[key][1];
+  const dr=()=>{let x=+a.value,y=+b.value;if(x>y)[x,y]=[y,x];F[key]=[x,y];const p=v=>(v-lim[0])/(lim[1]-lim[0])*100;fl.style.left=p(x)+"%";fl.style.width=(p(y)-p(x))+"%";val.innerHTML=`<span class="num">${fv(x)}</span><span class="num">${fv(y)}</span>`};a.oninput=b.oninput=()=>{dr();applyF()};dr()}
+function ranges(){range($("#rPr"),$("#vPr"),LIM.pr,"pr",5000,sM);range($("#rAr"),$("#vAr"),LIM.ar,"ar",1,v=>fmt(Math.round(v)))}
+$("#fReset").onclick=()=>{F.st=new Set(["a","r","s"]);F.ty=new Set(["A","D","F"]);F.zn="";F.pr=[...LIM.pr];F.ar=[...LIM.ar];F.fc.clear();F.corner=F.land=F.park=0;chips();ranges();applyF()};
+$("#fDone").onclick=()=>{const on=U.filter(u=>u.on&&u.p);fp(false);if(on.length)go(fitBox(bbox(on)),900)};
+function fp(v){$("#fp").classList.toggle("hide",!v);if(v&&sel&&mob())deselect()}
+$("#fOpen").onclick=()=>fp($("#fp").classList.contains("hide"));$("#fClose").onclick=()=>fp(false);
+function listDraw(){const on=U.filter(u=>u.on),o={a:0,r:1,s:2};on.sort((x,y)=>o[x.st]-o[y.st]||(x.price||9e9)-(y.price||9e9)||x.n-y.n);const N=50;
+  $("#list").innerHTML=on.length?on.slice(0,N).map(u=>`<button data-go="${u.n}"><i class="d" style="background:${ST[u.st]}"></i><span class="p">${t("plotN")(`<span class="num">${u.n}</span>`)} · ${V[u.ty][lang]}<small>${t("st")[u.st]} · <span class="num">${fA(u.area)}</span> ${t("m2")}</small></span><span class="pr num">${u.price&&u.st!=="s"?sM(u.price):""}</span></button>`).join("")+(on.length>N?`<div class="empty">${t("more")(on.length-N)}</div>`:""):`<div class="empty">${t("none")}</div>`}
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(mob())fp(false);select(+b.dataset.go)}});
+
+/* plot card, popping out of the plot */
+const card=$("#card");
+function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}sel=u.n;hov=null;document.body.classList.add("sel");cardFill(u);
+  if(u.p){const s=Math.max(view.s,Math.min(maxS,mob()?.5:.6));const {w,h}=vp();const ch=card.offsetHeight||420;const cy=mob()?(h-ch)*.5+40:Math.min(h-90,74+ch+26+(u.c[1]-u.top)*IW*s);go({s,x:w/2-u.c[0]*IW*s,y:cy-u.c[1]*IW*s},o.fast?500:1000)}
+  card.classList.remove("on");void card.offsetWidth;card.classList.add("on");frame();
+  try{const q=new URLSearchParams(location.search);q.set("plot",u.n);q.set("view",VW);history.replaceState(null,"","?"+q)}catch(e){}}
+function deselect(){sel=null;document.body.classList.remove("sel");card.classList.remove("on");frame();try{const q=new URLSearchParams(location.search);q.delete("plot");history.replaceState(null,"",location.pathname+(q+""?"?"+q:""))}catch(e){}}
+function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;const {w,h}=vp();const x=u.c[0]*IW*view.s+view.x,yt=u.top*IW*view.s+view.y,yc=u.c[1]*IW*view.s+view.y;const ch=card.offsetHeight,cw=card.offsetWidth;
+  let below=yt-ch-18<70;let y=below?yc+30:yt-ch-14;let X=Math.max(12,Math.min(w-cw-12,x-cw/2));card.classList.toggle("below",below);card.style.transform=`translate(${X}px,${y}px)`;card.querySelector(".tip").style.left=Math.max(24,Math.min(cw-24,x-X))+"px"}
+function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
+  $("#cBadges").innerHTML=`<span class="pill glass dark"><i style="background:${ST[u.st]}"></i>${t("st")[u.st]}</span>`+(v.tour?`<span class="pill glass dark">${t("has360")}</span>`:"");
+  $("#cEy").innerHTML=`${t("plotN")(`<span class="num">${u.n}</span>`)} · ${t("dist")(ZN[u.z][ar?1:0])}`;
+  $("#cName").textContent=t("villaN")(v[lang]);
+  $("#cPrice").innerHTML=u.st==="s"?"":u.price?`<span class="num">${fmt(u.price)}</span><small>${t("sar")}</small>`:`<small>${t("onReq")}</small>`;
+  $("#cKf").innerHTML=[[fA(u.area),t("land")+" "+t("m2")],[fA(u.nsa),t("nsa")+" "+t("m2")],[v.beds,t("beds")],[u.face?FACE[u.face][ar?1:0]:"—",t("face")]].map(k=>`<div><b class="${/^[\d.]+$/.test(k[0])?"num":""}">${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  const more=[];if(u.front)more.push(`${t("front")} <span class="num">${fA(u.front)}</span> ${t("m")}`);if(u.side)more.push(`${t("side")} <span class="num">${fA(u.side)}</span> ${t("m")}`);else if(u.corner)more.push(t("corner"));more.push(t("park")(`<span class="num">${u.park}</span>`));if(u.land)more.push(t("special"));if(v.duplex)more.push(t("duplex"));
+  $("#cMore").innerHTML=more.map(x=>`<span>${x}</span>`).join("");
+  const tb=$("#cTour");if(v.tour){tb.href=`${v.tour}?plot=${u.n}&lang=${lang}`;tb.innerHTML=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>${t("step")}`;tb.removeAttribute("aria-disabled")}else{tb.removeAttribute("href");tb.textContent=t("soon");tb.setAttribute("aria-disabled","true")}
+  $("#cReg").textContent=t("register");$("#cReg").disabled=u.st==="s";cmpBtn(u);$("#cSave").setAttribute("aria-pressed",saved.includes(u.n))}
+$("#cClose").onclick=deselect;
+$("#cSave").onclick=()=>{const n=sel,i=saved.indexOf(n);i<0?saved.push(n):saved.splice(i,1);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}$("#cSave").setAttribute("aria-pressed",saved.includes(n));svN();frame()};
+function svN(){$("#svN").textContent=saved.length||""}
+$("#cShare").onclick=async()=>{const u=byN[sel];const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(V[u.ty][lang])} · ${t("plotN")(u.n)} · Anara`;
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title,url})}catch(e){}return}try{await navigator.clipboard.writeText(url);toast(t("copied"))}catch(e){prompt("",url)}};
+function cmpBtn(u){const on=cmp.includes(u.n);$("#cCmp").textContent=on?t("cmpOn"):t("cmpAdd");$("#cCmp").setAttribute("aria-pressed",on);$("#cCmp").style.background=on?"#ffffff24":""}
+$("#cCmp").onclick=()=>{const n=sel,i=cmp.indexOf(n);if(i>=0)cmp.splice(i,1);else{if(cmp.length>=3){toast(t("cmpMax"));return}cmp.push(n)}cmpBtn(byN[n]);trayDraw();if(cmp.length===1)toast(t("cmpMin"))};
+function trayDraw(){$("#tray").classList.toggle("on",cmp.length>0);$("#trayC").innerHTML=cmp.map(n=>`<span class="c"><span class="num">${n}</span><button data-rm="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`).join("");$("#trayGo").disabled=cmp.length<2}
+$("#trayC").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cmp=cmp.filter(n=>n!==+b.dataset.rm);trayDraw();if(sel)cmpBtn(byN[sel])});
+$("#trayGo").addEventListener("click",()=>{if(cmp.length<2){toast(t("cmpMin"));return}const L=cmp.map(n=>byN[n]),ar=lang==="ar";
+  const best=(f,hi)=>{const v=L.map(f).filter(x=>x!=null&&x!==0);if(v.length<2)return()=>false;const b=hi?Math.max(...v):Math.min(...v);return u=>f(u)===b};
+  const row=(h,f,b)=>`<tr><th>${h}</th>${L.map(u=>`<td class="${b&&b(u)?"best":""}">${f(u)}</td>`).join("")}</tr>`;
+  modal(t("cmpT"),`<table class="cmpT"><thead><tr><th></th>${L.map(u=>`<td><img src="img/${V[u.ty].img}.webp" alt=""><small>${t("plotN")(`<span class="num">${u.n}</span>`)}</small>${t("villaN")(V[u.ty][lang])}</td>`).join("")}</tr></thead><tbody>
+  ${row(t("status"),u=>`<span class="pill" style="background:#ffffff12"><i style="background:${ST[u.st]}"></i>${t("st")[u.st]}</span>`)}
+  ${row(t("price"),u=>u.st==="s"?"—":u.price?`<span class="num">${fmt(u.price)}</span> ${t("sar")}`:t("onReq"),best(u=>u.st==="s"?null:u.price,false))}
+  ${row(t("area"),u=>`<span class="num">${fA(u.area)}</span> ${t("m2")}`,best(u=>u.area,true))}${row(t("nsaL"),u=>`<span class="num">${fA(u.nsa)}</span> ${t("m2")}`,best(u=>u.nsa,true))}
+  ${row(t("bedsL"),u=>`<span class="num">${V[u.ty].beds}</span>`)}${row(t("parking"),u=>`<span class="num">${u.park}</span>`)}
+  ${row(t("faceL"),u=>u.face?FACE[u.face][ar?1:0]:"—")}${row(t("front"),u=>u.front?`<span class="num">${fA(u.front)}</span> ${t("m")}`:"—")}${row(t("side"),u=>u.side?`<span class="num">${fA(u.side)}</span> ${t("m")}`:"—")}
+  ${row(t("landS"),u=>u.land?t("special"):t("standard"))}${row(t("zone"),u=>ZN[u.z][ar?1:0])}
+  ${row("",u=>`<button class="btn line" style="height:36px;font-size:13px" data-go="${u.n}">${t("open")}</button>`)}</tbody></table>`)});
+
+$("#svOpen").onclick=()=>modal(t("savedT"),saved.filter(n=>byN[n]).length?`<div class="svl">${saved.filter(n=>byN[n]).map(n=>{const u=byN[n];return `<div class="it"><button class="go" data-go="${n}"><img src="img/${V[u.ty].img}.webp" alt=""><span>${t("villaN")(V[u.ty][lang])}<small>${t("plotN")(`<span class="num">${n}</span>`)} · ${t("st")[u.st]}${u.price&&u.st!=="s"?` · <span class="num">${fmt(u.price)}</span> ${t("sar")}`:""}</small></span></button><button class="ib" data-uns="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`}).join("")}</div>`:`<p class="empty">${t("savedE")}</p>`);
+$("#cReg").onclick=()=>{const u=byN[sel];let pref=0;
+  modal(t("regT"),`<div class="form"><p style="margin:0;color:var(--ink-2)">${t("villaN")(V[u.ty][lang])} · ${t("plotN")(`<span class="num">${u.n}</span>`)}</p><label>${t("rName")}<input id="rN" autocomplete="name"></label><label>${t("rPhone")}<input id="rP" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
+  <div class="row" id="rPf">${t("rPrefs").map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${!i}">${p}</button>`).join("")}</div><p class="err" id="rE" hidden>${t("rErr")}</p>
+  <div class="acts"><button class="btn gold" id="rWa">${t("rWa")}</button><a class="btn line" href="tel:${TEL}">${t("rCall")} · <span class="num">${TEL}</span></a></div></div>`);
+  $("#rPf").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;pref=+b.dataset.i;$$("#rPf .chip").forEach(c=>c.setAttribute("aria-pressed",c===b))};
+  $("#rWa").onclick=()=>{const n=$("#rN").value.trim(),p=$("#rP").value.replace(/\D/g,"");if(n.length<2||p.length<9){$("#rE").hidden=false;return}window.open("https://wa.me/?text="+encodeURIComponent(`${t("rMsg")(n,t("villaN")(V[u.ty][lang]),u.n)} ${t("rPrefs")[pref]}. ${t("rPhone")}: ${p}`),"_blank","noopener")}};
+function modal(title,html){$("#mT").textContent=title;$("#mB").innerHTML=html;$("#modal").classList.add("on")}
+const modalOff=()=>$("#modal").classList.remove("on");
+$("#mX").onclick=modalOff;
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){modalOff();return}const g=e.target.closest("[data-go]");if(g){modalOff();select(+g.dataset.go);return}
+  const r=e.target.closest("[data-uns]");if(r){saved=saved.filter(n=>n!==+r.dataset.uns);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}svN();frame();$("#svOpen").click();if(sel)$("#cSave").setAttribute("aria-pressed",saved.includes(sel))}});
+$("#sForm").onsubmit=e=>{e.preventDefault();const n=parseInt($("#sIn").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),10);if(!n)return;$("#sIn").blur();if(byN[n]){select(n);$("#sIn").value=""}else toast(t("notFound")(n))};
+const ctr=()=>{const {w,h}=vp();return[w/2,h/2]};
+$("#zIn").onclick=()=>zoomAt(1.6,...ctr(),350);$("#zOut").onclick=()=>zoomAt(1/1.6,...ctr(),350);$("#zFit").onclick=()=>{deselect();fitSite(900)};
+addEventListener("keydown",e=>{if(e.target.matches("input"))return;if(e.key==="Escape"){if($("#modal").classList.contains("on"))modalOff();else if(sel)deselect();else fp(false)}
+  if(e.key==="+"||e.key==="=")zoomAt(1.4,...ctr(),250);if(e.key==="-")zoomAt(1/1.4,...ctr(),250);if(e.key==="0")fitSite(700)});
+let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add("on");clearTimeout(tmo);tmo=setTimeout(()=>el.classList.remove("on"),2200)}
+/* swipe the card down on phones */
+(()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
+
+/* views */
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/sh_${k}.json`)).json();return SH[k]}
+async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
+  const s2=await loadView(k);
+  // crossfade: the new base fades in over the old one, never a black frame
+  const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${k}/b.webp`});
+  b2.style.opacity=1;S=s2;paths();$("#tiles").innerHTML="";TL={};pinsBuild();C&&C.setNorth(S.north);
+  if(sel&&byN[sel].p)select(sel,{fast:1});else fitSite(prev?700:0);frame();
+  setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0}},520);try{sessionStorage.setItem("anara-view",k)}catch(e){}}
+let C=null;
+function render(){const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
+  $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(typeof v==="string")e.textContent=v});$("#sIn").placeholder=D.search;$("#sIn").setAttribute("aria-label",D.search);
+  $("#views").innerHTML=D.views.map(v=>`<button class="chip" data-v="${v[1]}" aria-pressed="${v[1]===VW}">${v[0]}</button>`).join("");
+  $$(".lang .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));$$(".hdr .home").forEach(a=>a.href="./?lang="+lang);
+  if(U.length){barDraw();chips();ranges();applyF();if(S)pinsBuild();if(sel)cardFill(byN[sel]);trayDraw()}C&&C.redraw();frame()}
+$("#views").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)setView(b.dataset.v)});
+$$(".lang .chip").forEach(b=>b.onclick=()=>{if(lang===b.dataset.l)return;lang=b.dataset.l;try{localStorage.setItem("anara-lang",lang)}catch(e){}render()});
+addEventListener("resize",()=>{setMin();frame()});
+
+/* boot */
+(async()=>{render();const bar=$("#boot .bar i");bar.style.width="30%";
+  const q=new URLSearchParams(location.search);let v0=q.get("view")||(()=>{try{return sessionStorage.getItem("anara-view")}catch(e){}})()||"01";if(!["01","02","03","04"].includes(v0))v0="01";
+  const [ud]=await Promise.all([fetch("mp/units.json").then(r=>r.json()),loadView(v0)]);bar.style.width="70%";
+  U=ud.u.map(a=>({n:a[0],ty:a[1],st:a[2],z:a[3],area:a[4],nsa:a[5],price:a[6],park:a[7],land:a[8],corner:a[9],face:a[11],front:a[13],side:a[14],on:1}));U.forEach(u=>byN[u.n]=u);
+  const pr=U.filter(u=>u.price).map(u=>u.price),ar=U.map(u=>u.area);LIM.pr=[Math.floor(Math.min(...pr)/1e4)*1e4,Math.ceil(Math.max(...pr)/1e4)*1e4];LIM.ar=[Math.floor(Math.min(...ar)),Math.ceil(Math.max(...ar))];F.pr=[...LIM.pr];F.ar=[...LIM.ar];
+  try{const s=JSON.parse(sessionStorage.getItem("anara-f")||"null");if(s){F.st=new Set(s.st);F.ty=new Set(s.ty);F.zn=s.zn;F.pr=s.pr;F.ar=s.ar;F.fc=new Set(s.fc);F.corner=s.corner;F.land=s.land;F.park=s.park}}catch(e){}
+  C=Compass($("#cmp"),{lang:()=>lang,onMode:frame});
+  setMin();render();VW="";await setView(v0);svN();
+  bar.style.width="100%";requestAnimationFrame(loop);
+  setTimeout(()=>{$("#boot").classList.add("out");const pn=+q.get("plot");if(pn&&byN[pn])setTimeout(()=>select(pn),500)},350)})();
