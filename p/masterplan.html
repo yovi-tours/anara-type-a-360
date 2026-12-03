@@ -229,6 +229,14 @@ body:has(#fp:not(.hide)) #zsw,body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!i
 #zsw .chip{height:32px;border-radius:10px;font-size:12.5px}
 @media (max-width:860px){#zsw{top:92px;padding:3px}#zsw .chip{height:28px;font-size:11.5px;padding:0 10px}
  #bar{background:#1a1f0ed9!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}#bar::before,#bar::after{display:none}}
+@media (min-width:861px){
+ #fp{transform-origin:var(--tx,50%) 100%}
+ #fp.hide,[dir=rtl] #fp.hide{transform:translateY(10px) scale(.97)!important}
+ #fp::before{border-radius:inherit}
+ #fp .tip{display:block;position:absolute;left:var(--tx,50%);bottom:-7px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:#151a0cf2;border-right:1px solid #ffffff22;border-bottom:1px solid #ffffff22;border-radius:0 0 3px 0;z-index:2}
+ #fOpen.on{background:#ffffff2b;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 0 0 1px #ffffff26}
+}
+#fp .tip{display:none}
 </style>
 </head>
 <body>
@@ -261,7 +269,7 @@ body:has(#fp:not(.hide)) #zsw,body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!i
   <div class="zb glass dark"><button class="ib" id="zIn" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="zOut" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="zFit" aria-label="Show all"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/></svg></button><button class="ib" id="fsB" aria-label="Full screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 </div>
 
-<aside id="fp" class="glass card hide">
+<aside id="fp" class="glass card hide"><span class="tip"></span>
   <div class="hd"><div style="flex:1"><h2 data-t="fT"></h2><p id="fCount"></p></div><button class="ib" id="fClose"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="bd">
     <div class="fg"><h3 data-t="fZone"></h3><div class="row" id="fZn"></div></div>
@@ -287,6 +295,6 @@ body:has(#fp:not(.hide)) #zsw,body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!i
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=13"></script>
-<script src="mp.js?v=24"></script>
+<script src="mp.js?v=25"></script>
 </body>
 </html>
