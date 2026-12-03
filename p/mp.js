@@ -286,8 +286,8 @@ function vbDraw(){const D=T[lang],ar=lang==="ar";
  b.innerHTML=`${VICO}${CV}`;b.title=cur[0];b.setAttribute("aria-label",(ar?"تغيير المنظر: ":"Change view: ")+cur[0]);
  m.innerHTML=`<div class="mh">${ar?"المنظر":"View"}</div>`+D.views.map(v=>`<button data-k="${v[1]}" role="menuitemradio" aria-checked="${v[1]===VW}"><img src="mp/${v[1]}/p.webp" alt=""><span>${v[0]}</span>${v[1]===VW?OK_:""}</button>`).join("");
  const [zb,zm]=ddMake("z",k=>{goZone(k);setTimeout(vbDraw,50)});const zs=[["",t("all"),"all"],["NW",ZN.NW[ar?1:0],"NW"],["SE",ZN.SE[ar?1:0],"SE"]],zc=zs.find(z=>z[0]===(F.zn||""));
- zb.innerHTML=`${ZICO}${CV}`;zb.title=zc[0]?zc[1]:(ar?"المنطقة":"Zone");zb.setAttribute("aria-label",(ar?"المنطقة: ":"Zone: ")+(zc[0]?zc[1]:(ar?"كل المجتمع":"Whole community")));zb.classList.toggle("act",!!zc[0]);
- zm.innerHTML=`<div class="mh">${ar?"المنطقة":"Zone"}</div>`+zs.map(z=>`<button data-k="${z[0]}" role="menuitemradio" aria-checked="${z[0]===(F.zn||"")}"><img src="img/zone_${z[2]}.webp" alt=""><span>${z[0]?z[1]:(ar?"كل المجتمع":"Whole community")}</span>${z[0]===(F.zn||"")?OK_:""}</button>`).join("")}
+ zb.innerHTML=`${ZICO}${CV}`;zb.title=zc[0]?zc[1]:(ar?"المنطقة":"Zone");zb.setAttribute("aria-label",(ar?"المنطقة: ":"Zone: ")+(zc[0]?zc[1]:(ar?"المخطط العام":"Whole community")));zb.classList.toggle("act",!!zc[0]);
+ zm.innerHTML=`<div class="mh">${ar?"المنطقة":"Zone"}</div>`+zs.map(z=>`<button data-k="${z[0]}" role="menuitemradio" aria-checked="${z[0]===(F.zn||"")}"><img src="img/zone_${z[2]}.webp" alt=""><span>${z[0]?z[1]:(ar?"المخطط العام":"Whole community")}</span>${z[0]===(F.zn||"")?OK_:""}</button>`).join("")}
 function render(){const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
   $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(typeof v==="string")e.textContent=v});$("#sIn").placeholder=D.search;$("#sIn").setAttribute("aria-label",D.search);
   $("#views").innerHTML=D.views.map(v=>`<button class="chip" data-v="${v[1]}" aria-pressed="${v[1]===VW}">${v[0]}</button>`).join("");vbDraw();
