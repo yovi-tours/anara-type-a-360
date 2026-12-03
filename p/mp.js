@@ -1,6 +1,6 @@
 "use strict";
 /* Anara masterplan · canvas-drawn plot shells over deep-zoom renders */
-const TOUR_A="https://anara.yovistudios.com/",TEL="920028029";
+const TOUR_A="../",TEL="920028029";
 const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhuha",beds:4,img:"dhuha",tour:null},F:{ar:"فجر",en:"Fajr",beds:5,img:"fajr",tour:null,duplex:1}};
 const FACE={N:["North","الشمال"],NE:["North-east","الشمال الشرقي"],E:["East","الشرق"],SE:["South-east","الجنوب الشرقي"],S:["South","الجنوب"],SW:["South-west","الجنوب الغربي"],W:["West","الغرب"],NW:["North-west","الشمال الغربي"]};
 const ZN={NW:["North-West","الشمال الغربي"],SE:["South-East","الجنوب الشرقي"]};

@@ -43,7 +43,7 @@ const VILLAS=[
  {img:"fajr",ar:"فجر",en:"Fajr",type:"Duplex",area:"346.13",beds:5,plots:14,fl:[["166.64","gf"],["118.94","ff"],["60.56","sf"]],tour:null}];
 Object.assign(T.ar,{lgA:"متاحة",lgR:"محجوزة",lgS:"مباعة",invE:"الاستثمار",kmRoad:"كم بالطريق",mapNote:"صورة فضائية مرخّصة مع المخطط العام. المسارات على شبكة الطرق، وأزمنة القيادة تقديرية.",dmm:"طريق الدمام",toDmm:"إلى الدمام",toRyd:"إلى الرياض",openPlan:"استكشف المخطط العام",eyebrow:"شرق الرياض · طريق الدمام"});
 Object.assign(T.en,{lgA:"Available",lgR:"Reserved",lgS:"Sold",invE:"Investment",kmRoad:"km by road",mapNote:"Licensed satellite image with the masterplan. Routes follow the road network; drive times are estimates.",dmm:"Dammam Road",toDmm:"To Dammam",toRyd:"To Riyadh",openPlan:"Explore the masterplan",eyebrow:"East Riyadh · Dammam Road"});
-const TOUR_A="https://anara.yovistudios.com/";
+const TOUR_A="../";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;const s=localStorage.getItem("anara-lang");if(s==="en"||s==="ar")return s}catch(e){}return "ar"})();
 const t=k=>T[lang][k];

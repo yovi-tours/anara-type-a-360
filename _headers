@@ -1,0 +1,10 @@
+/p/mp/*
+  Cache-Control: public, max-age=604800
+/p/loc/*
+  Cache-Control: public, max-age=604800
+/p/img/*
+  Cache-Control: public, max-age=604800
+/*.jpg
+  Cache-Control: public, max-age=604800
+/*.webp
+  Cache-Control: public, max-age=604800
