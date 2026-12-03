@@ -284,6 +284,13 @@ footer .lockf .dv{width:1px;height:30px;background:#ffffff38}
 footer .lockf .by-f{height:11px!important;width:auto!important;opacity:.9}
 
 /* --- audit fixes --- */
+.home.lock,.lpin .lc,footer .lockf .fl{direction:ltr}
+[dir=rtl] .stats b{text-align:right}
+footer .lockf{gap:16px}footer .lockf .fl{height:56px;overflow:visible}footer .lockf p{margin-top:4px!important}
+.hloc{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px 0 12px;margin-bottom:18px;font-size:13.5px;color:var(--ink-2);border-radius:12px;transition:color .2s}
+.hloc:hover{color:var(--ink)}
+.hloc svg{width:16px;height:16px;stroke:var(--gold-300);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hloc svg.arr{width:14px;height:14px;stroke:currentColor;opacity:.7}[dir=rtl] .hloc svg.arr{transform:scaleX(-1)}
 .panel .btn span{color:inherit;font-size:inherit}
 @media (max-width:900px){.hero::after{background:linear-gradient(0deg,#0f1208 0%,#0f1208e6 40%,#0f120880 65%,#0f120833 100%)!important}}
 #invest{padding-bottom:clamp(50px,6vw,80px)}#sumou{padding-top:clamp(60px,7vw,100px)}
@@ -295,7 +302,9 @@ footer .lockf .fl{align-items:center}
 footer .lockf .fl .by-f{align-self:center}
 body.atfoot .pwc{opacity:0;pointer-events:none}
 @media (max-width:900px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:0}.stats div{padding:10px 12px}.stats div+div{border-inline-start:0}.stats div:nth-child(even){border-inline-start:1px solid var(--rule)}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}
- .lpin{left:50%!important}.lmapw{left:auto!important;transform:translateY(-50%)!important}}
+}
+@media (max-width:900px){.lmapw{left:50%!important;right:auto!important;top:30%!important;transform:translate(-62%,-50%)!important}.hero{height:auto;min-height:100svh;padding-top:100px}.hloc{margin-bottom:14px}}
+.lpin .lc{width:max-content}
 </style>
 </head>
 <body>
@@ -316,6 +325,7 @@ body.atfoot .pwc{opacity:0;pointer-events:none}
   <div class="bg"></div>
   <div class="in">
     <div>
+      <a class="hloc glass dark hov rv d1" data-href="loc" href="location.html"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t="heroLoc"></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <h1 class="rv d2" data-t="heroT"></h1>
       <p class="sub rv d3" data-t="heroS"></p>
       <div class="ctas rv d4"><a class="btn gold" data-href="mp" href="masterplan.html"><span data-t="find"></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn pri" data-href="tourA" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span data-t="enter360"></span></a></div>

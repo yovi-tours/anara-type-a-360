@@ -25,9 +25,9 @@ let rd=0;const ready=()=>{if(rd++)return;bi.style.width="100%";setTimeout(()=>{$
 const hi=new Image();hi.onload=hi.onerror=ready;hi.src=innerWidth>900?"img/hero.webp":"img/hero_s.webp";setTimeout(ready,3500);
 
 /* location teaser: keep the 16:9 map covering the section so the Anara pin stays on the site */
-(function(){const w=document.getElementById("lmw"),sec=document.getElementById("location");if(!w)return;const f=()=>{const W=sec.clientWidth,H=sec.clientHeight;const k=Math.max(W/16,H/9);w.style.width=k*16+"px";w.style.height=k*9+"px"};f();addEventListener("resize",f)})();
+(function(){const w=document.getElementById("lmw"),sec=document.getElementById("location");if(!w)return;const f=()=>{const W=sec.clientWidth,H=sec.clientHeight;const k=Math.max(W/16,H/9)*(innerWidth<=900?1.5:1);w.style.width=k*16+"px";w.style.height=k*9+"px"};f();addEventListener("resize",f)})();
 
 /* hide the corner badge once the footer (which carries its own) is on screen */
 (function(){const f=document.querySelector("footer");if(!f)return;new IntersectionObserver(e=>document.body.classList.toggle("atfoot",e[0].isIntersecting)).observe(f)})();
 /* phones: centre the map teaser on Anara */
-(function(){const w=document.getElementById("lmw"),sec=document.getElementById("location");if(!w)return;const f=()=>{if(innerWidth>900){w.style.left="";return}w.style.left=(sec.clientWidth/2-w.clientWidth*.62)+"px"};f();addEventListener("resize",f)})();
+(function(){const w=document.getElementById("lmw"),sec=document.getElementById("location");if(!w)return;const f=()=>{w.style.left=""};f();addEventListener("resize",f)})();
