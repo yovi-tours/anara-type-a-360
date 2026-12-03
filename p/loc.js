@@ -1,7 +1,14 @@
-function roadLabel(t,path,off,str,ar){/* Arabic on an SVG textPath breaks letter joining on iPhone: use a straight label rotated to the road */
- let tp=t.querySelector("textPath");if(!ar){if(!tp){t.removeAttribute("transform");t.removeAttribute("x");t.removeAttribute("y");t.textContent="";tp=document.createElementNS("http://www.w3.org/2000/svg","textPath");tp.setAttribute("href","#"+path.id);tp.setAttribute("text-anchor","middle");t.appendChild(tp)}tp.setAttribute("startOffset",off);if(tp.textContent!==str)tp.textContent=str;return}
- if(tp)tp.remove();const L=path.getTotalLength();if(!L)return;const o=Math.max(1,Math.min(L-1,+off)),a=path.getPointAtLength(Math.max(0,o-6)),b=path.getPointAtLength(Math.min(L,o+6)),p=path.getPointAtLength(o);let g=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;if(g>90)g-=180;if(g<-90)g+=180;
- t.setAttribute("x",p.x.toFixed(1));t.setAttribute("y",p.y.toFixed(1));t.setAttribute("text-anchor","middle");t.setAttribute("direction","rtl");t.setAttribute("transform",`rotate(${g.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})`);if(t.textContent!==str)t.textContent=str}
+function roadLabel(t,path,off,str,ar){/* Arabic: HTML label (correct letter joining on every browser), placed and rotated along the road */
+ let tp=t.querySelector("textPath"),h=t._h;
+ if(!ar){if(h)h.style.display="none";t.style.display="";if(!tp){t.textContent="";tp=document.createElementNS("http://www.w3.org/2000/svg","textPath");tp.setAttribute("href","#"+path.id);tp.setAttribute("text-anchor","middle");t.appendChild(tp)}tp.setAttribute("startOffset",off);if(tp.textContent!==str)tp.textContent=str;return}
+ t.style.display="none";if(!h){h=t._h=document.createElement("span");h.className="rdl";h.setAttribute("aria-hidden","true");h.style.cssText="position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;font-family:var(--f);font-weight:600;color:#f6e3a6;-webkit-text-stroke:0;text-shadow:0 0 3px #14180b,0 0 3px #14180b,0 1px 2px #14180bcc,1px 0 2px #14180bcc,-1px 0 2px #14180bcc;direction:rtl;transform-origin:50% 50%";document.body.appendChild(h)}
+ const L=path.getTotalLength();const M=path.getScreenCTM();if(!L||!M){h.style.display="none";return}h.style.display="";
+ const o=Math.max(1,Math.min(L-1,+off)),S=q=>{const r=q.matrixTransform(M);return[r.x,r.y]},a=S(path.getPointAtLength(Math.max(0,o-8))),b=S(path.getPointAtLength(Math.min(L,o+8))),p=S(path.getPointAtLength(o));
+ let g=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(g>90)g-=180;if(g<-90)g+=180;
+ const fs=parseFloat(getComputedStyle(t).fontSize)||14,sc=Math.hypot(M.a,M.b)||1,px=Math.max(11,Math.min(17,(+t.getAttribute("font-size")||fs)*sc));
+ h.style.fontSize=px.toFixed(1)+"px";h.style.opacity=t.style.opacity===""?1:t.style.opacity;h.style.transition=t.style.transition||"";if(h.textContent!==str)h.textContent=str;
+ const nx=-Math.sin(g*Math.PI/180),ny=Math.cos(g*Math.PI/180),dy=px*.45;h.style.transform=`translate(${(p[0]+nx*dy).toFixed(1)}px,${(p[1]+ny*dy).toFixed(1)}px) translate(-50%,-50%) rotate(${g.toFixed(1)}deg)`;
+ const sec=t.closest("section,.lmapw,body");if(sec&&sec!==document.body){const r=sec.getBoundingClientRect();h.style.visibility=(r.bottom<0||r.top>innerHeight)?"hidden":"visible"}}
 const T3=!matchMedia('(pointer:coarse)').matches;
 /* Anara · Location: full-screen map on the licensed satellite image */
 const ICO={airport:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
