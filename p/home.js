@@ -53,7 +53,7 @@ const NF=new Intl.NumberFormat("en-US");
 /* count-up numbers when they scroll into view */
 function countUp(el){if(el._done)return;el._done=1;const to=+el.dataset.count,dec=+(el.dataset.dec||0),pre=el.dataset.pre||"",suf=el.dataset.suf||"",t0=performance.now(),d=1600+Math.min(900,String(Math.round(to)).length*120);
   const st=n=>{const k=Math.min(1,(n-t0)/d),q=1-Math.pow(1-k,4),v=to*q;el.textContent=pre+(dec?v.toFixed(dec):NF.format(Math.round(v)))+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
-let io;function observe(){io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("on");el.querySelectorAll&&el.querySelectorAll("[data-count]").forEach(countUp);if(el.dataset&&el.dataset.count)countUp(el);io.unobserve(el)}),{threshold:.18,rootMargin:"0px 0px -4% 0px"});
+let io;function observe(){const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.backgroundImage=`url(${e.target.dataset.bg})`;bo.unobserve(e.target)}}),{rootMargin:"800px"});$$("[data-bg]").forEach(e=>bo.observe(e));io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("on");el.querySelectorAll&&el.querySelectorAll("[data-count]").forEach(countUp);if(el.dataset&&el.dataset.count)countUp(el);io.unobserve(el)}),{threshold:.18,rootMargin:"0px 0px -4% 0px"});
   $$(".rv,.clip,[data-count],.villa").forEach(e=>io.observe(e))}
 
 function render(){const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
@@ -100,9 +100,9 @@ window.LOC=(function(){
     let s=`<defs><filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
     // Prince Mohammed bin Salman Road (subtle) and Dammam Road (highlighted)
     D.roads[1].r.forEach(p=>s+=`<path d="${pd(p)}" fill="none" stroke="#e4dfd0" stroke-opacity=".38" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
-    D.roads[0].r.forEach(p=>s+=`<path d="${pd(p)}" fill="none" stroke="#f0d68e" stroke-opacity=".5" stroke-width="16" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/><path class="dmm" d="${pd(p)}" fill="none" stroke="#f6dd95" stroke-width="4.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
+    D.roads[0].r.forEach(p=>s+=`<path d="${pd(p)}" fill="none" stroke="#f0d68e" stroke-opacity=".22" stroke-width="14" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/><path class="dmm" d="${pd(p)}" fill="none" stroke="#f6dd95" stroke-width="4.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
     D.site.o.forEach(p=>s+=`<path d="${pd(p)}Z" fill="#e4dfd0" fill-opacity=".28" stroke="#f3f1e7" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`);
-    s+=`<path id="rg" d="" pathLength="1" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/><path id="rt" d="" pathLength="1" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"/><circle id="rc" r="0" fill="#fff"/>`;
+    s+=`<path id="rg" d="" pathLength="1" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-linecap="round" stroke-linejoin="round"/><path id="rt" d="" pathLength="1" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"/><circle id="rc" r="0" fill="#fff"/>`;
     svg.innerHTML=s;routeEl=$("#rt");routeGlow=$("#rg");
     DMpts=D.roads[0].r.reduce((a,b)=>a.length>b.length?a:b);
     // overlay markers
@@ -120,7 +120,7 @@ window.LOC=(function(){
     while(rem>0){const j=i+dir;if(j<0||j>=a.length)break;const L=Math.hypot(a[j][0]-a[i][0],a[j][1]-a[i][1]);if(L>=rem){const f=rem/L;return{p:[a[i][0]+(a[j][0]-a[i][0])*f,a[i][1]+(a[j][1]-a[i][1])*f],ang:Math.atan2(a[j][1]-a[i][1],a[j][0]-a[i][0])}}rem-=L;i=j}
     const j=Math.max(0,Math.min(a.length-1,i-dir));return{p:a[i],ang:Math.atan2(a[i][1]-a[j][1],a[i][0]-a[j][0])}}
   function place(el,p,show,extra=""){const q=P(p);el.style.opacity=show?1:0;el.style.transform=`translate(${q[0]}px,${q[1]}px)${extra}`}
-  function frame(){if(!D)return;requestAnimationFrame(frame);if(!dirty&&!routeT0)return;dirty=0;clamp();w.style.transform=`translate3d(${v.x}px,${v.y}px,0) scale(${v.s})`;tiles();
+  function frame(){if(!D)return;requestAnimationFrame(frame);if(!dirty&&!routeT0)return;dirty=0;sec.classList.add('moving');clearTimeout(sec._mt);sec._mt=setTimeout(()=>sec.classList.remove('moving'),180);clamp();w.style.transform=`translate3d(${v.x}px,${v.y}px,0) scale(${v.s})`;tiles();
     D.places.forEach(p=>place(p.el,p.p,true));place(D.homeEl,D.site.p,true);
     // Dammam Road name + direction pills, kept on screen around Anara
     const sc=Math.min(map.clientWidth,map.clientHeight)/v.s;const z=v.s>.09;
