@@ -142,9 +142,9 @@ map.addEventListener("dblclick",e=>{const r=map.getBoundingClientRect();zoomAt(1
 
 /* filters */
 function match(u){return F.st.has(u.st)&&F.ty.has(u.ty)&&(!F.zn||u.z===F.zn)&&(!u.price||(u.price>=F.pr[0]&&u.price<=F.pr[1]))&&u.area>=F.ar[0]-.01&&u.area<=F.ar[1]+.01&&(!F.fc.size||F.fc.has(u.face))&&(!F.corner||u.corner)&&(!F.land||u.land)&&(!F.park||u.park>=2)}
-function applyF(){layerDirty=1;let m=0;U.forEach(u=>{u.on=match(u);if(u.on)m++});if(S)pinsBuild(),frame();$("#fCount").innerHTML=t("match")(m,U.length);
+function applyF(light){layerDirty=1;let m=0;U.forEach(u=>{u.on=match(u);if(u.on)m++});if(S&&!light)pinsBuild();frame();$("#fCount").innerHTML=t("match")(m,U.length);
   const act=(!!F.zn)+(F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1])+(F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1])+(F.fc.size>0)+F.corner+F.land+F.park;{const any=act>0||F.st.size<3||F.ty.size<3;const sb=$("#fShare");if(sb)sb.classList.toggle("off",!any);const pr=F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1],ar=F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1];$("#rPr")&&$("#rPr").closest(".fg").classList.toggle("act",pr);$("#rAr")&&$("#rAr").closest(".fg").classList.toggle("act",ar);$("#fCorner").closest(".tg").classList.toggle("act",!!F.corner);$("#fLand").closest(".tg").classList.toggle("act",!!F.land);const pk=$("#fPark");if(pk)pk.closest(".tg").classList.toggle("act",!!F.park)}$("#fN").textContent=act||"";
-  barDraw();listDraw();frame();try{sessionStorage.setItem("anara-f",JSON.stringify({st:[...F.st],ty:[...F.ty],zn:F.zn,pr:F.pr,ar:F.ar,fc:[...F.fc],corner:F.corner,land:F.land,park:F.park}))}catch(e){}}
+  if(!light){barDraw();listDraw()}frame();try{sessionStorage.setItem("anara-f",JSON.stringify({st:[...F.st],ty:[...F.ty],zn:F.zn,pr:F.pr,ar:F.ar,fc:[...F.fc],corner:F.corner,land:F.land,park:F.park}))}catch(e){}}
 function barDraw(){const c=(k,v)=>U.filter(u=>u[k]===v).length;
   $("#zc").innerHTML="";{let z=$("#zsw");if(!z){z=document.createElement("div");z.id="zsw";z.className="glass dark";document.body.appendChild(z);z.addEventListener("click",e=>{const b=e.target.closest("[data-zk]");if(b)goZone(b.dataset.zk)})}
    const ar=lang==="ar"?1:0;z.innerHTML=`<button class="chip" data-zk="" aria-pressed="${!F.zn}">${t("all")}</button>`+["NW","SE"].map(k=>`<button class="chip" data-zk="${k}" aria-pressed="${F.zn===k}">${ZN[k][ar]}</button>`).join("");z.classList.toggle("on",!!F.zn||!zTags)}
@@ -157,8 +157,19 @@ function chips(){const ar=lang==="ar"?1:0;
   $("#fCorner").checked=!!F.corner;$("#fLand").checked=!!F.land;$("#fPark").checked=!!F.park}
 $("#fp").addEventListener("click",e=>{const z=e.target.closest("[data-z]"),f=e.target.closest("[data-f]");if(z){F.zn=z.dataset.z;chips();applyF()}if(f){const v=f.dataset.f;F.fc.has(v)?F.fc.delete(v):F.fc.add(v);chips();applyF()}});
 [["fCorner","corner"],["fLand","land"],["fPark","park"]].forEach(([id,k])=>$("#"+id).addEventListener("change",e=>{F[k]=e.target.checked?1:0;applyF()}));
-function range(box,val,lim,key,step,fv){box.innerHTML=`<div class="tr"></div><div class="fl"></div><input type="range"><input type="range">`;const [a,b]=box.querySelectorAll("input"),fl=box.querySelector(".fl");[a,b].forEach(i=>{i.min=lim[0];i.max=lim[1];i.step=step});a.value=F[key][0];b.value=F[key][1];
-  const dr=()=>{let x=+a.value,y=+b.value;if(x>y)[x,y]=[y,x];F[key]=[x,y];const p=v=>(v-lim[0])/(lim[1]-lim[0])*100;fl.style.left=p(x)+"%";fl.style.width=(p(y)-p(x))+"%";val.innerHTML=`<span class="num">${fv(x)}</span><span class="num">${fv(y)}</span>`};a.oninput=b.oninput=()=>{dr();applyF()};dr()}
+function range(box,val,lim,key,step,fv){box.innerHTML=`<div class="tr"></div><div class="fl"></div><i class="th" tabindex="0" role="slider"></i><i class="th" tabindex="0" role="slider"></i>`;
+  const th=[...box.querySelectorAll(".th")],fl=box.querySelector(".fl"),span=lim[1]-lim[0];let v=[...F[key]],act=-1,raf=0,tmr=0;
+  const p=x=>(x-lim[0])/span*100,snap=x=>Math.max(lim[0],Math.min(lim[1],Math.round((x-lim[0])/step)*step+lim[0]));
+  const paint=()=>{const a=Math.min(v[0],v[1]),b=Math.max(v[0],v[1]);th[0].style.left=p(v[0])+"%";th[1].style.left=p(v[1])+"%";fl.style.left=p(a)+"%";fl.style.width=(p(b)-p(a))+"%";
+    th.forEach((t,k)=>{t.setAttribute("aria-valuenow",v[k]);t.setAttribute("aria-valuetext",fv(v[k]))});val.innerHTML=`<span class="num">${fv(a)}</span><span class="num">${fv(b)}</span>`};
+  const commit=(final)=>{F[key]=[Math.min(v[0],v[1]),Math.max(v[0],v[1])];cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>applyF(!final))};
+  const at=e=>{const r=box.getBoundingClientRect();return snap(lim[0]+Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*span)};
+  box.onpointerdown=e=>{e.preventDefault();box.setPointerCapture(e.pointerId);const x=at(e);act=Math.abs(x-v[0])<=Math.abs(x-v[1])?(x<v[0]||Math.abs(x-v[0])<Math.abs(x-v[1])||v[0]===v[1]&&x<v[0]?0:1):1;if(v[0]===v[1])act=x<v[0]?0:1;
+    box.classList.add("drag");th[act].classList.add("on");v[act]=x;paint();commit()};
+  box.onpointermove=e=>{if(act<0)return;v[act]=at(e);paint();commit()};
+  box.onpointerup=box.onpointercancel=()=>{if(act<0)return;th[act].classList.remove("on");act=-1;box.classList.remove("drag");commit(1)};
+  th.forEach((t,k)=>t.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();v[k]=snap(v[k]+d*step*(e.shiftKey?10:Math.max(1,Math.round(span/step/100))));paint();commit(1)});
+  paint()}
 function ranges(){range($("#rPr"),$("#vPr"),LIM.pr,"pr",5000,sM);range($("#rAr"),$("#vAr"),LIM.ar,"ar",1,v=>fmt(Math.round(v)))}
 $("#fReset").onclick=()=>{F.st=new Set(["a","r","s"]);F.ty=new Set(["A","D","F"]);F.zn="";F.pr=[...LIM.pr];F.ar=[...LIM.ar];F.fc.clear();F.corner=F.land=F.park=0;chips();ranges();applyF()};
 $("#fDone").onclick=()=>{const on=U.filter(u=>u.on&&u.p);fp(false);if(on.length)go(fitBox(bbox(on)),900)};
