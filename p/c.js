@@ -41,42 +41,62 @@ function cased(ctx,x0,y0,x1,y1,col,w,dash){ctx.setLineDash(dash||[]);ctx.lineCap
 function kaaba(ctx,x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle="#0b0b0b";ctx.strokeStyle="#d9b862";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-7,-4);ctx.lineTo(0,-8);ctx.lineTo(7,-4);ctx.lineTo(7,5);ctx.lineTo(0,9);ctx.lineTo(-7,5);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.strokeStyle="#d9b862";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-7,-1.5);ctx.lineTo(0,2.5);ctx.lineTo(7,-1.5);ctx.stroke();ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(0,9);ctx.moveTo(-7,-4);ctx.lineTo(0,0);ctx.lineTo(7,-4);ctx.strokeStyle="#d9b86266";ctx.stroke();ctx.restore()}
 function rayEnd(cx,cy,dx,dy,W,H,sf){const m=sf;let tt=1e9;const c=[[(m.l+70-cx)/dx],[(W-m.r-70-cx)/dx],[(m.t+40-cy)/dy],[(H-m.b-40-cy)/dy]];c.forEach(([q])=>{if(q>0&&isFinite(q))tt=Math.min(tt,q)});return Math.max(60,tt)}
-window.drawGuides=function(ctx,C,cx,cy,north,W,H,font,safe){const md=C.mode;if(!md)return;const sf=Object.assign({l:0,r:0,t:80,b:80},safe||{});const pill0=pill;const pill_=(c2,x,y,...a)=>{x=Math.max(sf.l+80,Math.min(W-sf.r-80,x));y=Math.max(sf.t+26,Math.min(H-sf.b-26,y));pill0(c2,x,y,...a)};const L=Math.hypot(W,H),R=Math.PI/180;ctx.save();
-  const lg=C.labels();
-  if(md===1){[[0,lg.N],[90,lg.E],[180,lg.S],[270,lg.W]].forEach(([az,l],k)=>{const a=(az+north)*R,dx=Math.sin(a),dy=-Math.cos(a);const t=rayEnd(cx,cy,dx,dy,W,H,sf);
-      cased(ctx,cx,cy,cx+dx*(t-24),cy+dy*(t-24),k?"#f3f1e7":"#f1d98a",k?2:3.2,k?[10,8]:null);
-      // arrow head before the label
-      const hx=cx+dx*(t-26),hy=cy+dy*(t-26);ctx.save();ctx.translate(hx,hy);ctx.rotate(a);ctx.fillStyle=k?"#f3f1e7":"#f1d98a";ctx.strokeStyle="#0b0d06b3";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(7,5);ctx.lineTo(-7,5);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore();
-      pill_(ctx,cx+dx*t,cy+dy*t,l,null,k?"#f3f1e7":"#f1d98a",font)});
-    // rose at the centre
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(north*R);ctx.fillStyle="#12150ad9";ctx.strokeStyle="#f1d98a";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,30,0,7);ctx.fill();ctx.stroke();
-    for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.fillStyle=i===3?"#f1d98a":"#f3f1e7aa";ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(5,0);ctx.lineTo(0,4);ctx.lineTo(-5,0);ctx.closePath();ctx.fill()}ctx.restore()}
-  if(md===2){const a=(C.QIBLA+north)*R,dx=Math.sin(a),dy=-Math.cos(a),t=rayEnd(cx,cy,dx,dy,W,H,sf),ex=cx+dx*(t-30),ey=cy+dy*(t-30);
-    ctx.lineCap="round";ctx.strokeStyle="#0b0d0699";ctx.lineWidth=26;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
-    ctx.strokeStyle="#d9b86255";ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
-    const g=ctx.createLinearGradient(cx,cy,ex,ey);g.addColorStop(0,"#d9b862");g.addColorStop(1,"#fff0b0");ctx.strokeStyle=g;ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
-    // chevrons travelling toward Makkah
-    const ph=(performance.now()/1400)%1,n=Math.max(4,Math.floor(t/90));for(let k=0;k<n;k++){const u=((ph+k/n)%1),q=u*(t-40);ctx.save();ctx.translate(cx+dx*q,cy+dy*q);ctx.rotate(a);ctx.globalAlpha=Math.min(1,u*4)*(1-u*.6);ctx.strokeStyle="#fff6cf";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-7,4);ctx.lineTo(0,-3);ctx.lineTo(7,4);ctx.stroke();ctx.restore()}ctx.globalAlpha=1;
-    // angle from north, drawn at the centre
-    const na=north*R-Math.PI/2;ctx.strokeStyle="#f1d98a";ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,46,na,na+C.QIBLA*R);ctx.stroke();cased(ctx,cx,cy,cx+Math.sin(north*R)*62,cy-Math.cos(north*R)*62,"#f3f1e7",1.6,[4,4]);
-    pill_(ctx,cx+dx*t,cy+dy*t,lg.q,Math.round(C.QIBLA)+"° · "+lg.mk,"#f1d98a",font,(x,y)=>kaaba(ctx,x,y,1.3))}
-  if(md===3){const S=C.SUN,aw=W-sf.l-sf.r,r=aw*.44,fl=.2,ccx=sf.l+aw/2,ccy=Math.min(H-sf.b-r*fl-60,cy+70);
-    // the sun's path over the whole masterplan: rises on the eastern horizon, peaks to the south, sets in the west
-    const gp=az=>{const a=(az+north)*R;return[ccx+Math.sin(a)*r,ccy-Math.cos(a)*r*fl]};
-    const hmax=Math.max(120,ccy-sf.t-30)*Math.max(.8,Math.sin((S.peak||55)*R));
-    ctx.strokeStyle="#f3f1e766";ctx.lineWidth=1.4;ctx.setLineDash([5,7]);ctx.beginPath();ctx.ellipse(ccx,ccy,r,r*fl,0,0,7);ctx.stroke();ctx.setLineDash([]);
-    const span=S.set-S.rise,peak=S.peak||55,pts=[];for(let k=0;k<=80;k++){const u=k/80,az=S.rise+span*u,el=Math.sin(Math.PI*u);const g=gp(az);pts.push([g[0],g[1]-el*hmax,u])}
-    const gr=ctx.createLinearGradient(pts[0][0],0,pts[80][0],0);gr.addColorStop(0,"#f0c46a");gr.addColorStop(.5,"#fff0b8");gr.addColorStop(1,"#e0784a");
-    ctx.fillStyle="#f0c46a12";ctx.beginPath();const a0=gp(S.rise);ctx.moveTo(a0[0],a0[1]);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fill();
-    ctx.lineCap="round";ctx.strokeStyle="#0b0d0699";ctx.lineWidth=8;ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
-    ctx.strokeStyle=gr;ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
-    // east and west on the ground
-    [[S.rise,"#f0c46a"],[S.set,"#e0784a"]].forEach(([az,c])=>{const g=gp(az);ctx.fillStyle=c;ctx.beginPath();ctx.arc(g[0],g[1],6,0,7);ctx.fill();ctx.strokeStyle="#0b0d06b3";ctx.lineWidth=2;ctx.stroke()});
-    // the sun travelling east to west (one day every 9 s) with its shadow line to the ground
-    const u=(performance.now()/9000)%1,i=Math.round(u*80),p=pts[i];const gq=gp(S.rise+span*u);
-    ctx.strokeStyle="#fff8de88";ctx.lineWidth=1.4;ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(gq[0],gq[1]);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle="#0b0d0666";ctx.beginPath();ctx.ellipse(gq[0],gq[1],10,4,0,0,7);ctx.fill();
-    const sg=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],34);sg.addColorStop(0,"#fff6d0");sg.addColorStop(.3,"#f6cf6add");sg.addColorStop(1,"#f6cf6a00");ctx.fillStyle=sg;ctx.beginPath();ctx.arc(p[0],p[1],34,0,7);ctx.fill();ctx.fillStyle="#fff8de";ctx.beginPath();ctx.arc(p[0],p[1],9,0,7);ctx.fill();
-    const a=gp(S.rise),b=gp(S.set);pill_(ctx,a[0],a[1]+40,lg.rise+" · "+lg.E,S.riseT+" "+lg.am,"#f0c46a",font);pill_(ctx,b[0],b[1]+40,lg.set+" · "+lg.W,S.setT+" "+lg.pm,"#e0784a",font)}
-  ctx.fillStyle="#f3f1e7";ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();ctx.strokeStyle="#12150a";ctx.lineWidth=2;ctx.stroke();ctx.restore()};
+window.drawGuides=function(ctx,C,cx,cy,north,W,H,font,safe){const md=C.mode;if(!md)return;
+  const sf=Object.assign({l:0,r:0,t:80,b:80},safe||{}),R0=Math.PI/180,lg=C.labels(),ar=/[؀-ۿ]/.test(lg.N);
+  const GOLD="#e9d9a6",GOLD2="#c9b77c",INK="#f6f1e2";
+  // keep the dial inside the free area
+  const aw=W-sf.l-sf.r,ah=H-sf.t-sf.b,fl=.58;let r=Math.max(70,Math.min(aw*.30,ah*.42,260));r=Math.max(62,Math.min(r,cx-sf.l-34,W-sf.r-cx-34,(cy-sf.t-60)/fl,(H-sf.b-cy-50)/fl));
+  cx=Math.max(sf.l+r+30,Math.min(W-sf.r-r-30,cx));cy=Math.max(sf.t+r*fl+60,Math.min(H-sf.b-r*fl-50,cy));
+  const gp=(az,k=1)=>{const a=(az+north)*R0;return[cx+Math.sin(a)*r*k,cy-Math.cos(a)*r*k*fl]};
+  ctx.save();
+  // soft scrim so the guide reads on the bright render
+  const sc=ctx.createRadialGradient(cx,cy,r*.2,cx,cy,Math.max(W,H)*.75);sc.addColorStop(0,"#0d100840");sc.addColorStop(.45,"#0d100866");sc.addColorStop(1,"#0d1008a6");ctx.fillStyle=sc;ctx.fillRect(0,0,W,H);
+  // ground dial
+  ctx.save();ctx.translate(cx,cy);ctx.scale(1,fl);
+  const dg=ctx.createRadialGradient(0,0,0,0,0,r);dg.addColorStop(0,"#12150a10");dg.addColorStop(.85,"#12150a30");dg.addColorStop(1,"#12150a55");ctx.fillStyle=dg;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
+  ctx.lineWidth=1.2/1;ctx.strokeStyle=GOLD+"cc";ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();
+  ctx.strokeStyle=GOLD+"55";ctx.beginPath();ctx.arc(0,0,r*.86,0,7);ctx.stroke();
+  ctx.rotate(north*R0);
+  for(let d=0;d<360;d+=5){const big=d%90===0,mid=d%45===0;const a=d*R0,r1=r*(big?.80:mid?.83:.84),r2=r*.86;ctx.strokeStyle=GOLD+(big?"ee":mid?"aa":"55");ctx.lineWidth=big?1.6:1;ctx.beginPath();ctx.moveTo(Math.sin(a)*r1,-Math.cos(a)*r1);ctx.lineTo(Math.sin(a)*r2,-Math.cos(a)*r2);ctx.stroke()}
+  ctx.restore();
+  const txt=(t,x,y,sz,col,w=500,al="center")=>{ctx.font=`${w} ${sz}px ${font}`;ctx.textAlign=al;ctx.textBaseline="middle";ctx.lineJoin="round";ctx.strokeStyle="#0b0d06d0";ctx.lineWidth=4;ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y)};
+  const medal=(x,y,rad,draw)=>{ctx.save();ctx.shadowColor="#000a";ctx.shadowBlur=14;ctx.fillStyle="#151a0cf0";ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();ctx.restore();ctx.strokeStyle=GOLD;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.stroke();ctx.strokeStyle=GOLD+"44";ctx.beginPath();ctx.arc(x,y,rad+4,0,7);ctx.stroke();draw&&draw(x,y)};
+  // cardinal letters on the dial
+  const card=[[0,ar?"ش":"N"],[90,ar?"ق":"E"],[180,ar?"ج":"S"],[270,ar?"غ":"W"]];
+  if(md===1){
+    // north needle laid on the ground
+    const n=gp(0,.74),s=gp(180,.74),e=gp(90,.07),w=gp(270,.07);
+    ctx.fillStyle=GOLD;ctx.beginPath();ctx.moveTo(n[0],n[1]);ctx.lineTo(e[0],e[1]);ctx.lineTo(cx,cy);ctx.closePath();ctx.fill();ctx.fillStyle=GOLD2;ctx.beginPath();ctx.moveTo(n[0],n[1]);ctx.lineTo(w[0],w[1]);ctx.lineTo(cx,cy);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#f6f1e255";ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(e[0],e[1]);ctx.lineTo(w[0],w[1]);ctx.closePath();ctx.fill();
+    card.forEach(([az,l])=>{const q=gp(az,1.16);const big=az===0;if(big)medal(q[0],q[1],17,()=>txt(l,q[0],q[1]+.5,15,GOLD,600));else txt(l,q[0],q[1],15,INK+"ee",600)});
+    const nn=gp(0,1.16);txt(lg.N,nn[0],nn[1]+30,11.5,GOLD+"cc",500)}
+  else card.forEach(([az,l])=>{const q=gp(az,1.12);txt(l,q[0],q[1],13,INK+"bb",600)});
+  if(md===2){const a=C.QIBLA,e=gp(a,1),f=gp(a,1.32);
+    // beam from the centre through the dial toward Makkah
+    const g=ctx.createLinearGradient(cx,cy,f[0],f[1]);g.addColorStop(0,GOLD+"00");g.addColorStop(.35,GOLD+"cc");g.addColorStop(1,GOLD);
+    ctx.strokeStyle=GOLD+"30";ctx.lineWidth=10;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(e[0],e[1]);ctx.stroke();
+    ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(f[0],f[1]);ctx.stroke();
+    // angle from north, on the ground
+    ctx.save();ctx.translate(cx,cy);ctx.scale(1,fl);ctx.strokeStyle=GOLD+"bb";ctx.lineWidth=1.4;ctx.setLineDash([2,4]);ctx.beginPath();const a0=(north-90)*R0;ctx.arc(0,0,r*.38,a0,a0+a*R0);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    const n0=gp(0,.5);ctx.strokeStyle=INK+"66";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n0[0],n0[1]);ctx.stroke();
+    // travelling light
+    const ph=(performance.now()/2200)%1,q=[cx+(f[0]-cx)*ph,cy+(f[1]-cy)*ph];const lg2=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],10);lg2.addColorStop(0,"#fff6d6");lg2.addColorStop(1,"#fff6d600");ctx.fillStyle=lg2;ctx.beginPath();ctx.arc(q[0],q[1],10,0,7);ctx.fill();
+    medal(f[0],f[1],22,(x,y)=>kaaba(ctx,x,y,1.05));
+    const lab=[f[0],f[1]+40];txt(lg.q,lab[0],lab[1],14,GOLD,600);txt(Math.round(a)+"° · "+lg.mk,lab[0],lab[1]+18,11.5,INK+"bb",400)}
+  if(md===3){const S=C.SUN,span=S.set-S.rise,peak=S.peak||55,ys=gp(180,1)[1],hmax=Math.max(60,ys-sf.t-24);
+    const pts=[];for(let k=0;k<=72;k++){const u=k/72,g=gp(S.rise+span*u,1);pts.push([g[0],g[1]-Math.pow(Math.sin(Math.PI*u),.85)*hmax*Math.min(1,Math.sin(Math.max(30,peak)*R0)*1.25)])}
+    // the arc of the day
+    ctx.fillStyle="#f2c86a10";ctx.beginPath();ctx.moveTo(cx,cy);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fill();
+    const gr=ctx.createLinearGradient(pts[0][0],0,pts[72][0],0);gr.addColorStop(0,"#f2c86a");gr.addColorStop(.5,"#fff2c4");gr.addColorStop(1,"#e8875a");
+    ctx.strokeStyle="#0b0d0699";ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.strokeStyle=gr;ctx.lineWidth=2;ctx.setLineDash([]);ctx.lineCap="round";ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);
+    // the sun, east to west
+    const u=(performance.now()/10000)%1,i=Math.round(u*72),p=pts[i],gq=gp(S.rise+span*u,1);
+    ctx.strokeStyle="#fff2c455";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(gq[0],gq[1]);ctx.stroke();
+    ctx.fillStyle="#fff2c4";ctx.beginPath();ctx.arc(gq[0],gq[1],2.5,0,7);ctx.fill();
+    const sg=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],30);sg.addColorStop(0,"#fff8de");sg.addColorStop(.25,"#f6d27acc");sg.addColorStop(1,"#f6d27a00");ctx.fillStyle=sg;ctx.beginPath();ctx.arc(p[0],p[1],30,0,7);ctx.fill();ctx.fillStyle="#fffaf0";ctx.beginPath();ctx.arc(p[0],p[1],6.5,0,7);ctx.fill();
+    // rise and set markers on the dial
+    [[S.rise,lg.rise,S.riseT+" "+lg.am,"#f2c86a"],[S.set,lg.set,S.setT+" "+lg.pm,"#e8875a"]].forEach(([az,l,t2,c])=>{const g=gp(az,1);ctx.fillStyle=c;ctx.beginPath();ctx.arc(g[0],g[1],4,0,7);ctx.fill();ctx.strokeStyle="#0b0d06";ctx.lineWidth=1.5;ctx.stroke();const o=gp(az,1.22);txt(l,o[0],o[1]+16,13,c,600);txt(t2,o[0],o[1]+33,11.5,INK+"bb",400)})}
+  // centre jewel
+  ctx.fillStyle="#151a0c";ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();ctx.strokeStyle=GOLD;ctx.lineWidth=1.4;ctx.stroke();
+  ctx.restore()};
 })();

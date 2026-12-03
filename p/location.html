@@ -34,6 +34,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 #ahint .ar{width:18px;height:18px;stroke:var(--gold-300);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #ahint.on .ar{animation:nudge 1.2s ease-in-out infinite}
 @keyframes nudge{50%{translate:4px 0}}
+body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.ahome .hc{transition:opacity .3s,transform .4s var(--swell)}
 /* points of interest */
 .poi{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;transition:opacity .3s}
 .poi .dot{transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#12150ae0;box-shadow:0 0 0 1.5px #e4dfd080,0 8px 18px -6px #000;transition:transform .4s var(--swell),background .25s}
@@ -191,8 +192,8 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 <div class="lctrl"><div id="lcmp" class="glass dark start"></div><div class="zb glass dark"><button class="ib" id="lzI" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="lzO" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="lzA" aria-label="Anara"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button class="ib" id="lzF" aria-label="Show the area"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></button><button class="ib" id="fsB" aria-label="Full screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
 <div class="lnote" data-t="mapNote"></div>
 <a class="pwc glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
-<script src="c.js?v=9"></script>
+<script src="c.js?v=11"></script>
 <script src="strings.js?v=6"></script>
-<script src="loc.js?v=26"></script>
+<script src="loc.js?v=27"></script>
 </body>
 </html>
