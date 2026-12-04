@@ -96,7 +96,7 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.
   if(sel){const u=byN[sel];if(u&&u.p){if(draw._sn!==sel){draw._sn=sel;draw._st=now}const t0=draw._st;const ap=Math.min(1,(now-t0)/450);ctx.save();
     const V=new Path2D();V.rect(vx0-.05,vy0-.05,(vx1-vx0)+.1,(vy1-vy0)+.1);V.addPath(u.p);ctx.globalAlpha=.55*ap;ctx.fillStyle="#080a05";ctx.fill(V,"evenodd");
     ctx.globalAlpha=.28;ctx.fillStyle=ST[u.st];ctx.fill(u.p);
-    ctx.globalAlpha=1;ctx.shadowColor="#f1d98a";ctx.shadowBlur=14*dpr;ctx.strokeStyle="#f1d98a";ctx.lineWidth=px*2.4;ctx.lineJoin="round";ctx.stroke(u.p);ctx.shadowBlur=0;ctx.lineWidth=px*1.1;ctx.strokeStyle="#fffbe8";ctx.stroke(u.p);ctx.restore();if(ap<1)need=1}}else draw._sn=null;
+    ctx.globalAlpha=.5;ctx.shadowColor="#f1d98a80";ctx.shadowBlur=4*dpr;ctx.strokeStyle="#e9d9a6";ctx.lineWidth=px*1.4;ctx.lineJoin="round";ctx.stroke(u.p);ctx.shadowBlur=0;ctx.globalAlpha=.35;ctx.lineWidth=px*.6;ctx.strokeStyle="#fffbe8";ctx.stroke(u.p);ctx.globalAlpha=1;ctx.restore();if(ap<1)need=1}}else draw._sn=null;
   // plot numbers: small glass pills on each villa, no overlaps, fade in with zoom
   if(view.s>=.45&&rest){ctx.setTransform(dpr,0,0,dpr,0,0);const fs=view.s>.9?11.5:10.5;ctx.font=`500 ${fs}px ${ff()}`;ctx.textAlign="center";ctx.textBaseline="middle";
     const a=Math.min(1,(view.s-.45)/.15),placed=[],ph=fs+8,list=[];
