@@ -358,7 +358,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 
 /* ---- phone/tablet layout v2: one View button, tidy bottom bar ---- */
 .ddb,.ddm{display:none}
-@media (max-width:1500px){
+@media (min-width:0px){
  .hdr .views{display:none!important}#zsw{display:none!important}
  .ddb{display:flex;align-items:center;justify-content:center;gap:2px;height:40px;width:50px;padding:0!important;border-radius:20px;font:inherit;font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;isolation:isolate;flex:none;max-width:118px}
  .ddb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -407,7 +407,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 .px .st,.px .b{transition:none!important}.pxhide{opacity:0!important;pointer-events:none!important}
 
 /* laptops/desktops up to 1500: header uses the View/Zone buttons; tidy one-row bar */
-@media (min-width:861px) and (max-width:1500px){
+@media (min-width:861px){
  .ddb{width:auto!important;padding:0 12px!important;gap:7px!important;height:46px!important;border-radius:16px!important;font-size:13px}
  .ddb span{display:inline!important}
  .hdr .lang .chip[aria-pressed=true]{display:inline-flex!important}
@@ -610,6 +610,10 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 [dir=rtl] #fp .sh{letter-spacing:0;text-transform:none;font-size:12.5px}
 #fp .sec>.sh:first-child{margin-top:4px}
 #fp [data-pane=l] #list{margin-top:4px}
+
+/* menu map thumbnails: two sizes (laptop / desktop), no district outlines */
+@media (min-width:861px){.ddm{width:300px!important}.ddm img{width:104px!important;height:62px!important;border-radius:10px!important}}
+@media (min-width:1501px){.ddm{width:340px!important}.ddm img{width:136px!important;height:81px!important;border-radius:12px!important}}
 </style>
 </head>
 <body>
@@ -679,6 +683,6 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 <script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=22"></script>
-<script src="mp.js?v=106"></script>
+<script src="mp.js?v=107"></script>
 </body>
 </html>
