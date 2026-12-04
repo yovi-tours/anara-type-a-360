@@ -207,7 +207,7 @@ function bearing(a,b){const P=window.__PPOS||{};return 0}
 let flying=0;
 const tw=(ms,fn)=>new Promise(r=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms);fn(k);if(k<1)requestAnimationFrame(st);else r()};requestAnimationFrame(st)});
 const nrm=a=>((a%360)+540)%360-180;
-async function fly(i,u,v){if(flying||i===cur)return;flying=1;auto=0;rs=0;const from=PTS[cur].id,to=PTS[i].id;const pre=texFor(i);
+async function fly(i,u,v){if(flying||i===cur)return;flying=1;window.hap&&hap("ok");auto=0;rs=0;const from=PTS[cur].id,to=PTS[i].id;const pre=texFor(i);
  // 1. turn smoothly toward the destination
  const l0=lon,dl=nrm(u*360-lon),a0=lat,ms=Math.min(1100,250+Math.abs(dl)*7);await tw(ms,k=>{const e=.5-.5*Math.cos(Math.PI*k);lon=l0+dl*e;lat=a0+(-3-a0)*e});
  const t=await pre;const d=OFF[to]-OFF[from];

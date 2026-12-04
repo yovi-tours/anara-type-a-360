@@ -181,8 +181,8 @@ function range(box,val,lim,key,step,fv){box.innerHTML=`<div class="tr"></div><di
   const commit=(final)=>{F[key]=[Math.min(v[0],v[1]),Math.max(v[0],v[1])];cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>applyF(!final))};
   const at=e=>{const r=box.getBoundingClientRect();return snap(lim[0]+Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*span)};
   box.onpointerdown=e=>{e.preventDefault();box.setPointerCapture(e.pointerId);const x=at(e);act=Math.abs(x-v[0])<=Math.abs(x-v[1])?(x<v[0]||Math.abs(x-v[0])<Math.abs(x-v[1])||v[0]===v[1]&&x<v[0]?0:1):1;if(v[0]===v[1])act=x<v[0]?0:1;
-    box.classList.add("drag");th[act].classList.add("on");v[act]=x;paint();commit()};
-  box.onpointermove=e=>{if(act<0)return;v[act]=at(e);paint();commit()};
+    box.classList.add("drag");th[act].classList.add("on");window.hap&&hap("tap");v[act]=x;paint();commit()};
+  box.onpointermove=e=>{if(act<0)return;const nv=at(e);if(nv!==v[act]&&window.hap)hap(nv===lim[0]||nv===lim[1]?"edge":"tick");v[act]=nv;paint();commit()};
   box.onpointerup=box.onpointercancel=()=>{if(act<0)return;th[act].classList.remove("on");act=-1;box.classList.remove("drag");commit(1)};
   th.forEach((t,k)=>t.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();v[k]=snap(v[k]+d*step*(e.shiftKey?10:Math.max(1,Math.round(span/step/100))));paint();commit(1)});
   paint()}
@@ -197,7 +197,7 @@ $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if
 
 /* plot card, popping out of the plot */
 const card=$("#card");
-function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}
+function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}window.hap&&hap("ok");
   if(picking&&!cmp.includes(u.n)){cmp.push(u.n);trayDraw();picking=0;hint(null);sel=u.n;frame();setTimeout(()=>{openCmp();sel=null;frame()},350);return}sel=u.n;hov=null;document.body.classList.add("sel");cardFill(u);
   if(u.p){const s=Math.max(view.s,Math.min(maxS,mob()?.7:.6));const {w,h}=vp();const ch=card.offsetHeight||420;const cy=mob()?(h-ch)*.5+40:Math.min(h-90,150+ch+26+(u.c[1]-u.top)*IW*s);go({s,x:w/2-u.c[0]*IW*s,y:cy-u.c[1]*IW*s},o.fast?500:1000)}
   card.classList.remove("on");clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){cardPos();card.classList.add("on")}},o.fast?250:620);frame();
