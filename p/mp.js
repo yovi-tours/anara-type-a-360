@@ -30,7 +30,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;const s=localStorage.getItem("anara-lang");if(s==="en"||s==="ar")return s}catch(e){}return "ar"})();
 const t=k=>T[lang][k];
 const fmt=n=>new Intl.NumberFormat("en-US").format(n),fA=n=>String(+(+n).toFixed(2));
-const sM=p=>(p/1e6).toFixed(2)+"M";
+const sM=p=>lang==="ar"?(p/1e6).toFixed(2)+" مليون":(p/1e6).toFixed(2)+"M";
 
 /* data */
 let U=[],byN={},SH={},S=null,VW="01",LIM={};
@@ -189,7 +189,7 @@ function range(box,val,lim,key,step,fv){box.innerHTML=`<div class="tr"></div><di
 function ranges(){range($("#rPr"),$("#vPr"),LIM.pr,"pr",5000,sM);range($("#rAr"),$("#vAr"),LIM.ar,"ar",1,v=>fmt(Math.round(v)))}
 $("#fReset").onclick=()=>{F.st=new Set(["a","r","s"]);F.ty=new Set(["A","D","F"]);F.zn="";F.pr=[...LIM.pr];F.ar=[...LIM.ar];F.fc.clear();F.sw.clear();F.corner=F.land=F.park=0;chips();ranges();applyF()};
 $("#fDone").onclick=()=>{const on=U.filter(u=>u.on&&u.p);fp(false);if(on.length)go(fitBox(bbox(on)),900)};
-function fp(v){if(v&&!mob())fpPlace();$("#fp").classList.toggle("hide",!v);$("#fOpen").setAttribute("aria-expanded",!!v);$("#fOpen").classList.toggle("on",!!v);if(v&&sel&&mob())deselect()}
+function fp(v){if(!v&&!$("#fp").classList.contains("hide")&&window.track){try{const on=U.filter(u=>u.on).length;track("filter_apply",{status:[...F.st].join(""),types:[...F.ty].join(""),zone:F.zn||"all",price_min:F.pr[0],price_max:F.pr[1],area_min:F.ar[0],area_max:F.ar[1],facing:[...F.fc].join(","),street:[...F.sw].join(","),corner:F.corner,landscape:F.land,parking:F.park,results:on})}catch(e){}}if(v&&!mob())fpPlace();$("#fp").classList.toggle("hide",!v);$("#fOpen").setAttribute("aria-expanded",!!v);$("#fOpen").classList.toggle("on",!!v);if(v&&sel&&mob())deselect()}
 $("#fOpen").onclick=()=>fp($("#fp").classList.contains("hide"));$("#fClose").onclick=()=>fp(false);
 function listDraw(){const on=U.filter(u=>u.on),o={a:0,r:1,s:2};on.sort((x,y)=>o[x.st]-o[y.st]||(x.price||9e9)-(y.price||9e9)||x.n-y.n);const N=50;
   $("#list").innerHTML=on.length?on.slice(0,N).map(u=>`<button data-go="${u.n}"><i class="d" style="background:${ST[u.st]}"></i><span class="p">${t("plotN")(`<span class="num">${u.n}</span>`)} · ${V[u.ty][lang]}<small>${t("st")[u.st]} · <span class="num">${fA(u.area)}</span> ${t("m2")}</small></span><span class="pr num">${u.price&&u.st!=="s"?sM(u.price):""}</span></button>`).join("")+(on.length>N?`<div class="empty">${t("more")(on.length-N)}</div>`:""):`<div class="empty">${t("none")}</div>`}
@@ -197,7 +197,7 @@ $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if
 
 /* plot card, popping out of the plot */
 const card=$("#card");
-function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}window.hap&&hap("ok");
+function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}window.hap&&hap("ok");window.track&&track("villa_view",{plot:u.n,villa_type:V[u.ty]&&V[u.ty].en||u.ty,status:u.st,price:u.price||0,view:VW,from:o.from||"map"});
   if(picking&&!cmp.includes(u.n)){cmp.push(u.n);trayDraw();picking=0;hint(null);sel=u.n;frame();setTimeout(()=>{openCmp();sel=null;frame()},350);return}sel=u.n;hov=null;document.body.classList.add("sel");cardFill(u);
   if(u.p){const s=Math.max(view.s,Math.min(maxS,mob()?.7:.6));const {w,h}=vp();const ch=card.offsetHeight||420;const cy=mob()?(h-ch)*.5+40:Math.min(h-90,150+ch+26+(u.c[1]-u.top)*IW*s);go({s,x:w/2-u.c[0]*IW*s,y:cy-u.c[1]*IW*s},o.fast?500:1000)}
   card.classList.remove("on");clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){cardPos();card.classList.add("on")}},o.fast?250:620);frame();
@@ -217,9 +217,9 @@ function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}
   const tb=$("#cTour");if(v.tour){tb.href=`${v.tour}?plot=${u.n}&lang=${lang}`;tb.dataset.tour=u.ty;tb.dataset.plot=u.n;tb.removeAttribute("target");tb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 21V3.2h7.3V21"/><path d="M13.2 3.2l4.2 1.7v14.6l-4.2 1.5" fill="currentColor" fill-opacity=".18"/><path d="M11 21h11"/><circle cx="7" cy="4.8" r="1.6"/><path d="M6.9 7.3 5.6 12.6l2.7 2.6.8 5.3"/><path d="M5.7 12.4 3.4 20.4"/><path d="M6.4 8.9l3 1.9 2.4-1.3"/><path d="M6.5 9.2 4 11.4"/></svg><span>${t("step")}</span>`;tb.removeAttribute("aria-disabled")}else{delete tb.dataset.tour;tb.removeAttribute("href");tb.textContent=t("soon");tb.setAttribute("aria-disabled","true")}
   $("#cReg").textContent=t("register");$("#cReg").disabled=u.st==="s";cmpBtn(u);$("#cSave").setAttribute("aria-pressed",saved.includes(u.n))}
 $("#cClose").onclick=deselect;
-$("#cSave").onclick=()=>{const n=sel,i=saved.indexOf(n);i<0?saved.push(n):saved.splice(i,1);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}$("#cSave").setAttribute("aria-pressed",saved.includes(n));svN();layerDirty=1;frame()};
+$("#cSave").onclick=()=>{const n=sel,i=saved.indexOf(n);window.track&&track(i<0?"villa_save":"villa_unsave",{plot:n});i<0?saved.push(n):saved.splice(i,1);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}$("#cSave").setAttribute("aria-pressed",saved.includes(n));svN();layerDirty=1;frame()};
 function svN(){layerDirty=1;$("#svN").textContent=saved.length||""}
-$("#cShare").onclick=()=>{const u=byN[sel],v=V[u.ty],ar=lang==="ar";const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(v[lang])} · ${t("plotN")(u.n)}`;
+$("#cShare").onclick=()=>{window.track&&track("share",{plot:sel,content_type:"villa"});const u=byN[sel],v=V[u.ty],ar=lang==="ar";const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(v[lang])} · ${t("plotN")(u.n)}`;
   const text=`${title}\n${u.st!=="s"&&u.price?fmt(u.price)+" "+t("sar")+" · ":""}${fA(u.area)} ${t("m2")} · ${v.beds} ${t("beds")}`;AnaraShare({url,title,text,img:`img/${v.img}.webp`})};
 function cmpBtn(u){const on=cmp.includes(u.n);$("#cCmp").textContent=on?t("cmpOn"):t("cmpAdd");$("#cCmp").setAttribute("aria-pressed",on);$("#cCmp").style.background=on?"#ffffff24":""}
 let picking=0;
@@ -230,7 +230,7 @@ $("#hintX").onclick=()=>{picking=0;cmp=[];trayDraw();hint(null)};
 function trayDraw(){$("#tray").classList.toggle("on",cmp.length>0);$("#trayC").innerHTML=cmp.map(n=>`<span class="c"><span class="num">${n}</span><button data-rm="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`).join("");$("#trayGo").disabled=cmp.length<2}
 $("#trayC").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cmp=cmp.filter(n=>n!==+b.dataset.rm);trayDraw();if(sel)cmpBtn(byN[sel])});
 $("#trayGo").addEventListener("click",()=>openCmp());
-function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));return}const L=cmp.map(n=>byN[n]),ar=lang==="ar";
+function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));return}window.track&&track("compare_open",{plots:cmp.join(","),count:cmp.length});const L=cmp.map(n=>byN[n]),ar=lang==="ar";
   const best=(f,hi)=>{const v=L.map(f).filter(x=>x!=null&&x!==0);if(v.length<2)return()=>false;const b=hi?Math.max(...v):Math.min(...v);return u=>f(u)===b};
   const row=(h,f,b)=>`<tr><th>${h}</th>${L.map(u=>`<td class="${b&&b(u)?"best":""}">${f(u)}</td>`).join("")}</tr>`;
   modal(t("cmpT"),`<table class="cmpT"><thead><tr><th></th>${L.map(u=>`<td><img src="img/${V[u.ty].img}.webp" alt=""><small>${t("plotN")(`<span class="num">${u.n}</span>`)}</small>${t("villaN")(V[u.ty][lang])}</td>`).join("")}</tr></thead><tbody>
@@ -243,13 +243,13 @@ function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));retu
   ${row("",u=>`<button class="btn line" style="height:36px;font-size:13px" data-go="${u.n}">${t("open")}</button>`)}</tbody></table>`)}
 
 $("#svOpen").onclick=()=>modal(t("savedT"),saved.filter(n=>byN[n]).length?`<div class="svl">${saved.filter(n=>byN[n]).map(n=>{const u=byN[n];return `<div class="it"><button class="go" data-go="${n}"><img src="img/${V[u.ty].img}.webp" alt=""><span>${t("villaN")(V[u.ty][lang])}<small>${t("plotN")(`<span class="num">${n}</span>`)} · ${t("st")[u.st]}${u.price&&u.st!=="s"?` · <span class="num">${fmt(u.price)}</span> ${t("sar")}`:""}</small></span></button><button class="ib" data-uns="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`}).join("")}</div>`:`<p class="empty">${t("savedE")}</p>`);
-$("#cReg").onclick=()=>{const u=byN[sel];let pref=0;
+$("#cReg").onclick=()=>{const u=byN[sel];let pref=0;window.track&&track("lead_form_open",{plot:u.n,villa_type:V[u.ty]&&V[u.ty].en||u.ty,status:u.st});
   modal(t("regT"),`<div class="rgf"><p class="sub">${t("rText")}</p><p class="pl">${t("villaN")(V[u.ty][lang])} · ${t("plotN")(`<span class="num">${u.n}</span>`)}</p><label>${t("rName")}<input id="rN" autocomplete="name"></label><label>${t("rPhone")}<input id="rP" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
   <div class="seg" id="rPf">${t("rPrefs").map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${p}</button>`).join("")}</div><p class="err" id="rE" hidden>${t("rErr")}</p>
   <div class="row"><button type="button" class="go" id="rWa">${t("rWa")}</button><button type="button" class="cl" id="rCl">${t("close")}</button></div><a class="call" href="tel:${TEL}">${t("rCall")} · <span class="num">${TEL}</span></a></div>`,"rg");
   $("#rCl").onclick=modalOff;
   $("#rPf").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;pref=+b.dataset.i;$$("#rPf button").forEach(c=>c.setAttribute("aria-pressed",c===b))};
-  $("#rWa").onclick=()=>{const n=$("#rN").value.trim(),p=$("#rP").value.replace(/\D/g,"");if(n.length<2||p.length<9){$("#rE").hidden=false;window.hap&&hap("edge");return}window.open("https://wa.me/?text="+encodeURIComponent(`${t("rMsg")(n,t("villaN")(V[u.ty][lang]),u.n)} ${t("rPrefs")[pref]}. ${t("rPhone")}: ${p}`),"_blank","noopener")}};
+  $("#rWa").onclick=()=>{const n=$("#rN").value.trim(),p=$("#rP").value.replace(/\D/g,"");if(n.length<2||p.length<9){$("#rE").hidden=false;window.hap&&hap("edge");window.track&&track("lead_form_error",{plot:u.n});return}window.track&&track("generate_lead",{plot:u.n,villa_type:V[u.ty]&&V[u.ty].en||u.ty,preference:["visit","callback"][pref],channel:"whatsapp",value:u.price||0,currency:"SAR"});window.open("https://wa.me/?text="+encodeURIComponent(`${t("rMsg")(n,t("villaN")(V[u.ty][lang]),u.n)} ${t("rPrefs")[pref]}. ${t("rPhone")}: ${p}`),"_blank","noopener")}};
 function modal(title,html,cls){$("#mT").textContent=title;$("#mB").innerHTML=html;$("#modal").className=cls||"";$("#modal").classList.add("on")}
 const modalOff=()=>$("#modal").classList.remove("on");
 $("#mX").onclick=modalOff;
@@ -264,7 +264,7 @@ function sugDraw(){const q=digits(sIn.value);if(!q){sug.classList.remove("on");r
   sug.innerHTML=`<div class="sh">${head}</div>`+L.map(u=>`<button type="button" data-go="${u.n}"><i style="background:${ST[u.st]}"></i><b class="num">${u.n}</b><span>${V[u.ty][lang]} · ${t("st")[u.st]}</span><small class="num">${u.price&&u.st!=="s"?sM(u.price):""}</small></button>`).join("");sug.classList.add("on")}
 sIn.addEventListener("input",sugDraw);sIn.addEventListener("focus",sugDraw);sIn.addEventListener("blur",()=>setTimeout(()=>sug.classList.remove("on"),180));
 sug.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();sIn.value="";sug.classList.remove("on");sIn.blur();select(+b.dataset.go)}});
-$("#sForm").onsubmit=e=>{e.preventDefault();const n=parseInt($("#sIn").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),10);if(!n)return;$("#sIn").blur();if(byN[n]){select(n);$("#sIn").value=""}else toast(t("notFound")(n))};
+$("#sForm").onsubmit=e=>{e.preventDefault();const n=parseInt($("#sIn").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),10);if(!n)return;$("#sIn").blur();window.track&&track("search",{search_term:String(n),found:!!byN[n]});if(byN[n]){select(n,{from:"search"});$("#sIn").value=""}else toast(t("notFound")(n))};
 const ctr=()=>{const {w,h}=vp();return[w/2,h/2]};
 $("#fsB").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)};document.addEventListener("fullscreenchange",()=>{setTimeout(()=>{setMin();frame()},120)});
 $("#zIn").onclick=()=>zoomAt(1.6,...ctr(),350);$("#zOut").onclick=()=>zoomAt(1/1.6,...ctr(),350);$("#zFit").onclick=()=>{deselect();fitSite(900)};
@@ -276,7 +276,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 
 /* views */
 async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id17`)).json();return SH[k]}
-async function setView(k){if(k===VW&&S)return;const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
+async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
   const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${k}/b.webp`});
@@ -304,7 +304,7 @@ function vbDraw(){try{flyDraw()}catch(_){}const D=T[lang],ar=lang==="ar";
 function render(){const D=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=D.title;
   $$("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(typeof v==="string")e.textContent=v});$("#sIn").placeholder=D.search;$("#sIn").setAttribute("aria-label",D.search);
   $("#views").innerHTML=D.views.map(v=>`<button class="chip" data-v="${v[1]}" aria-pressed="${v[1]===VW}">${v[0]}</button>`).join("");vbDraw();
-  $$(".lang .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));$$(".hdr .home").forEach(a=>a.href="./?lang="+lang);
+  $("#fOpen").setAttribute("aria-label",t("filters"));$("#svOpen").setAttribute("aria-label",t("saved"));$$(".lang .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));$$(".hdr .home").forEach(a=>a.href="./?lang="+lang);
   $$("[data-href]").forEach(a=>{const k=a.dataset.href;a.href=k==="home"?`./?lang=${lang}`:k==="loc"?`location.html?lang=${lang}`:k==="tourA"?`${TOUR_A}?lang=${lang}`:a.href});
   if(U.length){barDraw();chips();ranges();applyF();if(S)pinsBuild();if(sel)cardFill(byN[sel]);trayDraw()}C&&C.redraw();frame()}
 $("#views").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)setView(b.dataset.v)});
@@ -322,13 +322,18 @@ addEventListener("resize",()=>{setMin();frame()});
   C=Compass($("#cmp"),{lang:()=>lang,onMode:()=>{frame();crisp=0}});
   setMin();render();VW="";await setView(v0);svN();
   bar.style.width="100%";requestAnimationFrame(loop);
+  /* first visit: one gentle hint on how to start */
+  setTimeout(()=>{let seen=0;try{seen=localStorage.getItem("anara-tip1")}catch(e){}if(seen||sel||q.get("plot"))return;const tp=document.createElement("div");tp.id="tip";tp.className="glass dark";tp.setAttribute("role","status");
+   tp.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.5 16a1.5 1.5 0 0 1 2.2-2l2.3 2.2V11"/></svg><span>${lang==="ar"?(mob()?"اضغط على أي فيلا لعرض تفاصيلها وسعرها":"اضغط على أي فيلا لعرض تفاصيلها وسعرها"):(mob()?"Tap any villa to see its details and price":"Click any villa to see its details and price")}</span>`;
+   document.body.appendChild(tp);requestAnimationFrame(()=>tp.classList.add("on"));const bye=()=>{tp.classList.remove("on");setTimeout(()=>tp.remove(),500);try{localStorage.setItem("anara-tip1","1")}catch(e){}document.removeEventListener("pointerdown",bye,true)};
+   document.addEventListener("pointerdown",bye,true);setTimeout(bye,7000)},1600);
   setTimeout(()=>{$("#boot").classList.add("out");const pn=+q.get("plot");if(pn&&byN[pn])setTimeout(()=>select(pn),500)},350)})();
 
 /* phones: search collapses to an icon */
 (function(){const f=$("#sForm"),i=$("#sIn");if(!f)return;f.addEventListener("click",e=>{if(!mob())return;if(!f.classList.contains("open")){e.preventDefault();f.classList.add("open");setTimeout(()=>i.focus(),50)}},true);
  i.addEventListener("blur",()=>{if(mob()&&!i.value)setTimeout(()=>f.classList.remove("open"),150)})})();
 
-function goZone(k){hz=null;F.zn=k||"";try{vbDraw()}catch(_){}if(sel)deselect&&deselect();chips();applyF();if(k)go(fitBox(bbox(U.filter(u=>u.z===k&&u.p)),.9),1300);else{fitSite(1000);flashTags()}}
+function goZone(k){hz=null;window.track&&track("zone_select",{zone:k||"all"});F.zn=k||"";try{vbDraw()}catch(_){}if(sel)deselect&&deselect();chips();applyF();if(k)go(fitBox(bbox(U.filter(u=>u.z===k&&u.p)),.9),1300);else{fitSite(1000);flashTags()}}
 
 function mNZ(u){const z=F.zn;F.zn="";const r=match(u);F.zn=z;return r}
 

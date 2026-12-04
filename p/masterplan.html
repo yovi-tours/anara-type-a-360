@@ -2,8 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المخطط العام | أنارا من سمو</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#12150a">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ANARA by SUMOU | أنارا من سمو"><meta property="og:title" content="Masterplan · ANARA by SUMOU | أنارا من سمو"><meta property="og:description" content="Explore the interactive masterplan and find your villa. استكشف المخطط واختر فيلتك."><meta property="og:image" content="https://anara-8c6.pages.dev/p/img/og_brand.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://anara-8c6.pages.dev/p/img/og_brand.jpg">
 <meta name="description" content="المخطط العام التفاعلي لأنارا: اختر قطعتك، اطّلع على تفاصيلها وادخل الفيلا بجولة ٣٦٠°.">
 <meta name="theme-color" content="#0f1208">
@@ -501,6 +502,18 @@ body:has(#modal.on) #card,body:has(#modal.on) #tray,body:has(#modal.on) #hint,bo
 .rgf .cl{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffff40;color:#f3f1e7;font-weight:600}
 .rgf .call{align-self:center;font-size:12.5px;color:#f3f1e7a8;text-decoration:none;padding:4px 8px}.rgf .call:hover{color:#f3f1e7}
 @media (max-width:860px){#modal.rg .box{width:auto;margin:0 8px calc(8px + env(safe-area-inset-bottom));border-radius:20px;padding-bottom:0}}
+
+/* practicality: 16px fields on touch (no iPhone auto-zoom, so page zoom can stay on), no double-tap delay, minimum readable size */
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+button,a,.chip,[role=button]{touch-action:manipulation}
+#bar .chip small,.kf span,#card .kf span,#card .kf b small,.zl .tx small,.px .pv small,#card .ov .ey,.ddm .mh{font-size:11.5px!important}
+@media (max-width:430px){#bar .chip small{font-size:11px!important}}
+#tip{position:fixed;z-index:47;left:50%;bottom:calc(var(--barT,70px) + 14px);transform:translate(-50%,10px);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .4s,transform .5s var(--ease);white-space:nowrap;max-width:calc(100% - 2*var(--g))}
+#tip.on{opacity:1;transform:translate(-50%,0)}#tip svg{width:20px;height:20px;color:#e9d9a6;flex:none;animation:tipT 1.6s ease-in-out infinite}
+@keyframes tipT{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+body:has(#card.on) #tip,body:has(#fp:not(.hide)) #tip{opacity:0}
+body:has(#tip.on) #flyB{opacity:0!important;pointer-events:none!important}#tip.glass::after{background:#12150af0}
+@media (max-width:860px){#tip{left:auto;right:auto;inset-inline-start:var(--g);inset-inline-end:calc(var(--g) + var(--ctrlW,56px) + 10px);transform:translate(0,10px);white-space:normal;justify-content:center}#tip.on{transform:none}}
 </style>
 </head>
 <body>
@@ -529,7 +542,7 @@ body:has(#modal.on) #card,body:has(#modal.on) #tray,body:has(#modal.on) #hint,bo
 </div>
 
 <div id="ctrl">
-  <div id="cmp" class="glass dark"></div>
+  <div id="cmp" class="glass dark" role="img"></div>
   <div class="zb glass dark"><button class="ib" id="zIn" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="zOut" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="zFit" aria-label="Show all"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/></svg></button><button class="ib" id="fsB" aria-label="Full screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 </div>
 
@@ -560,9 +573,9 @@ body:has(#modal.on) #card,body:has(#modal.on) #tray,body:has(#modal.on) #hint,bo
 <div id="hint" class="glass dark"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span></span><button class="ib" id="hintX" aria-label="Cancel"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
-<script src="c.js?v=15"></script>
-<script src="share.js?v=4"></script><script src="tour.js?v=7"></script>
-<script src="pano.js?v=21"></script>
-<script src="mp.js?v=74"></script>
+<script src="c.js?v=16"></script>
+<script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
+<script src="pano.js?v=22"></script>
+<script src="mp.js?v=75"></script>
 </body>
 </html>

@@ -1,3 +1,20 @@
+/* ANALYTICS — paste the IDs here when the accounts exist; empty = off.
+   ga4: Google Analytics 4 measurement ID (G-XXXXXXXXXX) · clarity: Microsoft Clarity project ID (heatmaps + session replays)
+   Add ?debug=1 to any page URL to see every event in the browser console. */
+const ANALYTICS={ga4:"",clarity:""};
+(function(){const A=ANALYTICS,dbg=/[?&]debug=1/.test(location.search);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(!window.gtag)window.gtag=gtag;
+ const page=((location.pathname.split("/").pop()||"index.html").replace(".html","")||"index");
+ if(A.ga4){const s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+A.ga4;document.head.appendChild(s);gtag("js",new Date());gtag("config",A.ga4,{page_title:document.title})}
+ if(A.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",A.clarity)}
+ const seen={};
+ window.track=function(n,p,once){if(once){const k=n+JSON.stringify(p||{});if(seen[k])return;seen[k]=1}p=Object.assign({page_name:page,ui_lang:document.documentElement.lang||"",input:matchMedia("(pointer:coarse)").matches?"touch":"mouse"},p||{});
+  if(dbg)console.log("[track]",n,p);try{if(A.ga4)gtag("event",n,p)}catch(e){}try{if(A.clarity&&window.clarity){clarity("event",n);if(p.plot)clarity("set","plot",String(p.plot))}}catch(e){}};
+ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href],[data-ev]");if(!a)return;
+  if(a.dataset.ev){track(a.dataset.ev,{label:(a.textContent||"").trim().slice(0,40)});return}
+  const h=a.getAttribute("href")||"";if(/^tel:/.test(h))track("call_click",{number:h.slice(4)});else if(/maps\.app\.goo|google\.[a-z.]+\/maps/.test(h))track("directions_click",{label:(a.closest("#pcard")&&a.closest("#pcard").querySelector("h3,b")||{}).textContent||""});else if(/wa\.me|whatsapp/.test(h))track("whatsapp_click");
+  else if(/(location|masterplan)\.html/.test(h))track("nav_click",{to:h.match(/(location|masterplan)/)[1],label:(a.textContent||"").trim().slice(0,40)})},true);
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lang .chip[data-l]");if(b&&b.getAttribute("aria-pressed")!=="true")track("language_change",{to:b.dataset.l})},true);
+})();
 /* kiosk: big touch screens (or ?kiosk=1) get larger controls */
 (function(){try{const q=new URLSearchParams(location.search).get("kiosk");if(q==="1")sessionStorage.setItem("anaraKiosk","1");if(q==="0")sessionStorage.removeItem("anaraKiosk")}catch(e){}
  function k(){let on=false;try{on=sessionStorage.getItem("anaraKiosk")==="1"}catch(e){}on=on||(innerWidth>=1700&&matchMedia("(pointer:coarse)").matches);
@@ -32,7 +49,7 @@ window.Compass=function(el,opt){
     g.innerHTML=s;g.setAttribute("transform",`rotate(${north})`);
     el.querySelector(".mi").innerHTML=mode?`<svg viewBox="0 0 24 24">${IC[mode]}</svg>`:"";el.classList.toggle("act",mode>0);
     el.querySelector(".cmenu").innerHTML=[1,2,3].map(k=>`<button class="ci" role="menuitemradio" aria-checked="${mode===k}" data-m="${k}"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${lg.m[k]}</span></button>`).join("");
-    el.setAttribute("aria-label",lg.N)}
+    el.setAttribute("role","img");el.setAttribute("aria-label",lg.N)}
   const set=m=>{mode=m;draw();opt.onMode&&opt.onMode(api)};
   const tog=v=>{open=v;el.classList.toggle("open",!!v)};
   el.removeAttribute("role");el.removeAttribute("tabindex");el.classList.add("still");
@@ -113,3 +130,10 @@ window.drawGuides=function(ctx,C,cx,cy,north,W,H,font,safe){const md=C.mode;if(!
  const P={tick:6,tap:10,ok:[12,40,12],edge:18};
  window.hap=function(k){if(!coarse)return;const n=performance.now();if(n-last<(k==="tick"?32:60))return;last=n;try{if(navigator.vibrate){navigator.vibrate(P[k]||P.tap);return}ios();if(k==="ok")setTimeout(ios,80)}catch(e){}};
  document.addEventListener("click",e=>{const t=e.target;if(t&&t.closest&&t.closest("button,.chip,[role=button],a.btn,a.cta,summary")&&!t.closest("[data-nohap]"))hap("tap")},true)})();
+/* page description follows the chosen language (search engines + link previews) */
+(function(){const P=((location.pathname.split("/").pop()||"index.html").replace(".html","")||"index");
+ const D={index:{ar:"أنارا من سمو: مجتمع متكامل في شرق الرياض على طريق الدمام. فلل شروق وضي وفجر، مخطط عام تفاعلي وجولات ٣٦٠°.",en:"Anara by SUMOU: a complete community in east Riyadh on Dammam Road. Shurooq, Dhuha and Fajr villas, an interactive masterplan and 360° tours."},
+  location:{ar:"موقع أنارا من سمو في شرق الرياض على طريق الدمام: المدارس والمستشفيات والمراكز التجارية والطرق القريبة، مع أوقات القيادة.",en:"Where Anara by SUMOU sits in east Riyadh on Dammam Road: nearby schools, hospitals, malls and main roads, with drive times."},
+  masterplan:{ar:"المخطط العام التفاعلي لأنارا: اختر قطعتك، اطّلع على تفاصيلها وادخل الفيلا بجولة ٣٦٠°.",en:"Anara's interactive masterplan: pick your plot, see its details and step inside the villa with a 360° tour."}}[P];if(!D)return;
+ const set=()=>{const l=document.documentElement.lang==="en"?"en":"ar";let m=document.querySelector('meta[name="description"]');if(!m){m=document.createElement("meta");m.name="description";document.head.appendChild(m)}m.content=D[l];const o=document.querySelector('meta[property="og:description"]');if(o)o.content=D[l]};
+ set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();

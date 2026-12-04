@@ -207,7 +207,7 @@ function bearing(a,b){const P=window.__PPOS||{};return 0}
 let flying=0;
 const tw=(ms,fn)=>new Promise(r=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms);fn(k);if(k<1)requestAnimationFrame(st);else r()};requestAnimationFrame(st)});
 const nrm=a=>((a%360)+540)%360-180;
-async function fly(i,u,v){if(flying||i===cur)return;flying=1;window.hap&&hap("ok");auto=0;rs=0;const from=PTS[cur].id,to=PTS[i].id;const pre=texFor(i);
+async function fly(i,u,v){if(flying||i===cur)return;flying=1;window.hap&&hap("ok");window.track&&track("flyover_point",{point:PTS[i].id});auto=0;rs=0;const from=PTS[cur].id,to=PTS[i].id;const pre=texFor(i);
  // 1. turn smoothly toward the destination
  const l0=lon,dl=nrm(u*360-lon),a0=lat,ms=Math.min(1100,250+Math.abs(dl)*7);await tw(ms,k=>{const e=.5-.5*Math.cos(Math.PI*k);lon=l0+dl*e;lat=a0+(-3-a0)*e});
  const t=await pre;const d=OFF[to]-OFF[from];
@@ -253,7 +253,7 @@ function ldShow(id){let d=document.getElementById("panoLd");if(!d){d=document.cr
 function ldHide(){const d=document.getElementById("panoLd");if(d){d.style.opacity=0;d.style.pointerEvents="none";setTimeout(()=>{if(d.style.opacity==="0")d.style.display="none"},400)}}
 const PREF={};function pre(id){load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");if(id&&!PREF[id]){PREF[id]=1;const im=new Image();im.src=`pano/x${id}.webp`}}
 addEventListener("load",()=>setTimeout(()=>load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"),2500));
-async function open(id,opt){ldShow(id);await load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");if(!el)build();const l=L[lang()];el.querySelector(".hint").textContent=l.hint;el.querySelector(".hint").style.opacity=1;
+async function open(id,opt){window.track&&track("flyover_open",{point:id,from:opt&&opt.map?"map":"direct"});ldShow(id);await load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");if(!el)build();const l=L[lang()];el.querySelector(".hint").textContent=l.hint;el.querySelector(".hint").style.opacity=1;
  el.querySelector(".x").setAttribute("aria-label",l.close);el.classList.add("on");cur=-1;size();await go(Math.max(0,PTS.findIndex(p=>p.id===id)));ldHide();if(opt&&opt.map)setTimeout(()=>{const b=el.querySelector(".vb .mp");b&&b.click()},350);setTimeout(()=>{const h=el.querySelector(".hint");h&&(h.style.opacity=0)},3500)}
 function close(){el.classList.remove("on");try{const u=new URL(location.href);u.searchParams.delete("p360");history.replaceState(null,"",u)}catch(e){}}
 window.Pano={open,close,PTS,pre};
