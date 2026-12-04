@@ -344,3 +344,6 @@ function fDec(x){try{const o=JSON.parse(decodeURIComponent(escape(atob(x))));F.s
 function shareFilters(){const ar=lang==="ar";const m=U.filter(u=>u.on).length,av=U.filter(u=>u.on&&u.st==="a").length;const url=`${location.origin}${location.pathname}?f=${fEnc()}&view=${VW}&lang=${lang}`;
  const title=ar?`مختارات · ${m} وحدة`:`Selection · ${m} homes`;const text=ar?`${title} (${av} متاحة)`:`${title} (${av} available)`;AnaraShare({url,title,text,img:"img/hero2.webp"})}
 $("#fShare").onclick=shareFilters;
+
+(()=>{const R=document.documentElement.style,u=()=>{const b=$("#bar"),c=$("#ctrl"),t=$("#tray");if(b){const r=b.getBoundingClientRect();R.setProperty("--barT",Math.max(0,innerHeight-r.top)+"px")}if(c){R.setProperty("--ctrlW",c.getBoundingClientRect().width+"px")}if(t)R.setProperty("--trayH",t.offsetHeight+"px")};
+if(window.ResizeObserver){const o=new ResizeObserver(u);["#bar","#ctrl","#tray"].forEach(q=>{const e=$(q);e&&o.observe(e)})}addEventListener("resize",u);addEventListener("orientationchange",()=>setTimeout(u,300));setTimeout(u,500);u()})();

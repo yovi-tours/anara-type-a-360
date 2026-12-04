@@ -455,6 +455,22 @@ body:has(#card.on) #flyB,body:has(#fp:not(.hide)) #flyB,body:has(.search.open) #
 @media (max-width:430px){.hdr{gap:5px!important}.ddb{padding:0 7px 0 9px!important;gap:3px!important;height:38px!important}[dir=rtl] .ddb{padding:0 9px 0 7px!important}.ddb .dl{font-size:12px!important;max-width:74px}.ddb .cv{width:10px!important}
  .hdr .home{flex:none;transform:scale(.9);transform-origin:center}.hdr .lang,.hdr .search:not(.open){flex:none}}
 @media (max-width:370px){.hdr .home .by,.hdr .home .sep{display:none}}
+
+/* bottom stack: tray, hint and flyover sit above the bar's real top edge, never on it */
+#tray{bottom:calc(var(--barT,70px) + 10px)!important}
+@media (max-width:860px){
+ #tray{left:var(--g)!important;right:auto;transform:translate(0,30px)!important;max-width:calc(100% - 2*var(--g) - var(--ctrlW,56px) - 10px)}
+ [dir=rtl] #tray{left:auto!important;right:var(--g)!important}
+ #tray.on{transform:none!important}
+ #hint{bottom:calc(var(--barT,70px) + 10px)!important;top:auto!important;left:var(--g)!important;transform:translate(0,14px)!important;max-width:calc(100% - 2*var(--g) - var(--ctrlW,56px) - 10px)!important;height:auto!important;min-height:44px;padding-block:6px!important;line-height:1.3}
+ [dir=rtl] #hint{left:auto!important;right:var(--g)!important}
+ #hint.on{transform:none!important}
+ body:has(#tray.on) #hint{bottom:calc(var(--barT,70px) + 18px + var(--trayH,46px))!important}
+ #flyB{bottom:calc(var(--barT,70px) + 10px)!important}
+ #tray{overflow:hidden}#tray:has(.c + .c) .t{display:none}#tray .c{flex:none}#tray .btn{flex:none;white-space:nowrap}
+ #trayC{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
+ body:has(#tray.on) #flyB,body:has(#hint.on) #flyB{opacity:0!important;pointer-events:none!important}
+}
 </style>
 </head>
 <body>
@@ -517,6 +533,6 @@ body:has(#card.on) #flyB,body:has(#fp:not(.hide)) #flyB,body:has(.search.open) #
 <script src="c.js?v=14"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=7"></script>
 <script src="pano.js?v=20"></script>
-<script src="mp.js?v=69"></script>
+<script src="mp.js?v=70"></script>
 </body>
 </html>
