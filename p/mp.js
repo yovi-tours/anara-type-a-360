@@ -83,7 +83,6 @@ function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far t
     if(hz&&u.z!==hz||!u.on){off.fillStyle="#0f1208";off.fill(u.p);continue}on.fillStyle=ST[u.st];on.fill(u.p);list.push(u)}
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);c.globalAlpha=hz?.62:(zi?.4:fa);c.drawImage(OCs[0],0,0);c.restore();
   c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";
-  for(const u of list){if(zi){c.globalAlpha=.16;c.strokeStyle=STL(u.st);c.lineWidth=px*.7}else{c.globalAlpha=.07;c.strokeStyle="#0f1208";c.lineWidth=px*.6}c.stroke(u.p)}
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
 function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!S)return;
