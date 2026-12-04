@@ -218,6 +218,14 @@ button,a,.chip,[role=button]{touch-action:manipulation}
 
 /* sideways phones: map controls step aside while the places list is open */
 @media (max-height:500px) and (orientation:landscape){body:not(.pmin) .lctrl{opacity:0!important;pointer-events:none!important}}
+
+/* Anara card flips below its pin when the pin is near the top of the screen */
+.ahome.flip .hc{bottom:auto!important;top:18px}
+.ahome.flip .beam{bottom:auto;top:0;background:linear-gradient(#e4dfd000,#e4dfd0)}
+.ahome.flip .tl{bottom:auto!important;top:-6px;transform:translateX(-50%) rotate(225deg)!important}
+
+#lback{position:absolute;left:0;top:0;background:url(loc/p.webp) center/100% 100% no-repeat;filter:blur(28px) brightness(.55) saturate(.8);opacity:0;transition:opacity .5s;pointer-events:none;transform-origin:0 0}
+#lw{box-shadow:0 0 80px 40px #0d0f0899}
 </style>
 </head>
 <body class="pmin">
@@ -242,6 +250,6 @@ button,a,.chip,[role=button]{touch-action:manipulation}
 <script src="c.js?v=17"></script>
 <script src="strings.js?v=8"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
-<script src="loc.js?v=59"></script>
+<script src="loc.js?v=63"></script>
 </body>
 </html>
