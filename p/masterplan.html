@@ -434,13 +434,16 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
  .hdr .steps{display:none!important}
  .hdr .search:not(.open){width:46px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
  .hdr .search:not(.open) input{display:none!important}
- .ddb{width:auto!important}.ddb span{display:none!important}
+ .ddb{width:auto!important}
 }
 @supports(padding:env(safe-area-inset-left)){
  .hdr{left:max(var(--g),env(safe-area-inset-left))!important;right:max(var(--g),env(safe-area-inset-right))!important}
  [dir=ltr] #ctrl{margin-right:env(safe-area-inset-right)}[dir=rtl] #ctrl{margin-left:env(safe-area-inset-left)}
  #bar{margin-bottom:env(safe-area-inset-bottom)}
 }
+.ddb{width:auto!important;padding:0 10px 0 13px!important;gap:5px!important}[dir=rtl] .ddb{padding:0 13px 0 10px!important}
+.ddb .dl{display:inline!important;font-size:13px;font-weight:500;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){.ddb .dl{font-size:12px;max-width:70px}.ddb{padding:0 8px 0 10px!important}}
 </style>
 </head>
 <body>
@@ -501,8 +504,8 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=14"></script>
-<script src="share.js?v=4"></script><script src="tour.js?v=6"></script>
+<script src="share.js?v=4"></script><script src="tour.js?v=7"></script>
 <script src="pano.js?v=19"></script>
-<script src="mp.js?v=66"></script>
+<script src="mp.js?v=68"></script>
 </body>
 </html>

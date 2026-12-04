@@ -43,7 +43,7 @@ const css=`
 @media (max-width:760px){#tour .pk{padding:16px;border-radius:24px}#tour .hd h3{font-size:20px}
  #tour .gr{grid-template-columns:1fr;gap:10px}#tour .vc{flex-direction:row;align-items:stretch}#tour .vc .im{width:42%;aspect-ratio:auto;flex:none}
  #tour .vc .bd{flex:1;justify-content:center}#tour .vc .go{height:36px;font-size:12.5px}}`;
-const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',DOOR='<svg viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11"/><path d="M3 21h18"/><path d="M10 13.5 12.5 16 10 18.5"/><path d="M8 16h4.3"/></svg>';
+const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',DOOR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 21V3.2h7.3V21"/><path d="M13.2 3.2l4.2 1.7v14.6l-4.2 1.5" fill="currentColor" fill-opacity=".18"/><path d="M11 21h11"/><circle cx="7" cy="4.8" r="1.6"/><path d="M6.9 7.3 5.6 12.6l2.7 2.6.8 5.3"/><path d="M5.7 12.4 3.4 20.4"/><path d="M6.4 8.9l3 1.9 2.4-1.3"/><path d="M6.5 9.2 4 11.4"/></svg>';
 function build(){if(el)return;const s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
  el=document.createElement("div");el.id="tour";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
  el.innerHTML=`<div class="pk"><div class="hd"><div><h3></h3><p></p></div><button class="x c1">${X}</button></div><div class="gr"></div></div><div class="fv"><div class="ld"><i></i></div><div class="bar"><button class="bk"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><button class="c2">${X}<span></span></button></div></div>`;
