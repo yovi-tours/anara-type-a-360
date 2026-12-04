@@ -171,18 +171,18 @@ function bdDraw(){const bar=$("#bar");if(!bar)return;const ar=lang==="ar",cnt=(k
  let ty=$("#tyDd"),st=$("#stDd");
  if(!ty){ty=document.createElement("button");ty.id="tyDd";ty.className="chip bdd";ty.dataset.dd="ty";st=document.createElement("button");st.id="stDd";st.className="chip bdd";st.dataset.dd="st";bar.prepend(ty,st);
   const m=document.createElement("div");m.id="bdMenu";m.className="ddm glass dark up";m.setAttribute("role","menu");document.body.appendChild(m);
-  const open=b=>{const on=!(m.classList.contains("on")&&m.dataset.k===b.dataset.dd);$$(".ddm.on").forEach(x=>x.classList.remove("on"));$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"));if(!on)return;m.dataset.k=b.dataset.dd;bdMenu();
+  const open=b=>{const on=!(m.classList.contains("on")&&m.dataset.k===b.dataset.dd);$$(".ddm.on").forEach(x=>x.classList.remove("on"));$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"));if(!on)return;m.dataset.k=b.dataset.dd;window.bdMenu();
    const r=b.getBoundingClientRect(),w=m.offsetWidth||240,rtl=document.documentElement.dir==="rtl";m.style.top="auto";m.style.bottom=(innerHeight-r.top+8)+"px";m.style.right="auto";m.style.left=Math.max(8,Math.min(innerWidth-w-8,rtl?r.right-w:r.left))+"px";m.classList.add("on");b.setAttribute("aria-expanded","true");window.hap&&hap("tick")};
   [ty,st].forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();open(b)}));
   m.addEventListener("click",e=>{const x=e.target.closest("[data-v]");if(!x)return;e.stopPropagation();const K=m.dataset.k,S_=F[K],v=x.dataset.v,all=K==="st"?["a","r","s"]:["A","D","F"];
-   if(v==="*"){all.forEach(k=>S_.add(k))}else if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);window.hap&&hap("tick");applyF();bdMenu()});
+   if(v==="*"){all.forEach(k=>S_.add(k))}else if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);window.hap&&hap("tick");applyF();window.bdMenu()});
   document.addEventListener("pointerdown",e=>{if(!e.target.closest("#bdMenu,.bdd")){m.classList.remove("on");$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"))}})}
  const tyN=["A","D","F"].filter(k=>F.ty.has(k)),stN=["a","r","s"].filter(k=>F.st.has(k));
  ty.innerHTML=`<svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span class="lb">${tyN.length===3?(ar?"النوع":"Type"):tyN.map(k=>V[k][lang]).join(" · ")}</span>${CV}`;
  ty.classList.toggle("act",tyN.length<3);ty.setAttribute("aria-label",(ar?"نوع الفيلا: ":"Villa type: ")+tyN.map(k=>V[k][lang]).join(", "));ty.setAttribute("aria-haspopup","true");
  st.innerHTML=`<span class="dots">${["a","r","s"].map(k=>`<i class="dot${F.st.has(k)?"":" off"}" style="--c:${ST[k]}"></i>`).join("")}</span><span class="lb">${stN.length===3||stN.length===2?(ar?"الحالة":"Status"):t("st")[stN[0]]}</span>${CV}`;
  st.classList.toggle("act",stN.length<3);st.setAttribute("aria-label",(ar?"الحالة: ":"Status: ")+stN.map(k=>t("st")[k]).join(", "));st.setAttribute("aria-haspopup","true");
- bdMenu();function bdMenu(){const m=$("#bdMenu");if(!m||!m.dataset.k)return;const K=m.dataset.k,keys=K==="st"?["a","r","s"]:["A","D","F"],S_=F[K];
+ bdMenu();function bdMenu(){const ar=lang==="ar",m=$("#bdMenu");if(!m||!m.dataset.k)return;const K=m.dataset.k,keys=K==="st"?["a","r","s"]:["A","D","F"],S_=F[K];
   m.innerHTML=`<div class="mh">${K==="st"?(ar?"الحالة":"Status"):(ar?"نوع الفيلا":"Villa type")}</div>`+keys.map(k=>`<button data-v="${k}" role="menuitemcheckbox" aria-checked="${S_.has(k)}">${K==="st"?`<i class="dot" style="--c:${ST[k]}"></i>`:`<i class="tl">${V[k][lang].slice(0,1)}</i>`}<span>${K==="st"?t("st")[k]:V[k][lang]}</span><small class="num">${cnt(K,k)}</small><i class="cb">${S_.has(k)?OK_:""}</i></button>`).join("")+(S_.size<3?`<button data-v="*" class="all"><span>${ar?"إظهار الكل":"Show all"}</span></button>`:"")}
  window.bdMenu=bdMenu}
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const S_=F[b.dataset.k],v=b.dataset.v;if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);applyF()});
