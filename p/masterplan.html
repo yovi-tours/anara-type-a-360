@@ -18,8 +18,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 #map{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#1d1c14}
 #map.drag{cursor:grabbing}#map.hot{cursor:pointer}
 #world{position:absolute;left:0;top:0;width:8000px;height:4500px;transform-origin:0 0}
-@media (pointer:fine){#world{will-change:transform}}
-@media (pointer:coarse){#world{visibility:hidden;width:1px!important;height:1px!important;overflow:hidden}}
+#world{visibility:hidden;width:1px!important;height:1px!important;overflow:hidden}
 #world img{position:absolute;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #base,#base2{left:0;top:0;width:8000px;height:4500px;transition:opacity .5s}
 #cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -534,7 +533,7 @@ table.cmpT{table-layout:fixed}
 #card .sim>div{display:flex;gap:6px;flex-wrap:wrap}#card .sim button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 10px;border-radius:12px;border:0;background:#ffffff10;box-shadow:inset 0 0 0 1px #ffffff1f;color:var(--ink-1,#f3f1e7);font:inherit;font-size:14px;cursor:pointer;min-width:64px}
 #card .sim button small{font-size:11px;color:var(--ink-3)}#card .sim button:hover{background:#e9d9a61f}
 
-@media (min-width:861px){#card .wrap{max-height:calc(100vh - 184px);overflow-y:auto;scrollbar-width:none}#card .wrap::-webkit-scrollbar{display:none}}
+@media (min-width:861px){#card .wrap{max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:none}#card .wrap::-webkit-scrollbar{display:none}}
 
 /* kiosk QA fixes: flyover clears the language switch, card and filter panel stay between header rows and the bottom bar */
 html.kiosk #flyB{zoom:var(--kz);top:78px}
@@ -596,6 +595,9 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 }
 
 [dir=rtl] .ddm .mh,.ddm .mh:lang(ar){letter-spacing:0!important;text-transform:none!important;font-size:12px!important}
+
+@media (min-width:861px){#card .ph{height:132px!important}}
+@media (min-width:861px){body.sel #bar,body.sel #tray{opacity:0!important;pointer-events:none!important;transition:opacity .3s}}
 </style>
 </head>
 <body>
@@ -659,6 +661,6 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 <script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=22"></script>
-<script src="mp.js?v=91"></script>
+<script src="mp.js?v=96"></script>
 </body>
 </html>

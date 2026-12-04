@@ -1,4 +1,4 @@
-const T3=!matchMedia('(pointer:coarse)').matches;
+const T3=false;/* canvas everywhere: a huge GPU layer glitches Chrome (black tiles) */
 "use strict";
 /* Anara masterplan · canvas-drawn plot shells over deep-zoom renders */
 const TOUR_A="../",TEL="920028029";
@@ -225,13 +225,24 @@ function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}win
   card.classList.remove("on");clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){cardPos();card.classList.add("on")}},o.fast?250:620);frame();
   try{const q=new URLSearchParams(location.search);q.set("plot",u.n);q.set("view",VW);history.replaceState(null,"","?"+q)}catch(e){}}
 function deselect(){sel=null;document.body.classList.remove("sel");card.classList.remove("on");frame();try{const q=new URLSearchParams(location.search);q.delete("plot");history.replaceState(null,"",location.pathname+(q+""?"?"+q:""))}catch(e){}}
-const CG=36;function cardLay(u,s,w,h){const cw=card.offsetWidth||400,pw=Math.max(40,(u.bb[2]-u.bb[0])*IW*s),T=84,B=h-92,tot=pw+CG+cw,left=Math.max(12,(w-tot)/2),ar=lang==="ar";
- return {px:ar?left+cw+CG+pw/2:left+pw/2,py:(T+B)/2}}
-function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;const {w,h}=vp();const ch=card.offsetHeight,cw=card.offsetWidth,ar=lang==="ar";
-  const L=u.bb[0]*IW*view.s+view.x,R=u.bb[2]*IW*view.s+view.x,yc=((u.bb[1]+u.bb[3])/2)*IW*view.s+view.y,T=84,B=h-92;
-  let X=ar?L-CG-cw:R+CG;if(ar&&X<12&&R+CG+cw<w-12)X=R+CG;if(!ar&&X+cw>w-12&&L-CG-cw>12)X=L-CG-cw;X=Math.max(12,Math.min(w-cw-12,X));
+const CG=26,CGS=36;let cardMode="top";
+function cardFits(u,s,h){const ch=card.querySelector(".wrap").scrollHeight||card.offsetHeight||560,ph=Math.max(30,(u.bb[3]-u.bb[1])*IW*s);return ch+CG+ph<=h-84-30}
+function cardLay(u,s,w,h){cardMode=cardFits(u,s,h)?"top":"side";const ar=lang==="ar";
+ if(cardMode==="top"){/* card centred on screen, villa centred right under it; the pair sits mid-height between header and bar */
+  const ph=Math.max(30,(u.bb[3]-u.bb[1])*IW*s),T=84,B=h-30,ch=card.querySelector(".wrap").scrollHeight||card.offsetHeight||560,tot=ch+CG+ph,top=Math.max(T,(T+B)/2-tot/2);
+  return {px:w/2,py:top+ch+CG+ph/2}}
+ /* short screens: villa and card side by side, centred as a pair */
+ const cw=card.offsetWidth||400,pw=Math.max(40,(u.bb[2]-u.bb[0])*IW*s),T=84,B=h-16,tot=pw+CGS+cw,left=Math.max(12,(w-tot)/2);
+ return {px:ar?left+cw+CGS+pw/2:left+pw/2,py:(T+B)/2}}
+function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;const {w,h}=vp();const wr=card.querySelector(".wrap"),cw=card.offsetWidth,ar=lang==="ar";
+  const L=u.bb[0]*IW*view.s+view.x,R=u.bb[2]*IW*view.s+view.x,xc=(L+R)/2,yt=u.bb[1]*IW*view.s+view.y,yc=((u.bb[1]+u.bb[3])/2)*IW*view.s+view.y;
+  card.classList.remove("below");card.classList.add("side");
+  if(cardMode==="top"){if(wr.style.maxHeight)wr.style.maxHeight="";const ch=card.offsetHeight;let X=Math.max(12,Math.min(w-cw-12,xc-cw/2)),y=Math.max(12,yt-CG-ch);
+   wr.style.transformOrigin="50% 100%";card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`;return}
+  const ch=card.offsetHeight,T=84,B=h-16;
+  let X=ar?L-CGS-cw:R+CGS;if(ar&&X<12&&R+CGS+cw<w-12)X=R+CGS;if(!ar&&X+cw>w-12&&L-CGS-cw>12)X=L-CGS-cw;X=Math.max(12,Math.min(w-cw-12,X));
   let y=yc-ch/2;y=ch>B-T?Math.max(12,(h-ch)/2):Math.max(T,Math.min(B-ch,y));
-  card.classList.remove("below");card.classList.add("side");card.querySelector('.wrap').style.transformOrigin=`${X<L?"100%":"0"} 50%`;card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
+  wr.style.transformOrigin=`${X<L?"100%":"0"} 50%`;card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
 function simOf(u){if(!u.xy)return[];return U.filter(x=>x!==u&&x.st==="a"&&x.ty===u.ty&&x.xy).map(x=>[x,Math.hypot(x.xy[0]-u.xy[0],x.xy[1]-u.xy[1])]).sort((a,b)=>a[1]-b[1]).slice(0,4)}
 function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
   $("#cBadges").innerHTML=`<span class="pno num">${u.n}</span>`;

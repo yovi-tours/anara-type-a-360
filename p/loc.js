@@ -9,7 +9,7 @@ function roadLabel(t,path,off,str,ar){/* Arabic: HTML label (correct letter join
  h.style.fontSize=px.toFixed(1)+"px";h.style.opacity=t.style.opacity===""?1:t.style.opacity;h.style.transition=t.style.transition||"";if(h.textContent!==str)h.textContent=str;
  const nx=-Math.sin(g*Math.PI/180),ny=Math.cos(g*Math.PI/180),dy=px*.45;h.style.transform=`translate(${(p[0]+nx*dy).toFixed(1)}px,${(p[1]+ny*dy).toFixed(1)}px) translate(-50%,-50%) rotate(${g.toFixed(1)}deg)`;
  const sec=t.closest("section,.lmapw,body");if(sec&&sec!==document.body){const r=sec.getBoundingClientRect();h.style.visibility=(r.bottom<0||r.top>innerHeight)?"hidden":"visible"}}
-const T3=!matchMedia('(pointer:coarse)').matches;
+const T3=false;
 /* Anara · Location: full-screen map on the licensed satellite image */
 const ICO={airport:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
 education:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/>',
