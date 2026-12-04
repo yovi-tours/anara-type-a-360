@@ -540,6 +540,36 @@ table.cmpT{table-layout:fixed}
 html.kiosk #flyB{zoom:var(--kz);top:78px}
 html.kiosk #card .wrap{max-height:calc((100vh - 230px*var(--kz))/var(--kz))!important;overflow-y:auto}
 html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh - 280px*var(--kz))/var(--kz))!important}
+
+/* card: nearby + similar as aligned tile rows; whole card fits on phones */
+#card .near{display:block;margin:8px 0 2px}#card .near>b{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);margin:0 0 6px}
+#card .near>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#card .near>div>span{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:auto!important;padding:7px 9px!important;border-radius:12px!important;background:#e9d9a612!important;box-shadow:inset 0 0 0 1px #e9d9a626!important;min-width:0}
+#card .near>div>span i{display:flex;align-items:center;gap:5px;font-style:normal;font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#card .near>div>span em{font-size:13.5px;color:#e9d9a6}
+#card .sim>div{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))}#card .sim button{min-width:0!important;padding:6px 9px!important}
+#card .sim button{font-size:14px}
+@media (max-width:860px){
+ #card .wrap{max-height:calc(100svh - 160px)!important}
+ #card .ph{height:92px!important}
+ #card .ct{padding-top:10px!important}#card .pr{margin-bottom:6px!important}#card .kf{padding:8px 0!important;margin-bottom:6px!important}
+ #card .near{margin-top:6px}#card .sim{margin:8px 0 0}
+ #card .acts{padding-top:10px!important}#card .acts .btn.big{height:46px!important}
+}
+
+@media (max-width:860px){
+ #card .near>b{display:none}
+ #card .near>div>span{padding:6px 8px!important}
+ #card .sim>b{margin-bottom:5px!important;font-size:11px!important}
+ #card .sim button{flex-direction:row!important;align-items:baseline!important;justify-content:center;gap:5px!important;padding:7px 6px!important;font-size:13.5px!important}
+ #card .sim button small{font-size:11px!important}
+ #card .pr:has(#cPrice:empty){margin-bottom:2px!important}
+}
+
+@media (max-width:860px) and (max-height:700px){#card .ph{height:74px!important}#card .ov h3{font-size:19px!important}#card .kf{padding:6px 0!important}#card .acts .btn.big{height:44px!important}#card .acts{padding-top:8px!important}}
+
+#card .near>div>span em{display:inline-flex;gap:3px;align-items:baseline;white-space:nowrap}#card .near>div>span em .num{all:unset;font:inherit}
+@media (max-width:860px){#card .ov .ey{display:none!important}}
 </style>
 </head>
 <body>
@@ -603,6 +633,6 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 <script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=22"></script>
-<script src="mp.js?v=83"></script>
+<script src="mp.js?v=87"></script>
 </body>
 </html>
