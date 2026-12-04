@@ -524,6 +524,15 @@ body:has(#tip.on) #flyB{opacity:0!important;pointer-events:none!important}#tip.g
 
 .rgok{align-items:center;text-align:center;padding-top:6px}.rgok>svg{width:44px;height:44px;color:#e9d9a6}.rgok h4{margin:4px 0 0;font-size:16px;font-weight:600}.rgok .row{width:100%}
 table.cmpT{table-layout:fixed}
+
+/* proximity: nearby amenities on the card, nearby filter, similar available villas for sold plots */
+#card .near{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0 2px}#card .near>b{font-size:11px;font-weight:500;color:var(--ink-3);margin-inline-end:2px}
+#card .near>span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:9px;background:#e9d9a614;box-shadow:inset 0 0 0 1px #e9d9a62b;font-size:11.5px;color:var(--ink-1,#f3f1e7)}
+#card .near em{font-style:normal;color:#e9d9a6}#card .near svg.ai,#fNr svg.ai{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#fNr .chip{gap:6px}
+#card .sim{margin:8px 0 2px}#card .sim>b{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);margin-bottom:6px}
+#card .sim>div{display:flex;gap:6px;flex-wrap:wrap}#card .sim button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 10px;border-radius:12px;border:0;background:#ffffff10;box-shadow:inset 0 0 0 1px #ffffff1f;color:var(--ink-1,#f3f1e7);font:inherit;font-size:14px;cursor:pointer;min-width:64px}
+#card .sim button small{font-size:11px;color:var(--ink-3)}#card .sim button:hover{background:#e9d9a61f}
 </style>
 </head>
 <body>
@@ -561,6 +570,7 @@ table.cmpT{table-layout:fixed}
   <div class="bd">
     <div class="fg"><h3 data-t="fZone"></h3><div class="row" id="fZn"></div></div>
     <div class="fg"><h3 data-t="fSw"></h3><div class="row" id="fSw"></div></div>
+    <div class="fg"><h3 data-t="fNear"></h3><div class="row" id="fNr"></div></div>
     <div class="fg"><h3 data-t="fPrice"></h3><div class="rng" id="rPr"></div><div class="rv2" id="vPr"></div></div>
     <div class="fg"><h3 data-t="fArea"></h3><div class="rng" id="rAr"></div><div class="rv2" id="vAr"></div></div>
     <div class="fg"><h3 data-t="fFace"></h3><div class="row" id="fFc"></div></div>
@@ -573,7 +583,7 @@ table.cmpT{table-layout:fixed}
 <div class="clipL" style="position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50"><aside id="card" aria-live="polite"><div class="wrap glass card">
   <div class="ph"><img id="cImg" alt=""><div class="tl"><span id="cBadges" class="badges"></span><span class="sp"></span><button class="ib glass dark" id="cSave" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button class="ib glass dark" id="cShare"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="ib glass dark" id="cClose"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="ov"><div class="ey" id="cEy"></div><h3 id="cName"></h3></div></div>
-  <div class="ct"><div class="pr"><span class="price" id="cPrice"></span><span class="st" id="cSt"></span></div><div class="kf" id="cKf"></div><div class="more" id="cMore"></div></div>
+  <div class="ct"><div class="pr"><span class="price" id="cPrice"></span><span class="st" id="cSt"></span></div><div class="kf" id="cKf"></div><div class="more" id="cMore"></div><div class="near" id="cNear" hidden></div><div class="sim" id="cSim" hidden></div></div>
   <div class="acts"><a class="btn gold big" id="cTour" target="_blank" rel="noopener"></a><div class="r"><button class="btn line" id="cReg"></button><button class="btn line" id="cCmp"></button></div></div>
   <span class="tip"></span>
 </div></aside></div>
@@ -586,6 +596,6 @@ table.cmpT{table-layout:fixed}
 <script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=22"></script>
-<script src="mp.js?v=80"></script>
+<script src="mp.js?v=81"></script>
 </body>
 </html>
