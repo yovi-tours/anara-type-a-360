@@ -242,11 +242,13 @@ function cardLay(u,s,w,h){cardMode=cardFits(u,s,h)?"top":"side";const ar=lang===
 function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;const {w,h}=vp();const wr=card.querySelector(".wrap"),cw=card.offsetWidth,ar=lang==="ar";
   const L=u.bb[0]*IW*view.s+view.x,R=u.bb[2]*IW*view.s+view.x,xc=(L+R)/2,yt=u.bb[1]*IW*view.s+view.y,yc=((u.bb[1]+u.bb[3])/2)*IW*view.s+view.y;
   card.classList.remove("below");card.classList.add("side");
-  if(cardMode==="top"){if(wr.style.maxHeight)wr.style.maxHeight="";const ch=card.offsetHeight;const A=availX(w);let X=Math.max(A[0]+12,Math.min(A[1]-cw-12,xc-cw/2)),y=Math.max(12,yt-CG-ch);
+  const fitsTop=cardMode==="top"&&(yt-CG-card.offsetHeight)>=84;
+  if(fitsTop){if(wr.style.maxHeight)wr.style.maxHeight="";const ch=card.offsetHeight;const A=availX(w);let X=Math.max(A[0]+12,Math.min(A[1]-cw-12,xc-cw/2)),y=Math.max(12,yt-CG-ch);
    wr.style.transformOrigin="50% 100%";card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`;return}
+  {const mh=Math.max(300,h-84-16)+"px";if(wr.style.maxHeight!==mh)wr.style.maxHeight=mh}
   const ch=card.offsetHeight,T=84,B=h-16;
   let X=ar?L-CGS-cw:R+CGS;if(ar&&X<12&&R+CGS+cw<w-12)X=R+CGS;if(!ar&&X+cw>w-12&&L-CGS-cw>12)X=L-CGS-cw;{const A=availX(w);X=Math.max(A[0]+12,Math.min(A[1]-cw-12,X))}
-  let y=yc-ch/2;y=ch>B-T?Math.max(12,(h-ch)/2):Math.max(T,Math.min(B-ch,y));
+  let y=yc-ch/2;y=Math.max(T,Math.min(B-ch,y));
   wr.style.transformOrigin=`${X<L?"100%":"0"} 50%`;card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
 function simOf(u){if(!u.xy)return[];return U.filter(x=>x!==u&&x.st==="a"&&x.ty===u.ty&&x.xy).map(x=>[x,Math.hypot(x.xy[0]-u.xy[0],x.xy[1]-u.xy[1])]).sort((a,b)=>a[1]-b[1]).slice(0,4)}
 function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
