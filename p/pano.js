@@ -253,8 +253,8 @@ function ldShow(id){let d=document.getElementById("panoLd");if(!d){d=document.cr
 function ldHide(){const d=document.getElementById("panoLd");if(d){d.style.opacity=0;d.style.pointerEvents="none";setTimeout(()=>{if(d.style.opacity==="0")d.style.display="none"},400)}}
 const PREF={};function pre(id){load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");if(id&&!PREF[id]){PREF[id]=1;const im=new Image();im.src=`pano/x${id}.webp`}}
 addEventListener("load",()=>setTimeout(()=>load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"),2500));
-async function open(id){ldShow(id);await load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");if(!el)build();const l=L[lang()];el.querySelector(".hint").textContent=l.hint;el.querySelector(".hint").style.opacity=1;
- el.querySelector(".x").setAttribute("aria-label",l.close);el.classList.add("on");cur=-1;size();await go(Math.max(0,PTS.findIndex(p=>p.id===id)));ldHide();setTimeout(()=>{const h=el.querySelector(".hint");h&&(h.style.opacity=0)},3500)}
+async function open(id,opt){ldShow(id);await load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");if(!el)build();const l=L[lang()];el.querySelector(".hint").textContent=l.hint;el.querySelector(".hint").style.opacity=1;
+ el.querySelector(".x").setAttribute("aria-label",l.close);el.classList.add("on");cur=-1;size();await go(Math.max(0,PTS.findIndex(p=>p.id===id)));ldHide();if(opt&&opt.map)setTimeout(()=>{const b=el.querySelector(".vb .mp");b&&b.click()},350);setTimeout(()=>{const h=el.querySelector(".hint");h&&(h.style.opacity=0)},3500)}
 function close(){el.classList.remove("on");try{const u=new URL(location.href);u.searchParams.delete("p360");history.replaceState(null,"",u)}catch(e){}}
 window.Pano={open,close,PTS,pre};
 try{const q=new URLSearchParams(location.search).get("p360");if(q)addEventListener("load",()=>setTimeout(()=>open(q),1800))}catch(e){}

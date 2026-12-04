@@ -444,6 +444,17 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 .ddb{width:auto!important;padding:0 10px 0 13px!important;gap:5px!important}[dir=rtl] .ddb{padding:0 13px 0 10px!important}
 .ddb .dl{display:inline!important;font-size:13px;font-weight:500;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:380px){.ddb .dl{font-size:12px;max-width:70px}.ddb{padding:0 8px 0 10px!important}}
+/* flyover: its own button; no 360 pins on the plan */
+.px{display:none!important}
+#flyB{position:fixed;z-index:44;top:calc(14px + 56px);inset-inline-end:var(--g);display:flex;align-items:center;gap:8px;height:42px;padding:0 15px 0 12px;border-radius:15px;font:inherit;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;isolation:isolate}
+[dir=rtl] #flyB{padding:0 12px 0 15px}
+#flyB svg{width:18px;height:18px;fill:none;stroke:#f1d98a;stroke-width:1.5;stroke-linejoin:round}
+@media (max-width:860px){#flyB{top:auto;bottom:calc(122px + env(safe-area-inset-bottom));inset-inline-end:auto;inset-inline-start:var(--g);height:40px}}
+@media (max-height:500px) and (orientation:landscape){#flyB{bottom:auto;top:56px;inset-inline-start:auto;inset-inline-end:var(--g)}}
+body:has(#card.on) #flyB,body:has(#fp:not(.hide)) #flyB,body:has(.search.open) #flyB{opacity:0;pointer-events:none}
+@media (max-width:430px){.hdr{gap:5px!important}.ddb{padding:0 7px 0 9px!important;gap:3px!important;height:38px!important}[dir=rtl] .ddb{padding:0 9px 0 7px!important}.ddb .dl{font-size:12px!important;max-width:74px}.ddb .cv{width:10px!important}
+ .hdr .home{flex:none;transform:scale(.9);transform-origin:center}.hdr .lang,.hdr .search:not(.open){flex:none}}
+@media (max-width:370px){.hdr .home .by,.hdr .home .sep{display:none}}
 </style>
 </head>
 <body>
@@ -505,7 +516,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <div id="toast" class="glass dark"></div>
 <script src="c.js?v=14"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=7"></script>
-<script src="pano.js?v=19"></script>
-<script src="mp.js?v=68"></script>
+<script src="pano.js?v=20"></script>
+<script src="mp.js?v=69"></script>
 </body>
 </html>
