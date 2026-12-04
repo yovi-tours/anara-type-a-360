@@ -240,7 +240,7 @@ $("#trayGo").addEventListener("click",()=>openCmp());
 function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));return}window.track&&track("compare_open",{plots:cmp.join(","),count:cmp.length});const L=cmp.map(n=>byN[n]),ar=lang==="ar";
   const best=(f,hi)=>{const v=L.map(f).filter(x=>x!=null&&x!==0);if(v.length<2)return()=>false;const b=hi?Math.max(...v):Math.min(...v);return u=>f(u)===b};
   const row=(h,f,b)=>`<tr><th>${h}</th>${L.map(u=>`<td class="${b&&b(u)?"best":""}">${f(u)}</td>`).join("")}</tr>`;
-  modal(t("cmpT"),`<table class="cmpT"><thead><tr><th></th>${L.map(u=>`<td><img src="img/${V[u.ty].img}.webp" alt=""><small>${t("plotN")(`<span class="num">${u.n}</span>`)}</small>${t("villaN")(V[u.ty][lang])}</td>`).join("")}</tr></thead><tbody>
+  modal(t("cmpT"),`<table class="cmpT"><thead><tr><th></th>${L.map(u=>`<td><small>${t("plotN")(`<span class="num">${u.n}</span>`)}</small>${t("villaN")(V[u.ty][lang])}</td>`).join("")}</tr></thead><tbody>
   ${row(t("status"),u=>`<span class="pill" style="background:#ffffff12"><i style="background:${ST[u.st]}"></i>${t("st")[u.st]}</span>`)}
   ${row(t("price"),u=>u.st==="s"?"—":u.price?`<span class="num">${fmt(u.price)}</span> ${t("sar")}`:t("onReq"),best(u=>u.st==="s"?null:u.price,false))}
   ${row(t("area"),u=>`<span class="num">${fA(u.area)}</span> ${t("m2")}`,best(u=>u.area,true))}${row(t("nsaL"),u=>`<span class="num">${fA(u.nsa)}</span> ${t("m2")}`,best(u=>u.nsa,true))}
@@ -288,7 +288,7 @@ async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_cha
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
   const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${k}/b.webp`});
-  b2.style.opacity=1;S=s2;paths();$("#tiles").innerHTML="";TL={};pinsBuild();C&&C.setNorth(S.north);flashTags();
+  b2.style.opacity=1;S=s2;paths();$("#tiles").innerHTML="";TL={};U.forEach(u=>{u.on=match(u)});pinsBuild();{const rp=()=>{layerDirty=1;crisp=0;lastV="";need=1;frame()};rp();setTimeout(rp,450);setTimeout(rp,1200)}C&&C.setNorth(S.north);flashTags();
   if(sel&&byN[sel].p)select(sel,{fast:1});else fitSite(prev?700:0);frame();
   setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0;lastV="";frame()}},520);try{sessionStorage.setItem("anara-view",k)}catch(e){}}
 let C=null;
