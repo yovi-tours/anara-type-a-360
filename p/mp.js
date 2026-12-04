@@ -411,6 +411,6 @@ $("#cSim")&&$("#cSim").addEventListener("click",e=>{const b=e.target.closest("[d
 /* filter tabs + group headings */
 (()=>{const f=$("#fp");if(!f)return;const set=k=>{f.dataset.tab=k;f.querySelectorAll(".ftabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k));const bd=f.querySelector(".bd");if(bd)bd.scrollTop=0};
  f.querySelector(".ftabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){set(b.dataset.tab);window.hap&&hap("tick")}});set("f");
- const L=()=>{const ar=lang==="ar";const tx={F:ar?"الفلاتر":"Filters",L:ar?"النتائج":"Results",b:ar?"الميزانية والمساحة":"Budget & size",l:ar?"الموقع":"Location",p:ar?"القطعة":"Plot"};
+ const L=()=>{const ar=lang==="ar";const tx={F:ar?"الفلاتر":"Filters",L:ar?"النتائج":"Results",b:ar?"الميزانية والمساحة":"Budget & size",l:ar?"القرب من الخدمات":"Nearby",p:ar?"القطعة":"Plot"};
   f.querySelector(".lbF").textContent=tx.F;f.querySelector(".lbL").textContent=tx.L;f.querySelectorAll("[data-sh]").forEach(h=>h.textContent=tx[h.dataset.sh])};L();
  const r0=render;render=function(){r0.apply(this,arguments);L()}})();
