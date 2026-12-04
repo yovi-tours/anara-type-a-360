@@ -226,7 +226,7 @@ function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}win
   if(u.p){const s=Math.max(view.s,Math.min(maxS,mob()?.7:.6));const {w,h}=vp();const ch=card.offsetHeight||420;
    if(mob()){const cy=(h-ch)*.5+40;go({s,x:w/2-u.c[0]*IW*s,y:cy-u.c[1]*IW*s},o.fast?500:1000)}
    else{/* desktop: villa + card form one centred pair; the villa sits mid-height beside the card */const L=cardLay(u,s,w,h);go({s,x:L.px-((u.bb[0]+u.bb[2])/2)*IW*s,y:L.py-((u.bb[1]+u.bb[3])/2)*IW*s},o.fast?500:1000)}}
-  card.classList.remove("on");clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){cardPos();card.classList.add("on")}},o.fast?250:620);frame();
+  card.classList.remove("on");clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){cardPos();card.classList.add("on")}},o.fast?120:300);frame();
   try{const q=new URLSearchParams(location.search);q.set("plot",u.n);q.set("view",VW);history.replaceState(null,"","?"+q)}catch(e){}}
 function deselect(){sel=null;document.body.classList.remove("sel");card.classList.remove("on");frame();try{const q=new URLSearchParams(location.search);q.delete("plot");history.replaceState(null,"",location.pathname+(q+""?"?"+q:""))}catch(e){}}
 const CG=26,CGS=36;let cardMode="top";
@@ -324,7 +324,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id33`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id34`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame

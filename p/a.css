@@ -175,3 +175,40 @@ html.kiosk #fp .tip{display:none}
 
 /* Arabic letters must stay joined: no letter-spacing on Arabic text anywhere */
 html[lang=ar] body *:not(.num):not(svg *){letter-spacing:0!important}
+
+/* ===== Motion system v1: one quick, cinematic language for every pop-up ===== */
+:root{--pop:cubic-bezier(.16,1,.3,1);--pop-in:.34s;--pop-out:.16s;--spring:cubic-bezier(.22,1.28,.36,1)}
+button,a,.chip,[role=button],[data-k],[data-v],[data-go]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* dropdown menus (View / Zone / Type / Status) */
+.ddm{transition:opacity var(--pop-out) ease,transform var(--pop-out) ease,filter var(--pop-out) ease!important;filter:blur(6px);transform:translateY(-10px) scale(.94)!important}
+.ddm.up{transform:translateY(12px) scale(.94)!important}
+.ddm.on{transition:opacity .18s ease,transform var(--pop-in) var(--spring),filter .24s var(--pop)!important;filter:none;transform:none!important}
+.ddm>*{opacity:0;transform:translateY(6px);transition:opacity .12s,transform .12s}
+.ddm.up>*{transform:translateY(-6px)}
+.ddm.on>*{opacity:1;transform:none;transition:opacity .26s var(--pop),transform .34s var(--pop)}
+.ddm.on>*:nth-child(2){transition-delay:.03s}.ddm.on>*:nth-child(3){transition-delay:.06s}.ddm.on>*:nth-child(4){transition-delay:.09s}.ddm.on>*:nth-child(5){transition-delay:.12s}
+/* compass menu */
+.cmenu{transition:opacity var(--pop-out),transform var(--pop-out)!important}
+.cmp.open .cmenu,.cmenu.on{transition:opacity .18s,transform var(--pop-in) var(--spring)!important}
+/* villa card / place card */
+#card .wrap{transition:transform .42s var(--spring),opacity .2s!important}
+#card:not(.on) .wrap{transform:translateY(16px) scale(.92)!important;opacity:0}
+#card.on .wrap{opacity:1}
+#pcard .w{transition:transform .42s var(--spring),opacity .2s!important}
+#pcard:not(.on) .w{transform:translateY(14px) scale(.92)!important;opacity:0}
+/* filter panel, tray, hint, tip, toast */
+#fp{transition:transform .38s var(--pop),opacity .22s!important}
+#fp.hide{transition:transform .22s ease-in,opacity .18s,visibility 0s .22s!important}
+#tray,#hint{transition:transform .36s var(--spring),opacity .2s!important}
+#tip{transition:opacity .25s,transform .36s var(--spring)!important}
+#toast{transition:opacity .2s,transform .34s var(--spring)!important}
+/* modal */
+#modal{transition:opacity .22s,visibility 0s .22s!important}#modal.on{transition:opacity .22s!important}
+#modal .box{transition:transform .4s var(--spring),opacity .22s!important}
+#modal:not(.on) .box{transform:translateY(18px) scale(.94)!important;opacity:0}
+/* search suggestions */
+#sug{transition:opacity .16s,transform .3s var(--spring)!important}
+@media (prefers-reduced-motion:reduce){.ddm,.ddm>*,#card .wrap,#pcard .w,#fp,#modal .box,#tray,#hint,#tip,#toast,#sug{transition-duration:.01s!important;transition-delay:0s!important}}
+.ddm{background:#1b1f10f2!important;backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3)}
+body:has(.ddm.on) #flyB{opacity:0!important;pointer-events:none}
+.cats .chip[data-c=""],.cats .chip:first-child{min-width:max-content!important;padding-inline:12px!important}
