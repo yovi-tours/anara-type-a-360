@@ -471,6 +471,15 @@ body:has(#card.on) #flyB,body:has(#fp:not(.hide)) #flyB,body:has(.search.open) #
  #trayC{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
  body:has(#tray.on) #flyB,body:has(#hint.on) #flyB{opacity:0!important;pointer-events:none!important}
 }
+
+/* modal: solid backdrop that hides what's behind; bottom sheet on phones */
+#modal{background:#080a04d9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body:has(#modal.on) #card,body:has(#modal.on) #tray,body:has(#modal.on) #hint,body:has(#modal.on) #flyB{opacity:0!important;pointer-events:none!important}
+@media (max-width:860px){
+ #modal{place-items:end stretch;padding:0}
+ #modal .box{width:100%;max-height:92svh;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom);transform:translateY(40px)}
+ #modal.on .box{transform:none}
+}
 </style>
 </head>
 <body>
