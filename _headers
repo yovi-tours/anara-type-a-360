@@ -16,3 +16,7 @@
   Cache-Control: no-cache
 /p/*.css
   Cache-Control: no-cache
+/
+  Cache-Control: no-cache, must-revalidate
+/index.html
+  Cache-Control: no-cache, must-revalidate
