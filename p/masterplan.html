@@ -598,6 +598,18 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 
 @media (min-width:861px){#card .ph{height:132px!important}}
 @media (min-width:861px){body.sel #bar,body.sel #tray{opacity:0!important;pointer-events:none!important;transition:opacity .3s}}
+
+/* filter panel: two tabs (Filters / Results) and three named groups */
+#fp .ftabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:2px 18px 6px;padding:4px;border-radius:14px;background:#ffffff0d}
+#fp .ftabs button{height:36px;border:0;border-radius:10px;background:none;color:var(--ink-2);font:inherit;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+#fp .ftabs button[aria-selected=true]{background:#ffffff1f;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff1a}
+#fp .ftabs b{font-weight:500;font-size:11.5px;min-width:22px;height:20px;padding:0 6px;border-radius:7px;background:#e9d9a62b;color:#f1d98a;display:inline-grid;place-items:center}
+#fp:not([data-tab=l]) [data-pane=l],#fp[data-tab=l] [data-pane=f]{display:none}
+#fp .sh{margin:14px 0 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f1d98acc;font-weight:500;display:flex;align-items:center;gap:10px}
+#fp .sh::after{content:"";flex:1;height:1px;background:#e9d9a626}
+[dir=rtl] #fp .sh{letter-spacing:0;text-transform:none;font-size:12.5px}
+#fp .sec>.sh:first-child{margin-top:4px}
+#fp [data-pane=l] #list{margin-top:4px}
 </style>
 </head>
 <body>
@@ -632,15 +644,21 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 
 <aside id="fp" class="glass card hide"><span class="tip"></span>
   <div class="hd"><div style="flex:1"><h2 data-t="fT"></h2><p id="fCount"></p></div><button class="ib" id="fClose"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ftabs" role="tablist"><button data-tab="f" aria-selected="true"><span class="lbF"></span></button><button data-tab="l" aria-selected="false"><span class="lbL"></span> <b id="fTabN" class="num"></b></button></div>
   <div class="bd">
-    <div class="fg"><h3 data-t="fZone"></h3><div class="row" id="fZn"></div></div>
-    <div class="fg"><h3 data-t="fSw"></h3><div class="row" id="fSw"></div></div>
-    <div class="fg"><h3 data-t="fNear"></h3><div class="row" id="fNr"></div></div>
-    <div class="fg"><h3 data-t="fPrice"></h3><div class="rng" id="rPr"></div><div class="rv2" id="vPr"></div></div>
-    <div class="fg"><h3 data-t="fArea"></h3><div class="rng" id="rAr"></div><div class="rv2" id="vAr"></div></div>
-    <div class="fg"><h3 data-t="fFace"></h3><div class="row" id="fFc"></div></div>
-    <div class="fg"><label class="tg"><span data-t="fCorner"></span><input type="checkbox" id="fCorner"></label><label class="tg"><span data-t="fLand"></span><input type="checkbox" id="fLand"></label><label class="tg"><span data-t="fPark"></span><input type="checkbox" id="fPark"></label></div>
-    <div class="fg"><h3 data-t="fList"></h3><div id="list"></div></div>
+    <section class="sec" data-pane="f">
+     <h4 class="sh" data-sh="b"></h4>
+     <div class="fg"><h3 data-t="fPrice"></h3><div class="rng" id="rPr"></div><div class="rv2" id="vPr"></div></div>
+     <div class="fg"><h3 data-t="fArea"></h3><div class="rng" id="rAr"></div><div class="rv2" id="vAr"></div></div>
+     <h4 class="sh" data-sh="l"></h4>
+     <div class="fg"><h3 data-t="fZone"></h3><div class="row" id="fZn"></div></div>
+     <div class="fg"><h3 data-t="fNear"></h3><div class="row" id="fNr"></div></div>
+     <h4 class="sh" data-sh="p"></h4>
+     <div class="fg"><h3 data-t="fSw"></h3><div class="row" id="fSw"></div></div>
+     <div class="fg"><h3 data-t="fFace"></h3><div class="row" id="fFc"></div></div>
+     <div class="fg tgs"><label class="tg"><span data-t="fCorner"></span><input type="checkbox" id="fCorner"></label><label class="tg"><span data-t="fLand"></span><input type="checkbox" id="fLand"></label><label class="tg"><span data-t="fPark"></span><input type="checkbox" id="fPark"></label></div>
+    </section>
+    <section class="sec" data-pane="l"><div id="list"></div></section>
   </div>
   <div class="ft"><button class="btn line" id="fReset" data-t="reset"></button><button class="btn line ic" id="fShare" aria-label="Share"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="btn pri" id="fDone" data-t="show"></button></div>
 </aside>
@@ -661,6 +679,6 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 <script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=22"></script>
-<script src="mp.js?v=101"></script>
+<script src="mp.js?v=102"></script>
 </body>
 </html>

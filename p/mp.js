@@ -52,7 +52,7 @@ function go(to,ms=900){cancelAnimationFrame(anim);const fr={...view},t0=performa
   // clamp the target first so the motion ends exactly where it rests
   const sv={...view};Object.assign(view,to);clamp();const T2={...view};Object.assign(view,sv);
   const st=n=>{const k=ms?Math.min(1,(n-t0)/ms):1,q=e(k);view.s=fr.s+(T2.s-fr.s)*q;view.x=fr.x+(T2.x-fr.x)*q;view.y=fr.y+(T2.y-fr.y)*q;frame();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
-function zoomAt(f,cx,cy,ms){const s=Math.max(minS,Math.min(maxS,view.s*f));const wx=(cx-view.x)/view.s,wy=(cy-view.y)/view.s;const to={s,x:cx-wx*s,y:cy-wy*s};if(ms)go(to,ms);else{Object.assign(view,to);frame()}}
+function zoomAt(f,cx,cy,ms){if(sel&&!mob()){const u=byN[sel];if(u&&u.bb){cx=((u.bb[0]+u.bb[2])/2)*IW*view.s+view.x;cy=(cardMode==="top"?u.bb[1]:(u.bb[1]+u.bb[3])/2)*IW*view.s+view.y}}const s=Math.max(minS,Math.min(maxS,view.s*f));const wx=(cx-view.x)/view.s,wy=(cy-view.y)/view.s;const to={s,x:cx-wx*s,y:cy-wy*s};if(ms)go(to,ms);else{Object.assign(view,to);frame()}}
 const fitSite=ms=>go(fitBox(S.box),ms);
 
 /* tiles: 2000 px base always under; 4000 and 8000 px tiles fill in, never removed, no fades = no flicker */
@@ -122,7 +122,7 @@ function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
   {const PP={"02": {"01": [0.26875, 0.338125], "02": [0.6037, 0.14947], "03": [0.73874, 0.31059], "04": [0.30602, 0.33832]}, "04": {"01": [0.43425, 0.26225], "02": [0.49088, 0.20586], "03": [0.57544, 0.25922], "04": [0.43995, 0.31952]}, "06": {"01": [0.397, 0.0895], "02": [0.5441, 0.41061], "03": [0.23383, 0.35738], "04": [0.57047, 0.07463]}, "07": {"01": [0.42625, 0.149875], "02": [0.50521, 0.32223], "03": [0.36944, 0.30792], "04": [0.52901, 0.17746]}, "09": {"01": [0.622375, 0.16325], "02": [0.31652, 0.30625], "03": [0.35243, 0.20039], "04": [0.63234, 0.27842]}, "01": {"01": [0.3679, 0.417], "02": [0.52676, 0.10325], "03": [0.80456, 0.24118], "04": [0.30924, 0.44549]}, "03": {"01": [0.4879, 0.32], "02": [0.44967, 0.16185], "03": [0.64624, 0.21781], "04": [0.42612, 0.39922]}, "05": {"01": [0.2771, 0.197], "02": [0.63409, 0.26694], "03": [0.50627, 0.37141], "04": [0.4031, 0.17927]}, "08": {"01": [0.525, 0.23], "02": [0.41625, 0.23462], "03": [0.49766, 0.22683], "04": [0.51447, 0.31869]}, "10": {"01": [0.7142857142857143, 0.3092857142857143], "02": [0.28253, 0.16962], "03": [0.57174, 0.1306], "04": [0.54889, 0.47221]}};Object.entries(PP).forEach(([id,v])=>{const q=v[VW];if(!q)return;const pt=(window.Pano&&Pano.PTS.find(x=>x.id===id))||{en:"",ar:""};const d=document.createElement("div");d.className="px";
    d.innerHTML=`<button class="b" aria-label="360"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3.2v17.6" opacity=".5"/><path d="m17.6 14.6 2.9-1.3-.9 3"/></svg></button><span class="st"></span><div class="pv glass card"><img src="pano/x${id}_s.webp" alt="" loading="lazy"><div class="t"><b>${pt[lang]||""}</b><small>${lang==="ar"?"اضغط للتجول ٣٦٠°":"Tap to look around in 360°"}</small></div></div>`;
    {const bb=d.querySelector(".b");bb.onclick=e=>{e.stopPropagation();window.Pano&&Pano.open(id)};bb.addEventListener("pointerenter",()=>window.Pano&&Pano.pre(id));bb.addEventListener("pointerdown",e=>{e.stopPropagation();window.Pano&&Pano.pre(id)})}box.appendChild(d);PE.push({el:d,p:[q[0],q[1]],k:"px"})})}
-  (S.z||[]).forEach(z=>{const L=U.filter(u=>u.z===z.c&&mNZ(u)),c={a:0,r:0,s:0};L.forEach(u=>c[u.st]++);const n=Math.max(1,L.length);const d=document.createElement("div");d.className="zl";
+  (S.z||[]).forEach(z=>{const L=U.filter(u=>u.z===z.c&&mNZ(u)),c={a:0,r:0,s:0};L.forEach(u=>c[u.st]++);const n=Math.max(1,L.length);const d=document.createElement("div");d.className="zl";d.style.opacity=zTags&&(zF||view.s<minS*1.35)&&!F.zn?1:0;
     const pa=c.a/n*100,pr=pa+c.r/n*100;
     d.innerHTML=`<div class="in glass dark"><span class="dn" style="background:conic-gradient(${ST.a} 0 ${pa}%,${ST.r} 0 ${pr}%,${ST.s} 0 100%)"><i></i></span><span class="tx"><b>${t("dist")(ZN[z.c][lang==="ar"?1:0])}</b><small>${t("avail")(c.a)}</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>`;
     d.firstChild.onmouseenter=()=>{hz=z.c;layerDirty=1;frame()};d.firstChild.onmouseleave=()=>{hz=null;layerDirty=1;frame()};
@@ -138,7 +138,7 @@ function pinsFix(){/* one rule for every map marker: district tags > amenities >
   const r=t&&box(t);if(!r)return;
   const bad=placed.some(q=>hit(r,q))||(o.k!=="z"&&fixed.some(q=>hit(r,q)));
   if(bad){o.el.classList.add("pxhide")}else placed.push(r)})}
-function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?(ov&&!F.zn&&zTags):o.k==="px"?!sel:s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";let X=x,Y=y;if(o.k==="z"){const iw=(o.el.firstChild.offsetWidth||220)/2+10,ih=(o.el.firstChild.offsetHeight||80)/2+10,{w,h}=vp();X=Math.max(iw,Math.min(w-iw,x));Y=Math.max(ih+120,Math.min(h-ih-70,y))}o.el.style.transform=`translate(${X}px,${Y}px)`;if(o.k==="px"){o._x=X;o._y=Y}if(o.k==="am"){const {w,h}=vp(),hw=131,m=10;let hx=0;if(X-hw<m)hx=m-(X-hw);else if(X+hw>w-m)hx=(w-m)-(X+hw);o.el.style.setProperty("--hx",hx+"px");const up=Y-24-210>70;o.el.style.setProperty("--hb",up?"24px":"-236px")}});pinsFix()}
+function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?((ov||zF)&&!F.zn&&zTags&&!sel):o.k==="px"?!sel:s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";let X=x,Y=y;if(o.k==="z"){const iw=(o.el.firstChild.offsetWidth||220)/2+10,ih=(o.el.firstChild.offsetHeight||80)/2+10,{w,h}=vp();X=Math.max(iw,Math.min(w-iw,x));Y=Math.max(ih+120,Math.min(h-ih-70,y))}o.el.style.transform=`translate(${X}px,${Y}px)`;if(o.k==="px"){o._x=X;o._y=Y}if(o.k==="am"){const {w,h}=vp(),hw=131,m=10;let hx=0;if(X-hw<m)hx=m-(X-hw);else if(X+hw>w-m)hx=(w-m)-(X+hw);o.el.style.setProperty("--hx",hx+"px");const up=Y-24-210>70;o.el.style.setProperty("--hb",up?"24px":"-236px")}});pinsFix()}
 const bbox=L=>{const b=L.reduce((b,u)=>[Math.min(b[0],u.bb[0]),Math.min(b[1],u.bb[1]),Math.max(b[2],u.bb[2]),Math.max(b[3],u.bb[3])],[9,9,-9,-9]);return[b[0]-.01,b[1]-.01,b[2]+.01,b[3]+.01]};
 
 /* hit test */
@@ -164,7 +164,7 @@ map.addEventListener("dblclick",e=>{const r=map.getBoundingClientRect();zoomAt(1
 /* filters */
 const swK=w=>!w?"":w<=18?"18":w<=20?"20":"21";
 function match(u){return F.st.has(u.st)&&F.ty.has(u.ty)&&(!F.zn||u.z===F.zn)&&(!u.price||(u.price>=F.pr[0]&&u.price<=F.pr[1]))&&u.area>=F.ar[0]-.01&&u.area<=F.ar[1]+.01&&(!F.fc.size||F.fc.has(u.face))&&(!F.sw.size||F.sw.has(swK(u.front)))&&(!F.nr.size||[...F.nr].every(k=>u.nr&&u.nr[k]<=NEAR_M))&&(!F.corner||u.corner)&&(!F.land||u.land)&&(!F.park||u.park>=2)}
-function applyF(light){layerDirty=1;let m=0;U.forEach(u=>{u.on=match(u);if(u.on)m++});if(S&&!light)pinsBuild();frame();$("#fCount").innerHTML=t("match")(m,U.length);
+function applyF(light){layerDirty=1;let m=0;U.forEach(u=>{u.on=match(u);if(u.on)m++});if(S&&!light)pinsBuild();frame();$("#fCount").innerHTML=t("match")(m,U.length);{const tn=$("#fTabN");if(tn)tn.textContent=m}
   const act=(!!F.zn)+(F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1])+(F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1])+(F.fc.size>0)+(F.sw.size>0)+(F.nr.size>0)+F.corner+F.land+F.park;{const any=act>0||F.st.size<3||F.ty.size<3;const sb=$("#fShare");if(sb)sb.classList.toggle("off",!any);const pr=F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1],ar=F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1];$("#rPr")&&$("#rPr").closest(".fg").classList.toggle("act",pr);$("#rAr")&&$("#rAr").closest(".fg").classList.toggle("act",ar);$("#fCorner").closest(".tg").classList.toggle("act",!!F.corner);$("#fLand").closest(".tg").classList.toggle("act",!!F.land);const pk=$("#fPark");if(pk)pk.closest(".tg").classList.toggle("act",!!F.park)}$("#fN").textContent=act||"";
   if(!light){barDraw();listDraw()}frame();try{sessionStorage.setItem("anara-f",JSON.stringify({st:[...F.st],ty:[...F.ty],zn:F.zn,pr:F.pr,ar:F.ar,fc:[...F.fc],sw:[...F.sw],nr:[...F.nr],corner:F.corner,land:F.land,park:F.park}))}catch(e){}}
 function barDraw(){const c=(k,v)=>U.filter(u=>u[k]===v).length;
@@ -181,7 +181,7 @@ function bdDraw(){const bar=$("#bar");if(!bar)return;const ar=lang==="ar",cnt=(k
    const r=b.getBoundingClientRect(),w=m.offsetWidth||240,rtl=document.documentElement.dir==="rtl";m.style.top="auto";m.style.bottom=(innerHeight-r.top+8)+"px";m.style.right="auto";m.style.left=Math.max(8,Math.min(innerWidth-w-8,rtl?r.right-w:r.left))+"px";m.classList.add("on");b.setAttribute("aria-expanded","true");window.hap&&hap("tick")};
   [ty,st].forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();open(b)}));
   m.addEventListener("click",e=>{const x=e.target.closest("[data-v]");if(!x)return;e.stopPropagation();const K=m.dataset.k,S_=F[K],v=x.dataset.v,all=K==="st"?["a","r","s"]:["A","D","F"];
-   if(v==="*"){all.forEach(k=>S_.add(k))}else if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);window.hap&&hap("tick");applyF();window.bdMenu()});
+   if(v==="*"){all.forEach(k=>S_.add(k))}else if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);window.hap&&hap("tick");applyF();flashTags(1);window.bdMenu()});
   document.addEventListener("pointerdown",e=>{if(!e.target.closest("#bdMenu,.bdd")){m.classList.remove("on");$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"))}})}
  const tyN=["A","D","F"].filter(k=>F.ty.has(k)),stN=["a","r","s"].filter(k=>F.st.has(k));
  ty.innerHTML=`<svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span class="lb">${tyN.length===3?(ar?"النوع":"Type"):tyN.map(k=>V[k][lang]).join(" · ")}</span>${CV}`;
@@ -191,7 +191,7 @@ function bdDraw(){const bar=$("#bar");if(!bar)return;const ar=lang==="ar",cnt=(k
  bdMenu();function bdMenu(){const ar=lang==="ar",m=$("#bdMenu");if(!m||!m.dataset.k)return;const K=m.dataset.k,keys=K==="st"?["a","r","s"]:["A","D","F"],S_=F[K];
   m.innerHTML=`<div class="mh">${K==="st"?(ar?"الحالة":"Status"):(ar?"نوع الفيلا":"Villa type")}</div>`+keys.map(k=>`<button data-v="${k}" role="menuitemcheckbox" aria-checked="${S_.has(k)}">${K==="st"?`<i class="dot" style="--c:${ST[k]}"></i>`:`<i class="tl">${V[k][lang].slice(0,1)}</i>`}<span>${K==="st"?t("st")[k]:V[k][lang]}</span><small class="num">${cnt(K,k)}</small><i class="cb">${S_.has(k)?OK_:""}</i></button>`).join("")+(S_.size<3?`<button data-v="*" class="all"><span>${ar?"إظهار الكل":"Show all"}</span></button>`:"")}
  window.bdMenu=bdMenu}
-$("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const S_=F[b.dataset.k],v=b.dataset.v;if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);applyF()});
+$("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const S_=F[b.dataset.k],v=b.dataset.v;if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);applyF();flashTags(1)});
 function chips(){const ar=lang==="ar"?1:0;
   $("#fZn").innerHTML=`<button class="chip" data-z="" aria-pressed="${!F.zn}">${t("all")}</button>`+["NW","SE"].map(k=>`<button class="chip" data-z="${k}" aria-pressed="${F.zn===k}">${ZN[k][ar]}</button>`).join("");
   {const nb=$("#fNr");if(nb)nb.innerHTML=NK.map(k=>`<button class="chip" data-nr="${k}" aria-pressed="${F.nr.has(k)}"><svg viewBox="0 0 24 24" class="ai">${AMI[k]}</svg>${T[lang].am[k]}</button>`).join("")}$("#fSw").innerHTML=[["18",ar?"18 م":"18 m"],["20",ar?"20 م":"20 m"],["21",ar?"أعرض من 20 م":"Wider than 20 m"]].filter(k=>U.some(u=>swK(u.front)===k[0])).map(k=>`<button class="chip" data-sw="${k[0]}" aria-pressed="${F.sw.has(k[0])}">${k[1]}</button>`).join("");$("#fFc").innerHTML=["N","NE","E","SE","S","SW","W","NW"].filter(f=>U.some(u=>u.face===f)).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${F.fc.has(k)}">${FACE[k][ar]}</button>`).join("");
@@ -231,21 +231,22 @@ function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}win
   try{const q=new URLSearchParams(location.search);q.set("plot",u.n);q.set("view",VW);history.replaceState(null,"","?"+q)}catch(e){}}
 function deselect(){sel=null;document.body.classList.remove("sel");card.classList.remove("on");frame();try{const q=new URLSearchParams(location.search);q.delete("plot");history.replaceState(null,"",location.pathname+(q+""?"?"+q:""))}catch(e){}}
 const CG=26,CGS=36;let cardMode="top";
+function availX(w){const f=$("#fp");if(mob()||!f||f.classList.contains("hide"))return[0,w];const r=f.getBoundingClientRect();return (r.left-0)>(w-r.right)?[0,r.left-8]:[r.right+8,w]}
 function cardFits(u,s,h){const ch=card.querySelector(".wrap").scrollHeight||card.offsetHeight||560,ph=Math.max(30,(u.bb[3]-u.bb[1])*IW*s);return ch+CG+ph<=h-84-30}
 function cardLay(u,s,w,h){cardMode=cardFits(u,s,h)?"top":"side";const ar=lang==="ar";
  if(cardMode==="top"){/* card centred on screen, villa centred right under it; the pair sits mid-height between header and bar */
   const ph=Math.max(30,(u.bb[3]-u.bb[1])*IW*s),T=84,B=h-30,ch=card.querySelector(".wrap").scrollHeight||card.offsetHeight||560,tot=ch+CG+ph,top=Math.max(T,(T+B)/2-tot/2);
-  return {px:w/2,py:top+ch+CG+ph/2}}
+  const A=availX(w);return {px:(A[0]+A[1])/2,py:top+ch+CG+ph/2}}
  /* short screens: villa and card side by side, centred as a pair */
- const cw=card.offsetWidth||400,pw=Math.max(40,(u.bb[2]-u.bb[0])*IW*s),T=84,B=h-16,tot=pw+CGS+cw,left=Math.max(12,(w-tot)/2);
+ const A=availX(w),cw=card.offsetWidth||400,pw=Math.max(40,(u.bb[2]-u.bb[0])*IW*s),T=84,B=h-16,tot=pw+CGS+cw,left=Math.max(A[0]+12,(A[0]+A[1]-tot)/2);
  return {px:ar?left+cw+CGS+pw/2:left+pw/2,py:(T+B)/2}}
 function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;const {w,h}=vp();const wr=card.querySelector(".wrap"),cw=card.offsetWidth,ar=lang==="ar";
   const L=u.bb[0]*IW*view.s+view.x,R=u.bb[2]*IW*view.s+view.x,xc=(L+R)/2,yt=u.bb[1]*IW*view.s+view.y,yc=((u.bb[1]+u.bb[3])/2)*IW*view.s+view.y;
   card.classList.remove("below");card.classList.add("side");
-  if(cardMode==="top"){if(wr.style.maxHeight)wr.style.maxHeight="";const ch=card.offsetHeight;let X=Math.max(12,Math.min(w-cw-12,xc-cw/2)),y=Math.max(12,yt-CG-ch);
+  if(cardMode==="top"){if(wr.style.maxHeight)wr.style.maxHeight="";const ch=card.offsetHeight;const A=availX(w);let X=Math.max(A[0]+12,Math.min(A[1]-cw-12,xc-cw/2)),y=Math.max(12,yt-CG-ch);
    wr.style.transformOrigin="50% 100%";card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`;return}
   const ch=card.offsetHeight,T=84,B=h-16;
-  let X=ar?L-CGS-cw:R+CGS;if(ar&&X<12&&R+CGS+cw<w-12)X=R+CGS;if(!ar&&X+cw>w-12&&L-CGS-cw>12)X=L-CGS-cw;X=Math.max(12,Math.min(w-cw-12,X));
+  let X=ar?L-CGS-cw:R+CGS;if(ar&&X<12&&R+CGS+cw<w-12)X=R+CGS;if(!ar&&X+cw>w-12&&L-CGS-cw>12)X=L-CGS-cw;{const A=availX(w);X=Math.max(A[0]+12,Math.min(A[1]-cw-12,X))}
   let y=yc-ch/2;y=ch>B-T?Math.max(12,(h-ch)/2):Math.max(T,Math.min(B-ch,y));
   wr.style.transformOrigin=`${X<L?"100%":"0"} 50%`;card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
 function simOf(u){if(!u.xy)return[];return U.filter(x=>x!==u&&x.st==="a"&&x.ty===u.ty&&x.xy).map(x=>[x,Math.hypot(x.xy[0]-u.xy[0],x.xy[1]-u.xy[1])]).sort((a,b)=>a[1]-b[1]).slice(0,4)}
@@ -322,7 +323,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id22`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id23`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
@@ -384,7 +385,7 @@ function goZone(k){hz=null;window.track&&track("zone_select",{zone:k||"all"});F.
 
 function mNZ(u){const z=F.zn;F.zn="";const r=match(u);F.zn=z;return r}
 
-let zTags=1,zT=0;function flashTags(){zTags=1;clearTimeout(zT);barDraw();frame();zT=setTimeout(()=>{zTags=0;barDraw();frame()},3000)}
+let zTags=1,zT=0,zF=0;function flashTags(force){zTags=1;zF=force?1:0;clearTimeout(zT);barDraw();frame();zT=setTimeout(()=>{zTags=0;zF=0;barDraw();frame()},3000)}
 
 function fpPlace(){const f=$("#fp"),b=$("#fOpen").getBoundingClientRect(),bar=$("#bar").getBoundingClientRect(),W=innerWidth,w=340;let x=b.left+b.width/2-w/2;x=Math.max(16,Math.min(W-16-w,x));
  f.style.cssText=`inset-inline-start:auto;inset-inline-end:auto;left:${x}px;right:auto;top:auto;bottom:${innerHeight-bar.top+12}px;width:${w}px;max-height:${Math.min(620,bar.top-104)}px`;
@@ -406,3 +407,10 @@ $("#fShare").onclick=shareFilters;
 (()=>{const R=document.documentElement.style,u=()=>{const b=$("#bar"),c=$("#ctrl"),t=$("#tray");if(b){const r=b.getBoundingClientRect();R.setProperty("--barT",Math.max(0,innerHeight-r.top)+"px")}if(c){R.setProperty("--ctrlW",c.getBoundingClientRect().width+"px")}if(t)R.setProperty("--trayH",t.offsetHeight+"px")};
 if(window.ResizeObserver){const o=new ResizeObserver(u);["#bar","#ctrl","#tray"].forEach(q=>{const e=$(q);e&&o.observe(e)})}addEventListener("resize",u);addEventListener("orientationchange",()=>setTimeout(u,300));setTimeout(u,500);u()})();
 $("#cSim")&&$("#cSim").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){window.track&&track("similar_click",{plot:+b.dataset.go,from_plot:sel});select(+b.dataset.go,{from:"similar"})}});
+
+/* filter tabs + group headings */
+(()=>{const f=$("#fp");if(!f)return;const set=k=>{f.dataset.tab=k;f.querySelectorAll(".ftabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k));const bd=f.querySelector(".bd");if(bd)bd.scrollTop=0};
+ f.querySelector(".ftabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){set(b.dataset.tab);window.hap&&hap("tick")}});set("f");
+ const L=()=>{const ar=lang==="ar";const tx={F:ar?"الفلاتر":"Filters",L:ar?"النتائج":"Results",b:ar?"الميزانية والمساحة":"Budget & size",l:ar?"الموقع":"Location",p:ar?"القطعة":"Plot"};
+  f.querySelector(".lbF").textContent=tx.F;f.querySelector(".lbL").textContent=tx.L;f.querySelectorAll("[data-sh]").forEach(h=>h.textContent=tx[h.dataset.sh])};L();
+ const r0=render;render=function(){r0.apply(this,arguments);L()}})();
