@@ -4,18 +4,18 @@
 const LINKS={"01": [["02", 0.9841, 0.585, 210], ["03", 0.1788, 0.585, 250], ["04", 0.1168, 0.585, 360], ["05", 0.0428, 0.585, 560], ["06", 0.0866, 0.585, 910], ["07", 0.0982, 0.585, 690], ["09", 0.1629, 0.585, 730]], "02": [["01", 0.9841, 0.585, 210], ["03", 0.8135, 0.585, 270], ["04", 0.7166, 0.585, 270], ["05", 0.5761, 0.585, 370], ["06", 0.6141, 0.585, 750], ["07", 0.6394, 0.585, 550], ["09", 0.71, 0.585, 660]], "03": [["01", 0.7205, 0.585, 250], ["02", 0.8552, 0.585, 270], ["04", 0.0579, 0.585, 160], ["05", 0.014, 0.585, 440], ["06", 0.0972, 0.585, 710], ["07", 0.0997, 0.585, 490], ["09", 0.1963, 0.585, 480]], "04": [["01", 0.1279, 0.585, 360], ["02", 0.2277, 0.585, 270], ["03", 0.0274, 0.585, 160], ["05", 0.4591, 0.585, 290], ["06", 0.5779, 0.585, 550], ["07", 0.5891, 0.585, 330], ["09", 0.7165, 0.585, 390]], "05": [["01", 0.5539, 0.585, 560], ["02", 0.5872, 0.585, 370], ["03", 0.4834, 0.585, 440], ["04", 0.4591, 0.585, 290], ["06", 0.1611, 0.585, 390], ["07", 0.2477, 0.585, 250], ["09", 0.315, 0.585, 500]], "06": [["01", 0.8171, 0.585, 910], ["02", 0.8447, 0.585, 750], ["03", 0.7861, 0.585, 710], ["04", 0.7974, 0.585, 550], ["05", 0.8805, 0.585, 390], ["07", 0.7804, 0.585, 220], ["09", 0.6725, 0.585, 430]], "07": [["01", 0.4093, 0.585, 690], ["02", 0.4505, 0.585, 550], ["03", 0.3691, 0.585, 490], ["04", 0.3891, 0.585, 330], ["05", 0.5477, 0.585, 250], ["06", 0.861, 0.585, 220], ["09", 0.1732, 0.585, 290]], "09": [["01", 0.1629, 0.585, 730], ["02", 0.21, 0.585, 660], ["03", 0.1546, 0.585, 480], ["04", 0.2054, 0.585, 390], ["05", 0.3039, 0.585, 500], ["06", 0.442, 0.585, 430], ["07", 0.3621, 0.585, 290]]},OFF={"01": 86, "02": -94, "03": 101, "04": -90, "05": 90, "06": 169, "07": 18, "09": -94};
 let mmT=null,tS=1;const MINI={"01": [0.4155, 0.9095], "02": [0.2833, 0.7332], "03": [0.5755, 0.6927], "04": [0.504, 0.5637], "05": [0.2945, 0.4179], "06": [0.4543, 0.1777], "07": [0.4933, 0.3126], "09": [0.7548, 0.3425]};const TOPP={"02": [2448.2, 2706.6], "04": [3519.6, 2556.2], "06": [4563.8, 597.0], "07": [4232.1, 1419.7], "09": [5058.7, 2227.4], "01": [2473.9, 3563.9], "03": [3409.0, 3193.8], "05": [3224.8, 1434.2]};const AH=[0.29200076, 0.13041189, -747.16785223, -0.06647259, 0.09469251, 401.58784633, 5.696e-05, -7.254e-05, 1.0];
 const PTS=[
- {id:"01",en:"Commercial strip",ar:"الشريط التجاري",sub:{en:"Shops · cafés · services",ar:"محلات · مقاهٍ · خدمات"},yaw:.5,tags:[]},
- {id:"02",en:"Retail promenade",ar:"الممشى التجاري",sub:{en:"Retail · residences · landscape",ar:"تجاري · سكني · مساحات خضراء"},yaw:.14,
+ {id:"01",en:"Commercial strip",ar:"الشريط التجاري",sub:{en:"Shops · cafés · services",ar:"محلات · مقاهٍ · خدمات"},yaw:0.62,tags:[]},
+ {id:"02",en:"Retail promenade",ar:"الممشى التجاري",sub:{en:"Retail · residences · landscape",ar:"تجاري · سكني · مساحات خضراء"},yaw:0.14,
   tags:[[.14,.53,"retail"],[.45,.52,"park"],[.77,.49,"mosque"],[.86,.55,"homes"]]},
- {id:"03",en:"Mosque plaza",ar:"ساحة المسجد",sub:{en:"Mosque · residences",ar:"مسجد · سكني"},yaw:.5,tags:[]},
- {id:"04",en:"Wadi Walk",ar:"ممشى الوادي",sub:{en:"Landscape · residences",ar:"مساحات خضراء · سكني"},yaw:.45,
+ {id:"03",en:"Mosque plaza",ar:"ساحة المسجد",sub:{en:"Mosque · residences",ar:"مسجد · سكني"},yaw:0.87,tags:[]},
+ {id:"04",en:"Wadi Walk",ar:"ممشى الوادي",sub:{en:"Landscape · residences",ar:"مساحات خضراء · سكني"},yaw:0.825,
   tags:[[.45,.57,"wadi"],[.07,.49,"mosque"],[.33,.52,"homes"],[.88,.54,"park"]]},
- {id:"05",en:"Park & mosque",ar:"الحديقة والمسجد",sub:{en:"Residences · mosque · park",ar:"سكني · مسجد · حديقة"},yaw:.5,tags:[]},
- {id:"06",en:"Neighbourhood park",ar:"حديقة الحي",sub:{en:"Villas · park · play area",ar:"فلل · حديقة · ألعاب أطفال"},yaw:.44,
+ {id:"05",en:"Park & mosque",ar:"الحديقة والمسجد",sub:{en:"Residences · mosque · park",ar:"سكني · مسجد · حديقة"},yaw:0.1,tags:[]},
+ {id:"06",en:"Neighbourhood park",ar:"حديقة الحي",sub:{en:"Villas · park · play area",ar:"فلل · حديقة · ألعاب أطفال"},yaw:0.885,
   tags:[[.08,.58,"kids"],[.44,.55,"fajr"],[.665,.48,"mosque"],[.94,.56,"park"]]},
- {id:"07",en:"Green spine",ar:"الممر الأخضر",sub:{en:"Linear park · residences",ar:"حديقة طولية · سكني"},yaw:.42,
+ {id:"07",en:"Green spine",ar:"الممر الأخضر",sub:{en:"Linear park · residences",ar:"حديقة طولية · سكني"},yaw:0.75,
   tags:[[.42,.56,"spine"],[.145,.5,"mosque"],[.81,.53,"homes"],[.05,.54,"homes"]]},
- {id:"09",en:"School & courts",ar:"المدرسة والملاعب",sub:{en:"School · activity · residences",ar:"مدرسة · أنشطة · سكني"},yaw:.5,
+ {id:"09",en:"School & courts",ar:"المدرسة والملاعب",sub:{en:"School · activity · residences",ar:"مدرسة · أنشطة · سكني"},yaw:0.512,
   tags:[[.52,.52,"school"],[.485,.59,"court"],[.33,.48,"mosque"],[.08,.54,"homes"]]}];
 const TG={retail:{en:"Retail centre",ar:"الوجهة التجارية"},park:{en:"Landscaped park",ar:"حديقة"},mosque:{en:"Mosque",ar:"المسجد"},homes:{en:"Villas",ar:"الفلل"},
  wadi:{en:"Wadi Walk",ar:"ممشى الوادي"},kids:{en:"Kids' play area",ar:"منطقة ألعاب الأطفال"},fajr:{en:"Fajr villas",ar:"فلل فجر"},spine:{en:"Green spine",ar:"الممر الأخضر"},
@@ -216,7 +216,9 @@ async function fly(i,u,v){if(flying||i===cur)return;flying=1;auto=0;rs=0;const f
   M2.material.opacity=Math.min(1,Math.pow(e,.8)*1.25);M.material.opacity=1-Math.max(0,(e-.25)/.75);fov=f0-10*Math.sin(Math.PI*e)});
  // 3. swap: the new point now fills the view, facing the same direction
  fov=f0;M.position.set(0,0,0);M2.position.set(0,0,0);M.material.map=t;M.material.opacity=1;M.material.needsUpdate=true;M2.visible=false;M2.rotation.y=0;
- await go(i,lon+d,1);flying=0;idle=performance.now()}
+ await go(i,lon+d,1);flying=0;
+ {const a0=lon,tgt=PTS[i].yaw*360;let dd=((tgt-a0)%360+540)%360-180;const t0=performance.now(),D=1400;await new Promise(r=>{const st=()=>{const e=Math.min(1,(performance.now()-t0)/D),k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;lon=a0+dd*k;e<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)})}
+ idle=performance.now()}
 async function go(i,head,quiet){if(i===cur)return;const f=el.querySelector(".fade");if(!quiet)f.classList.add("on");const t=await texFor(i);if(!quiet)await new Promise(r=>setTimeout(r,cur<0?0:300));
  cur=i;const p=PTS[i],l=lang();M.material.map=t;M.material.needsUpdate=true;lon=head!=null?head:p.yaw*360;lat=-3;auto=0;rs=0;idle=performance.now();if(head==null){fov=innerWidth<760?78:70}
  el.querySelector(".ttl b").textContent=p[l];el.querySelector(".ttl small").textContent=p.sub[l];
