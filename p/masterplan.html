@@ -570,6 +570,30 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 
 #card .near>div>span em{display:inline-flex;gap:3px;align-items:baseline;white-space:nowrap}#card .near>div>span em .num{all:unset;font:inherit}
 @media (max-width:860px){#card .ov .ey{display:none!important}}
+
+/* phone portrait: one-row bottom bar — Type, Status, Filters, Starred */
+.bdd{display:none!important}
+@media (max-width:860px) and (min-height:501px){
+ #bar{grid-template-columns:1fr 1fr auto auto!important;grid-template-areas:"ty2 st2 fo sv"!important;row-gap:0!important;gap:4px!important}
+ #stc,#tyc{display:none!important}
+ .bdd{display:flex!important;align-items:center;justify-content:center;gap:7px;min-width:0;height:42px!important;padding:0 12px!important;border-radius:12px!important;opacity:1!important}
+ #tyDd{grid-area:ty2}#stDd{grid-area:st2}
+ .bdd .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .bdd svg.i{width:17px;height:17px;flex:none}.bdd .cv{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.65;transition:transform .3s}.bdd[aria-expanded=true] .cv{transform:rotate(180deg)}
+ .bdd .dots{display:flex;gap:3px;flex:none}.bdd .dot{width:7px;height:7px;border-radius:50%;background:var(--c)}.bdd .dot.off{background:transparent;box-shadow:inset 0 0 0 1.3px var(--c);opacity:.7}
+ .bdd.act{box-shadow:inset 0 0 0 1.5px #f1d98a99!important}
+ #fOpen,#svOpen{height:42px!important;width:46px;padding:0!important;justify-content:center;border-radius:12px!important;position:relative}#fOpen span,#svOpen span{display:none!important}
+ #fOpen b,#svOpen b{position:absolute;top:3px;inset-inline-end:3px;min-width:16px!important;height:16px!important;font-size:10px!important;padding:0 4px!important;background:#f1d98a!important;color:#1a1f0e}
+ #ctrl{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ #bdMenu{transform-origin:bottom center;transform:translateY(6px) scale(.98);width:min(250px,calc(100vw - 16px))}#bdMenu.on{transform:none}
+ #bdMenu button{padding:10px 12px;min-height:46px}
+ #bdMenu .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+ #bdMenu .tl{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;background:#e9d9a61f;color:#f1d98a;flex:none}
+ #bdMenu .num{color:var(--ink-3);font-size:12px}
+ #bdMenu .cb{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #ffffff40;display:grid;place-items:center;flex:none}#bdMenu [aria-checked=true] .cb{background:#f1d98a26;box-shadow:inset 0 0 0 1.5px #f1d98a}
+ #bdMenu [aria-checked=false] span,#bdMenu [aria-checked=false] .num{opacity:.55}
+ #bdMenu .all{justify-content:center;color:#f1d98a;font-size:13px;margin-top:2px;border-top:1px solid #ffffff14;border-radius:0 0 12px 12px}
+}
 </style>
 </head>
 <body>
@@ -633,6 +657,6 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 <script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=22"></script>
-<script src="mp.js?v=87"></script>
+<script src="mp.js?v=88"></script>
 </body>
 </html>
