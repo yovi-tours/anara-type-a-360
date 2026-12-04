@@ -71,14 +71,19 @@ const _stl={};function STL(k){if(_stl[k])return _stl[k];const h=ST[k].replace("#
 const P2={};let FF='';const ff=()=>FF||(FF=getComputedStyle(document.body).fontFamily);
 function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=new Path2D();let a=9,b=9,c=-9,d=-9;
   for(const pl of v[0]){let x=0,y=0;for(let i=0;i<pl.length;i+=2){x+=pl[i];y+=pl[i+1];const X=x/IW,Y=y/IW;i?p.lineTo(X,Y):p.moveTo(X,Y);if(X<a)a=X;if(X>c)c=X;if(Y<b)b=Y;if(Y>d)d=Y}p.closePath()}
-  u.p=p;u.c=[v[1][0]/IW,v[1][1]/IW];u.top=v[2]/IW;u.a=(v[3]||0)*Math.PI/180;u.bb=[a,b,c,d]});layerDirty=1}
+  u.p=p;u.c=[v[1][0]/IW,v[1][1]/IW];u.top=v[2]/IW;u.a=(v[3]||0)*Math.PI/180;u.bb=[a,b,c,d]});UD=null;layerDirty=1}
 /* cached shell layer: drawn once, blitted while panning/zooming; crisp vectors redrawn at rest */
 const layer=document.createElement("canvas");const LW=matchMedia('(pointer:coarse)').matches?2400:4000,LH=LW*9/16;layer.width=LW;layer.height=LH;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
-function shells(c,k,ox,oy,px,clip){c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";const fa=view.s<.25?.5:.4;
-  for(const u of U){if(!u.p)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;
-    if(F.zn&&u.z!==F.zn)continue;
-    if(hz&&u.z!==hz){c.globalAlpha=.06;c.fillStyle="#0f1208";c.fill(u.p);continue}
-    if(u.on){const zi=view.s>.55;c.globalAlpha=hz?.62:(zi?.4:fa);c.fillStyle=ST[u.st];c.fill(u.p);if(zi){c.globalAlpha=.16;c.strokeStyle=STL(u.st);c.lineWidth=px*.7}else{c.globalAlpha=.07;c.strokeStyle="#0f1208";c.lineWidth=px*.6}c.stroke(u.p)}else{c.globalAlpha=.1;c.fillStyle="#0f1208";c.fill(u.p)}}
+const OCs=[document.createElement("canvas"),document.createElement("canvas")];let UD=null;
+function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far to near) and are composited once, so overlapping boxes never double their tint */
+  const W_=c.canvas.width,H_=c.canvas.height;OCs.forEach(o=>{if(o.width!==W_||o.height!==H_){o.width=W_;o.height=H_}});const [on,off]=OCs.map(o=>o.getContext("2d"));
+  [on,off].forEach(o=>{o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,W_,H_);o.setTransform(k,0,0,k,ox,oy)});
+  if(!UD||UD.length!==U.length)UD=U.slice().sort((a,b)=>(a.c?a.c[1]:0)-(b.c?b.c[1]:0));const fa=view.s<.25?.5:.4,zi=view.s>.55,list=[];
+  for(const u of UD){if(!u.p)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;if(F.zn&&u.z!==F.zn)continue;
+    if(hz&&u.z!==hz||!u.on){off.fillStyle="#0f1208";off.fill(u.p);continue}on.fillStyle=ST[u.st];on.fill(u.p);list.push(u)}
+  c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);c.globalAlpha=hz?.62:(zi?.4:fa);c.drawImage(OCs[0],0,0);c.restore();
+  c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";
+  for(const u of list){if(zi){c.globalAlpha=.16;c.strokeStyle=STL(u.st);c.lineWidth=px*.7}else{c.globalAlpha=.07;c.strokeStyle="#0f1208";c.lineWidth=px*.6}c.stroke(u.p)}
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
 function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!S)return;
@@ -317,7 +322,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id21`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id22`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
