@@ -140,6 +140,23 @@ const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0
 #pano .ms .th{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 2px 2px;scroll-snap-type:x mandatory}#pano .ms .th::-webkit-scrollbar{display:none}
 #pano .ms .tc{flex:none;width:112px;scroll-snap-align:start;background:none;border:0;padding:0;color:#f4efe0;font:inherit;text-align:start;cursor:pointer;opacity:.75;transition:opacity .2s}
 #pano .ms .tc:hover,#pano .ms .tc.on{opacity:1}
+#pano .ms .ol{display:none!important}
+#pano .ms .msz{display:none}
+@media (min-width:761px){
+ #pano .ms{inset:auto;left:16px;bottom:16px;display:block;place-items:initial;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:1;pointer-events:none;z-index:4}
+ #pano .ms .pn{pointer-events:auto;transform:none!important;padding:8px;border-radius:22px;width:var(--msw)}
+ #pano .ms[data-s="1"]{--msw:300px}#pano .ms[data-s="2"]{--msw:min(560px,42vw)}
+ #pano .ms .hd{padding:0 2px 6px 6px}#pano .ms .hd small{display:none}#pano .ms .hd b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f1d98acc}
+ #pano .ms .cl{display:none}
+ #pano .ms .msz{display:flex;gap:2px;padding:3px;border-radius:10px;background:#0d0f08b3}
+ #pano .ms .msz button{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#d3ccb3;opacity:.6;background:none;border:0;cursor:pointer}
+ #pano .ms .msz button[aria-pressed=true]{opacity:1;background:#f1d98a26;color:#f1d98a}#pano .ms .msz i{display:block;border:1.6px solid currentColor;border-radius:3px}
+ #pano .ms .mapw{border-radius:15px}#pano .ms .th{display:none}
+ #pano .ms[data-s="1"] .vp span{display:none}
+ #pano .vb .mp{display:none!important}#pano .vb{grid-template-columns:44px minmax(0,auto) 44px}
+ #pano .vb{left:calc(50% + var(--msw0,0px))}#pano[data-ms="1"]{--msw0:150px}#pano[data-ms="2"]{--msw0:min(280px,21vw)}
+}
+
 #pano .ms .tc .im{position:relative;display:block;height:66px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff1f}
 #pano .ms .tc.on .im{box-shadow:0 0 0 2px #f1d98a}
 #pano .ms .tc img{width:100%;height:100%;object-fit:cover;display:block}
@@ -190,8 +207,13 @@ function build(){const st=document.createElement("style");st.textContent=css;doc
  {let n=2;try{n=+localStorage.getItem("anaraMM")||2}catch(_){}mmSize(n)}
  const vgo=i=>{i=(i+PTS.length)%PTS.length;if(i===cur)return;const L=(LINKS[PTS[cur].id]||[]).find(x=>x[0]===PTS[i].id);if(L)fly(i,L[1],L[2]);else go(i,lon-OFF[PTS[cur].id]+OFF[PTS[i].id])};
  const MS=el.querySelector(".ms");const msOpen=o=>{MS.classList.toggle("on",o);idle=performance.now();auto=0};
+ /* desktop/laptop: the viewpoint map docks in the bottom corner like the interior tour's mini map, in two sizes */
+ const DK=()=>innerWidth>760;{const hd=MS.querySelector(".hd");const sz=document.createElement("div");sz.className="msz";sz.innerHTML='<button data-s="1" aria-label="Small map"><i style="width:9px;height:9px"></i></button><button data-s="2" aria-label="Large map"><i style="width:13px;height:13px"></i></button>';hd.insertBefore(sz,hd.querySelector(".cl"));
+  const setS=n=>{MS.dataset.s=n;el.dataset.ms=n;sz.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==n));try{localStorage.setItem("anara-flymap",n)}catch(e){}};
+  let s0="1";try{s0=localStorage.getItem("anara-flymap")||"1"}catch(e){}setS(s0);sz.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){e.stopPropagation();setS(b.dataset.s);window.hap&&hap("tick")}})}
+ const msOpen0=msOpen;
  el.querySelector(".vb .pv").onclick=()=>vgo(cur-1);el.querySelector(".vb .nx").onclick=()=>vgo(cur+1);el.querySelector(".vb .mp").onclick=()=>msOpen(1);el.querySelector(".vb .cu").onclick=()=>msOpen(1);
- MS.querySelector(".cl").onclick=()=>msOpen(0);MS.addEventListener("click",e=>{if(e.target===MS)msOpen(0);const b=e.target.closest(".vp,.tc");if(b){msOpen(0);setTimeout(()=>vgo(+b.dataset.i),250)}});
+ MS.querySelector(".cl").onclick=()=>msOpen(0);MS.addEventListener("click",e=>{if(DK()){const b=e.target.closest(".vp,.tc");if(b)vgo(+b.dataset.i);return}if(e.target===MS)msOpen(0);const b=e.target.closest(".vp,.tc");if(b){msOpen(0);setTimeout(()=>vgo(+b.dataset.i),250)}});
  MS.addEventListener("pointerdown",e=>e.stopPropagation());MS.addEventListener("pointerover",e=>{const c=e.target.closest(".tc");MS.querySelectorAll(".vp").forEach(v=>v.classList.toggle("hl",!!c&&v.dataset.i===c.dataset.i))});el.querySelector(".vb").addEventListener("pointerdown",e=>e.stopPropagation());
  el.querySelector(".strip").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i,L=(LINKS[PTS[cur].id]||[]).find(x=>x[0]===PTS[i].id);if(L)fly(i,L[1],L[2]);else go(i,lon-OFF[PTS[cur].id]+OFF[PTS[i].id])});
  addEventListener("resize",size);size();requestAnimationFrame(loop)}
