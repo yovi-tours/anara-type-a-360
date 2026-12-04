@@ -14,7 +14,7 @@ match:(m,t)=>`<b class="num">${m}</b> من <span class="num">${t}</span> وحد�
 land:"الأرض",nsa:"البيعية",beds:"غرف",face:"المدخل",front:"الشارع الأمامي",side:"الجانبي",corner:"قطعة ركنية",duplex:"دوبلكس",special:"تنسيق مميز",park:n=>`${n} موقف`,m2:"م²",m:"م",sar:"ر.س",onReq:"السعر عند الطلب",
 step:"ادخل الفيلا بجولة ٣٦٠°",soon:"جولة ٣٦٠° قريباً",register:"سجّل اهتمامك",cmpAdd:"قارن",cmpOn:"في المقارنة",compare:"المقارنة",compareGo:"قارن الآن",
 soldNote:"مباعة",savedT:"الوحدات المحفوظة",savedE:"اضغط النجمة في بطاقة الوحدة لتحفظها هنا. تُحفظ على هذا الجهاز فقط.",cmpT:"مقارنة الوحدات",cmpMax:"يمكنك مقارنة ٣ وحدات كحد أقصى",cmpMin:"أضف وحدة أخرى للمقارنة",cmpPick:"اختر فيلا أخرى على المخطط لمقارنتها",sugg:"قطع مقترحة",range:(a,b)=>`القطع من ${a} إلى ${b}`,
-regT:"سجّل اهتمامك",rName:"الاسم",rPhone:"رقم الجوال",rPrefs:["حجز زيارة","اتصلوا بي"],rWa:"إرسال عبر واتساب",rCall:"اتصل بنا",rErr:"أضف اسمك ورقم جوال صحيح.",rMsg:(n,v,p)=>`مرحباً أنارا، أنا ${n}. مهتم ب${v}، القطعة ${p}.`,
+regT:"سجّل اهتمامك",close:"إغلاق",rText:"اترك بياناتك وسيتواصل معك فريق مبيعات أنارا.",rName:"الاسم",rPhone:"رقم الجوال",rPrefs:["حجز زيارة","اتصلوا بي"],rWa:"إرسال عبر واتساب",rCall:"اتصل بنا",rErr:"أضف اسمك ورقم جوال صحيح.",rMsg:(n,v,p)=>`مرحباً أنارا، أنا ${n}. مهتم ب${v}، القطعة ${p}.`,
 notFound:n=>`لا توجد قطعة برقم ${n}`,copied:"تم نسخ الرابط",open:"افتح",remove:"إزالة",more:n=>`و${n} وحدة أخرى`,none:"لا توجد وحدات مطابقة. خفّف التصفية.",
 am:{mosque:"مسجد",spine:"الممر الأخضر",hub:"المركز المجتمعي",wadi:"ممشى الوادي",club:"النادي والمسبح",retail:"الوجهة التجارية"},zone:"الحي",avail:n=>`${n} متاحة`,price:"السعر",status:"الحالة",villa:"الفيلا",plot:"القطعة",landS:"التنسيق",standard:"قياسي",parking:"المواقف",area:"مساحة الأرض",nsaL:"المساحة البيعية",bedsL:"غرف النوم",faceL:"اتجاه المدخل"},
 en:{home:"Home",nLoc:"Location",nPlan:"Masterplan",tour360s:"360° tour",viewD:"View district",all2:"All districts",title:"Masterplan | ANARA by SUMOU",views:[["From Dammam Road","01"],["From the north","02"],["From the west","03"],["Top view","04"]],search:"Plot number",saved:"Saved",filters:"Filters",
@@ -23,7 +23,7 @@ match:(m,t)=>`<b class="num">${m}</b> of <span class="num">${t}</span> homes`,st
 land:"Land",nsa:"Saleable",beds:"Beds",face:"Faces",front:"Front street",side:"Side street",corner:"Corner plot",duplex:"Duplex",special:"Special landscape",park:n=>`${n} parking`,m2:"m²",m:"m",sar:"SAR",onReq:"Price on request",
 step:"Step inside in 360°",soon:"360° tour coming soon",register:"Register interest",cmpAdd:"Compare",cmpOn:"In compare",compare:"Compare",compareGo:"Compare now",
 soldNote:"Sold",savedT:"Saved homes",savedE:"Tap the star on a home's card to save it here. Saved on this device only.",cmpT:"Compare homes",cmpMax:"You can compare up to 3 homes",cmpMin:"Add one more home to compare",cmpPick:"Pick another villa on the map to compare",sugg:"Suggested plots",range:(a,b)=>`Plots ${a} to ${b}`,
-regT:"Register interest",rName:"Name",rPhone:"Mobile number",rPrefs:["Book a visit","Call me back"],rWa:"Send on WhatsApp",rCall:"Call us",rErr:"Please add your name and a valid mobile number.",rMsg:(n,v,p)=>`Hello Anara, I'm ${n}. I'm interested in the ${v}, plot ${p}.`,
+regT:"Register your interest",close:"Close",rText:"Leave your details and the Anara sales team will contact you.",rName:"Name",rPhone:"Mobile number",rPrefs:["Book a visit","Call me back"],rWa:"Send on WhatsApp",rCall:"Call us",rErr:"Please add your name and a valid mobile number.",rMsg:(n,v,p)=>`Hello Anara, I'm ${n}. I'm interested in the ${v}, plot ${p}.`,
 notFound:n=>`There is no plot ${n}`,copied:"Link copied",open:"Open",remove:"Remove",more:n=>`and ${n} more`,none:"No homes match. Loosen the filters.",
 am:{mosque:"Mosque",spine:"Green spine",hub:"Community hub",wadi:"Wadi Walk",club:"Clubhouse & pool",retail:"Retail"},zone:"District",avail:n=>`${n} available`,price:"Price",status:"Status",villa:"Villa",plot:"Plot",landS:"Landscape",standard:"Standard",parking:"Parking",area:"Land area",nsaL:"Saleable area",bedsL:"Bedrooms",faceL:"Entrance faces"}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -244,12 +244,13 @@ function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));retu
 
 $("#svOpen").onclick=()=>modal(t("savedT"),saved.filter(n=>byN[n]).length?`<div class="svl">${saved.filter(n=>byN[n]).map(n=>{const u=byN[n];return `<div class="it"><button class="go" data-go="${n}"><img src="img/${V[u.ty].img}.webp" alt=""><span>${t("villaN")(V[u.ty][lang])}<small>${t("plotN")(`<span class="num">${n}</span>`)} · ${t("st")[u.st]}${u.price&&u.st!=="s"?` · <span class="num">${fmt(u.price)}</span> ${t("sar")}`:""}</small></span></button><button class="ib" data-uns="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`}).join("")}</div>`:`<p class="empty">${t("savedE")}</p>`);
 $("#cReg").onclick=()=>{const u=byN[sel];let pref=0;
-  modal(t("regT"),`<div class="form"><p style="margin:0;color:var(--ink-2)">${t("villaN")(V[u.ty][lang])} · ${t("plotN")(`<span class="num">${u.n}</span>`)}</p><label>${t("rName")}<input id="rN" autocomplete="name"></label><label>${t("rPhone")}<input id="rP" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
-  <div class="row" id="rPf">${t("rPrefs").map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${!i}">${p}</button>`).join("")}</div><p class="err" id="rE" hidden>${t("rErr")}</p>
-  <div class="acts"><button class="btn gold" id="rWa">${t("rWa")}</button><a class="btn line" href="tel:${TEL}">${t("rCall")} · <span class="num">${TEL}</span></a></div></div>`);
-  $("#rPf").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;pref=+b.dataset.i;$$("#rPf .chip").forEach(c=>c.setAttribute("aria-pressed",c===b))};
-  $("#rWa").onclick=()=>{const n=$("#rN").value.trim(),p=$("#rP").value.replace(/\D/g,"");if(n.length<2||p.length<9){$("#rE").hidden=false;return}window.open("https://wa.me/?text="+encodeURIComponent(`${t("rMsg")(n,t("villaN")(V[u.ty][lang]),u.n)} ${t("rPrefs")[pref]}. ${t("rPhone")}: ${p}`),"_blank","noopener")}};
-function modal(title,html){$("#mT").textContent=title;$("#mB").innerHTML=html;$("#modal").classList.add("on")}
+  modal(t("regT"),`<div class="rgf"><p class="sub">${t("rText")}</p><p class="pl">${t("villaN")(V[u.ty][lang])} · ${t("plotN")(`<span class="num">${u.n}</span>`)}</p><label>${t("rName")}<input id="rN" autocomplete="name"></label><label>${t("rPhone")}<input id="rP" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
+  <div class="seg" id="rPf">${t("rPrefs").map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${p}</button>`).join("")}</div><p class="err" id="rE" hidden>${t("rErr")}</p>
+  <div class="row"><button type="button" class="go" id="rWa">${t("rWa")}</button><button type="button" class="cl" id="rCl">${t("close")}</button></div><a class="call" href="tel:${TEL}">${t("rCall")} · <span class="num">${TEL}</span></a></div>`,"rg");
+  $("#rCl").onclick=modalOff;
+  $("#rPf").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;pref=+b.dataset.i;$$("#rPf button").forEach(c=>c.setAttribute("aria-pressed",c===b))};
+  $("#rWa").onclick=()=>{const n=$("#rN").value.trim(),p=$("#rP").value.replace(/\D/g,"");if(n.length<2||p.length<9){$("#rE").hidden=false;window.hap&&hap("edge");return}window.open("https://wa.me/?text="+encodeURIComponent(`${t("rMsg")(n,t("villaN")(V[u.ty][lang]),u.n)} ${t("rPrefs")[pref]}. ${t("rPhone")}: ${p}`),"_blank","noopener")}};
+function modal(title,html,cls){$("#mT").textContent=title;$("#mB").innerHTML=html;$("#modal").className=cls||"";$("#modal").classList.add("on")}
 const modalOff=()=>$("#modal").classList.remove("on");
 $("#mX").onclick=modalOff;
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){modalOff();return}const g=e.target.closest("[data-go]");if(g){modalOff();select(+g.dataset.go);return}
@@ -337,7 +338,12 @@ function fpPlace(){const f=$("#fp"),b=$("#fOpen").getBoundingClientRect(),bar=$(
  f.style.cssText=`inset-inline-start:auto;inset-inline-end:auto;left:${x}px;right:auto;top:auto;bottom:${innerHeight-bar.top+12}px;width:${w}px;max-height:${Math.min(620,bar.top-104)}px`;
  f.style.setProperty("--tx",(b.left+b.width/2-x)+"px")}
 addEventListener("resize",()=>{if(!mob()&&!$("#fp").classList.contains("hide"))fpPlace()});
-document.addEventListener("pointerdown",e=>{const f=$("#fp");if(mob()||f.classList.contains("hide"))return;if(!f.contains(e.target)&&!e.target.closest("#fOpen"))fp(false)});
+/* tap outside any open menu closes it; on phones that tap is used only to close (no villa gets picked through it) */
+document.addEventListener("pointerdown",e=>{const T=e.target;let shut=0;
+ const f=$("#fp");if(f&&!f.classList.contains("hide")&&!f.contains(T)&&!T.closest("#fOpen,#modal")){fp(false);shut=1}
+ const sf=$("#sForm");if(sf&&sf.classList.contains("open")&&!T.closest(".search,#sForm,#sug")){$("#sIn").blur();$("#sug")&&$("#sug").classList.remove("on");if(mob())sf.classList.remove("open");shut=1}
+ if(shut&&mob()&&T.closest("#map")){e.stopPropagation();e.preventDefault();window._swallow=1;setTimeout(()=>window._swallow=0,450)}},true);
+document.addEventListener("click",e=>{if(window._swallow&&e.target.closest("#map")){e.stopPropagation();e.preventDefault()}},true);
 
 function fEnc(){const o={st:[...F.st].join(""),ty:[...F.ty].join(""),zn:F.zn||"",pr:F.pr,ar:F.ar,fc:[...F.fc],sw:[...F.sw],c:+F.corner,l:+F.land,p:+F.park};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,"")}
 function fDec(x){try{const o=JSON.parse(decodeURIComponent(escape(atob(x))));F.st=new Set(o.st.split(""));F.ty=new Set(o.ty.split(""));F.zn=o.zn||"";F.pr=o.pr;F.ar=o.ar;F.fc=new Set(o.fc||[]);F.sw=new Set(o.sw||[]);F.corner=!!o.c;F.land=!!o.l;F.park=!!o.p;return 1}catch(e){return 0}}
