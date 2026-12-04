@@ -404,7 +404,7 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 .am:hover,.am:focus-within,.am.on{z-index:40!important}.px:hover{z-index:41!important}
 @media (max-width:860px){.hdr:has(.search.open) .search.open{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;min-width:0!important;flex:none!important}.hdr:has(.search.open)>*:has(.search.open){flex:none!important;min-width:0!important}}
 @media (min-width:600px) and (max-width:860px){#fp{max-height:calc(100svh - 140px)!important}}
-.px .st,.px .b{transition:none!important}.px.pxhide{opacity:0!important;pointer-events:none!important}
+.px .st,.px .b{transition:none!important}.pxhide{opacity:0!important;pointer-events:none!important}
 
 /* laptops/desktops up to 1500: header uses the View/Zone buttons; tidy one-row bar */
 @media (min-width:861px) and (max-width:1500px){
@@ -427,6 +427,19 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
  #card{width:min(380px,48vw)!important;left:auto!important;right:8px!important;bottom:8px!important}
  #card .wrap{border-radius:22px!important}#card .ph{height:96px!important}
  #fp{max-height:calc(100svh - 70px)!important;width:min(420px,60vw)!important;inset-inline-start:auto!important;right:8px!important;left:auto!important;border-radius:22px!important;bottom:8px!important}
+}
+
+/* short screens (phones / small tablets sideways): drop the step trail, keep the header to one tidy row, respect the notch */
+@media (max-height:600px){
+ .hdr .steps{display:none!important}
+ .hdr .search:not(.open){width:46px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+ .hdr .search:not(.open) input{display:none!important}
+ .ddb{width:auto!important}.ddb span{display:none!important}
+}
+@supports(padding:env(safe-area-inset-left)){
+ .hdr{left:max(var(--g),env(safe-area-inset-left))!important;right:max(var(--g),env(safe-area-inset-right))!important}
+ [dir=ltr] #ctrl{margin-right:env(safe-area-inset-right)}[dir=rtl] #ctrl{margin-left:env(safe-area-inset-left)}
+ #bar{margin-bottom:env(safe-area-inset-bottom)}
 }
 </style>
 </head>
@@ -490,6 +503,6 @@ body:has(#modal.on) #zsw,body.sel #zsw{opacity:0!important;pointer-events:none!i
 <script src="c.js?v=14"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=6"></script>
 <script src="pano.js?v=19"></script>
-<script src="mp.js?v=64"></script>
+<script src="mp.js?v=66"></script>
 </body>
 </html>

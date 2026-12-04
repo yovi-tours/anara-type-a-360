@@ -192,6 +192,19 @@ body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.aho
 @media (max-width:860px) and (pointer:coarse){#lzI,#lzO{display:none!important}}
 #pcS{display:none!important}#pcard .brand{padding-inline-end:44px!important}
 #pcC{display:none!important}
+
+/* short screens (phones / small tablets sideways): drop the step trail, keep the header to one tidy row, respect the notch */
+@media (max-height:600px){
+ .hdr .steps{display:none!important}
+ .hdr .search:not(.open){width:46px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+ .hdr .search:not(.open) input{display:none!important}
+ .ddb{width:auto!important}.ddb span{display:none!important}
+}
+@supports(padding:env(safe-area-inset-left)){
+ .hdr{left:max(var(--g),env(safe-area-inset-left))!important;right:max(var(--g),env(safe-area-inset-right))!important}
+ [dir=ltr] #ctrl{margin-right:env(safe-area-inset-right)}[dir=rtl] #ctrl{margin-left:env(safe-area-inset-left)}
+ #bar{margin-bottom:env(safe-area-inset-bottom)}
+}
 </style>
 </head>
 <body class="pmin">

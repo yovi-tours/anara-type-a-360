@@ -121,7 +121,17 @@ function pinsBuild(){const box=$("#pins");box.innerHTML="";PE=[];
     d.innerHTML=`<div class="in glass dark"><span class="dn" style="background:conic-gradient(${ST.a} 0 ${pa}%,${ST.r} 0 ${pr}%,${ST.s} 0 100%)"><i></i></span><span class="tx"><b>${t("dist")(ZN[z.c][lang==="ar"?1:0])}</b><small>${t("avail")(c.a)}</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>`;
     d.firstChild.onmouseenter=()=>{hz=z.c;layerDirty=1;frame()};d.firstChild.onmouseleave=()=>{hz=null;layerDirty=1;frame()};
     d.firstChild.onclick=()=>goZone(z.c);box.appendChild(d);PE.push({el:d,p:z.l,k:"z"})})}
-function pinsFix(){const px=PE.filter(o=>o.k==="px"&&o.el.style.opacity!=="0");const st=14,placed=[];px.forEach(o=>{o.el.style.setProperty("--st",st+"px");const x=o._x,y=o._y-st-16;const hit=placed.some(q=>Math.abs(q[0]-x)<40&&Math.abs(q[1]-y)<40);o.el.classList.toggle("pxhide",hit);if(!hit)placed.push([x,y])})}
+function pinsFix(){/* one rule for every map marker: district tags > amenities > 360 pins; nothing overlaps another or sits under the controls */
+ PE.forEach(o=>{if(o.k==="px")o.el.style.setProperty("--st","14px");o.el.classList.remove("pxhide")});
+ const box=e=>{const r=e.getBoundingClientRect();return r.width?[r.left-4,r.top-4,r.right+4,r.bottom+4]:null};
+ const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+ const fixed=[...document.querySelectorAll(".hdr>*,.ddb,#bar,#ctrl,#card.on .wrap,#tray.on,#fp:not(.hide)")].map(box).filter(Boolean);
+ const placed=[];const pr={z:0,am:1,px:2};
+ PE.filter(o=>o.el.style.opacity!=="0").sort((a,b)=>pr[a.k]-pr[b.k]).forEach(o=>{
+  const t=o.k==="z"?o.el.firstChild:o.k==="px"?(o.el.querySelector(".b")||o.el):(o.el.querySelector(".dot")||o.el);
+  const r=t&&box(t);if(!r)return;
+  const bad=placed.some(q=>hit(r,q))||(o.k!=="z"&&fixed.some(q=>hit(r,q)));
+  if(bad){o.el.classList.add("pxhide")}else placed.push(r)})}
 function pins(){const s=view.s,ov=s<minS*1.35,mid=s<.42;PE.forEach(o=>{const x=o.p[0]*IW*s+view.x,y=o.p[1]*IW*s+view.y;const show=o.k==="z"?(ov&&!F.zn&&zTags):o.k==="px"?!sel:s<.55;o.el.style.opacity=show?1:0;o.el.style.pointerEvents=show?"":"none";let X=x,Y=y;if(o.k==="z"){const iw=(o.el.firstChild.offsetWidth||220)/2+10,ih=(o.el.firstChild.offsetHeight||80)/2+10,{w,h}=vp();X=Math.max(iw,Math.min(w-iw,x));Y=Math.max(ih+120,Math.min(h-ih-70,y))}o.el.style.transform=`translate(${X}px,${Y}px)`;if(o.k==="px"){o._x=X;o._y=Y}if(o.k==="am"){const {w,h}=vp(),hw=131,m=10;let hx=0;if(X-hw<m)hx=m-(X-hw);else if(X+hw>w-m)hx=(w-m)-(X+hw);o.el.style.setProperty("--hx",hx+"px");const up=Y-24-210>70;o.el.style.setProperty("--hb",up?"24px":"-236px")}});pinsFix()}
 const bbox=L=>{const b=L.reduce((b,u)=>[Math.min(b[0],u.bb[0]),Math.min(b[1],u.bb[1]),Math.max(b[2],u.bb[2]),Math.max(b[3],u.bb[3])],[9,9,-9,-9]);return[b[0]-.01,b[1]-.01,b[2]+.01,b[3]+.01]};
 
