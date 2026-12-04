@@ -52,7 +52,7 @@ function go(to,ms=900){cancelAnimationFrame(anim);const fr={...view},t0=performa
   // clamp the target first so the motion ends exactly where it rests
   const sv={...view};Object.assign(view,to);clamp();const T2={...view};Object.assign(view,sv);
   const st=n=>{const k=ms?Math.min(1,(n-t0)/ms):1,q=e(k);view.s=fr.s+(T2.s-fr.s)*q;view.x=fr.x+(T2.x-fr.x)*q;view.y=fr.y+(T2.y-fr.y)*q;frame();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
-function zoomAt(f,cx,cy,ms){if(sel&&!mob()){const u=byN[sel];if(u&&u.bb){cx=((u.bb[0]+u.bb[2])/2)*IW*view.s+view.x;cy=(cardMode==="top"?u.bb[1]:(u.bb[1]+u.bb[3])/2)*IW*view.s+view.y}}const s=Math.max(minS,Math.min(maxS,view.s*f));const wx=(cx-view.x)/view.s,wy=(cy-view.y)/view.s;const to={s,x:cx-wx*s,y:cy-wy*s};if(ms)go(to,ms);else{Object.assign(view,to);frame()}}
+function zoomAt(f,cx,cy,ms){if(sel&&mob()&&byN[sel]&&byN[sel].bb){const u=byN[sel],{w,h}=vp(),ch=card.offsetHeight||420,s2=Math.max(minS,Math.min(maxS,view.s*f)),px=(u.bb[0]+u.bb[2])/2*IW,py=(u.bb[1]+u.bb[3])/2*IW,ty=Math.max(120,(h-ch)*.5+40);const to={s:s2,x:w/2-px*s2,y:ty-py*s2};if(ms)go(to,ms);else{Object.assign(view,to);frame()}return}if(sel){const u=byN[sel];if(u&&u.bb){cx=((u.bb[0]+u.bb[2])/2)*IW*view.s+view.x;cy=(!mob()&&cardMode==="top"?u.bb[1]:(u.bb[1]+u.bb[3])/2)*IW*view.s+view.y}}const s=Math.max(minS,Math.min(maxS,view.s*f));const wx=(cx-view.x)/view.s,wy=(cy-view.y)/view.s;const to={s,x:cx-wx*s,y:cy-wy*s};if(ms)go(to,ms);else{Object.assign(view,to);frame()}}
 const fitSite=ms=>go(fitBox(S.box),ms);
 
 /* tiles: 2000 px base always under; 4000 and 8000 px tiles fill in, never removed, no fades = no flicker */
@@ -74,9 +74,9 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
   u.p=p;u.c=[v[1][0]/IW,v[1][1]/IW];u.top=v[2]/IW;u.a=(v[3]||0)*Math.PI/180;u.bb=[a,b,c,d]});UD=null;layerDirty=1}
 /* cached shell layer: drawn once, blitted while panning/zooming; crisp vectors redrawn at rest */
 const layer=document.createElement("canvas");const LW=matchMedia('(pointer:coarse)').matches?2400:4000,LH=LW*9/16;layer.width=LW;layer.height=LH;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
-const OCs=[document.createElement("canvas"),document.createElement("canvas")];let UD=null;
+const OCM=new WeakMap();let UD=null;
 function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far to near) and are composited once, so overlapping boxes never double their tint */
-  const W_=c.canvas.width,H_=c.canvas.height;OCs.forEach(o=>{if(o.width!==W_||o.height!==H_){o.width=W_;o.height=H_}});const [on,off]=OCs.map(o=>o.getContext("2d"));
+  const W_=c.canvas.width,H_=c.canvas.height;let OCs=OCM.get(c.canvas);if(!OCs){OCs=[document.createElement("canvas"),document.createElement("canvas")];OCM.set(c.canvas,OCs)}OCs.forEach(o=>{if(o.width!==W_||o.height!==H_){o.width=W_;o.height=H_}});const [on,off]=OCs.map(o=>o.getContext("2d"));
   [on,off].forEach(o=>{o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,W_,H_);o.setTransform(k,0,0,k,ox,oy)});
   if(!UD||UD.length!==U.length)UD=U.slice().sort((a,b)=>(a.c?a.c[1]:0)-(b.c?b.c[1]:0));const fa=view.s<.25?.5:.4,zi=view.s>.55,list=[];
   for(const u of UD){if(!u.p)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;if(F.zn&&u.z!==F.zn)continue;
@@ -151,7 +151,7 @@ map.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".zl .in,.a
   if(pts.size===1)drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};else if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:view.s,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,vx:view.x,vy:view.y};drag=null}});
 map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)){if(e.pointerType!=="touch"){const u=pick(e.clientX,e.clientY);const n=u?u.n:null;if(n!==hov){hov=n;map.classList.toggle("hot",!!n);frame()}}return}
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pinch&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;const s=Math.max(minS,Math.min(maxS,pinch.s*d/pinch.d));const wx=(pinch.cx-pinch.vx)/pinch.s,wy=(pinch.cy-pinch.vy)/pinch.s;view.s=s;view.x=cx-wx*s;view.y=cy-wy*s;moved=9;frame();return}
+  if(pinch&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;const s=Math.max(minS,Math.min(maxS,pinch.s*d/pinch.d));if(sel&&byN[sel]&&byN[sel].bb){const u=byN[sel],px=(u.bb[0]+u.bb[2])/2*IW,py=(mob()||cardMode!=="top"?(u.bb[1]+u.bb[3])/2:u.bb[1])*IW,ax=px*pinch.s+pinch.vx,ay=py*pinch.s+pinch.vy;view.s=s;view.x=ax-px*s;view.y=ay-py*s}else{const wx=(pinch.cx-pinch.vx)/pinch.s,wy=(pinch.cy-pinch.vy)/pinch.s;view.s=s;view.x=cx-wx*s;view.y=cy-wy*s}moved=9;frame();return}
   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)>5){moved=1;map.classList.add("drag")}if(moved){view.x=drag.vx+dx;view.y=drag.vy+dy;frame()}}});
 function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);map.classList.remove("drag");if(pinch){if(pts.size<2)pinch=null;drag=null;return}
   if(drag&&!moved&&e.type==="pointerup"){const u=pick(e.clientX,e.clientY);if(u)select(u.n);else if(sel)deselect()}drag=null}
