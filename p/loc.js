@@ -38,12 +38,12 @@ function ovView(){const t=fitT(ov_(),ins(),.92);if(mob()){const vw=map.clientWid
 function apView(){const t=fitT(D.ap,ins(120),.9);if(mob())t.x=map.clientWidth/2-D.site.p[0]*t.s;return t}
 /* make sure Anara and the destination both end up on screen, clear of the header, list and edges; zoom out step by step if the map edge clamp pushes one off */
 function fitBoth(T,p,b){if(mob())return T;const vw=map.clientWidth,vh=map.clientHeight,pr=$("#lpanel").getBoundingClientRect(),pm=$("#lpanel").classList.contains("min"),o={...v};const S=D.site.p;
- const ok=()=>[S,p.p].every(q=>{const X=q[0]*v.s+v.x,Y=q[1]*v.s+v.y;if(X<80||X>vw-80||Y<110||Y>vh-70)return false;if(!pm&&X>pr.left-60&&Y<pr.bottom+40)return false;return true});
+ const ok=()=>[S,p.p].every(q=>{const X=q[0]*v.s+v.x,Y=q[1]*v.s+v.y;if(X<80||X>vw-80||Y<(q===S?200:110)||Y>vh-70)return false;if(!pm&&X>pr.left-60&&Y<pr.bottom+40)return false;return true});
  Object.assign(v,T);clamp();let i=0;while(!ok()&&i++<14&&v.s>minS*1.001){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,ax=pm?vw/2:(pr.left)/2,ay=(110+vh-70)/2;v.s*=.9;v.x=ax-cx*v.s;v.y=ay-cy*v.s;clamp()}
  if(!ok()){/* long routes: centre the whole route, ignoring the soft insets; on short screens allow a little zoom-out past the image edge */
-  const fit=()=>{const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;v.x=(pm?vw/2:pr.left/2)-cx*v.s;v.y=vh/2-cy*v.s+10;clamp()};
-  const ok2=()=>[S,p.p].every(q=>{const Y=q[1]*v.s+v.y,X=q[0]*v.s+v.x;return Y>48&&Y<vh-24&&X>40&&X<vw-40});
-  fit();let k=0;while(!ok2()&&k++<6){lowS=Math.max(.8,lowS-.04);v.s=Math.max(vw/W,vh/H)*lowS;fit()}}
+  const fit=()=>{const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;v.x=(pm?vw/2:pr.left/2)-cx*v.s;v.y=vh/2-cy*v.s+50;clamp()};
+  const ok2=()=>[S,p.p].every(q=>{const Y=q[1]*v.s+v.y,X=q[0]*v.s+v.x;return Y>(q===S?215:48)&&Y<vh-24&&X>40&&X<vw-40});
+  fit();let k=0;while(!ok2()&&k++<14){lowS=Math.max(.6,lowS-.04);v.s=Math.max(vw/W,vh/H)*lowS;fit()}}
  const R={s:v.s,x:v.x,y:v.y};Object.assign(v,o);return R}
 function keepDest(t,p){const I=ins(mob()?0:210),vh=map.clientHeight,vw=map.clientWidth,dx=p.p[0]*t.s+t.x,dy=p.p[1]*t.s+t.y;if(dy>vh-I.b-30)t.y-=dy-(vh-I.b-30);if(dy<I.t-150)t.y+=I.t-150-dy;if(dx<40)t.x+=40-dx;if(dx>vw-40)t.x-=dx-(vw-40);return t}
 function fitT(b,I,pad=.92){const vw=map.clientWidth,vh=map.clientHeight,aw=vw-I.l-I.r,ah=vh-I.t-I.b;const s=Math.max(vw/W,vh/H,Math.min(aw/(b[2]-b[0]),ah/(b[3]-b[1]))*pad);return{s,x:I.l+aw/2-(b[0]+b[2])/2*s,y:I.t+ah/2-(b[1]+b[3])/2*s}}
@@ -127,7 +127,7 @@ function cardPos(){const p=D.places[sel],c=$("#pcard"),q=P(p.p),cw=c.offsetWidth
   const cand=[["up",q[0]-cw/2,q[1]-G-ch],["down",q[0]-cw/2,q[1]+G],["side-l",q[0]-G-cw,q[1]-ch/2],["side-r",q[0]+G,q[1]-ch/2]];
   let best=null;cand.forEach(([k,x,y])=>{const X=Math.max(I.l+8,Math.min(vw-I.r-cw-8,x)),Y=Math.max(76,Math.min(vh-I.b-ch-8,y));let hit=0;
     for(let n=1;n<R.length;n++){const a=R[n-1],b=R[n];for(let t=0;t<=1;t+=.2){const px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t;if(px>X-8&&px<X+cw+8&&py>Y-8&&py<Y+ch+8)hit++}}
-    const drift=Math.abs(X-x)+Math.abs(Y-y);{const pr=$("#lpanel").getBoundingClientRect();if(X<pr.right+8&&X+cw>pr.left-8&&Y<pr.bottom+8&&Y+ch>pr.top-8)hit+=600}if(q[0]>X-34&&q[0]<X+cw+34&&q[1]>Y-34&&q[1]<Y+ch+34)hit+=1000;const pr=mob()&&sel>=0?(()=>{const pl=D.places[sel],ys=pl.r.map(q=>q[1]);return pl.p[1]>=(Math.min(...ys)+Math.max(...ys))/2?"down":"up"})():"up";const sc=hit*50+drift+(k===pr?0:k[0]==="s"?40:15);if(!best||sc<best.sc)best={k,x,y,X,Y,sc}});
+    const drift=Math.abs(X-x)+Math.abs(Y-y);{const pr=$("#lpanel").getBoundingClientRect();if(X<pr.right+8&&X+cw>pr.left-8&&Y<pr.bottom+8&&Y+ch>pr.top-8)hit+=600}document.querySelectorAll(".lctrl,#lcmp,.cmp").forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=="fixed")return;const r=e.getBoundingClientRect();if(r.width<2)return;if(X<r.right+10&&X+cw>r.left-10&&Y<r.bottom+10&&Y+ch>r.top-10)hit+=600});if(q[0]>X-34&&q[0]<X+cw+34&&q[1]>Y-34&&q[1]<Y+ch+34)hit+=1000;const pr=mob()&&sel>=0?(()=>{const pl=D.places[sel],ys=pl.r.map(q=>q[1]);return pl.p[1]>=(Math.min(...ys)+Math.max(...ys))/2?"down":"up"})():"up";const sc=hit*50+drift+(k===pr?0:k[0]==="s"?40:15);if(!best||sc<best.sc)best={k,x,y,X,Y,sc}});
   if(best.sc>=50000&&cardPos._sel!==sel&&c.classList.contains("on")&&!rT0){cardPos._sel=sel;const me=sel;c.classList.remove("on");setTimeout(()=>{if(sel===me){c.classList.add("on");dirty=1}},620);let dx=0,dy=0;if(mob()){dx=Math.max(0,60-q[0])+Math.min(0,vw-60-q[0]);const ty=Math.max(ch+G+96,vh*.62);dy=ty-q[1]}else{dx=best.k==="side-l"?(best.X+cw+40-q[0]):best.k==="side-r"?(best.X-40-q[0]):0}if(dx||dy)go({s:v.s,x:v.x+dx,y:v.y+dy},600)}
   c.classList.remove("below","side-l","side-r");if(best.k==="down")c.classList.add("below");if(best.k[0]==="s")c.classList.add(best.k);
   let ax,ay;if(best.k==="up"){ax=best.X+cw/2;ay=best.Y+ch+G}else if(best.k==="down"){ax=best.X+cw/2;ay=best.Y-G}else if(best.k==="side-l"){ax=best.X+cw+G;ay=best.Y+ch/2}else{ax=best.X-G;ay=best.Y+ch/2}

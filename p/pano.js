@@ -147,7 +147,11 @@ const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0
  #pano .ms{inset:auto;left:16px;bottom:16px;display:block;place-items:initial;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:1;pointer-events:none;z-index:4}
  #pano .ms .pn{pointer-events:auto;transform:none!important;padding:8px;border-radius:22px;width:var(--msw)}
  #pano .ms[data-s="1"]{--msw:300px}#pano .ms[data-s="2"]{--msw:min(560px,42vw)}
- #pano .ms .hd{padding:0 2px 6px 6px}#pano .ms .hd small{display:none}#pano .ms .hd b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f1d98acc}
+ #pano .ms .hd{position:absolute;top:14px;inset-inline-end:14px;z-index:3;padding:0}#pano .ms .hd>div:first-child{display:none}
+ #pano .ms .pn{padding:6px!important;border-radius:26px!important}#pano .ms .mapw{border-radius:21px!important}
+ #pano .ms .msz{opacity:0;transition:opacity .25s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#pano .ms .pn:hover .msz,#pano .ms .msz:focus-within{opacity:1}
+ @media (hover:none){#pano .ms .msz{opacity:1}}
+ #pano .ms .mapw img{filter:saturate(.85) brightness(.8)!important}
  #pano .ms .cl{display:none}
  #pano .ms .msz{display:flex;gap:2px;padding:3px;border-radius:10px;background:#0d0f08b3}
  #pano .ms .msz button{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#d3ccb3;opacity:.6;background:none;border:0;cursor:pointer}
