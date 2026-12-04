@@ -1279,8 +1279,9 @@ function askPeek(on){const ap=document.getElementById("askPop");if(!ap||ap.hidde
   clearInterval(askPeek.iv);if(on&&!window.__noAutoUnpeek){let quiet=0;askPeek.iv=setInterval(()=>{let playing=false;try{playing=vo&&!vo.paused}catch(e){}quiet=playing||heroA||window.__flying||(Date.now()-(window.__lastLook||0)<600)||(document.getElementById("big")&&!document.getElementById("big").hidden)?0:quiet+1;if(quiet>=14){askPeek(false)}},500)}}
 function dirVec(lo,la){const ph=(90-la)*D2R,th=lo*D2R;return new THREE.Vector3(Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th))}
 
-async function setTex(s,p){let x=null;try{x=await Promise.race([tex("pano_"+p.id+".jpg"),wait(1800).then(()=>null)])}catch(e){}
-  if(!x){try{x=await tex("thumb_"+p.id+".jpg")}catch(e){}tex("pano_"+p.id+".jpg").then(hi=>{if(s.userData.id===p.id){s.material.map=hi;s.material.needsUpdate=true}}).catch(()=>{})}
+async function setTex(s,p,first){let x=null;if(!first){try{x=await Promise.race([tex("pano_"+p.id+".jpg"),wait(700).then(()=>null)])}catch(e){}}
+  /* slow line: show the 2048 px version first, swap to full resolution when it lands (no lasting quality loss) */
+  if(!x){try{x=await Promise.race([tex("mid_"+p.id+".jpg"),wait(4000).then(()=>null)])}catch(e){}if(!x){try{x=await tex("thumb_"+p.id+".jpg")}catch(e){}}tex("pano_"+p.id+".jpg").then(hi=>{if(s.userData.id===p.id){s.material.map=hi;s.material.needsUpdate=true}}).catch(()=>{})}
   s.userData.id=p.id;s.material.map=x;s.material.needsUpdate=true}
 
 const ARRIVE={"gf-porch>gf-majlis-entrance":270};
@@ -1300,7 +1301,7 @@ async function go(id,o={}){
   const my=++token;busy=true;setBar(.3);clearMeasure();closePops();if(!o.first&&!o.cut&&!tourOn)try{uiSnd("nav")}catch(e){}
   const back=spheres[1-front],fr=spheres[front];
   back.rotation.y=p.h*D2R;back.material.opacity=0;back.position.set(0,0,0);
-  await setTex(back,p);if(my!==token)return;
+  await setTex(back,p,!!o.first);if(my!==token)return;
   const from=cur;cur=p;try{window.annFollow&&window.annFollow(from,p)}catch(e){window.__annErr=String(e)}roomSound();setBar(.85);ui();roomCard(true);if(from&&from.floor!==p.floor&&!tourOn&&!o.cut)floorIntro(p.floor);try{history.replaceState(null,"","#"+p.id)}catch(e){}
   if(o.first||o.cut){back.material.opacity=1;fr.material.opacity=0;front=1-front;if(o.first)lon=o.lon??(180-p.h);if(o.lat!=null)lat=o.lat;else if(!tourOn)lat=EYE_LAT;busy=false;setBar(1);buildSpots();preload(p);return}
   const reduce=reduceMotion();
@@ -1317,8 +1318,8 @@ async function go(id,o={}){
 function tween(ms,fn){return new Promise(r=>{anim={t0:performance.now(),ms,fn,r}})}
 
 /* ======================= PRELOAD — neighbours first, then the rest of the floor, then the tour route ======================= */
-let preQ=[],preBusy=false;
-function preload(p){const want=[];(SPOTS[p.id]||[]).forEach(s=>want.push(s[2]));
+let preQ=[],preBusy=false,preHold=true,preLast=null;
+function preload(p){if(preHold){preLast=p;return}const want=[];(SPOTS[p.id]||[]).forEach(s=>want.push(s[2]));
   if(tourOn){want.unshift(ROUTE[(tourIdx+1)%ROUTE.length].id,ROUTE[(tourIdx+2)%ROUTE.length].id)}
   P.filter(q=>q.floor===p.floor).forEach(q=>want.push(q.id));ROUTE.forEach(r=>want.push(r.id));
   want.forEach(id=>tex("thumb_"+id+".jpg").catch(()=>{}));
@@ -1528,7 +1529,7 @@ addEventListener("keydown",e=>{if(!$("big").hidden){if(e.key==="Escape")closeBig
 
 /* ======================= MAPS ======================= */
 function makeMap(root,labels,onPick){const img=root.querySelector("img"),pins=root.querySelector(".pins");let fi=-1,cn=null;
-  function render(f){fi=f;img.src=FLOORS[f].plan;img.width=FLOORS[f].w;img.height=FLOORS[f].h;pins.innerHTML="";
+  function render(f){fi=f;if(window.__planOk)img.src=FLOORS[f].plan;else img.dataset.src=FLOORS[f].plan;img.width=FLOORS[f].w;img.height=FLOORS[f].h;pins.innerHTML="";
     P.filter(p=>p.floor===f).forEach(p=>{const b=document.createElement("button");b.className="pin";b.dataset.id=p.id;b.style.left=p.x+"%";b.style.top=p.y+"%";b.title=nm(p);b.setAttribute("aria-label",nm(p));
       b.onclick=e=>{e.stopPropagation();if(root.dataset.dragged==="1")return;onPick&&onPick(p.id);stopTour();if(!(window.__pickTell&&window.__pickTell(p.id)))go(p.id,{look:1})};pins.appendChild(b);
       if(labels){const l=document.createElement("span");l.className="plbl"+(/bath|wc|wash|laundry|wardrobe|corridor|lobby|entrance|living-2|pantry|stairs/.test(p.id)?" minor":/maid-room|guard-room/.test(p.id)?" noar":"");l.style.left=p.x+"%";l.style.top=p.y+"%";l.innerHTML=nm(p)+(p.dims?"<small>≈ "+fmt(p.dims[0]*p.dims[1],1)+" "+t("m2")+"</small>":"");pins.appendChild(l)}});
@@ -1956,9 +1957,9 @@ const start=hashId||"gf-porch";
 /* branded loading screen until the first view (and its neighbours) are ready */
 let bootP=.08;const bootTick=setInterval(()=>{bootP=Math.min(.9,bootP+.04);$("bootFill").style.width=bootP*100+"%"},180);
 const BOOT_T0=performance.now();/* the ANARA by SUMOU loading screen stays at least 3 s so the lockup is seen */
-function bootDone(){clearInterval(bootTick);{const r=3000-(performance.now()-BOOT_T0);if(r>500)$("bootFill").style.transition="width "+Math.round(r-300)+"ms cubic-bezier(.4,0,.2,1)"}$("bootFill").style.width="100%";setTimeout(()=>{$("boot").classList.add("out");setTimeout(()=>$("boot").hidden=true,800)},Math.max(350,3000-(performance.now()-BOOT_T0)))}
+function bootDone(){if(bootDone._d)return;bootDone._d=1;clearInterval(bootTick);setTimeout(()=>{window.__planOk=1;document.querySelectorAll("img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")});preHold=false;if(preLast)preload(preLast)},400);{const r=3000-(performance.now()-BOOT_T0);if(r>500)$("bootFill").style.transition="width "+Math.round(r-300)+"ms cubic-bezier(.4,0,.2,1)"}$("bootFill").style.width="100%";setTimeout(()=>{$("boot").classList.add("out");setTimeout(()=>$("boot").hidden=true,800)},Math.max(350,3000-(performance.now()-BOOT_T0)))}
 setTimeout(bootDone,9000);
-go(start,{first:true,lon:hLon??(start==="gf-porch"?-90:undefined),lat:hLat}).then(()=>Promise.race([Promise.all((SPOTS[start]||[]).slice(0,2).map(x=>tex("pano_"+x[2]+".jpg").catch(()=>{}))),wait(2500)])).then(()=>{bootDone();if(hashId){$("intro").hidden=true;toast(t("hint"));setTimeout(()=>{try{if(!tourOn&&cur)floorIntro(cur.floor)}catch(e){}},900)}});
+go(start,{first:true,lon:hLon??(start==="gf-porch"?-90:undefined),lat:hLat}).then(()=>{bootDone();if(hashId){$("intro").hidden=true;toast(t("hint"));setTimeout(()=>{try{if(!tourOn&&cur)floorIntro(cur.floor)}catch(e){}},900)}});
 function enterHome(then){const it=$("intro");it.classList.add("out");setTimeout(()=>it.hidden=true,900);targetFov=FOV0;
   const l0=lon,dl=cur&&cur.id==="gf-porch"?norm(VIEW["gf-porch"]-lon):0;heroA=null;lastInteract=performance.now();const s=spheres[front],dir=dirVec(l0+dl,0);busy=true;s.position.copy(dir).multiplyScalar(R*.5);camera.fov=58;
   return tween(reduceMotion()?1:1800,k=>{window.__arrT=Date.now()-300;const e=1-Math.pow(1-k,3);lon=l0+dl*Math.min(1,k*1.6>1?1:1-Math.pow(1-k*1.6,3));s.position.copy(dir).multiplyScalar(R*.5*(1-e));camera.fov=58+(targetFov-58)*e}).then(()=>{s.position.set(0,0,0);busy=false;then&&then();setTimeout(()=>{try{if(!tourOn&&cur&&$("floorCard").hidden)floorIntro(cur.floor)}catch(e){}},450)})}

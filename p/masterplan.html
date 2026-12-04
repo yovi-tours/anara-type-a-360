@@ -533,6 +533,13 @@ table.cmpT{table-layout:fixed}
 #card .sim{margin:8px 0 2px}#card .sim>b{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);margin-bottom:6px}
 #card .sim>div{display:flex;gap:6px;flex-wrap:wrap}#card .sim button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 10px;border-radius:12px;border:0;background:#ffffff10;box-shadow:inset 0 0 0 1px #ffffff1f;color:var(--ink-1,#f3f1e7);font:inherit;font-size:14px;cursor:pointer;min-width:64px}
 #card .sim button small{font-size:11px;color:var(--ink-3)}#card .sim button:hover{background:#e9d9a61f}
+
+@media (min-width:861px){#card .wrap{max-height:calc(100vh - 184px);overflow-y:auto;scrollbar-width:none}#card .wrap::-webkit-scrollbar{display:none}}
+
+/* kiosk QA fixes: flyover clears the language switch, card and filter panel stay between header rows and the bottom bar */
+html.kiosk #flyB{zoom:var(--kz);top:78px}
+html.kiosk #card .wrap{max-height:calc((100vh - 230px*var(--kz))/var(--kz))!important;overflow-y:auto}
+html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh - 280px*var(--kz))/var(--kz))!important}
 </style>
 </head>
 <body>
@@ -596,6 +603,6 @@ table.cmpT{table-layout:fixed}
 <script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=22"></script>
-<script src="mp.js?v=81"></script>
+<script src="mp.js?v=83"></script>
 </body>
 </html>

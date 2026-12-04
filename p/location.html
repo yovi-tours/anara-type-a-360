@@ -211,11 +211,14 @@ body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.aho
 /* practicality: 16px fields on touch (no iPhone auto-zoom, so page zoom can stay on), no double-tap delay, minimum readable size */
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 button,a,.chip,[role=button]{touch-action:manipulation}
-.cats .chip{position:relative;width:36px!important;height:36px!important}.cats .chip::after{content:"";position:absolute;inset:-4px}
+.cats .chip{position:relative;min-width:36px!important;width:auto!important;height:36px!important}.cats .chip[data-c="all"]{padding:0 12px!important}.cats .chip::after{content:"";position:absolute;inset:-4px}
 .lnote{font-size:11.5px}
 
 /* shape rule */
 .lctrl .zb.glass{border-radius:16px!important}.lctrl .zb .ib{border-radius:11px!important}#pcX{border-radius:7px!important}
+
+/* sideways phones: map controls step aside while the places list is open */
+@media (max-height:500px) and (orientation:landscape){body:not(.pmin) .lctrl{opacity:0!important;pointer-events:none!important}}
 </style>
 </head>
 <body class="pmin">
@@ -240,6 +243,6 @@ button,a,.chip,[role=button]{touch-action:manipulation}
 <script src="c.js?v=17"></script>
 <script src="strings.js?v=8"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
-<script src="loc.js?v=52"></script>
+<script src="loc.js?v=53"></script>
 </body>
 </html>
