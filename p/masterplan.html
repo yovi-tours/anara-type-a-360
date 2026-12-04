@@ -496,7 +496,7 @@ body:has(#modal.on) #card,body:has(#modal.on) #tray,body:has(#modal.on) #hint,bo
 .rgf .seg button[aria-pressed=true]{background:#ffffff29;color:#f3f1e7;box-shadow:inset 0 1px 0 #ffffff33}
 .rgf .err{color:#e8a598;font-size:12.5px}
 .rgf .row{display:flex;gap:10px;margin-top:14px}
-.rgf .row>button{flex:1 1 0;height:44px;border:0;border-radius:999px;font:inherit;font-size:15px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;cursor:pointer}
+.rgf .row>button,.rgf .row>a{text-decoration:none;flex:1 1 0;height:44px;border:0;border-radius:999px;font:inherit;font-size:15px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;cursor:pointer}
 .rgf .go{background:linear-gradient(180deg,#e6dbb0,#b8aa76);color:#12150a;font-weight:500;box-shadow:inset 0 1px 0 #ffffff80,0 10px 24px -12px #000c}
 .rgf .go:hover{background:linear-gradient(180deg,#efe4bd,#c4b682)}
 .rgf .cl{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffff40;color:#f3f1e7;font-weight:600}
@@ -514,6 +514,16 @@ button,a,.chip,[role=button]{touch-action:manipulation}
 body:has(#card.on) #tip,body:has(#fp:not(.hide)) #tip{opacity:0}
 body:has(#tip.on) #flyB{opacity:0!important;pointer-events:none!important}#tip.glass::after{background:#12150af0}
 @media (max-width:860px){#tip{left:auto;right:auto;inset-inline-start:var(--g);inset-inline-end:calc(var(--g) + var(--ctrlW,56px) + 10px);transform:translate(0,10px);white-space:normal;justify-content:center}#tip.on{transform:none}}
+
+/* shape rule: rounded squares for anything you tap, pills only for small labels, circles only for the compass dial */
+.hdr a.home.lock,#vBtn,#zBtn,#sForm,.hdr .lang.glass,.hdr .lang .chip{border-radius:14px!important}
+#sForm .go{border-radius:11px!important}
+#ctrl .zb.glass,#ctrl .zb{border-radius:16px!important}#ctrl .zb .ib{border-radius:11px!important}
+#card .tl button,#card .tl .ib{border-radius:12px!important}
+.rgf .seg{border-radius:14px}.rgf .seg button{border-radius:10px}.rgf .row>button{border-radius:14px}
+
+.rgok{align-items:center;text-align:center;padding-top:6px}.rgok>svg{width:44px;height:44px;color:#e9d9a6}.rgok h4{margin:4px 0 0;font-size:16px;font-weight:600}.rgok .row{width:100%}
+table.cmpT{table-layout:fixed}
 </style>
 </head>
 <body>
@@ -573,9 +583,9 @@ body:has(#tip.on) #flyB{opacity:0!important;pointer-events:none!important}#tip.g
 <div id="hint" class="glass dark"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span></span><button class="ib" id="hintX" aria-label="Cancel"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <a class="pwc opp glass dark powered" href="https://yovistudios.com" target="_blank" rel="noopener">POWERED BY <img src="img/yovilogo.png" alt="YOVI"></a>
 <div id="toast" class="glass dark"></div>
-<script src="c.js?v=16"></script>
+<script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=22"></script>
-<script src="mp.js?v=75"></script>
+<script src="mp.js?v=78"></script>
 </body>
 </html>

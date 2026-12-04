@@ -153,4 +153,4 @@ addEventListener("keydown",e=>{if(e.key==="Escape")unpick()});
 $("#pcS").onclick=()=>{const p=D.places[sel];if(!p)return;const ar=lang==="ar";const url=`${location.origin}${location.pathname}?place=${p.c}&lang=${lang}`;
  const title=ar?`${p.n.ar} · ${p.t} دقيقة من أنارا`:`${p.n.en} · ${p.t} min from Anara`;AnaraShare({url,title,text:title+(ar?` (${p.m} كم)`:` (${p.m} km)`),img:"img/loc_teaser.webp"})};
 
-document.addEventListener("pointerdown",e=>{const p=$("#lpanel");if(!p||p.classList.contains("min"))return;if(innerWidth>900)return;if(e.target.closest("#lpanel,#pcard,.lctrl,#lcmp,.hdr,#ahint"))return;p.classList.add("min");document.body.classList.add("pmin");pick._auto=0},true);
+document.addEventListener("pointerdown",e=>{const p=$("#lpanel");if(!p||p.classList.contains("min"))return;if(e.target.closest("#lpanel,#pcard,.lctrl,#lcmp,.hdr,#ahint"))return;p.classList.add("min");document.body.classList.add("pmin");pick._auto=0},true);

@@ -1,7 +1,7 @@
 /* ANALYTICS — paste the IDs here when the accounts exist; empty = off.
    ga4: Google Analytics 4 measurement ID (G-XXXXXXXXXX) · clarity: Microsoft Clarity project ID (heatmaps + session replays)
    Add ?debug=1 to any page URL to see every event in the browser console. */
-const ANALYTICS={ga4:"",clarity:""};
+const ANALYTICS={ga4:"G-2HT9KJSP9V",clarity:"znshyx1qd0"};
 (function(){const A=ANALYTICS,dbg=/[?&]debug=1/.test(location.search);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(!window.gtag)window.gtag=gtag;
  const page=((location.pathname.split("/").pop()||"index.html").replace(".html","")||"index");
  if(A.ga4){const s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+A.ga4;document.head.appendChild(s);gtag("js",new Date());gtag("config",A.ga4,{page_title:document.title})}

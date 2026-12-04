@@ -1,5 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<style>/* shape rule (matches the platform): rounded squares for anything you tap, pills only for small labels */
+.tools button,.tools .ibtn{border-radius:12px!important}
+#floors .chip,#rooms .chip,.dock .rsc{border-radius:10px!important}
+#rooms,.dock #rooms{border-radius:14px!important}
+.lang.glass,nav.lang.glass{border-radius:16px!important}.lang .chip{border-radius:10px!important}
+.actions button,.actions .primary,#bAsk,#bTour,#bFacts,#bReg{border-radius:14px!important}
+.primary,#enter,#dBack{border-radius:14px!important}#enter{border-radius:16px!important}
+#miniSz button{border-radius:8px!important}
+#dHint{border-radius:18px!important}
+.pop .chip,.pop .row>*,#regPop .row>*,#sharePop .row>*{border-radius:14px!important}
+.seg,#regPop .seg{border-radius:14px!important}.seg .chip,#regPop .seg .chip{border-radius:10px!important}
+.ibtn{border-radius:12px!important}
+html body #askForm#askForm{border-radius:16px!important}html body #askForm #askIn#askIn{border-radius:12px!important}
+</style>
+<script>/* analytics (same GA4 property as the platform) */
+const ANALYTICS={ga4:"G-2HT9KJSP9V",clarity:"znshyx1qd0"};window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+(function(c,l,a,r,i,t,y){if(!i)return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",ANALYTICS.clarity);
+(function(){if(!ANALYTICS.ga4)return;const s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+ANALYTICS.ga4;document.head.appendChild(s);gtag("js",new Date());gtag("config",ANALYTICS.ga4,{page_title:"Villa tour"})})();
+window.track=function(n,p){p=Object.assign({page_name:"tour",ui_lang:document.documentElement.lang||"",input:matchMedia("(pointer:coarse)").matches?"touch":"mouse",embedded:window.top!==window},p||{});if(/[?&]debug=1/.test(location.search))console.log("[track]",n,p);try{if(ANALYTICS.ga4)gtag("event",n,p)}catch(e){}try{if(window.clarity){clarity("event",n);if(p.plot)clarity("set","plot",String(p.plot))}}catch(e){}};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Anara Villa A">
 <meta name="theme-color" content="#262b16">
@@ -1077,7 +1096,7 @@ const T={
    hl:["Separate main & family entrances","Double-height entrance court","Home office by the entrance","Kitchen with its own service side","Every bedroom with a bathroom","Guest suite with roof terrace"]},
   floorEyebrow:"You are now on the",fcArea:"Saleable area",fc:[{"line":"Where guests are hosted and the family gathers, each with its own entrance.","stats":[["2","Separate entrances"],["2","Staff rooms with bathrooms"]]},{"line":"The family's private floor, away from guests.","stats":[["4","Master bedrooms"],["4","Bathrooms"]]},{"line":"A private guest suite with its own terrace, beside the roof terrace and its lounge.","stats":[["1","Guest suite"],["2","Terraces"]]}],
   floorText:["Men's majlis · Office · Dining · Family living · Kitchen · Maid's and driver's rooms","4 master bedrooms · 4 bathrooms · Family lounge · Pantry · Terrace","Guest suite · Bathroom · Pantry · Guest terrace · Roof lounge"],
-  rgTitle:"Register your interest",rgText:"Leave your details and the Anara sales team will contact you.",rgName:"Full name",rgPhone:"Mobile number",rgPrefs:["Book a visit","Call me back"],rgSubmit:"Continue",rgWa:"Send on WhatsApp",rgErr:"Please add your name and a valid mobile number.",
+  rgTitle:"Register your interest",rgText:"Leave your details and the Anara sales team will contact you.",rgName:"Full name",rgPhone:"Mobile number",rgPrefs:["Book a visit","Call me back"],rgSubmit:"Register",rgWa:"Open WhatsApp",rgErr:"Please add your name and a valid mobile number.",
   rgMsg:"Hello Anara, I'm interested in the Shurooq Villa.",shareMsg:"Take a look at the Shurooq Villa at Anara:",next:"Next:",chapter:"Chapter {n} of {m}",pause:"Pause",play:"Resume",voice:"Narrator",paused:"Paused",
   shTitle:"Share this view",shText:"Opens the tour in this room, facing the same way.",copy:"Copy link",copied:"Link copied",
   ask:"Ask Anara",askTitle:"Interested in the Shurooq Villa?",askText:"Book a visit to the sales centre or ask Anara about availability, prices and payment plans.",book:"Book a visit",chat:"Ask Anara",askNote:"Opens the Anara platform.",
@@ -1096,7 +1115,7 @@ const T={
    hl:["مدخلان مستقلان: رئيسي وللعائلة","بهو مدخل بارتفاع دورين","مكتب عند المدخل","مطبخ بجهة خدمات مستقلة","كل غرفة نوم بدورة مياهها","جناح ضيوف بتراس على السطح"]},
   floorEyebrow:"أنت الآن في",fcArea:"المساحة البيعية",fc:[{"line":"هنا تستقبل ضيوفك وتجتمع العائلة، ولكلٍّ مدخله.","stats":[["٢","مدخلان مستقلان"],["٢","غرف للعمالة بدورات مياه"]]},{"line":"دور العائلة الخاص، بعيدًا عن الضيوف.","stats":[["٤","غرف نوم رئيسية"],["٤","دورات مياه"]]},{"line":"جناح ضيوف مستقل بتراسه الخاص، وجنبه تراس السطح وجلسته.","stats":[["١","جناح ضيوف"],["٢","تراسان"]]}],
   floorText:["مجلس الرجال · المكتب · الطعام · معيشة العائلة · المطبخ · غرفتا الخادمة والسائق","٤ غرف نوم رئيسية · ٤ دورات مياه · صالة عائلية · مطبخ تحضيري · تراس","جناح الضيوف · دورة مياه · مطبخ تحضيري · تراس الجناح · جلسة السطح"],
-  rgTitle:"سجّل اهتمامك",rgText:"اترك بياناتك وسيتواصل معك فريق مبيعات أنارا.",rgName:"الاسم الكامل",rgPhone:"رقم الجوال",rgPrefs:["حجز زيارة","اتصلوا بي"],rgSubmit:"متابعة",rgWa:"إرسال عبر واتساب",rgErr:"يرجى إدخال الاسم ورقم جوال صحيح.",
+  rgTitle:"سجّل اهتمامك",rgText:"اترك بياناتك وسيتواصل معك فريق مبيعات أنارا.",rgName:"الاسم الكامل",rgPhone:"رقم الجوال",rgPrefs:["حجز زيارة","اتصلوا بي"],rgSubmit:"سجّل",rgWa:"فتح واتساب",rgErr:"يرجى إدخال الاسم ورقم جوال صحيح.",
   rgMsg:"مرحباً أنارا، أنا مهتم بفيلا شروق.",shareMsg:"شاهد فيلا شروق في أنارا:",next:"التالي:",chapter:"الفصل {n} من {m}",pause:"إيقاف مؤقت",play:"متابعة",voice:"التعليق الصوتي",paused:"متوقفة",
   shTitle:"مشاركة هذا المشهد",shText:"يفتح الجولة في هذه الغرفة وبنفس الاتجاه.",copy:"نسخ الرابط",copied:"تم نسخ الرابط",
   ask:"اسأل أنارا",askTitle:"مهتم بفيلا شروق؟",askText:"احجز زيارة لمركز المبيعات أو اسأل أنارا عن التوفر والأسعار وخطط الدفع.",book:"احجز زيارة",chat:"اسأل أنارا",askNote:"يفتح منصة أنارا.",
@@ -1688,7 +1707,7 @@ $("regPop").addEventListener("submit",e=>{e.preventDefault();const n=$("rgName")
   if(!n||ph.replace(/\D/g,"").length<9){$("rgErr").textContent=t("rgErr");$("rgErr").hidden=false;return}
   $("rgErr").hidden=true;
   const msg=t("rgMsg")+"\n"+t("rgName")+": "+n+"\n"+t("rgPhone")+": "+ph+"\n"+t("rgPrefs")[rgPref]+"\n"+shareURL();
-  $("rgWa").href="https://wa.me/"+(SALES_WHATSAPP||"")+"?text="+encodeURIComponent(msg);$("rgSubmit").hidden=true;$("rgWa").hidden=false;$("rgWa").focus()});
+  $("rgWa").href="https://wa.me/"+(SALES_WHATSAPP||"")+"?text="+encodeURIComponent(msg);try{window.open($("rgWa").href,"_blank","noopener")}catch(_){}$("rgSubmit").hidden=true;$("rgWa").hidden=false;$("rgText").textContent=lang==="ar"?"شكراً، تم تسجيل اهتمامك. أرسلنا بياناتك عبر واتساب؛ إن لم يفتح، اضغط «فتح واتساب».":"Thank you, your interest is registered. Your details are going to WhatsApp; if it didn’t open, tap Open WhatsApp.";try{track("generate_lead",{plot:new URLSearchParams(location.search).get("plot")||"",channel:"whatsapp",villa_type:"Shurooq"})}catch(_){}$("rgWa").focus()});
 
 /* ======================= SHARE + ENQUIRE ======================= */
 function viewHash(){return cur.id+"--"+Math.round(((lon%360)+360)%360)+"-"+(lat<0?"n":"")+Math.round(Math.abs(lat))}
@@ -2853,3 +2872,13 @@ $("shMore").onclick=()=>{try{navigator.share({title:document.title,url:shareURL(
  window.__fixLabels=fix;{let lc=null;setInterval(()=>{try{const g=document.getElementById("big");if(g&&!g.hidden&&cur&&cur.id!==lc){lc=cur.id;fix()}else if(g&&g.hidden)lc=null}catch(e){}},400)}try{const _a=applyZ;applyZ=function(a){_a(a);setTimeout(fix,a?420:40)}}catch(e){}
  const m=document.getElementById("bigMap");if(m)new MutationObserver(()=>setTimeout(fix,60)).observe(m,{childList:true});
  const g=document.getElementById("big");if(g)new MutationObserver(()=>setTimeout(fix,120)).observe(g,{attributes:true,attributeFilter:["hidden","class"]});addEventListener("resize",()=>setTimeout(fix,200))})();</script>
+
+<script>/* tour events */
+(function(){const q=new URLSearchParams(location.search),plot=q.get("plot")||"";const $$=id=>document.getElementById(id);
+ track("tour_view",{plot});
+ try{if(typeof go==="function"){const _go=go;go=function(id){try{track("room_view",{room:String(id),plot})}catch(e){}return _go.apply(this,arguments)}}}catch(e){}
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#bReg,#rgWa,#bShare,#bDoll,#bMeasure,#bFull,a[href^='tel:']");if(!t)return;
+  const m={bReg:"lead_form_open",rgWa:"whatsapp_reopen",bShare:"share",bDoll:"dollhouse_open",bMeasure:"measure_use",bFull:"fullscreen"};const n=m[t.id]||(t.href&&t.href.startsWith("tel:")?"call_click":"");
+  if(n)track(n,Object.assign({plot},n==="generate_lead"?{channel:"whatsapp",villa_type:"Shurooq"}:{}))},true);
+ const f=$$("regPop");if(f)f.addEventListener("submit",()=>setTimeout(()=>{if($$("rgErr")&&!$$("rgErr").hidden)track("lead_form_error",{plot});else track("lead_form_submit",{plot})},0),true);
+})();</script>
