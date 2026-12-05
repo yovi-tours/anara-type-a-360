@@ -5,7 +5,7 @@ const TOUR_A="../",TEL="920028029";
 const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhai",beds:4,img:"v_dhuha",tour:"../d/"},F:{ar:"فجر",en:"Fajr",beds:5,img:"v_fajr",tour:"../c/",duplex:1}};
 const FACE={N:["North","الشمال"],NE:["North-east","الشمال الشرقي"],E:["East","الشرق"],SE:["South-east","الجنوب الشرقي"],S:["South","الجنوب"],SW:["South-west","الجنوب الغربي"],W:["West","الغرب"],NW:["North-west","الشمال الغربي"]};
 const ZN={NW:["North-West","الشمال الغربي"],SE:["South-East","الجنوب الشرقي"]};
-const ST={a:"#8fbf6a",r:"#e0a948",s:"#c2654f"};
+const ST={a:"#a3b56b",r:"#dcc27a",s:"#c98667"};
 const AMI={mosque:'<path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4V2M9 21v-4a3 3 0 0 1 6 0v4"/>',spine:'<path d="M12 22V12M12 12c0-5 4-8 8-8 0 5-4 8-8 8zM12 15c0-4-3-6-7-6 0 4 3 6 7 6z"/>',hub:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',wadi:'<path d="M3 17c3-3 5 1 9-2s5-7 9-7M3 21c3-3 5 1 9-2s5-6 9-6"/>',club:'<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 14V5a2 2 0 0 1 4 0M13 14V5a2 2 0 0 1 4 0M7 9h6"/>',retail:'<path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/>'};
 const T={
 ar:{home:"الرئيسية",nLoc:"الموقع",nPlan:"المخطط العام",tour360s:"جولة 360°",viewD:"عرض الحي",all2:"كل الأحياء",title:"المخطط العام | أنارا من سمو",views:[["من طريق الدمام","01"],["من الشمال","02"],["من الغرب","03"],["من الأعلى","04"]],search:"رقم القطعة",saved:"المحفوظة",filters:"تصفية",
@@ -75,16 +75,20 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
 /* cached shell layer: drawn once, blitted while panning/zooming; crisp vectors redrawn at rest */
 const layer=document.createElement("canvas");const LW=matchMedia('(pointer:coarse)').matches?2400:4000,LH=LW*9/16;layer.width=LW;layer.height=LH;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
 const OCM=new WeakMap();let UD=null;
-const PAINT=/[?&]paint=1/.test(location.search)?1:0,PAINT_A=.72;
+/* paint (default): status hue laid on each villa's own surfaces; ?paint=0 shows the old flat tint */
+const PAINT=/[?&]paint=0/.test(location.search)?0:1,PAINT_A=.62,PST=ST,PED={a:"#7d8f45",r:"#b89a48",s:"#a2603f"};
+/* estate-wash edge: like a surveyor's hand-tinted plan, the colour runs a little deeper along each property line, kept inside it */
+function edges(c,k,ox,oy,px,clip,w){c.save();c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*w*2;for(const u of U){if(!u.p||!u.on)continue;if(hz&&u.z!==hz)continue;if(F.zn&&u.z!==F.zn)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;c.save();c.clip(u.p);c.strokeStyle=PED[u.st];c.stroke(u.p);c.restore()}c.restore()}
+const elayer=document.createElement("canvas");
 function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far to near) and are composited once, so overlapping boxes never double their tint */
   const W_=c.canvas.width,H_=c.canvas.height;let OCs=OCM.get(c.canvas);if(!OCs){OCs=[document.createElement("canvas"),document.createElement("canvas")];OCM.set(c.canvas,OCs)}OCs.forEach(o=>{if(o.width!==W_||o.height!==H_){o.width=W_;o.height=H_}});const [on,off]=OCs.map(o=>o.getContext("2d"));
   [on,off].forEach(o=>{o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,W_,H_);o.setTransform(k,0,0,k,ox,oy)});
   if(!UD||UD.length!==U.length)UD=U.slice().sort((a,b)=>(a.c?a.c[1]:0)-(b.c?b.c[1]:0));const fa=view.s<.25?.5:.4,zi=view.s>.55,list=[];
   for(const u of UD){if(!u.p)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;if(F.zn&&u.z!==F.zn)continue;
-    if(hz&&u.z!==hz||!u.on){off.fillStyle="#0f1208";off.fill(u.p);continue}on.fillStyle=ST[u.st];on.fill(u.p);list.push(u)}
+    if(hz&&u.z!==hz||!u.on){off.fillStyle="#0f1208";off.fill(u.p);continue}on.fillStyle=(PAINT?PST:ST)[u.st];on.fill(u.p);list.push(u)}
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);
   if(PAINT){/* paint: the status hue is laid on the villa's own surfaces, the render keeps its light and shade */
-    if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="source-over"}}
+    if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
   else{c.globalAlpha=hz?.62:(zi?.4:fa);c.drawImage(OCs[0],0,0)}c.restore();
   c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
@@ -96,9 +100,9 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.
   const vk=view.s.toFixed(4)+","+view.x.toFixed(1)+","+view.y.toFixed(1),now=performance.now();if(vk!==lastV){lastV=vk;movedAt=now;crisp=0}
   const rest=now-movedAt>140;
   {const zi=view.s>.55;if(zi!==draw._zi){draw._zi=zi;layerDirty=1}}
-  if(layerDirty){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,LW,LH);shells(lctx,LW,0,0,1/LW,null);layerDirty=0}
+  if(layerDirty){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,LW,LH);shells(lctx,LW,0,0,1/LW,null);if(PAINT){if(elayer.width!==LW){elayer.width=LW;elayer.height=LH}const ex=elayer.getContext("2d");ex.setTransform(1,0,0,1,0,0);ex.clearRect(0,0,LW,LH);edges(ex,LW,0,0,1/LW,null,1.6)}layerDirty=0}
   if(rest||view.s*dpr<=.5){shells(ctx,k,view.x*dpr,view.y*dpr,px,[vx0,vy0,vx1,vy1]);if(rest)crisp=1}
-  else{ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;if(PAINT){ctx.save();ctx.globalCompositeOperation="color";ctx.globalAlpha=PAINT_A}ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);if(PAINT)ctx.restore();ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr)}
+  else{ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;if(PAINT){ctx.save();ctx.globalCompositeOperation="color";ctx.globalAlpha=PAINT_A}ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);if(PAINT){ctx.globalCompositeOperation="multiply";ctx.globalAlpha=.5;ctx.drawImage(elayer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.restore()}ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr)}
   ctx.globalAlpha=1;
   const em=(n,a,lw,glow)=>{const u=byN[n];if(!u||!u.p)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=ST[u.st];ctx.fill(u.p);ctx.globalAlpha=1;ctx.shadowColor="#fff8e0";ctx.shadowBlur=glow*1.2*dpr;ctx.globalAlpha=.3;ctx.strokeStyle="#fffdf3";ctx.lineWidth=px*lw*.7;ctx.stroke(u.p);ctx.restore()};
   if(hov&&hov!==sel)em(hov,.58,1,6);
@@ -337,7 +341,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id41`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id42`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
