@@ -1,6 +1,9 @@
 /* count-up numbers when they scroll into view */
-function countUp(el){if(el._done)return;el._done=1;const to=+el.dataset.count,dec=+(el.dataset.dec||0),pre=el.dataset.pre||"",suf=el.dataset.suf||"",t0=performance.now(),d=1600+Math.min(900,String(Math.round(to)).length*120);
-  const st=n=>{const k=Math.min(1,(n-t0)/d),q=1-Math.pow(1-k,4),v=to*q;el.textContent=pre+(dec?v.toFixed(dec):NF.format(Math.round(v)))+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+const cFmt=(el,v)=>{const dec=+(el.dataset.dec||0);return (el.dataset.pre||"")+(dec?v.toFixed(dec):NF.format(Math.round(v)))+(el.dataset.suf||"")};
+/* the target is re-read every frame, so live numbers that arrive mid-animation land on the right value */
+function countUp(el){if(el._done)return;el._done=1;const t0=performance.now(),d=1600+Math.min(900,String(Math.round(+el.dataset.count)).length*120);
+  const st=n=>{const k=Math.min(1,(n-t0)/d),q=1-Math.pow(1-k,4);el.textContent=cFmt(el,+el.dataset.count*q);if(k<1)requestAnimationFrame(st);else el._fin=1};requestAnimationFrame(st)}
+const setLive=(el,v)=>{el.dataset.count=v;if(el._fin)el.textContent=cFmt(el,v)};
 let io;function observe(){const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.backgroundImage=`url(${innerWidth<=900&&e.target.dataset.bgS?e.target.dataset.bgS:e.target.dataset.bg})`;bo.unobserve(e.target)}}),{rootMargin:"800px"});$$("[data-bg]").forEach(e=>bo.observe(e));io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("on");el.querySelectorAll&&el.querySelectorAll("[data-count]").forEach(countUp);if(el.dataset&&el.dataset.count)countUp(el);io.unobserve(el)}),{threshold:.18,rootMargin:"0px 0px -4% 0px"});
   $$(".rv,.clip,[data-count],.villa").forEach(e=>io.observe(e))}
 
@@ -17,7 +20,10 @@ let ly=0;addEventListener("scroll",()=>{const y=scrollY,h=$("#hdr");document.bod
   $$("[data-par]").forEach(e=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.style.transform=`translate3d(0,${(r.top*+e.dataset.par).toFixed(1)}px,0)`})},{passive:true});
 
 /* live availability for the masterplan teaser */
-fetch("mp/units.json").then(r=>r.json()).then(d=>{const c={a:0,r:0,s:0};d.u.forEach(u=>c[u[2]]++);$$("[data-ref]").forEach(e=>e.dataset.count=c[e.dataset.ref]);$("#kvAv").dataset.count=c.a}).catch(()=>{});
+/* every inventory number on this page comes from the same live file the masterplan uses (mp/units.json);
+   the numbers written in the HTML are only a fallback if that file can't load */
+fetch("mp/units.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{const c={a:0,r:0,s:0},ty=new Set();d.u.forEach(u=>{c[u[2]]=(c[u[2]]||0)+1;ty.add(u[1])});c.total=d.u.length;c.models=ty.size;
+  $$("[data-ref]").forEach(e=>setLive(e,c[e.dataset.ref]??e.dataset.count))}).catch(()=>{});
 
 render();observe();
 const t0=performance.now();const bi=$("#boot .bar i");bi.style.width="60%";
