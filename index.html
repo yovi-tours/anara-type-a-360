@@ -1061,7 +1061,7 @@ const ROUTE=[
   B(0.6,4,100,-0.11,"Welcome to the Shurooq Villa","Welcome, and thank you for coming. This is the Shurooq villa. Three floors, about three hundred and eighty-nine square metres, with parking for two cars. Come in, let me show you around.","حيّاك الله في فيلا شروق","هلا والله وحيّاك الله طال عمرك، نوّرت فيلا شروق. ثلاثة أدوار، ومساحتها تقريباً ثلاثمية وتسعة وثمانين متر، وموقف لسيارتين. تفضّل معي، خلّني أوريك البيت.","facts"),
   B(0.47,18,104,0.06,"Everything a family needs","Five bedrooms, a men's majlis, a home office, two separate entrances, and rooms for the driver and the maid. Everything a family needs.","كل اللي تحتاجه العائلة","خمس غرف نوم، ومجلس رجال، ومكتب، ومدخلين مستقلين، وغرفة للسواق وغرفة للخادمة. يعني كل اللي تحتاجه العايلة.")]},
  {id:"gf-guard-room",b:[
-  B(0.42,-12,104,0.12,"Driver room · 2.2 × 2.2 m · ≈ 4.8 m²","Before we go in, right here by the gate, the driver's room, with its own bathroom, completely separate from the house.","غرفة السائق · 2.2 × 2.2 م · ≈ 4.8 م²","وقبل ما ندخل، هنا عند البوابة، غرفة السواق بدورة مياهها، مستقلة تماماً عن البيت.")]},
+  B(0.45,-26,104,0.1,"Driver room · 2.2 × 2.2 m · ≈ 4.8 m²","Before we go in, right here by the gate, the driver's room, with its own bathroom, completely separate from the house.","غرفة السائق · 2.2 × 2.2 م · ≈ 4.8 م²","وقبل ما ندخل، هنا عند البوابة، غرفة السواق بدورة مياهها، مستقلة تماماً عن البيت.")]},
  {id:"gf-porch",b:[
   B(0.44,8,100,0.06,"Main entrance","Now, back to the main door. After you.","المدخل الرئيسي","والحين نرجع للباب الرئيسي. تفضّل طال عمرك.")]},
  {id:"gf-majlis-entrance",ch:1,b:[
@@ -1083,9 +1083,9 @@ const ROUTE=[
  {id:"gf-living-3",b:[
   BV(420,0.46,-4,102,0.14,"Family seating","Now, take a seat. A deep sofa facing the TV wall, a timber screen behind you, and daylight from the garden window.","جلسة العائلة","تفضّل اقعد طال عمرك. كنب واسع قدّام شاشة التلفزيون، وساتر خشبي وراك، والنور داخل من شباك الحديقة.")]},
  {id:"gf-kitchen",b:[
-  B(0.3,-2,104,0.36,"Closed kitchen · 4.0 × 3.5 m · ≈ 14.0 m²","Next, the kitchen. It's closed, with worktops all round, built-in ovens, and a window over the sink.","مطبخ مغلق · 4.0 × 3.5 م · ≈ 14.0 م²","وبعدها المطبخ. مطبخ مغلق، أسطح عمل من كل جهة، وأفران مدمجة، وشباك فوق المغسلة.")]},
+  B(0.46,-4,104,0.16,"Closed kitchen · 4.0 × 3.5 m · ≈ 14.0 m²","Next, the kitchen. It's closed, with worktops all round, built-in ovens, and a window over the sink.","مطبخ مغلق · 4.0 × 3.5 م · ≈ 14.0 م²","وبعدها المطبخ. مطبخ مغلق، أسطح عمل من كل جهة، وأفران مدمجة، وشباك فوق المغسلة.")]},
  {id:"gf-maid-room",b:[
-  B(0.2,-8,104,0.3,"Maid's room · driver's room by the gate","Behind the kitchen, the maid's room, with its own bathroom and the laundry. The driver's room, as we saw, is by the gate.","غرفة الخادمة · غرفة السائق عند البوابة","وورا المطبخ غرفة الخادمة، بدورة مياهها وغرفة الغسيل. وغرفة السواق مثل ما شفنا، عند البوابة.")]},
+  B(0.84,-26,104,0.08,"Maid's room · driver's room by the gate","Behind the kitchen, the maid's room, with its own bathroom and the laundry. The driver's room, as we saw, is by the gate.","غرفة الخادمة · غرفة السائق عند البوابة","وورا المطبخ غرفة الخادمة، بدورة مياهها وغرفة الغسيل. وغرفة السواق مثل ما شفنا، عند البوابة.")]},
  {id:"ff-living-2",ch:2,b:[
   B(0.1,-3,102,0.2,"Family only · 4 master bedrooms","Now, let's go upstairs. This floor is just for the family. Four master bedrooms, each with its own bathroom.","للعائلة فقط · 4 غرف نوم رئيسية","خلّنا نطلع للدور الأول طال عمرك. هذا الدور للعايلة وبس: أربع غرف نوم رئيسية، كل غرفة بدورة مياهها.","floor"),
   B(0.2,-2,100,0.56,"Family lounge & coffee corner · 3.2 × 3.6 m · ≈ 11.5 m²","As you come up, the family lounge. To its right, a coffee corner, and then a terrace for fresh air.","صالة عائلية وركن قهوة · 3.2 × 3.6 م · ≈ 11.5 م²","أول ما تطلع، صالة العايلة، وعلى يمينها ركن القهوة، وبعده تراس للهوا الطلق.")]},
@@ -1889,8 +1889,10 @@ function chapterShow(i){const el=$("chap");$("chapNo").textContent=t("chapter").
 function chapterHide(){const el=$("chap");el.classList.add("out");setTimeout(()=>{if(el.classList.contains("out"))el.hidden=true},650)}
 async function hold(ms,ok){let left=ms;while(left>0){await wait(120);if(!ok())return false;if(!tourPaused)left-=120}return ok()}
 const TMV=d=>Math.max(1200,Math.min(3000,1200+Math.abs(d)*10));
+/* on a phone held upright the caption card covers the lower part of the view: look a little further down so the subject sits in the clear area above it */
+function capShift(){const c=$("cap"),fc=$("floorCard");if(!c||c.hidden||innerWidth>=innerHeight)return 0;if(fc&&!fc.hidden&&!fc.classList.contains("out"))return 0;if(+getComputedStyle(c).opacity<.5)return 0;const t=c.getBoundingClientRect().top;if(!(t>0)||t>=innerHeight)return 0;return Math.min(15,(innerHeight-t)/innerHeight*42)}
 async function beat(ms,dLon,la,fov,ok){while(tourPaused){await wait(150);if(!ok())return false}if(!ok())return false;
-  const l0=lon,la0=lat,f0=targetFov;la=EYE_LAT+(la-EYE_LAT)*.6;fov=93+(fov-93)*.4;await tween(ms,k=>{const e=.5-.5*Math.cos(Math.PI*k);lon=l0+dLon*e;lat=la0+(la-la0)*e;targetFov=f0+(fov-f0)*e});return ok()}
+  const l0=lon,la0=lat,f0=targetFov;la=EYE_LAT+(la-EYE_LAT)*.6-(la>=30?0:capShift());fov=93+(fov-93)*.4;await tween(ms,k=>{const e=.5-.5*Math.cos(Math.PI*k);lon=l0+dLon*e;lat=la0+(la-la0)*e;targetFov=f0+(fov-f0)*e});return ok()}
 
 /* Fly: lift out of the panorama into the 3D model, glide over the plan (and up through the floors) to the next room, then drop back into its 360. */
 async function flyTo(id,chapter,ok){const a=cur,b=byId[id];dollInit();
@@ -1930,7 +1932,7 @@ async function startTour(from){closePops();closeSummary();if(measuring)setMeasur
     tourUI();
     for(const [bi,[u,la,fov,c,act,sw]] of st.b.entries()){tourPan=0;const [head,txt]=c[lang];if(act==="facts"){if($("factsPop").hidden){renderFacts();$("factsPop").hidden=false;clearTimeout(window._ft);window._ft=setTimeout(()=>{if(tourOn)$("factsPop").hidden=true},7000)}}else if(!$("factsPop").hidden)$("factsPop").hidden=true;if(act==="floor"){floorIntro(cur.floor);planGlimpse()}const dl0=norm(panoToPlan(cur,u)-lon),mv=TMV(dl0),vd=voSay(st.b[bi].vx),rd=vd?Math.max(600,vd+250-(reduceMotion()?0:mv)):readMs(head+" "+txt)+300;setCap(txt,head,(bi+1)+" / "+st.b.length,(reduceMotion()?0:mv)+rd);
       if(!reduceMotion()){const dl=norm(panoToPlan(cur,u)-lon);if(!await beat(TMV(dl),dl,la,fov,ok))return}
-      tourLat=la>=30?la:EYE_LAT+(la-EYE_LAT)*.6;/* a "look up" beat (sky, skylight) keeps its full angle */tourPan=reduceMotion()?0:Math.max(-.004,Math.min(.004,(sw||0)*360/rd*.35));let held=await hold(rd,ok);tourPan=0;if(held&&vd){let w=0;while(voBusy&&w<30000&&ok()){await wait(120);if(!tourPaused)w+=120}held=ok()&&await hold(120,ok)}if(!held)return;
+      tourLat=la>=30?la:EYE_LAT+(la-EYE_LAT)*.6-capShift();/* a "look up" beat (sky, skylight) keeps its full angle */tourPan=reduceMotion()?0:Math.max(-.004,Math.min(.004,(sw||0)*360/rd*.35));let held=await hold(rd,ok);tourPan=0;if(held&&vd){let w=0;while(voBusy&&w<30000&&ok()){await wait(120);if(!tourPaused)w+=120}held=ok()&&await hold(120,ok)}if(!held)return;
       if(tourIdx===0&&bi===0){const ks=window.plotKeys?window.plotKeys(lang):[];if(ks.length){const K=BANK[lang],I=VIDX[lang]||{},t=ks.map(k=>K[k]).join(" "),ix=ks.map(k=>I[k]).filter(x=>x!=null);let v=0;if(voiceOn&&VOICE[lang]&&ix.length===ks.length){voPre(ix.slice(1));v=voSay(ix[0]);voQ=ix.slice(1)}const rd2=v?3000:readMs(t)+300;setCap(t,head,"",rd2);let h2=await hold(rd2,ok);if(h2&&v){let w=0;while((voBusy||voQ.length)&&w<40000&&ok()){await wait(120);if(!tourPaused)w+=120}h2=ok()&&await hold(150,ok)}if(!h2)return}}}
     if(!ok())return;
     if(!reduceMotion()&&!await beat(1000,0,-4,90,ok))return;
