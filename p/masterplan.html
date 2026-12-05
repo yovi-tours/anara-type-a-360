@@ -618,6 +618,13 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 #card .acts.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#card .acts.two>.r{grid-column:1/-1}
 #card .acts.two .btn.big{font-size:13px!important;padding:0 10px;gap:6px}#card .acts.two .btn.big svg{width:18px;height:18px;flex:none}
 #cTour2[aria-disabled=true]{background:#ffffff0f!important;color:var(--ink-3)!important;box-shadow:inset 0 0 0 1px #ffffff1f!important;pointer-events:none}
+
+/* no render in plot card */
+#card .ph,#card .ph[style]{height:auto!important;min-height:0!important;background:none!important;border-radius:22px 22px 0 0;padding:10px 10px 4px;display:flex;flex-direction:column;gap:6px}
+#card .ph img{display:none!important}
+#card .ph::after{display:none!important}
+#card .tl{position:static!important}
+#card .ov{position:static!important;padding:0 6px 2px}
 </style>
 </head>
 <body>
@@ -672,7 +679,7 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 </aside>
 
 <div class="clipL" style="position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50"><aside id="card" aria-live="polite"><div class="wrap glass card">
-  <div class="ph"><img id="cImg" alt=""><div class="tl"><span id="cBadges" class="badges"></span><span class="sp"></span><button class="ib glass dark" id="cSave" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button class="ib glass dark" id="cShare"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="ib glass dark" id="cClose"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ph"><img id="cImg" alt="" hidden><div class="tl"><span id="cBadges" class="badges"></span><span class="sp"></span><button class="ib glass dark" id="cSave" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button class="ib glass dark" id="cShare"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="ib glass dark" id="cClose"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="ov"><div class="ey" id="cEy"></div><h3 id="cName"></h3></div></div>
   <div class="ct"><div class="pr"><span class="price" id="cPrice"></span><span class="st" id="cSt"></span></div><div class="kf" id="cKf"></div><div class="more" id="cMore"></div><div class="near" id="cNear" hidden></div><div class="sim" id="cSim" hidden></div></div>
   <div class="acts"><a class="btn gold big" id="cTour" target="_blank" rel="noopener"></a><div class="r"><button class="btn line" id="cReg"></button><button class="btn line" id="cCmp"></button></div></div>
