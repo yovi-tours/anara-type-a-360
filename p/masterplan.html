@@ -198,6 +198,8 @@ table.cmpT td.best{color:var(--gold-200)}
   #card .ph{height:120px}
   #tray{bottom:calc(var(--g) + 60px)}
   body.sel #bar,body.sel #ctrl,body.sel #tray{opacity:0;pointer-events:none}
+  /* an open Type/Status list takes the corner: the zoom controls step out instead of sitting under it */
+  body:has(#bdMenu.on) #ctrl{opacity:0;pointer-events:none}
 }
 @media (max-width:420px){.search{max-width:140px}}
 
@@ -695,6 +697,6 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 <script src="c.js?v=18"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=11"></script>
 <script src="pano.js?v=27"></script>
-<script src="mp.js?v=135"></script>
+<script src="mp.js?v=137"></script>
 </body>
 </html>

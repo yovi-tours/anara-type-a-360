@@ -37,6 +37,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-selec
 #ahint.on .ar{animation:nudge 1.2s ease-in-out infinite}
 @keyframes nudge{50%{translate:4px 0}}
 body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.ahome .hc{transition:opacity .3s,transform .4s var(--swell)}
+.ahome.tuck .hc{opacity:0;pointer-events:none}
 /* points of interest */
 .poi{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;transition:opacity .3s}
 .poi .dot{transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#12150ae0;box-shadow:0 0 0 1.5px #e4dfd080,0 8px 18px -6px #000;transition:transform .4s var(--swell),background .25s}
@@ -86,7 +87,7 @@ body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.aho
 #pcard .x{position:absolute;top:8px;inset-inline-end:8px;width:30px;height:30px}
 #pcard .btn{height:38px;font-size:12.5px;width:100%}
 /* list */
-#lpanel{position:fixed;z-index:30;top:84px;right:var(--g);/* always on the east side: every nearby place lies west or south of Anara, so the list never hides one (Arabic too) */width:300px;max-height:calc(100% - 84px - 56px);display:flex;flex-direction:column;transition:max-height .5s var(--ease)}
+#lpanel{position:fixed;z-index:30;top:var(--pt,84px);right:var(--g);/* always on the east side: every nearby place lies west or south of Anara, so the list never hides one (Arabic too) */width:300px;max-height:calc(100% - var(--pt,84px) - 56px);display:flex;flex-direction:column;transition:max-height .5s var(--ease),top .5s var(--ease)}
 #lpanel .hd{display:flex;align-items:center;gap:8px;padding:10px 10px 6px 16px;cursor:pointer}
 [dir=rtl] #lpanel .hd{padding:10px 16px 6px 10px}
 #lpanel .hd b{flex:1;font-weight:500;font-size:14px}#lpanel .hd .hcnt{color:var(--ink-3);font-weight:400}
@@ -252,6 +253,6 @@ button,a,.chip,[role=button]{touch-action:manipulation}
 <script src="c.js?v=18"></script>
 <script src="strings.js?v=11"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=11"></script>
-<script src="loc.js?v=65"></script>
+<script src="loc.js?v=66"></script>
 </body>
 </html>

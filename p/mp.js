@@ -76,7 +76,7 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
 const layer=document.createElement("canvas");const LW=matchMedia('(pointer:coarse)').matches?2400:4000,LH=LW*9/16;layer.width=LW;layer.height=LH;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
 const OCM=new WeakMap();let UD=null;
 /* paint (default): status hue laid on each villa's own surfaces; ?paint=0 shows the old flat tint */
-const PAINT=/[?&]paint=0/.test(location.search)?0:1,PAINT_A=.62,PST=ST,PED={a:"#7d8f45",r:"#b89a48",s:"#a2603f"};
+const PAINT=/[?&]paint=0/.test(location.search)?0:1,PAINT_A=.56,PST={a:"#a5ae84",r:"#d3c397",s:"#c19784"},PED={a:"#8a9562",r:"#b7a473",s:"#a67a66"};/* the wash is quieter than the legend dots: same hues, about 40% less saturation */
 /* estate-wash edge: like a surveyor's hand-tinted plan, the colour runs a little deeper along each property line, kept inside it */
 function edges(c,k,ox,oy,px,clip,w){c.save();c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*w*2;for(const u of U){if(!u.p||!u.on)continue;if(hz&&u.z!==hz)continue;if(F.zn&&u.z!==F.zn)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;c.save();c.clip(u.p);c.strokeStyle=PED[u.st];c.stroke(u.p);c.restore()}c.restore()}
 const elayer=document.createElement("canvas");
@@ -162,7 +162,7 @@ map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)){if(e.pointerTyp
   if(pinch&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;const s=Math.max(minS,Math.min(maxS,pinch.s*d/pinch.d));if(sel&&byN[sel]&&byN[sel].bb){const u=byN[sel],px=(u.bb[0]+u.bb[2])/2*IW,py=(mob()||cardMode!=="top"?(u.bb[1]+u.bb[3])/2:u.bb[1])*IW,ax=px*pinch.s+pinch.vx,ay=py*pinch.s+pinch.vy;view.s=s;view.x=ax-px*s;view.y=ay-py*s}else{const wx=(pinch.cx-pinch.vx)/pinch.s,wy=(pinch.cy-pinch.vy)/pinch.s;view.s=s;view.x=cx-wx*s;view.y=cy-wy*s}moved=9;frame();return}
   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)>5){moved=1;map.classList.add("drag")}if(moved){view.x=drag.vx+dx;view.y=drag.vy+dy;frame()}}});
 function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);map.classList.remove("drag");if(pinch){if(pts.size<2)pinch=null;drag=null;return}
-  if(drag&&!moved&&e.type==="pointerup"){const u=pick(e.clientX,e.clientY);if(u)select(u.n);else if(sel)deselect()}drag=null}
+  if(drag&&!moved&&e.type==="pointerup"){const u=pick(e.clientX,e.clientY);/* a tap on the map is outside the filters and the plot card: the filters close; an empty spot closes the card too */if(!$("#fp").classList.contains("hide"))fp(false);if(u)select(u.n);else if(sel)deselect()}drag=null}
 map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
 map.addEventListener("pointerleave",()=>{if(hov){hov=null;frame()}});
 map.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(anim);const f=Math.exp(-(e.ctrlKey?e.deltaY*3:e.deltaY)*.0018);const r=map.getBoundingClientRect();zoomAt(f,e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -224,7 +224,10 @@ $("#fDone").onclick=()=>{const on=U.filter(u=>u.on&&u.p);fp(false);if(on.length)
 function fp(v){if(!v&&!$("#fp").classList.contains("hide")&&window.track){try{const on=U.filter(u=>u.on).length;track("filter_apply",{status:[...F.st].join(""),types:[...F.ty].join(""),zone:F.zn||"all",price_min:F.pr[0],price_max:F.pr[1],area_min:F.ar[0],area_max:F.ar[1],facing:[...F.fc].join(","),street:[...F.sw].join(","),corner:F.corner,landscape:F.land,parking:F.park,results:on})}catch(e){}}if(v&&!mob())fpPlace();$("#fp").classList.toggle("hide",!v);$("#fOpen").setAttribute("aria-expanded",!!v);$("#fOpen").classList.toggle("on",!!v);if(v&&sel&&mob())deselect()}
 /* one bar popup at a time: closing happens on the tap itself (not on pointerdown), so iOS never drops the click */
 const barShut=()=>{$$("#bdMenu.on,.ddm.on").forEach(x=>x.classList.remove("on"));$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"))};window.barShut=barShut;
-$("#fOpen").onclick=()=>{barShut();fp($("#fp").classList.contains("hide"))};$("#fClose").onclick=()=>fp(false);
+$("#fOpen").onclick=()=>{barShut();fp($("#fp").classList.contains("hide"))};
+/* filters and plot card never stay open together once one of them is used: using the card closes the filters, using the filters closes the card (picking a villa from the list opens its card) */
+$("#card").addEventListener("click",e=>{if(!$("#fp").classList.contains("hide"))fp(false)});
+$("#fp").addEventListener("click",e=>{if(sel&&!e.target.closest("[data-go],#fClose"))deselect()});$("#fClose").onclick=()=>fp(false);
 function listDraw(){const on=U.filter(u=>u.on),o={a:0,r:1,s:2};on.sort((x,y)=>o[x.st]-o[y.st]||(x.price||9e9)-(y.price||9e9)||x.n-y.n);const N=50;
   $("#list").innerHTML=on.length?on.slice(0,N).map(u=>`<button data-go="${u.n}"><i class="d" style="background:${ST[u.st]}"></i><span class="p">${t("plotN")(`<span class="num">${u.n}</span>`)} · ${V[u.ty][lang]}<small>${t("st")[u.st]} · <span class="num">${fA(u.area)}</span> ${t("m2")}</small></span><span class="pr num">${u.price&&u.st!=="s"?sM(u.price):""}</span></button>`).join("")+(on.length>N?`<div class="empty">${t("more")(on.length-N)}</div>`:""):`<div class="empty">${t("none")}</div>`}
 $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(mob())fp(false);select(+b.dataset.go)}});
@@ -341,7 +344,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id42`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id43`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
