@@ -5,7 +5,7 @@ const TOUR_A="../",TEL="920028029";
 const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhai",beds:4,img:"v_dhuha",tour:"../d/"},F:{ar:"فجر",en:"Fajr",beds:5,img:"v_fajr",tour:"../c/",duplex:1}};
 const FACE={N:["North","الشمال"],NE:["North-east","الشمال الشرقي"],E:["East","الشرق"],SE:["South-east","الجنوب الشرقي"],S:["South","الجنوب"],SW:["South-west","الجنوب الغربي"],W:["West","الغرب"],NW:["North-west","الشمال الغربي"]};
 const ZN={NW:["North-West","الشمال الغربي"],SE:["South-East","الجنوب الشرقي"]};
-const ST={a:"#b3c48f",r:"#c9a45c",s:"#9a4f47"};
+const ST={a:"#7fa84a",r:"#d9a94a",s:"#8e8a7c"};
 const AMI={mosque:'<path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4V2M9 21v-4a3 3 0 0 1 6 0v4"/>',spine:'<path d="M12 22V12M12 12c0-5 4-8 8-8 0 5-4 8-8 8zM12 15c0-4-3-6-7-6 0 4 3 6 7 6z"/>',hub:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',wadi:'<path d="M3 17c3-3 5 1 9-2s5-7 9-7M3 21c3-3 5 1 9-2s5-6 9-6"/>',club:'<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 14V5a2 2 0 0 1 4 0M13 14V5a2 2 0 0 1 4 0M7 9h6"/>',retail:'<path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/>'};
 const T={
 ar:{home:"الرئيسية",nLoc:"الموقع",nPlan:"المخطط العام",tour360s:"جولة 360°",viewD:"عرض الحي",all2:"كل الأحياء",title:"المخطط العام | أنارا من سمو",views:[["من طريق الدمام","01"],["من الشمال","02"],["من الغرب","03"],["من الأعلى","04"]],search:"رقم القطعة",saved:"المحفوظة",filters:"تصفية",
@@ -76,7 +76,7 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
 const layer=document.createElement("canvas");const LW=matchMedia('(pointer:coarse)').matches?2400:4000,LH=LW*9/16;layer.width=LW;layer.height=LH;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
 const OCM=new WeakMap();let UD=null;
 /* paint (default): status hue laid on each villa's own surfaces; ?paint=0 shows the old flat tint */
-const PAINT=/[?&]paint=0/.test(location.search)?0:1,TINT=.2,PAINT_A=.56,PST={a:"#afc08c",r:"#cfab66",s:"#a05a52"},PED={a:"#7e8e5c",r:"#94742f",s:"#63332e"};/* the wash is quieter than the legend dots: same hues, about 40% less saturation */
+const PAINT=/[?&]paint=1/.test(location.search)?1:0,/* default: the staging platform look – building shells, flat tint, white outline */TINT=.2,PAINT_A=.56,PST={a:"#afc08c",r:"#cfab66",s:"#a05a52"},PED={a:"#7e8e5c",r:"#94742f",s:"#63332e"};/* the wash is quieter than the legend dots: same hues, about 40% less saturation */
 /* estate-wash edge: like a surveyor's hand-tinted plan, the colour runs a little deeper along each property line, kept inside it */
 function edges(c,k,ox,oy,px,clip,w){c.save();c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*w*2;for(const u of U){if(!u.p||!u.on)continue;if(hz&&u.z!==hz)continue;if(F.zn&&u.z!==F.zn)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;c.save();c.clip(u.p);c.strokeStyle=PED[u.st];c.stroke(u.p);c.restore()}c.restore()}
 const elayer=document.createElement("canvas");
@@ -89,7 +89,7 @@ function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far t
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);
   if(PAINT){/* paint: the status hue is laid on the villa's own surfaces, the render keeps its light and shade */
     if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";/* sunlit paving would stay white under a colour blend: a light multiply carries the status onto it */c.globalAlpha=TINT;c.drawImage(OCs[0],0,0);c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
-  else{c.globalAlpha=hz?.62:(zi?.4:fa);c.drawImage(OCs[0],0,0)}c.restore();
+  else{c.globalAlpha=hz?.62:.5;c.drawImage(OCs[0],0,0);c.globalAlpha=.85;c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*1.1;c.strokeStyle="#ffffff";for(const u of list)c.stroke(u.p)}c.restore();
   c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
 function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
@@ -117,8 +117,8 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.
     list.sort((p,q)=>(q[0].n==sel)-(p[0].n==sel)||(q[0].n==hov)-(p[0].n==hov));
     for(const [u,x,y] of list){const s=String(u.n),tw=ctx.measureText(s).width,w=tw+14,hot=u.n==sel||u.n==hov;const an=u.a||0,ca=Math.cos(an),sa=Math.sin(an);
       if(!hot&&placed.some(q=>{const dx=q[0]-x,dy=q[1]-y,al=Math.abs(dx*ca+dy*sa),pe=Math.abs(-dx*sa+dy*ca);return al<(w+q[2])/2+3&&pe<ph+2}))continue;placed.push([x,y,w]);
-      ctx.save();ctx.translate(x,y);ctx.rotate(an);ctx.globalAlpha=hot?1:(sel?a*.3:a);ctx.beginPath();ctx.roundRect(-w/2,-ph/2,w,ph,ph/2);ctx.fillStyle=hot?"#e9dcb0":"#12150ad0";ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=hot?"#fff8":"#ffffff30";ctx.stroke();
-      ctx.fillStyle=hot?"#12150a":"#f3f1e7";ctx.fillText(s,0,.5);ctx.restore()}
+      ctx.save();ctx.translate(x,y);ctx.rotate(an);ctx.globalAlpha=hot?1:(sel?a*.3:a);if(hot){ctx.beginPath();ctx.roundRect(-w/2,-ph/2,w,ph,ph/2);ctx.fillStyle="#e9dcb0";ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="#fff8";ctx.stroke()}else{ctx.lineWidth=2.2;ctx.strokeStyle="#fffdf566";ctx.lineJoin="round";ctx.strokeText(s,0,.5)}
+      ctx.fillStyle=hot?"#12150a":"#1d2110";ctx.fillText(s,0,.5);ctx.restore()}
     ctx.globalAlpha=1}
   // guides from the compass (qibla / sun) through the community
   if(C&&C.mode){ctx.setTransform(dpr,0,0,dpr,0,0);{const sc=sel&&byN[sel]&&byN[sel].c?byN[sel].c:[(S.box[0]+S.box[2])/2,(S.box[1]+S.box[3])/2];let gx=sc[0]*IW*view.s+view.x,gy=sc[1]*IW*view.s+view.y;gx=Math.max(160,Math.min(W-160,gx));gy=Math.max(140,Math.min(H-140,gy));drawGuides(ctx,C,gx,gy,S.north,W,H,ff(),(()=>{const k=$('#ctrl').getBoundingClientRect(),sf={l:20,r:20,t:130,b:80};if(k.left<W/2)sf.l=k.right+8;else sf.r=W-k.left+8;return sf})());if(C.mode>=2)need=1}}}
@@ -344,7 +344,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id49`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id50`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
