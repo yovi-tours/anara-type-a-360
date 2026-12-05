@@ -76,7 +76,7 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
 const layer=document.createElement("canvas");const LW=matchMedia('(pointer:coarse)').matches?2400:4000,LH=LW*9/16;layer.width=LW;layer.height=LH;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
 const OCM=new WeakMap();let UD=null;
 /* paint (default): status hue laid on each villa's own surfaces; ?paint=0 shows the old flat tint */
-const PAINT=/[?&]paint=0/.test(location.search)?0:1,PAINT_A=.56,PST={a:"#a5ae84",r:"#d3c397",s:"#cc6f6c"},PED={a:"#8a9562",r:"#b7a473",s:"#a24a48"};/* the wash is quieter than the legend dots: same hues, about 40% less saturation */
+const PAINT=/[?&]paint=0/.test(location.search)?0:1,TINT=.2,PAINT_A=.56,PST={a:"#a5ae84",r:"#d3c397",s:"#cc6f6c"},PED={a:"#8a9562",r:"#b7a473",s:"#a24a48"};/* the wash is quieter than the legend dots: same hues, about 40% less saturation */
 /* estate-wash edge: like a surveyor's hand-tinted plan, the colour runs a little deeper along each property line, kept inside it */
 function edges(c,k,ox,oy,px,clip,w){c.save();c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*w*2;for(const u of U){if(!u.p||!u.on)continue;if(hz&&u.z!==hz)continue;if(F.zn&&u.z!==F.zn)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;c.save();c.clip(u.p);c.strokeStyle=PED[u.st];c.stroke(u.p);c.restore()}c.restore()}
 const elayer=document.createElement("canvas");
@@ -88,7 +88,7 @@ function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far t
     if(hz&&u.z!==hz||!u.on){off.fillStyle="#0f1208";off.fill(u.p);continue}on.fillStyle=on.strokeStyle=(PAINT?PST:ST)[u.st];on.fill(u.p);/* a hairline of the same colour seals the seam between neighbours */on.lineWidth=px*1.3;on.lineJoin="round";on.stroke(u.p);list.push(u)}
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);
   if(PAINT){/* paint: the status hue is laid on the villa's own surfaces, the render keeps its light and shade */
-    if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
+    if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";/* sunlit paving would stay white under a colour blend: a light multiply carries the status onto it */c.globalAlpha=TINT;c.drawImage(OCs[0],0,0);c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
   else{c.globalAlpha=hz?.62:(zi?.4:fa);c.drawImage(OCs[0],0,0)}c.restore();
   c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
@@ -102,7 +102,7 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.
   {const zi=view.s>.55;if(zi!==draw._zi){draw._zi=zi;layerDirty=1}}
   if(layerDirty){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,LW,LH);shells(lctx,LW,0,0,1/LW,null);if(PAINT){if(elayer.width!==LW){elayer.width=LW;elayer.height=LH}const ex=elayer.getContext("2d");ex.setTransform(1,0,0,1,0,0);ex.clearRect(0,0,LW,LH);edges(ex,LW,0,0,1/LW,null,1.6)}layerDirty=0}
   if(rest||view.s*dpr<=.5){shells(ctx,k,view.x*dpr,view.y*dpr,px,[vx0,vy0,vx1,vy1]);if(rest)crisp=1}
-  else{ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;if(PAINT){ctx.save();ctx.globalCompositeOperation="color";ctx.globalAlpha=PAINT_A}ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);if(PAINT){ctx.globalCompositeOperation="multiply";ctx.globalAlpha=.5;ctx.drawImage(elayer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.restore()}ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr)}
+  else{ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;if(PAINT){ctx.save();ctx.globalCompositeOperation="color";ctx.globalAlpha=PAINT_A}ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);if(PAINT){ctx.globalCompositeOperation="multiply";ctx.globalAlpha=TINT;ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.globalAlpha=.5;ctx.drawImage(elayer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.restore()}ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr)}
   ctx.globalAlpha=1;
   const em=(n,a,lw,glow)=>{const u=byN[n];if(!u||!u.p)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=ST[u.st];ctx.fill(u.p);ctx.globalAlpha=1;ctx.shadowColor="#fff8e0";ctx.shadowBlur=glow*1.2*dpr;ctx.globalAlpha=.3;ctx.strokeStyle="#fffdf3";ctx.lineWidth=px*lw*.7;ctx.stroke(u.p);ctx.restore()};
   if(hov&&hov!==sel)em(hov,.58,1,6);
@@ -344,7 +344,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id45`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id46`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
