@@ -249,7 +249,8 @@ body.presenting #tourbar:hover{opacity:1}
 #summary .row{display:flex;gap:8px;flex-wrap:wrap}
 #summary .sumlead{margin:0 0 14px;font-size:14px;color:var(--ink-muted);line-height:1.5}
 body.touring .actions,body.touring .room{opacity:0;pointer-events:none}
-body.touring #mini{opacity:1;pointer-events:none}body.touring #mini header .sz,body.touring #mini #miniOpen{visibility:hidden}
+body.touring #mini{opacity:1;pointer-events:none}
+@media (min-width:861px){body.touring:not(.asking) #mini{bottom:var(--bot)}}body.touring #mini header .sz,body.touring #mini #miniOpen{visibility:hidden}
 body.touring:has(#factsPop:not([hidden])) #mini,body.touring:has(#regPop:not([hidden])) #mini{opacity:0}
 #mini.glimpse{box-shadow:0 0 0 2px var(--gold-300),0 24px 60px -18px #000a}
 #cap{position:fixed;inset-inline-start:var(--gl);bottom:var(--bot);z-index:12;width:min(600px,calc(100vw - 32px));padding:20px 24px 18px;border-radius:24px;color:var(--gold-50)}
@@ -1268,6 +1269,8 @@ function buildSpots(){window.__hLook=0;window.__hTrig=Date.now();if(cur&&window.
     const la2=(.5-(v-(upw?.07:.04)))*180;arrows.push({el,v:dirVec(lo,la2)})});if(window.HINTS_ON||HINTX[cur.id])buildHints();buildTags()}
 const HDIR={},HSTAIR={};
 /* Hint labels: only the driver room (no doorway in view from the villa entrance); its whole wall is clickable via OPEN */
+/* floor buttons land at the stair point of each floor */
+const FLOOR_LAND={"1": "ff-lobby-2", "2": "sf-lobby"};
 const HINTX={"gf-porch":["gf-driver-room"],"gf-driver-room":["gf-porch"]};
 function buildHints(){if(!cur)return;const f=cur.floor,Wm=DOLL[f].w,Hm=Wm*FLOORS[f].h/FLOORS[f].w,x0=cur.x/100*Wm,y0=cur.y/100*Hm,brg=q=>Math.atan2(q.y/100*Hm-y0,q.x/100*Wm-x0)*R2D;
   const list=[],seen=new Set([nm(cur)]);const add=(to,lo,la)=>{const b=byId[to];if(!b||b.floor!==f||to[0]==="!")return;if(HDIR[cur.id+">"+to]!=null)lo=HDIR[cur.id+">"+to];const n=nm(b);if(seen.has(n))return;seen.add(n);list.push({to,lo,la})};
@@ -1532,7 +1535,7 @@ function ui(){if(!cur)return;const f=cur.floor;
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";setTimeout(()=>typeof placeMini==="function"&&placeMini(),60);
   
   const fl=$("floors");fl.innerHTML="";t("floors").forEach((n,i)=>{const b=document.createElement("button");b.className="chip";b.role="tab";b.setAttribute("aria-selected",i===f);
-    b.innerHTML='<span class="fl-l">'+n+'</span><span class="fl-s">'+t("floorsShort")[i]+'</span>';b.onclick=()=>{if(i!==cur.floor){stopTour();go(P.find(p=>p.floor===i).id,{look:1})}};fl.appendChild(b)});
+    b.innerHTML='<span class="fl-l">'+n+'</span><span class="fl-s">'+t("floorsShort")[i]+'</span>';b.onclick=()=>{if(i!==cur.floor){stopTour();go((FLOOR_LAND[i]&&byId[FLOOR_LAND[i]]?FLOOR_LAND[i]:P.find(p=>p.floor===i).id),{look:1})}};fl.appendChild(b)});
   const rs=$("rooms"),rsKeep=rs.scrollLeft,rsSame=rs._act===cur.id&&rs._fl===f;rs.innerHTML="";P.filter(p=>p.floor===f).forEach(p=>{const b=document.createElement("button");if(GROUP_START.has(p.id)&&rs.children.length){const d=document.createElement("i");d.className="gsep";d.setAttribute("aria-hidden","true");rs.appendChild(d)}b.className="chip";b.textContent=nm(p);b.setAttribute("aria-current",p===cur);b.onclick=()=>{stopTour();go(p.id,{look:1})};rs.appendChild(b)});
   {const a=rs.querySelector('[aria-current="true"]');if(rsSame){rs.style.scrollBehavior="auto";rs.scrollLeft=rsKeep}else if(a){rs._act=cur.id;rs._fl=f;requestAnimationFrame(()=>{const r=a.getBoundingClientRect(),q=rs.getBoundingClientRect();rs.scrollBy({left:(r.left+r.width/2)-(q.left+q.width/2),behavior:"smooth"})})}}
   $("miniFloor").textContent=t("floors")[f];$("miniS").title=$("miniS").ariaLabel=t("mapS");$("miniM").title=$("miniM").ariaLabel=t("mapM");$("miniOpen").title=$("miniOpen").ariaLabel=t("mapL");$("bigFoot").textContent=t("tapPin");

@@ -176,12 +176,12 @@ function bdDraw(){const bar=$("#bar");if(!bar)return;const ar=lang==="ar",cnt=(k
  let ty=$("#tyDd"),st=$("#stDd");
  if(!ty){ty=document.createElement("button");ty.id="tyDd";ty.className="chip bdd";ty.dataset.dd="ty";st=document.createElement("button");st.id="stDd";st.className="chip bdd";st.dataset.dd="st";bar.prepend(ty,st);
   const m=document.createElement("div");m.id="bdMenu";m.className="ddm glass dark up";m.setAttribute("role","menu");document.body.appendChild(m);
-  const open=b=>{const on=!(m.classList.contains("on")&&m.dataset.k===b.dataset.dd);$$(".ddm.on").forEach(x=>x.classList.remove("on"));$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"));if(!on)return;m.dataset.k=b.dataset.dd;window.bdMenu();
+  const open=b=>{const on=!(m.classList.contains("on")&&m.dataset.k===b.dataset.dd);try{if(on&&!$("#fp").classList.contains("hide"))fp(false)}catch(e){}$$(".ddm.on").forEach(x=>x.classList.remove("on"));$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"));if(!on)return;m.dataset.k=b.dataset.dd;window.bdMenu();
    const r=b.getBoundingClientRect(),w=m.offsetWidth||240,rtl=document.documentElement.dir==="rtl";m.style.top="auto";m.style.bottom=(innerHeight-r.top+8)+"px";m.style.right="auto";m.style.left=Math.max(8,Math.min(innerWidth-w-8,rtl?r.right-w:r.left))+"px";m.classList.add("on");b.setAttribute("aria-expanded","true");window.hap&&hap("tick")};
   [ty,st].forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();open(b)}));
   m.addEventListener("click",e=>{const x=e.target.closest("[data-v]");if(!x)return;e.stopPropagation();const K=m.dataset.k,S_=F[K],v=x.dataset.v,all=K==="st"?["a","r","s"]:["A","D","F"];
    if(v==="*"){all.forEach(k=>S_.add(k))}else if(S_.has(v)){if(S_.size>1)S_.delete(v)}else S_.add(v);window.hap&&hap("tick");applyF();flashTags(1);window.bdMenu()});
-  document.addEventListener("pointerdown",e=>{if(!e.target.closest("#bdMenu,.bdd")){m.classList.remove("on");$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"))}})}
+  document.addEventListener("pointerdown",e=>{if(!e.target.closest("#bdMenu,.bdd,#bar")){m.classList.remove("on");$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"))}})}
  const tyN=["A","D","F"].filter(k=>F.ty.has(k)),stN=["a","r","s"].filter(k=>F.st.has(k));
  ty.innerHTML=`<svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span class="lb">${tyN.length===3?(ar?"النوع":"Type"):tyN.map(k=>V[k][lang]).join(" · ")}</span>${CV}`;
  ty.classList.toggle("act",tyN.length<3);ty.setAttribute("aria-label",(ar?"نوع الفيلا: ":"Villa type: ")+tyN.map(k=>V[k][lang]).join(", "));ty.setAttribute("aria-haspopup","true");
@@ -214,7 +214,9 @@ function ranges(){range($("#rPr"),$("#vPr"),LIM.pr,"pr",5000,sM);range($("#rAr")
 $("#fReset").onclick=()=>{F.st=new Set(["a","r","s"]);F.ty=new Set(["A","D","F"]);F.zn="";F.pr=[...LIM.pr];F.ar=[...LIM.ar];F.fc.clear();F.sw.clear();F.nr.clear();F.corner=F.land=F.park=0;chips();ranges();applyF()};
 $("#fDone").onclick=()=>{const on=U.filter(u=>u.on&&u.p);fp(false);if(on.length)go(fitBox(bbox(on)),900)};
 function fp(v){if(!v&&!$("#fp").classList.contains("hide")&&window.track){try{const on=U.filter(u=>u.on).length;track("filter_apply",{status:[...F.st].join(""),types:[...F.ty].join(""),zone:F.zn||"all",price_min:F.pr[0],price_max:F.pr[1],area_min:F.ar[0],area_max:F.ar[1],facing:[...F.fc].join(","),street:[...F.sw].join(","),corner:F.corner,landscape:F.land,parking:F.park,results:on})}catch(e){}}if(v&&!mob())fpPlace();$("#fp").classList.toggle("hide",!v);$("#fOpen").setAttribute("aria-expanded",!!v);$("#fOpen").classList.toggle("on",!!v);if(v&&sel&&mob())deselect()}
-$("#fOpen").onclick=()=>fp($("#fp").classList.contains("hide"));$("#fClose").onclick=()=>fp(false);
+/* one bar popup at a time: closing happens on the tap itself (not on pointerdown), so iOS never drops the click */
+const barShut=()=>{$$("#bdMenu.on,.ddm.on").forEach(x=>x.classList.remove("on"));$$(".bdd").forEach(x=>x.setAttribute("aria-expanded","false"))};window.barShut=barShut;
+$("#fOpen").onclick=()=>{barShut();fp($("#fp").classList.contains("hide"))};$("#fClose").onclick=()=>fp(false);
 function listDraw(){const on=U.filter(u=>u.on),o={a:0,r:1,s:2};on.sort((x,y)=>o[x.st]-o[y.st]||(x.price||9e9)-(y.price||9e9)||x.n-y.n);const N=50;
   $("#list").innerHTML=on.length?on.slice(0,N).map(u=>`<button data-go="${u.n}"><i class="d" style="background:${ST[u.st]}"></i><span class="p">${t("plotN")(`<span class="num">${u.n}</span>`)} · ${V[u.ty][lang]}<small>${t("st")[u.st]} · <span class="num">${fA(u.area)}</span> ${t("m2")}</small></span><span class="pr num">${u.price&&u.st!=="s"?sM(u.price):""}</span></button>`).join("")+(on.length>N?`<div class="empty">${t("more")(on.length-N)}</div>`:""):`<div class="empty">${t("none")}</div>`}
 $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(mob())fp(false);select(+b.dataset.go)}});
@@ -297,7 +299,7 @@ function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));retu
   ${row(t("landS"),u=>u.land?t("special"):t("standard"))}${row(t("zone"),u=>ZN[u.z][ar?1:0])}
   ${row("",u=>`<button class="btn line" style="height:36px;font-size:13px" data-go="${u.n}">${t("open")}</button>`)}</tbody></table>`)}
 
-$("#svOpen").onclick=()=>modal(t("savedT"),saved.filter(n=>byN[n]).length?`<div class="svl">${saved.filter(n=>byN[n]).map(n=>{const u=byN[n];return `<div class="it"><button class="go" data-go="${n}"><img src="img/${V[u.ty].img}.webp" alt=""><span>${t("villaN")(V[u.ty][lang])}<small>${t("plotN")(`<span class="num">${n}</span>`)} · ${t("st")[u.st]}${u.price&&u.st!=="s"?` · <span class="num">${fmt(u.price)}</span> ${t("sar")}`:""}</small></span></button><button class="ib" data-uns="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`}).join("")}</div>`:`<p class="empty">${t("savedE")}</p>`);
+$("#svOpen").onclick=()=>(barShut(),fp(false),modal(t("savedT"),saved.filter(n=>byN[n]).length?`<div class="svl">${saved.filter(n=>byN[n]).map(n=>{const u=byN[n];return `<div class="it"><button class="go" data-go="${n}"><img src="img/${V[u.ty].img}.webp" alt=""><span>${t("villaN")(V[u.ty][lang])}<small>${t("plotN")(`<span class="num">${n}</span>`)} · ${t("st")[u.st]}${u.price&&u.st!=="s"?` · <span class="num">${fmt(u.price)}</span> ${t("sar")}`:""}</small></span></button><button class="ib" data-uns="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`}).join("")}</div>`:`<p class="empty">${t("savedE")}</p>`));
 $("#cReg").onclick=()=>{const u=byN[sel];let pref=0;window.track&&track("lead_form_open",{plot:u.n,villa_type:V[u.ty]&&V[u.ty].en||u.ty,status:u.st});
   const sold=u.st==="s";modal(sold?t("regSim"):t("regT"),`<div class="rgf"><p class="sub">${sold?t("rSimT"):t("rText")}</p><p class="pl">${t("villaN")(V[u.ty][lang])} · ${t("plotN")(`<span class="num">${u.n}</span>`)}${sold?" · "+t("st").s:""}</p><label>${t("rName")}<input id="rN" autocomplete="name"></label><label>${t("rPhone")}<input id="rP" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
   <div class="seg" id="rPf">${t("rPrefs").map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${p}</button>`).join("")}</div><p class="err" id="rE" hidden>${t("rErr")}</p>
@@ -401,7 +403,7 @@ function fpPlace(){const f=$("#fp"),b=$("#fOpen").getBoundingClientRect(),bar=$(
 addEventListener("resize",()=>{if(!mob()&&!$("#fp").classList.contains("hide"))fpPlace()});
 /* tap outside any open menu closes it; on phones that tap is used only to close (no villa gets picked through it) */
 document.addEventListener("pointerdown",e=>{const T=e.target;let shut=0;
- const f=$("#fp");if(f&&!f.classList.contains("hide")&&!f.contains(T)&&!T.closest("#fOpen,#modal")){fp(false);shut=1}
+ const f=$("#fp");if(f&&!f.classList.contains("hide")&&!f.contains(T)&&!T.closest("#fOpen,#modal,#bar")){fp(false);shut=1}
  const sf=$("#sForm");if(sf&&sf.classList.contains("open")&&!T.closest(".search,#sForm,#sug")){$("#sIn").blur();$("#sug")&&$("#sug").classList.remove("on");if(mob())sf.classList.remove("open");shut=1}
  if(shut&&mob()&&T.closest("#map")){e.stopPropagation();e.preventDefault();window._swallow=1;setTimeout(()=>window._swallow=0,450)}},true);
 document.addEventListener("click",e=>{if(window._swallow&&e.target.closest("#map")){e.stopPropagation();e.preventDefault()}},true);
