@@ -159,7 +159,7 @@ map.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".zl .in,.a
   if(pts.size===1)drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};else if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:view.s,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,vx:view.x,vy:view.y};drag=null}});
 /* hover card: plot, type, status and price without opening the full card (desktop pointer only) */
 function hvTip(u,x,y){let el=document.getElementById("hvTip");if(!el){el=document.createElement("div");el.id="hvTip";el.className="glass dark";el.style.cssText="position:fixed;left:0;top:0;z-index:30;pointer-events:none;padding:9px 13px;border-radius:14px;font-size:12.5px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .15s;color:#f3f1e7";document.body.appendChild(el)}
-  if(!u||sel==u.n||!u.on){el.style.opacity=0;return}const ar=lang==="ar",SN={a:ar?"متاحة":"Available",r:ar?"محجوزة":"Reserved",s:ar?"مباعة":"Sold"}[u.st];
+  if(!u||sel||!u.on){el.style.opacity=0;return}const ar=lang==="ar",SN={a:ar?"متاحة":"Available",r:ar?"محجوزة":"Reserved",s:ar?"مباعة":"Sold"}[u.st];
   if(el._n!==u.n+lang){el._n=u.n+lang;el.innerHTML=`<b style="font-weight:600">${ar?"قطعة":"Plot"} ${u.n} · ${V[u.ty][lang]}</b><br><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[u.st]};margin-inline-end:6px"></span><span style="opacity:.85">${SN}${u.st!=="s"&&u.price?" · "+fmt(u.price)+(ar?" ر.س":" SAR"):""}</span>`}
   const w=el.offsetWidth,h=el.offsetHeight,W=innerWidth;let X=x+16,Y=y-h-14;if(X+w>W-10)X=x-w-16;if(Y<70)Y=y+20;el.style.transform=`translate(${X}px,${Y}px)`;el.style.opacity=1}
 map.addEventListener("pointerleave",()=>hvTip(null));
