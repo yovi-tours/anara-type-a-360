@@ -251,14 +251,14 @@ function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;con
   let y=yc-ch/2;y=Math.max(T,Math.min(B-ch,y));
   wr.style.transformOrigin=`${X<L?"100%":"0"} 50%`;card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
 function simOf(u){if(!u.xy)return[];return U.filter(x=>x!==u&&x.st==="a"&&x.ty===u.ty&&x.xy).map(x=>[x,Math.hypot(x.xy[0]-u.xy[0],x.xy[1]-u.xy[1])]).sort((a,b)=>a[1]-b[1]).slice(0,4)}
-const PAIR={2391:"D"};/* inventory: plot 2391 holds two villas, Type A + Type D (corner plot) */
+const PAIR={2391:"D"};/* plots with two villas show both: duplex = 2 identical units, 2391 = Shurooq + Dhuha */const NSA1={A:388.88,D:274.78,F:346.13};const nsaS=(u,r)=>{const f=x=>r?String(Math.round(x)):fA(x);return V[u.ty].duplex?`2 × ${f(u.nsa/2)}`:PAIR[u.n]?`${f(u.nsa)} + ${f(NSA1[PAIR[u.n]])}`:f(u.nsa)},bedS=u=>V[u.ty].duplex?`2 × ${V[u.ty].beds}`:PAIR[u.n]?`${V[u.ty].beds} + ${V[PAIR[u.n]].beds}`:V[u.ty].beds;/* inventory: plot 2391 holds two villas, Type A + Type D (corner plot) */
 function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
   $("#cBadges").innerHTML=`<span class="pno num">${u.n}</span>`;
   $("#cEy").innerHTML=`${t("plotN")(`<span class="num">${u.n}</span>`)} · ${t("dist")(ZN[u.z][ar?1:0])}`;
   $("#cName").textContent=t("villaN")(v[lang])+(PAIR[u.n]?" + "+V[PAIR[u.n]][lang]:"");
   $("#cPrice").innerHTML=u.st==="s"?"":u.price?`<span class="num">${fmt(u.price)}</span> <small>${t("sar")}</small>`:`<small>${t("onReq")}</small>`;$("#cSt").innerHTML=`<i style="background:${ST[u.st]}"></i>${t("st")[u.st]}`;
   const KI={land:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/>',nsa:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',beds:'<path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M7 9V6h10v3"/>',face:'<circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-5 1.5-1.5 5 5-1.5z"/>'};
-  $("#cKf").innerHTML=[[fA(Math.round(u.area)),t("land"),t("m2")],[fA(Math.round(u.nsa)),t("nsa"),t("m2")],[v.beds,t("beds"),""],[u.face?FACE[u.face][ar?1:0]:"—",t("face"),""]].map(k=>`<div><b>${/^[\d.,]+$/.test(String(k[0]))?`<span class="num">${k[0]}</span>`:k[0]}${k[2]?`<small>${k[2]}</small>`:""}</b><span>${k[1]}</span></div>`).join("");
+  $("#cKf").innerHTML=[[fA(Math.round(u.area)),t("land"),t("m2")],[nsaS(u,1),t("nsa"),t("m2")],[bedS(u),t("beds"),""],[u.face?FACE[u.face][ar?1:0]:"—",t("face"),""]].map(k=>`<div><b>${/^[\d.,×+ ]+$/.test(String(k[0]))?`<span class="num">${k[0]}</span>`:k[0]}${k[2]?`<small>${k[2]}</small>`:""}</b><span>${k[1]}</span></div>`).join("");
   const more=[];if(mob())more.push(t("dist")(ZN[u.z][ar?1:0]));if(u.front)more.push(`${t("front")} <span class="num">${fA(u.front)}</span> ${t("m")}`);if(u.side)more.push(`${t("side")} <span class="num">${fA(u.side)}</span> ${t("m")}`);else if(u.corner)more.push(t("corner"));more.push(t("park")(`<span class="num">${u.park}</span>`));if(u.land)more.push(t("special"));if(v.duplex)more.push(t("duplex"));
   $("#cMore").innerHTML=more.map(x=>`<span>${x}</span>`).join("");
   {const nb=$("#cNear");if(nb){const L=u.nr?NK.map(k=>[k,u.nr[k]]).filter(x=>x[1]<=400).sort((a,b)=>a[1]-b[1]).slice(0,3):[];nb.innerHTML=L.length?`<b>${t("nearT")}</b><div>`+L.map(([k,d])=>`<span><i><svg viewBox="0 0 24 24" class="ai">${AMI[k]}</svg>${T[lang].am[k]}</i><em>${d<=10?t("nextTo"):`<span class="num">${fmt(Math.round(d/5)*5||5)}</span> ${t("m")}`}</em></span>`).join("")+"</div>":"";nb.hidden=!L.length}}
@@ -275,7 +275,7 @@ $("#cClose").onclick=deselect;
 $("#cSave").onclick=()=>{const n=sel,i=saved.indexOf(n);window.track&&track(i<0?"villa_save":"villa_unsave",{plot:n});i<0?saved.push(n):saved.splice(i,1);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}$("#cSave").setAttribute("aria-pressed",saved.includes(n));svN();layerDirty=1;frame()};
 function svN(){layerDirty=1;$("#svN").textContent=saved.length||""}
 $("#cShare").onclick=()=>{window.track&&track("share",{plot:sel,content_type:"villa"});const u=byN[sel],v=V[u.ty],ar=lang==="ar";const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(v[lang])} · ${t("plotN")(u.n)}`;
-  const text=`${title}\n${u.st!=="s"&&u.price?fmt(u.price)+" "+t("sar")+" · ":""}${fA(u.area)} ${t("m2")} · ${v.beds} ${t("beds")}`;AnaraShare({url,title,text,img:`img/${v.img}.webp`})};
+  const text=`${title}\n${u.st!=="s"&&u.price?fmt(u.price)+" "+t("sar")+" · ":""}${fA(u.area)} ${t("m2")} · ${bedS(u)} ${t("beds")}`;AnaraShare({url,title,text,img:`img/${v.img}.webp`})};
 function cmpBtn(u){const on=cmp.includes(u.n);$("#cCmp").textContent=on?t("cmpOn"):t("cmpAdd");$("#cCmp").setAttribute("aria-pressed",on);$("#cCmp").style.background=on?"#ffffff24":""}
 let picking=0;
 $("#cCmp").onclick=()=>{const n=sel,i=cmp.indexOf(n);if(i>=0){cmp.splice(i,1);cmpBtn(byN[n]);trayDraw();return}if(cmp.length>=3){toast(t("cmpMax"));return}cmp.push(n);trayDraw();
@@ -291,8 +291,8 @@ function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));retu
   modal(t("cmpT"),`<table class="cmpT"><thead><tr><th></th>${L.map(u=>`<td><small>${t("plotN")(`<span class="num">${u.n}</span>`)}</small>${t("villaN")(V[u.ty][lang])}</td>`).join("")}</tr></thead><tbody>
   ${row(t("status"),u=>`<span class="pill" style="background:#ffffff12"><i style="background:${ST[u.st]}"></i>${t("st")[u.st]}</span>`)}
   ${row(t("price"),u=>u.st==="s"?"—":u.price?`<span class="num">${fmt(u.price)}</span> ${t("sar")}`:t("onReq"),best(u=>u.st==="s"?null:u.price,false))}
-  ${row(t("area"),u=>`<span class="num">${fA(u.area)}</span> ${t("m2")}`,best(u=>u.area,true))}${row(t("nsaL"),u=>`<span class="num">${fA(u.nsa)}</span> ${t("m2")}`,best(u=>u.nsa,true))}
-  ${row(t("bedsL"),u=>`<span class="num">${V[u.ty].beds}</span>`)}${row(t("parking"),u=>`<span class="num">${u.park}</span>`)}
+  ${row(t("area"),u=>`<span class="num">${fA(u.area)}</span> ${t("m2")}`,best(u=>u.area,true))}${row(t("nsaL"),u=>`<span class="num">${nsaS(u,0)}</span> ${t("m2")}`,best(u=>u.nsa,true))}
+  ${row(t("bedsL"),u=>`<span class="num">${bedS(u)}</span>`)}${row(t("parking"),u=>`<span class="num">${u.park}</span>`)}
   ${row(t("faceL"),u=>u.face?FACE[u.face][ar?1:0]:"—")}${row(t("front"),u=>u.front?`<span class="num">${fA(u.front)}</span> ${t("m")}`:"—")}${row(t("side"),u=>u.side?`<span class="num">${fA(u.side)}</span> ${t("m")}`:"—")}
   ${row(t("landS"),u=>u.land?t("special"):t("standard"))}${row(t("zone"),u=>ZN[u.z][ar?1:0])}
   ${row("",u=>`<button class="btn line" style="height:36px;font-size:13px" data-go="${u.n}">${t("open")}</button>`)}</tbody></table>`)}
