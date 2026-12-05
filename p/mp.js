@@ -89,7 +89,7 @@ function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far t
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);
   if(PAINT){/* paint: the status hue is laid on the villa's own surfaces, the render keeps its light and shade */
     if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";/* sunlit paving would stay white under a colour blend: a light multiply carries the status onto it */c.globalAlpha=TINT;c.drawImage(OCs[0],0,0);c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
-  else{c.globalAlpha=hz?.62:.5;c.drawImage(OCs[0],0,0);c.globalAlpha=.16;c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*.9;c.strokeStyle="#ffffff";for(const u of list)c.stroke(u.p)}c.restore();
+  else{c.globalAlpha=hz?.62:.5;c.drawImage(OCs[0],0,0);c.globalAlpha=.06;c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*.8;c.strokeStyle="#ffffff";for(const u of list)c.stroke(u.p)}c.restore();
   c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
 function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
