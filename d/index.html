@@ -1374,11 +1374,13 @@ function inPoly(P,u,v){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){co
 function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l)):0;return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
 function openPoly(e,sv){if(Array.isArray(e[0]))return e;const bt=e[3]!=null?e[3]:Math.max((sv==null?.6:sv)+.03,.62);return [[e[0],e[2]],[e[1],e[2]],[e[1],bt],[e[0],bt]]}
 function pickOpen(d,m){if(!cur)return null;const R=OPEN[cur.id];if(!R)return null;const u=(((Math.atan2(d.z,d.x)*R2D+cur.h)/360)%1+1)%1,v=.5-Math.asin(Math.max(-1,Math.min(1,d.y)))*R2D/180;
-  const az=Math.atan2(d.z,d.x)*R2D;let best=null,bw=9,near=null,nd=(m||0);
+  const az=Math.atan2(d.z,d.x)*R2D;let best=null,bw=9,near=null,nd=(m||0),foot=null,fd=9;
   for(const t in R){const ss=spots.filter(x=>x.to===t);if(!ss.length)continue;const s=ss.sort((p,q)=>Math.abs(norm(p.lo-az))-Math.abs(norm(q.lo-az)))[0];
     const sv=.5-s.la/180;for(const e of R[t]){const P=openPoly(e,sv);let lo=9,hi=-9;P.forEach(q=>{lo=Math.min(lo,q[0]);hi=Math.max(hi,q[0])});const w=hi-lo;
-      for(const uu of [u,u+1,u-1]){if(inPoly(P,uu,v)){if(w<bw){bw=w;best=s}}else if(m){const X=uu*360,Y=v*180;let dd=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++)dd=Math.min(dd,segD(X,Y,P[j][0]*360,P[j][1]*180,P[i][0]*360,P[i][1]*180));if(dd<nd){nd=dd;near=s}}}}}
-  return best||near}
+      let bt=-9;P.forEach(q=>{bt=Math.max(bt,q[1])});const same=!byId[t]||byId[t].floor===cur.floor;
+      for(const uu of [u,u+1,u-1]){if(inPoly(P,uu,v)){if(w<bw){bw=w;best=s}}else if(same&&v>bt-.005&&v<.975&&uu>=lo-(m||0)/360&&uu<=hi+(m||0)/360){const c=Math.abs(uu-(lo+hi)/2)-w/2;if(c<fd){fd=c;foot=s}}else if(m){const X=uu*360,Y=v*180;let dd=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++)dd=Math.min(dd,segD(X,Y,P[j][0]*360,P[j][1]*180,P[i][0]*360,P[i][1]*180));if(dd<nd){nd=dd;near=s}}}}}
+  /* floor in front of an opening (below its threshold, within its width) walks to it */
+  return best||near||foot}
 function pickFloor(cx,cy,wide){const _od=screenDir(cx,cy),_oh=pickOpen(_od,wide?4:1.5);if(_oh){pickFloor.near=false;return _oh}if(cur&&OPEN[cur.id]){pickFloor.near=false;return null}const d=screenDir(cx,cy);if(d.y>.06){if(!wide||d.y>.5)return null;const az0=Math.atan2(d.z,d.x)*R2D;let bb=null,bd=1e9;spots.forEach(s=>{if(byId[s.to]&&cur&&byId[s.to].floor!==cur.floor)return;const da=Math.abs(norm(s.lo-az0));if(da<9&&da<bd){bd=da;bb=s}});pickFloor.near=false;return bb}const az=Math.atan2(d.z,d.x)*R2D;
   const el=Math.asin(Math.min(1,Math.max(1e-3,-d.y))),de=Math.min(20,Math.max(.3,EYE/Math.tan(el)));
   pickFloor.near=false;let best=null,bs=1e9;spots.forEach(s=>{if(byId[s.to]&&cur&&byId[s.to].floor!==cur.floor)return;const da=Math.abs(norm(s.lo-az));if(da>(wide?34:18))return;const ds=EYE/Math.tan(Math.max(.02,-s.la*D2R));
