@@ -1247,8 +1247,8 @@ async function go(id,o={}){
 function tween(ms,fn){return new Promise(r=>{anim={t0:performance.now(),ms,fn,r}})}
 
 /* ======================= PRELOAD — neighbours first, then the rest of the floor, then the tour route ======================= */
-let preQ=[],preBusy=false;
-function preload(p){const want=[];(SPOTS[p.id]||[]).forEach(s=>want.push(s[2]));
+let preQ=[],preBusy=false,preHold=true,preLast=null;
+function preload(p){if(preHold){preLast=p;return}const want=[];(SPOTS[p.id]||[]).forEach(s=>want.push(s[2]));
   if(tourOn){want.unshift(ROUTE[(tourIdx+1)%ROUTE.length].id,ROUTE[(tourIdx+2)%ROUTE.length].id)}
   P.filter(q=>q.floor===p.floor).forEach(q=>want.push(q.id));ROUTE.forEach(r=>want.push(r.id));
   want.forEach(id=>tex("thumb_"+id+".jpg").catch(()=>{}));
@@ -1260,7 +1260,7 @@ let spots=[],hoverSpot=null;const tmp=new THREE.Vector3();
 function spotLabel(target){if(target[0]==="!")return t("soonName")[target.slice(1)]+" · "+t("soon");const a=cur,b=byId[target];if(b.floor!==a.floor)return (b.floor>a.floor?t("up"):t("down"))+" "+t("floors")[b.floor];return nm(b)}
 const arrowsEl=$("arrows");let arrows=[];
 const ARR_UP='<svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg>',ARR_DN='<svg viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg>';
-function buildSpots(){window.__hLook=0;window.__hTrig=Date.now();if(cur&&window.__hLast!==cur.id){window.__hLast=cur.id;const V=window.__hVis||(window.__hVis=new Set());const first=!V.has(cur.id);if(cur)V.add(cur.id);const nx=cur?new Set((SPOTS[cur.id]||[]).map(x=>x[2]).filter(id=>byId[id]&&byId[id].floor===cur.floor).concat(HINTX[cur.id]||[])).size:0;window.__arrT=first&&(V.size<=5||nx>=3)?Date.now():0}spots=[];arrows=[];arrowsEl.innerHTML="";hoverSpot=null;if(!cur)return;
+function buildSpots(){window.__hLook=0;window.__hTrig=Date.now();if(cur&&window.__hLast!==cur.id){window.__hLast=cur.id;const V=window.__hVis||(window.__hVis=new Set());const first=!V.has(cur.id);if(cur)V.add(cur.id);const nx=cur?new Set((SPOTS[cur.id]||[]).map(x=>x[2]).filter(id=>byId[id]&&byId[id].floor===cur.floor).concat(HINTX[cur.id]||[])).size:0;window.__arrT=(first&&(V.size<=5||nx>=3))||HINTX[cur.id]?Date.now():0}spots=[];arrows=[];arrowsEl.innerHTML="";hoverSpot=null;if(!cur)return;
   (SPOTS[cur.id]||[]).forEach(([u,v,to])=>{const lo=panoToPlan(cur,u),la=(.5-v)*180;spots.push({lo,la,to,v:dirVec(lo,la)});
     const b=byId[to];
     if(!b||b.floor===cur.floor)return;const upw=b.floor>cur.floor;
@@ -1315,6 +1315,10 @@ function placeSpots(){if(busy||measuring){hov.classList.remove("on");stage.class
    let g=window.__gz;if(g&&!hs.includes(g))g=null;if(g&&(now-g._gst>6500||!(now-g._gst<3400||now-g._glast<1800))){g._done=g._gin?1:0;g=null}
    if(!g||!g._gin){const c=hs.filter(a=>a._gin&&!a._done&&now-a._gin>550).sort((a,b)=>Math.abs(norm(a.lo-lon))-Math.abs(norm(b.lo-lon)))[0];if(c&&c!==g){g=c;g._gst=now}}
    window.__gz=g;if(!hintOK&&g&&!busy&&!measuring&&!tourOn&&!dollOn&&$("intro").hidden){const q=proj(g.v);if(q)placeF(g,[q[0],Math.max(H*.32,q[1])])}}
+  /* hint labels for spaces with no doorway in view (HINTX): shown every visit, whenever their direction is on screen */
+  if(!busy&&!measuring&&!tourOn&&!dollOn&&$("intro").hidden)hs.forEach(a=>{if(a._s||!(HINTX[cur.id]||[]).includes(a.to))return;const q=proj(a.v),d=norm(a.lo-lon);if(q&&q[0]>30&&q[0]<W-30&&Math.abs(d)<60){placeF(a,[q[0],Math.max(H*.32,q[1])]);return}
+    /* out of view: dock on the side it lies on, arrow turning toward it */
+    const k=d*sg>0?"r":"l";let xr=W-16,xl=16,yb=YBAND();a._s=1;a._c=(a.back?"wh back":"wh")+" on dock "+k;a.el.style.transform=`translate(${k==="l"?xl:xr}px,${(k==="r"?Math.max(H*.34,150):yb).toFixed(0)}px)`});
   hs.forEach(a=>{if(a._hide&&a._s)a._c=a.back?"wh back":"wh";if(a.el.className!==a._c)a.el.className=a._c;if(a._s){const r=Math.round(norm(a.lo-lon)*sg);if(a._r!==r){a._r=r;const ad=Math.abs(r),D=lang==="ar"?["للأمام","على يمينك","على يسارك","للخلف","للخلف جهة اليمين","للخلف جهة اليسار"]:["Ahead","On your right","On your left","Behind you","Behind, to the right","Behind, to the left"],k=ad<16?0:ad<=120?(r>0?1:2):ad>=165?3:(r>0?4:5);if(a._k!==k){a._k=k;(a._dr||(a._dr=a.el.querySelector(".dr"))).textContent=D[k]}const sv=a._sv||(a._sv=a.el.querySelector(".ar svg"));sv.style.transform="rotate("+r+"deg)"}}});
   {const fz=(placeSpots.fz=(placeSpots.fz||0)+1);if(hs.some(a=>a._s)||fz%10===0){const pad=8,taken=[],ui=[...document.querySelectorAll("#room,.tools,#mini,.actions,.dock,#floors,#toast,#floorCard,#askPop")].filter(e=>{if(e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&+c.opacity>.3}).map(e=>e.getBoundingClientRect()).filter(r=>r.width);const I=(A,B,p)=>A.left<B.right+p&&A.right>B.left-p&&A.top<B.bottom+p&&A.bottom>B.top-p;
  document.querySelectorAll(".stairbtn.on .arr").forEach(e=>{const r0=e.getBoundingClientRect();if(!r0.width)return;let dx=+(e.dataset.dx||0),need=0;if(r0.right>W-10)need=W-10-r0.right;else if(r0.left<10)need=10-r0.left;if(Math.abs(need)>.5){dx+=need;e.dataset.dx=dx;e.style.translate=dx.toFixed(1)+"px 0"}const R={left:r0.left+need,right:r0.right+need,top:r0.top,bottom:r0.bottom};const cov=ui.some(u=>I(R,u,4))||R.top<0||R.bottom>H;e.parentNode.style.visibility=cov?"hidden":"";if(!cov)taken.push(R)});
@@ -1454,7 +1458,7 @@ addEventListener("keydown",e=>{if(!$("big").hidden){if(e.key==="Escape")closeBig
 
 /* ======================= MAPS ======================= */
 function makeMap(root,labels,onPick){const img=root.querySelector("img"),pins=root.querySelector(".pins");let fi=-1,cn=null;
-  function render(f){fi=f;img.src=FLOORS[f].plan;img.width=FLOORS[f].w;img.height=FLOORS[f].h;pins.innerHTML="";
+  function render(f){fi=f;if(window.__planOk)img.src=FLOORS[f].plan;else img.dataset.src=FLOORS[f].plan;img.width=FLOORS[f].w;img.height=FLOORS[f].h;pins.innerHTML="";
     P.filter(p=>p.floor===f).forEach(p=>{const b=document.createElement("button");b.className="pin";b.dataset.id=p.id;b.style.left=p.x+"%";b.style.top=p.y+"%";b.title=nm(p);b.setAttribute("aria-label",nm(p));
       b.onclick=e=>{e.stopPropagation();if(root.dataset.dragged==="1")return;onPick&&onPick(p.id);stopTour();if(!(window.__pickTell&&window.__pickTell(p.id)))go(p.id,{look:1})};pins.appendChild(b);
       if(labels){const l=document.createElement("span");l.className="plbl"+(/bath|wc|wash|laundry|wardrobe|corridor|lobby|entrance|living-2|pantry|stairs/.test(p.id)?" minor":/maid-room|guard-room/.test(p.id)?" noar":"");l.style.left=p.x+"%";l.style.top=p.y+"%";l.innerHTML=nm(p)+(p.dims?"<small>≈ "+fmt(p.dims[0]*p.dims[1],1)+" "+t("m2")+"</small>":"");pins.appendChild(l)}});
@@ -1913,9 +1917,9 @@ const start=hashId||"gf-front-garden";
 /* branded loading screen until the first view (and its neighbours) are ready */
 let bootP=.08;const bootTick=setInterval(()=>{bootP=Math.min(.9,bootP+.04);$("bootFill").style.width=bootP*100+"%"},180);
 const BOOT_T0=performance.now();/* the ANARA by SUMOU loading screen stays at least 3 s so the lockup is seen */
-function bootDone(){clearInterval(bootTick);{const r=3000-(performance.now()-BOOT_T0);if(r>500)$("bootFill").style.transition="width "+Math.round(r-300)+"ms cubic-bezier(.4,0,.2,1)"}$("bootFill").style.width="100%";setTimeout(()=>{$("boot").classList.add("out");setTimeout(()=>$("boot").hidden=true,800)},Math.max(350,3000-(performance.now()-BOOT_T0)))}
+function bootDone(){if(bootDone._d)return;bootDone._d=1;clearInterval(bootTick);setTimeout(()=>{window.__planOk=1;document.querySelectorAll("img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")});preHold=false;if(preLast)preload(preLast)},400);{const r=3000-(performance.now()-BOOT_T0);if(r>500)$("bootFill").style.transition="width "+Math.round(r-300)+"ms cubic-bezier(.4,0,.2,1)"}$("bootFill").style.width="100%";setTimeout(()=>{$("boot").classList.add("out");setTimeout(()=>$("boot").hidden=true,800)},Math.max(350,3000-(performance.now()-BOOT_T0)))}
 setTimeout(bootDone,9000);
-go(start,{first:true,lon:hLon??(start==="gf-front-garden"?-90:undefined),lat:hLat}).then(()=>Promise.race([Promise.all((SPOTS[start]||[]).slice(0,2).map(x=>tex("pano_"+x[2]+".jpg").catch(()=>{}))),wait(2500)])).then(()=>{bootDone();if(hashId){$("intro").hidden=true;hintToast();setTimeout(()=>{try{if(!tourOn&&cur)floorIntro(cur.floor)}catch(e){}},900)}});
+go(start,{first:true,lon:hLon??(start==="gf-porch"?-90:undefined),lat:hLat}).then(()=>{bootDone();if(hashId){$("intro").hidden=true;hintToast();setTimeout(()=>{try{if(!tourOn&&cur)floorIntro(cur.floor)}catch(e){}},900)}});
 function enterHome(then){const it=$("intro");it.classList.add("out");setTimeout(()=>it.hidden=true,900);targetFov=FOV0;
   const l0=lon,dl=cur&&cur.id==="gf-front-garden"?norm(VIEW["gf-front-garden"]-lon):0;heroA=null;lastInteract=performance.now();const s=spheres[front],dir=dirVec(l0+dl,0);busy=true;s.position.copy(dir).multiplyScalar(R*.5);camera.fov=58;
   return tween(reduceMotion()?1:1800,k=>{window.__arrT=Date.now()-300;const e=1-Math.pow(1-k,3);lon=l0+dl*Math.min(1,k*1.6>1?1:1-Math.pow(1-k*1.6,3));s.position.copy(dir).multiplyScalar(R*.5*(1-e));camera.fov=58+(targetFov-58)*e}).then(()=>{s.position.set(0,0,0);busy=false;then&&then();setTimeout(()=>{try{if(!tourOn&&cur&&$("floorCard").hidden)floorIntro(cur.floor)}catch(e){}},450)})}
