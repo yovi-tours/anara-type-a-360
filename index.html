@@ -3161,3 +3161,6 @@ $("shMore").onclick=()=>{try{navigator.share({title:document.title,url:shareURL(
   if(n)track(n,Object.assign({plot},n==="generate_lead"?{channel:"whatsapp",villa_type:"Shurooq"}:{}))},true);
  const f=$$("regPop");if(f)f.addEventListener("submit",()=>setTimeout(()=>{if($$("rgErr")&&!$$("rgErr").hidden)track("lead_form_error",{plot});else track("lead_form_submit",{plot})},0),true);
 })();</script>
+<style id="capHide">.wh .cap.cv,.dchip.cv{opacity:0!important;pointer-events:none!important}body:has(.pop:not([hidden])) #floorCard{opacity:0!important;pointer-events:none}</style>
+<script>/* a floating label never sits on the mini plan or the floor card */
+setInterval(()=>{try{const B=["mini","floorCard"].map(i=>document.getElementById(i)).filter(e=>e&&!e.hidden&&e.offsetWidth&&+getComputedStyle(e).opacity>.05).map(e=>e.getBoundingClientRect());document.querySelectorAll(".wh .cap,.dchip").forEach(c=>{c.classList.remove("cv");const r=c.getBoundingClientRect();if(!r.width)return;c.classList.toggle("cv",B.some(b=>r.left<b.right+6&&r.right>b.left-6&&r.top<b.bottom+6&&r.bottom>b.top-6))})}catch(e){}},50);</script>
