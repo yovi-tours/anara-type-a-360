@@ -3043,3 +3043,25 @@ $("shMore").onclick=()=>{try{navigator.share({title:document.title,url:shareURL(
   if(n)track(n,Object.assign({plot},n==="generate_lead"?{channel:"whatsapp",villa_type:"Dhai"}:{}))},true);
  const f=$$("regPop");if(f)f.addEventListener("submit",()=>setTimeout(()=>{if($$("rgErr")&&!$$("rgErr").hidden)track("lead_form_error",{plot});else track("lead_form_submit",{plot})},0),true);
 })();</script>
+<style id="dringCss">
+.dring{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;transition:opacity .35s}
+.dring.on{opacity:1}
+.dring i{position:absolute;left:-14px;top:-7px;width:28px;height:14px;border-radius:50%;background:#fffdf51f;box-shadow:0 0 0 1.5px #fffdf5e6,0 0 12px 2px #0006,inset 0 0 6px #ffffff66}
+.dring i:before{content:"";position:absolute;left:50%;top:50%;width:6px;height:3px;margin:-1.5px 0 0 -3px;border-radius:50%;background:#fffdf5}
+.dring i:after{content:"";position:absolute;inset:-4px -8px;border-radius:50%;border:1px solid #fffdf5;opacity:0;animation:dringp 2.8s ease-out infinite}
+@keyframes dringp{0%{transform:scale(.55);opacity:.75}100%{transform:scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dring i:after{animation:none}}
+body.asking .dring{opacity:0!important}
+.dring b{position:absolute;left:0;top:-40px;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 inherit;letter-spacing:.01em;color:#fffdf5;padding:7px 11px;border-radius:999px;background:#1a1f0ea8;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff2e,0 4px 14px -6px #000a;opacity:0;transition:opacity .3s}
+.dchip{position:absolute;left:0;top:0;white-space:nowrap;font-weight:500;font-size:12.5px;line-height:1;letter-spacing:.01em;color:#fffdf5;padding:8px 12px;border-radius:999px;background:#1a1f0eb0;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff2e,0 4px 14px -6px #000a;opacity:0;pointer-events:none;transition:opacity .3s}.dchip.on{opacity:1}body.asking .dchip{opacity:0!important}
+</style>
+<script>
+/* Way-finding: every doorway you can walk through shows a quiet ring on its floor, so nothing clickable has to be guessed */
+/* doorway audit 5 Dec: door sheets of every panorama reviewed */
+OPEN["gf-porch"]["gf-driver-room"]=[[-0.045,0.175,0.28,0.71]];   /* the driver-room door itself, with its wall */
+const NAMED={"gf-porch":["gf-driver-room"],"gf-driver-room":["gf-porch"],"sf-terrace-2":["sf-lobby"],"sf-terrace":["sf-lobby-2"],"sf-lobby":["sf-terrace-2"],"gf-living":["gf-garden"],"gf-garden":["gf-living","gf-family-entrance"],"sf-maid-room":["sf-balcony"],"sf-balcony":["sf-maid-room"]};
+(function(){let rings=[];const _b=buildSpots,_p=placeSpots;
+buildSpots=function(){_b();rings=[];if(!cur)return;(SPOTS[cur.id]||[]).forEach(([u,v,to])=>{const b=byId[to];if(!b||b.floor!==cur.floor)return;const el=document.createElement("span");const named=(NAMED[cur.id]||[]).includes(to);el.className="dring";el.innerHTML="<i></i>";let chip=null;if(named){chip=document.createElement("span");chip.className="dchip";chip.textContent=nm(b);arrowsEl.appendChild(chip)}arrowsEl.appendChild(el);const la=(.5-v)*180;rings.push({el,to,named,chip,cv:chip&&dirVec(panoToPlan(cur,u),Math.max(-14,(.5-v)*180*.3)),s:Math.max(.5,Math.min(1.15,-la/26)),v:dirVec(panoToPlan(cur,u),la)})})};
+placeSpots=function(){_p();const show=!busy&&!measuring&&!tourOn&&!(typeof dollOn!=="undefined"&&dollOn);rings.forEach(a=>{tmp.copy(a.v).multiplyScalar(100).project(camera);const vis=show&&tmp.z<1&&Math.abs(tmp.x)<1.02&&Math.abs(tmp.y)<1.02;a.el.classList.toggle("on",vis);if(vis){const X=(tmp.x+1)/2*innerWidth,Y=(1-tmp.y)/2*innerHeight;a.el.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;a.el.firstChild.style.transform=`scale(${a.s.toFixed(2)})`;}if(a.chip){tmp.copy(a.cv).multiplyScalar(100).project(camera);const W=innerWidth,H=innerHeight,cw=(a._w||(a._w=a.chip.offsetWidth)||90)/2+10,X=(tmp.x+1)/2*W,Y=(1-tmp.y)/2*H;const on=show&&tmp.z<1&&X>-20&&X<W+20&&Y>60&&Y<H&&!(hoverSpot&&hoverSpot.to===a.to);a.chip.classList.toggle("on",on);if(on){let x=Math.max(cw,Math.min(W-cw,X));const y=Math.max(H<760?190:170,Math.min(H-(H<760?210:150),Y));try{const r=document.querySelector(".tools").getBoundingClientRect();if(r.width&&y>r.top-22&&y<r.bottom+22){if(r.left>W/2)x=Math.min(x,r.left-cw-4);else x=Math.max(x,r.right+cw+4)}}catch(e){}a.chip.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`}}})};
+try{buildSpots()}catch(e){}})();
+</script>
