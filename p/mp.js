@@ -5,7 +5,7 @@ const TOUR_A="../",TEL="920028029";
 const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhai",beds:4,img:"v_dhuha",tour:"../d/"},F:{ar:"فجر",en:"Fajr",beds:5,img:"v_fajr",tour:"../c/",duplex:1}};
 const FACE={N:["North","الشمال"],NE:["North-east","الشمال الشرقي"],E:["East","الشرق"],SE:["South-east","الجنوب الشرقي"],S:["South","الجنوب"],SW:["South-west","الجنوب الغربي"],W:["West","الغرب"],NW:["North-west","الشمال الغربي"]};
 const ZN={NW:["North-West","الشمال الغربي"],SE:["South-East","الجنوب الشرقي"]};
-const ST={a:"#a3b56b",r:"#dcc27a",s:"#c98667"};
+const ST={a:"#a3b56b",r:"#dcc27a",s:"#c8605c"};
 const AMI={mosque:'<path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4V2M9 21v-4a3 3 0 0 1 6 0v4"/>',spine:'<path d="M12 22V12M12 12c0-5 4-8 8-8 0 5-4 8-8 8zM12 15c0-4-3-6-7-6 0 4 3 6 7 6z"/>',hub:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',wadi:'<path d="M3 17c3-3 5 1 9-2s5-7 9-7M3 21c3-3 5 1 9-2s5-6 9-6"/>',club:'<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 14V5a2 2 0 0 1 4 0M13 14V5a2 2 0 0 1 4 0M7 9h6"/>',retail:'<path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/>'};
 const T={
 ar:{home:"الرئيسية",nLoc:"الموقع",nPlan:"المخطط العام",tour360s:"جولة 360°",viewD:"عرض الحي",all2:"كل الأحياء",title:"المخطط العام | أنارا من سمو",views:[["من طريق الدمام","01"],["من الشمال","02"],["من الغرب","03"],["من الأعلى","04"]],search:"رقم القطعة",saved:"المحفوظة",filters:"تصفية",
@@ -76,7 +76,7 @@ function paths(){U.forEach(u=>{const v=S.u[u.n];if(!v){u.p=null;return}const p=n
 const layer=document.createElement("canvas");const LW=matchMedia('(pointer:coarse)').matches?2400:4000,LH=LW*9/16;layer.width=LW;layer.height=LH;const lctx=layer.getContext("2d");let layerDirty=1,lastV="",movedAt=0,crisp=0;
 const OCM=new WeakMap();let UD=null;
 /* paint (default): status hue laid on each villa's own surfaces; ?paint=0 shows the old flat tint */
-const PAINT=/[?&]paint=0/.test(location.search)?0:1,PAINT_A=.56,PST={a:"#a5ae84",r:"#d3c397",s:"#c19784"},PED={a:"#8a9562",r:"#b7a473",s:"#a67a66"};/* the wash is quieter than the legend dots: same hues, about 40% less saturation */
+const PAINT=/[?&]paint=0/.test(location.search)?0:1,PAINT_A=.56,PST={a:"#a5ae84",r:"#d3c397",s:"#cc6f6c"},PED={a:"#8a9562",r:"#b7a473",s:"#a24a48"};/* the wash is quieter than the legend dots: same hues, about 40% less saturation */
 /* estate-wash edge: like a surveyor's hand-tinted plan, the colour runs a little deeper along each property line, kept inside it */
 function edges(c,k,ox,oy,px,clip,w){c.save();c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*w*2;for(const u of U){if(!u.p||!u.on)continue;if(hz&&u.z!==hz)continue;if(F.zn&&u.z!==F.zn)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;c.save();c.clip(u.p);c.strokeStyle=PED[u.st];c.stroke(u.p);c.restore()}c.restore()}
 const elayer=document.createElement("canvas");
@@ -344,7 +344,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id43`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id44`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame

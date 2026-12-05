@@ -939,6 +939,11 @@ body.asking .wh{opacity:0!important;pointer-events:none!important;transition:opa
 .primary:not(.dback):hover,#enter:hover{background:linear-gradient(180deg,#efe4bd,#c4b682)!important}
 .primary:not(.dback) svg,#enter svg{stroke:currentColor}
 </style>
+<style>/* phone held sideways: little height, so the intro text sits low and compact under the language switch */
+@media (max-height:480px) and (orientation:landscape){#intro .in{top:auto!important;bottom:calc(var(--bot) + 6px)!important;transform:none!important;zoom:.8}}
+/* the room card never shows through a floor card */
+body:has(#floorCard:not(.out):not([hidden])) #room{opacity:0!important;pointer-events:none;transition:opacity .3s}
+</style>
 
 <div id="stage"></div>
 <div id="vig"></div>
