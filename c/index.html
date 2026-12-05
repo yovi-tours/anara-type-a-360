@@ -1514,7 +1514,7 @@ function ui(){if(!cur)return;const f=cur.floor;
   mini.render(f);if(!$("big").hidden){big.render(big.floor);bigFloors()}
   if(dollOn)dollUI();
   buildSpots();}
-document.querySelectorAll(".lang .chip").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("tourLang",lang)}catch(e){}ui();roomCard(false)});
+document.querySelectorAll(".lang .chip").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{if(!$("floorCard").hidden)fcHide()}catch(e){}try{localStorage.setItem("tourLang",lang)}catch(e){}ui();roomCard(false)});
 $("zIn").onclick=()=>{if(dollOn){dDistT=Math.max(10,dDistT*.8);dTouched=true}else targetFov=Math.max(FMIN,targetFov-10)};$("zOut").onclick=()=>{if(dollOn){dDistT=Math.min(80,dDistT*1.25);dTouched=true}else targetFov=Math.min(FMAX,targetFov+10)};
 $("bMeasure").onclick=()=>setMeasure(!measuring);$("mClear").onclick=clearMeasure;$("mDone").onclick=()=>setMeasure(false);
 $("bInfo").onclick=()=>{showInfo=!showInfo;$("bInfo").setAttribute("aria-pressed",showInfo);$("room").classList.toggle("collapsed",!showInfo)};
