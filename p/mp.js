@@ -251,10 +251,11 @@ function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;con
   let y=yc-ch/2;y=Math.max(T,Math.min(B-ch,y));
   wr.style.transformOrigin=`${X<L?"100%":"0"} 50%`;card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
 function simOf(u){if(!u.xy)return[];return U.filter(x=>x!==u&&x.st==="a"&&x.ty===u.ty&&x.xy).map(x=>[x,Math.hypot(x.xy[0]-u.xy[0],x.xy[1]-u.xy[1])]).sort((a,b)=>a[1]-b[1]).slice(0,4)}
+const PAIR={2391:"D"};/* inventory: plot 2391 holds two villas, Type A + Type D (corner plot) */
 function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
   $("#cBadges").innerHTML=`<span class="pno num">${u.n}</span>`;
   $("#cEy").innerHTML=`${t("plotN")(`<span class="num">${u.n}</span>`)} · ${t("dist")(ZN[u.z][ar?1:0])}`;
-  $("#cName").textContent=t("villaN")(v[lang]);
+  $("#cName").textContent=t("villaN")(v[lang])+(PAIR[u.n]?" + "+V[PAIR[u.n]][lang]:"");
   $("#cPrice").innerHTML=u.st==="s"?"":u.price?`<span class="num">${fmt(u.price)}</span> <small>${t("sar")}</small>`:`<small>${t("onReq")}</small>`;$("#cSt").innerHTML=`<i style="background:${ST[u.st]}"></i>${t("st")[u.st]}`;
   const KI={land:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/>',nsa:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',beds:'<path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M7 9V6h10v3"/>',face:'<circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-5 1.5-1.5 5 5-1.5z"/>'};
   $("#cKf").innerHTML=[[fA(Math.round(u.area)),t("land"),t("m2")],[fA(Math.round(u.nsa)),t("nsa"),t("m2")],[v.beds,t("beds"),""],[u.face?FACE[u.face][ar?1:0]:"—",t("face"),""]].map(k=>`<div><b>${/^[\d.,]+$/.test(String(k[0]))?`<span class="num">${k[0]}</span>`:k[0]}${k[2]?`<small>${k[2]}</small>`:""}</b><span>${k[1]}</span></div>`).join("");
@@ -324,7 +325,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id37`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id38`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
