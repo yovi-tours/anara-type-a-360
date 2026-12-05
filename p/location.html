@@ -85,7 +85,7 @@ body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.aho
 #pcard .x{position:absolute;top:8px;inset-inline-end:8px;width:30px;height:30px}
 #pcard .btn{height:38px;font-size:12.5px;width:100%}
 /* list */
-#lpanel{position:fixed;z-index:30;top:84px;inset-inline-end:var(--g);width:300px;max-height:calc(100% - 84px - 56px);display:flex;flex-direction:column;transition:max-height .5s var(--ease)}
+#lpanel{position:fixed;z-index:30;top:84px;right:var(--g);/* always on the east side: every nearby place lies west or south of Anara, so the list never hides one (Arabic too) */width:300px;max-height:calc(100% - 84px - 56px);display:flex;flex-direction:column;transition:max-height .5s var(--ease)}
 #lpanel .hd{display:flex;align-items:center;gap:8px;padding:10px 10px 6px 16px;cursor:pointer}
 [dir=rtl] #lpanel .hd{padding:10px 16px 6px 10px}
 #lpanel .hd b{flex:1;font-weight:500;font-size:14px}#lpanel .hd .hcnt{color:var(--ink-3);font-weight:400}
@@ -106,7 +106,8 @@ body.cmpon .ahome .hc,body.cmpon .ahome .beam{opacity:0;pointer-events:none}.aho
 #places li .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;flex:none}
 #places li .nm{flex:1;line-height:1.35}
 #places li .tm{font-size:12px;color:var(--ink-2);white-space:nowrap}
-.lctrl{position:fixed;z-index:30;bottom:var(--g);inset-inline-start:var(--g);display:flex;flex-direction:column;gap:10px;align-items:center}
+.lctrl{position:fixed;z-index:30;bottom:var(--g);left:var(--g);/* opposite the places list, both languages */display:flex;flex-direction:column;gap:10px;align-items:center}
+@media (min-width:861px){.pwc{left:auto!important;right:16px!important}}
 .lctrl .zb{display:flex;flex-direction:column;padding:4px;border-radius:26px}
 .lnote{position:fixed;z-index:20;bottom:6px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--ink-3);white-space:nowrap;text-shadow:0 1px 4px #000}
 #pcard{width:300px}
@@ -250,6 +251,6 @@ button,a,.chip,[role=button]{touch-action:manipulation}
 <script src="c.js?v=18"></script>
 <script src="strings.js?v=11"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=11"></script>
-<script src="loc.js?v=64"></script>
+<script src="loc.js?v=65"></script>
 </body>
 </html>
