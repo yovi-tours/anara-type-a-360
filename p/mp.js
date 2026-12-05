@@ -2,7 +2,7 @@ const T3=false;/* canvas everywhere: a huge GPU layer glitches Chrome (black til
 "use strict";
 /* Anara masterplan · canvas-drawn plot shells over deep-zoom renders */
 const TOUR_A="../",TEL="920028029";
-const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhuha",beds:4,img:"v_dhuha",tour:"../d/"},F:{ar:"فجر",en:"Fajr",beds:5,img:"v_fajr",tour:"../c/",duplex:1}};
+const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhai",beds:4,img:"v_dhuha",tour:"../d/"},F:{ar:"فجر",en:"Fajr",beds:5,img:"v_fajr",tour:"../c/",duplex:1}};
 const FACE={N:["North","الشمال"],NE:["North-east","الشمال الشرقي"],E:["East","الشرق"],SE:["South-east","الجنوب الشرقي"],S:["South","الجنوب"],SW:["South-west","الجنوب الغربي"],W:["West","الغرب"],NW:["North-west","الشمال الغربي"]};
 const ZN={NW:["North-West","الشمال الغربي"],SE:["South-East","الجنوب الشرقي"]};
 const ST={a:"#8fbf6a",r:"#e0a948",s:"#c2654f"};
@@ -251,7 +251,7 @@ function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;con
   let y=yc-ch/2;y=Math.max(T,Math.min(B-ch,y));
   wr.style.transformOrigin=`${X<L?"100%":"0"} 50%`;card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
 function simOf(u){if(!u.xy)return[];return U.filter(x=>x!==u&&x.st==="a"&&x.ty===u.ty&&x.xy).map(x=>[x,Math.hypot(x.xy[0]-u.xy[0],x.xy[1]-u.xy[1])]).sort((a,b)=>a[1]-b[1]).slice(0,4)}
-const PAIR={2391:"D"};/* plots with two villas show both: duplex = 2 identical units, 2391 = Shurooq + Dhuha */const NSA1={A:388.88,D:274.78,F:346.13};const nsaS=(u,r)=>{const f=x=>r?String(Math.round(x)):fA(x);return V[u.ty].duplex?`2 × ${f(u.nsa/2)}`:PAIR[u.n]?`${f(u.nsa)} + ${f(NSA1[PAIR[u.n]])}`:f(u.nsa)},bedS=u=>V[u.ty].duplex?`2 × ${V[u.ty].beds}`:PAIR[u.n]?`${V[u.ty].beds} + ${V[PAIR[u.n]].beds}`:V[u.ty].beds;/* inventory: plot 2391 holds two villas, Type A + Type D (corner plot) */
+const PAIR={2391:"D"};/* plots with two villas show both: duplex = 2 identical units, 2391 = Shurooq + Dhai */const NSA1={A:388.88,D:274.78,F:346.13};const nsaS=(u,r)=>{const f=x=>r?String(Math.round(x)):fA(x);return V[u.ty].duplex?`2 × ${f(u.nsa/2)}`:PAIR[u.n]?`${f(u.nsa)} + ${f(NSA1[PAIR[u.n]])}`:f(u.nsa)},bedS=u=>V[u.ty].duplex?`2 × ${V[u.ty].beds}`:PAIR[u.n]?`${V[u.ty].beds} + ${V[PAIR[u.n]].beds}`:V[u.ty].beds;/* inventory: plot 2391 holds two villas, Type A + Type D (corner plot) */
 function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
   $("#cBadges").innerHTML=`<span class="pno num">${u.n}</span>`;
   $("#cEy").innerHTML=`${t("plotN")(`<span class="num">${u.n}</span>`)} · ${t("dist")(ZN[u.z][ar?1:0])}`;
