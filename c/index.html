@@ -1062,8 +1062,8 @@ const B=(u,la,f,sw,eh,et,ah,at,act)=>[u,la,f,{en:[eh,et],ar:[ah,at]},act,sw];
 const BV=(vi,...a)=>{const b=B(...a);b.vi=vi;return b};
 const ROUTE=[
  {id:"gf-front-garden",ch:0,b:[
-  B(0.55,10,104,-0.06,"Welcome to the Fajr Villa","Welcome, and thank you for coming. This is the Fajr villa. Three floors, about three hundred and forty-six square metres. Come, let me show you around.","حيّاك الله في فيلا فجر","هلا والله وحيّاك الله، نوّرت فيلا فجر. ثلاثة أدوار، ومساحتها تقريباً ثلاثمية وستة وأربعين متر. تفضّل معي، خلّني أوريك البيت.","facts"),
-  B(0.62,0,102,0.08,"Everything a family needs","Five bedrooms, two separate entrances, a driver's room and a maid's room, and a private roof terrace.","كل اللي تحتاجه العائلة","خمس غرف نوم، ومدخلين مستقلين، وغرفة للسواق وغرفة للخادمة، وسطح خاص للعايلة.")]},
+  B(0.47,6,104,-0.06,"Welcome to the Fajr Villa","Welcome, and thank you for coming. This is the Fajr villa. Three floors, about three hundred and forty-six square metres. Come, let me show you around.","حيّاك الله في فيلا فجر","هلا والله وحيّاك الله، نوّرت فيلا فجر. ثلاثة أدوار، ومساحتها تقريباً ثلاثمية وستة وأربعين متر. تفضّل معي، خلّني أوريك البيت.","facts"),
+  B(0.67,-2,102,0.08,"Everything a family needs","Five bedrooms, two separate entrances, a driver's room and a maid's room, and a private roof terrace.","كل اللي تحتاجه العائلة","خمس غرف نوم، ومدخلين مستقلين، وغرفة للسواق وغرفة للخادمة، وسطح خاص للعايلة.")]},
  {id:"gf-majlis",ch:1,b:[
   B(0.54,-3,98,0.16,"Men's majlis · 4.5 × 3.7 m · ≈ 16.7 m²","This is the men's majlis. It has its own entrance, so your guests never cross the family side.","مجلس الرجال · 4.5 × 3.7 م · ≈ 16.7 م²","وهذا مجلس الرجال. له مدخل مستقل، وضيوفك ما يمرّون على جهة العايلة أبد.","floor")]},
  {id:"gf-men-wash",b:[
@@ -1076,19 +1076,19 @@ const ROUTE=[
   B(0.76,-3,102,-0.08,"Living area · 11.2 × 4.3 m · ≈ 48.2 m²","Now, look down the room. With the hall, that's about eleven metres of open family space.","صالة المعيشة · 11.2 × 4.3 م · ≈ 48.2 م²","والحين، شوف طول الصالة. مع الممر، تقريباً أحد عشر متر، مساحة مفتوحة تجمع العايلة كلها."),
   B(0.3,0,98,0.12,"The garden, brought inside","And along the side, full-height glass opens it to the garden.","الحديقة داخل البيت","وعلى الجنب، زجاج من الأرض للسقف، يفتحها على الحديقة.")]},
  {id:"gf-stairs",b:[
-  B(0.6,3,100,0.18,"A planted courtyard at the heart","The stair wraps around a courtyard tree, and pulls daylight right into the centre of the home.","فناء مزروع في القلب","والدرج يلتف حول شجرة الفناء، والنور الطبيعي يوصل لوسط البيت.")]},
+  B(0.72,4,100,0.18,"A planted courtyard at the heart","The stair wraps around a courtyard tree, and pulls daylight right into the centre of the home.","فناء مزروع في القلب","والدرج يلتف حول شجرة الفناء، والنور الطبيعي يوصل لوسط البيت.")]},
  {id:"gf-kitchen",b:[
   B(0.22,20,104,0.26,"Closed kitchen · 3.5 × 3.5 m · ≈ 12.3 m²","The kitchen is closed, with worktops on three sides, a window, and, look up, a skylight.","مطبخ مغلق · 3.5 × 3.5 م · ≈ 12.3 م²","المطبخ مغلق. أسطح العمل على ثلاث جهات، وشباك، وفوقه فتحة سماوية تنوّر المكان."),
   B(0.82,4,102,0.08,"Laundry next door","Through this door is the service side, with the laundry right next to it.","غرفة الغسيل جنبه","ومن هذا الباب جهة الخدمات، وغرفة الغسيل جنبه.")]},
  {id:"gf-maid-room",b:[
-  B(0.3,-8,102,0.3,"Maid's room · driver's room outside","And here, the maid's room, with its own bathroom. The driver's room is separate, outside by the front entrance, with a bathroom of its own.","غرفة الخادمة · غرفة السائق خارجية","وهنا غرفة الخادمة بدورة مياهها. وغرفة السواق مستقلة برّا عند المدخل الأمامي، ولها دورة مياه خاصة.")]},
+  B(0.3,-16,102,0.12,"Maid's room · driver's room outside","And here, the maid's room, with its own bathroom. The driver's room is separate, outside by the front entrance, with a bathroom of its own.","غرفة الخادمة · غرفة السائق خارجية","وهنا غرفة الخادمة بدورة مياهها. وغرفة السواق مستقلة برّا عند المدخل الأمامي، ولها دورة مياه خاصة.")]},
  {id:"gf-courtyard",b:[
-  BV(23,0.6,14,104,0.08,"Open-to-sky courtyard","Right outside the maid's room, a small courtyard, open to the sky.","فناء مكشوف","وبرّا غرفة الخادمة على طول، فناء صغير مكشوف على السما.")]},
+  BV(23,0.3,40,104,0.08,"Open-to-sky courtyard","Right outside the maid's room, a small courtyard, open to the sky.","فناء مكشوف","وبرّا غرفة الخادمة على طول، فناء صغير مكشوف على السما.")]},
  {id:"ff-lobby",ch:2,b:[
   B(0.12,-3,102,0.2,"The bedroom floor","Now, upstairs. This floor is just for the family. Four master bedrooms, four bathrooms.","دور غرف النوم","نطلع للدور الأول. هذا للعايلة وبس. أربع غرف نوم رئيسية، وأربع دورات مياه.","floor"),
   B(0.6,-3,100,0.2,"A central lobby","Every bedroom opens off this one bright lobby, beside the courtyard.","صالة مركزية","كل الغرف تفتح على هالصالة المنوّرة، جنب الفناء.")]},
  {id:"ff-bed-4",b:[
-  B(0.6,-5,102,-0.22,"Master Bedroom 04 · 4.1 × 3.5 m · ≈ 14.4 m²","This master bedroom has its own dressing area and its own bathroom.","الغرفة الرئيسية 4 · 4.1 × 3.5 م · ≈ 14.4 م²","هالغرفة الرئيسية لها غرفة ملابس خاصة، ودورة مياه خاصة."),
+  B(0.3,-6,102,-0.22,"Master Bedroom 04 · 4.1 × 3.5 m · ≈ 14.4 m²","This master bedroom has its own dressing area and its own bathroom.","الغرفة الرئيسية 4 · 4.1 × 3.5 م · ≈ 14.4 م²","هالغرفة الرئيسية لها غرفة ملابس خاصة، ودورة مياه خاصة."),
   B(0.68,2,96,0.08,"Rest, undisturbed","Tall windows and layered curtains. Bright mornings, or full blackout when you want to sleep.","راحة تامة","شبابيك طويلة وستاير بطبقتين. نور في الصباح، وتعتيم كامل وقت النوم.")]},
  {id:"ff-bed-3",b:[
   B(0.42,-4,102,0.24,"Master Bedroom 03 · 5.4 × 4.0 m · ≈ 21.6 m²","Another master bedroom, with a glass wardrobe wall and wide windows.","الغرفة الرئيسية 3 · 5.4 × 4.0 م · ≈ 21.6 م²","وهذي غرفة رئيسية ثانية، بدولاب زجاجي، وشبابيك واسعة تدخّل النور.")]},
@@ -1097,13 +1097,13 @@ const ROUTE=[
  {id:"ff-bed-2",b:[
   B(0.28,-5,102,0.3,"Master Bedroom 02 · 4.5 × 3.0 m · ≈ 13.5 m²","And this one, with its own wardrobe and vanity.","الغرفة الرئيسية 2 · 4.5 × 3.0 م · ≈ 13.5 م²","وهذي بعد، بدولابها وتسريحتها.")]},
  {id:"ff-balcony",b:[
-  B(0.8,0,102,0.1,"Step outside","And a private terrace, right off the bedroom.","خطوة للخارج","وتراس خاص، من الغرفة على طول.")]},
+  B(0.85,-10,102,0.1,"Step outside","And a private terrace, right off the bedroom.","خطوة للخارج","وتراس خاص، من الغرفة على طول.")]},
  {id:"sf-sitting",ch:3,b:[
   B(0.36,-4,102,0.2,"Sitting area · 4.3 × 4.2 m · ≈ 18.1 m²","And finally, the top floor. A retreat of its own, starting with a family sitting room.","الجلسة · 4.3 × 4.2 م · ≈ 18.1 م²","وآخر شي، الدور الثاني. ملحق مستقل، يبدأ بصالة جلوس للعايلة.","floor")]},
  {id:"sf-bedroom",b:[
-  B(0.3,-4,102,0.3,"Bedroom · 3.1 × 4.7 m · ≈ 14.6 m²","And a full bedroom, with a bathroom next door. A guest suite, a teenager's room, or a home office. It's up to you.","غرفة النوم · 3.1 × 4.7 م · ≈ 14.6 م²","وغرفة نوم كاملة ودورة مياه جنبها. للضيوف، أو لواحد من العيال، أو مكتب، على كيفك.")]},
+  B(0.47,-8,102,0.3,"Bedroom · 3.1 × 4.7 m · ≈ 14.6 m²","And a full bedroom, with a bathroom next door. A guest suite, a teenager's room, or a home office. It's up to you.","غرفة النوم · 3.1 × 4.7 م · ≈ 14.6 م²","وغرفة نوم كاملة ودورة مياه جنبها. للضيوف، أو لواحد من العيال، أو مكتب، على كيفك.")]},
  {id:"sf-terrace",b:[
-  B(0.5,0,104,0.14,"Roof terrace","It opens onto a wide roof terrace, with a lounge, a dining table and planters. Imagine your evenings out here.","تراس السطح","ويفتح على سطح واسع، فيه جلسة وطاولة أكل وأحواض زرع. تخيّل سهرات العايلة هنا.")]},
+  B(0.55,-14,104,0.14,"Roof terrace","It opens onto a wide roof terrace, with a lounge, a dining table and planters. Imagine your evenings out here.","تراس السطح","ويفتح على سطح واسع، فيه جلسة وطاولة أكل وأحواض زرع. تخيّل سهرات العايلة هنا.")]},
  {id:"gf-front-garden",ch:4,b:[
   B(0.5,8,104,0.04,"Make the Fajr Villa yours","If you like what you've seen, register your interest, and we'll arrange a private visit at your convenience. Thank you.","خلّها بيتك","وإذا عجبك اللي شفته طال عمرك، سجّل اهتمامك، ونرتّب لك زيارة خاصة على راحتك. وحيّاك الله.","reg")]}
 ];
