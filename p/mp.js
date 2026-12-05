@@ -85,7 +85,7 @@ function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far t
   [on,off].forEach(o=>{o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,W_,H_);o.setTransform(k,0,0,k,ox,oy)});
   if(!UD||UD.length!==U.length)UD=U.slice().sort((a,b)=>(a.c?a.c[1]:0)-(b.c?b.c[1]:0));const fa=view.s<.25?.5:.4,zi=view.s>.55,list=[];
   for(const u of UD){if(!u.p)continue;if(clip&&(u.bb[2]<clip[0]||u.bb[0]>clip[2]||u.bb[3]<clip[1]||u.bb[1]>clip[3]))continue;if(F.zn&&u.z!==F.zn)continue;
-    if(hz&&u.z!==hz||!u.on){off.fillStyle="#0f1208";off.fill(u.p);continue}on.fillStyle=(PAINT?PST:ST)[u.st];on.fill(u.p);list.push(u)}
+    if(hz&&u.z!==hz||!u.on){off.fillStyle="#0f1208";off.fill(u.p);continue}on.fillStyle=on.strokeStyle=(PAINT?PST:ST)[u.st];on.fill(u.p);/* a hairline of the same colour seals the seam between neighbours */on.lineWidth=px*1.3;on.lineJoin="round";on.stroke(u.p);list.push(u)}
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);
   if(PAINT){/* paint: the status hue is laid on the villa's own surfaces, the render keeps its light and shade */
     if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
@@ -344,7 +344,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id44`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id45`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
