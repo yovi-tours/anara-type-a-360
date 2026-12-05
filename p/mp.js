@@ -2,7 +2,7 @@ const T3=false;/* canvas everywhere: a huge GPU layer glitches Chrome (black til
 "use strict";
 /* Anara masterplan · canvas-drawn plot shells over deep-zoom renders */
 const TOUR_A="../",TEL="920028029";
-const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhuha",beds:4,img:"v_dhuha",tour:null},F:{ar:"فجر",en:"Fajr",beds:5,img:"v_fajr",tour:null,duplex:1}};
+const V={A:{ar:"شروق",en:"Shurooq",beds:5,img:"shurooq",tour:TOUR_A},D:{ar:"ضي",en:"Dhuha",beds:4,img:"v_dhuha",tour:"../d/"},F:{ar:"فجر",en:"Fajr",beds:5,img:"v_fajr",tour:"../c/",duplex:1}};
 const FACE={N:["North","الشمال"],NE:["North-east","الشمال الشرقي"],E:["East","الشرق"],SE:["South-east","الجنوب الشرقي"],S:["South","الجنوب"],SW:["South-west","الجنوب الغربي"],W:["West","الغرب"],NW:["North-west","الشمال الغربي"]};
 const ZN={NW:["North-West","الشمال الغربي"],SE:["South-East","الجنوب الشرقي"]};
 const ST={a:"#8fbf6a",r:"#e0a948",s:"#c2654f"};

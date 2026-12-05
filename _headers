@@ -20,3 +20,15 @@
   Cache-Control: no-cache, must-revalidate
 /index.html
   Cache-Control: no-cache, must-revalidate
+/c/
+  Cache-Control: no-cache, must-revalidate
+/c/index.html
+  Cache-Control: no-cache, must-revalidate
+/d/
+  Cache-Control: no-cache, must-revalidate
+/d/index.html
+  Cache-Control: no-cache, must-revalidate
+/c/v/*
+  Cache-Control: no-cache
+/d/v/*
+  Cache-Control: no-cache
