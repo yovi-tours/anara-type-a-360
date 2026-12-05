@@ -992,7 +992,7 @@ body.asking .wh{opacity:0!important;pointer-events:none!important;transition:opa
 /* ======================= CONFIG =======================
  ANARA_URL: where "Book a visit" and "Ask Anara" open (the Anara platform; its assistant lives there).
  SHARE_BASE: the public address of this tour once it is hosted on the Anara platform. Empty = this page's own address. */
-const ANARA_URL="https://anara-staging.duckdns.org/en/masterplan";
+const ANARA_URL="p/masterplan.html?lang=en";
 const SHARE_BASE="";
 /* WhatsApp number of the Anara sales team, international format without + (e.g. 9665XXXXXXXX). Empty = WhatsApp asks who to send to. */
 const SALES_WHATSAPP="";
@@ -1125,53 +1125,53 @@ const FLOORS=[{"plan":"plan_ground.webp","w":1180,"h":2350},{"plan":"plan_first.
 /* Type A built-up area per villa by floor, m² — Anara master plan calculations */
 const FLOOR_AREA=[189.77,151.79,47.32];
 const PTS=[
- ["gf-porch","Villa Entrance","مدخل الفيلا",0,42.8,86.8,270,"GF-P",null],
- ["gf-majlis-entrance","Main Entrance","المدخل الرئيسي",0,41.5,68.1,175,"GF-01",[1.8,4.5]],
- ["gf-lobby","Entrance Lobby","بهو المدخل",0,42.8,61.7,90,"GF-L",null],
- ["gf-majlis","Men Majlis","مجلس الرجال",0,24.6,71.9,3,"GF-02",[3.7,5.3]],
- ["gf-wash","Guest Wash Area","مغاسل الضيوف",0,14.4,54.9,0,"GF-03",[1.7,2.1]],
- ["gf-wc","Guest Toilet","دورة مياه الضيوف",0,9.7,48.3,260,"GF-04",[1.7,1.4]],
- ["gf-office","Office","المكتب",0,61.9,64.3,90,"GF-05",[3.7,3.5]],
- ["gf-dining","Dining Room","غرفة الطعام",0,34.7,51.5,97,"GF-06",[4.5,3.5]],
- ["gf-living-2","Family Hall","صالة العائلة · الممر",0,55.1,40.9,180,"GF-08",[3.9,3.6]],
- ["gf-entrance","Family Entrance","مدخل العائلة",0,69.5,43.4,257,"GF-07",[3.0,1.5]],
- ["gf-living","Family Living","صالة المعيشة",0,38.1,28.5,180,"GF-08",[3.9,3.6]],
- ["gf-living-3","Family Seating","جلسة العائلة",0,56.5,29.7,72,"GF-08S",null],
- ["gf-women-wash","Family Wash Area","مغسلة العائلة",0,19.9,28.5,270,"GF-09",[1.1,1.6]],
- ["gf-women-wc","Family Toilet","دورة مياه العائلة",0,10.2,28.1,345,"GF-10",[1.2,1.6]],
- ["gf-kitchen","Closed Kitchen","المطبخ المغلق",0,38.1,16.6,180,"GF-11",[4.0,3.5]],
- ["gf-storage","Storage","المخزن",0,30.2,8.3,281,"GF-11S",null],
- ["gf-maid-room","Maid Room","غرفة الخادمة",0,16.9,15.1,198,"GF-12",[2.4,2.2]],
- ["gf-maid-bath","Maid Bathroom","دورة مياه الخادمة",0,15.3,20.4,90,"GF-13",[2.4,1.6]],
- ["gf-laundry","Laundry","غرفة الغسيل",0,16.1,5.7,277,"GF-13L",[2.4,1.5]],
- ["gf-guard-room","Driver Room","غرفة السائق",0,24.6,94.0,281,"GF-16",[2.2,2.2]],
- ["gf-guard-bath","Driver Bathroom","دورة مياه السائق",0,10.2,92.3,335,"GF-17",[1.2,1.8]],
- ["ff-living-2","Family Lounge · Hall","صالة العائلة العلوية · الممر",1,42.6,50.0,275,"FF-01",[3.2,3.6]],
- ["ff-living","Family Lounge","صالة العائلة العلوية",1,18.3,53.0,90,"FF-01",[3.2,3.6]],
- ["ff-terrace","Family Terrace","تراس العائلة",1,58.6,52.0,180,"FF-T",null],
- ["ff-hall","Upper Hall","الممر العلوي",1,34.3,26.5,69,"FF-H",null],
- ["ff-pantry","Pantry","المطبخ التحضيري",1,15.7,28.0,270,"FF-12",[2.4,1.5]],
- ["ff-bed-4","Main Suite","الغرفة الرئيسية",1,44.3,12.5,90,"FF-09",[4.0,3.5]],
- ["ff-wardrobe-4","Walk-in Wardrobe","غرفة الملابس",1,20.0,13.8,0,"FF-10",[2.4,1.7]],
- ["ff-bath-4","Main Suite Bathroom","دورة مياه الغرفة الرئيسية",1,13.9,20.3,180,"FF-11",[2.4,1.7]],
- ["ff-bed3-lobby","Bedroom 2 · Entry","مدخل غرفة النوم ٢",1,47.1,26.8,173,"FF-07E",null],
- ["ff-bed-3","Bedroom 2","غرفة النوم ٢",1,67.8,27.1,90,"FF-07",[3.5,3.7]],
- ["ff-bath-3","Bathroom 2","دورة المياه ٢",1,44.8,34.1,343,"FF-08",[2.2,2.6]],
- ["ff-corridor","Bedroom Corridor","ممر غرف النوم",1,41.3,62.9,90,"FF-C",null],
- ["ff-bed1-lobby","Bedroom 3 · Entry","مدخل غرفة النوم ٣",1,28.7,64.9,90,"FF-04E",null],
- ["ff-bed-1","Bedroom 3","غرفة النوم ٣",1,27.8,76.3,0,"FF-04",[3.7,3.9]],
- ["ff-bath-1","Bathroom 3","دورة المياه ٣",1,15.7,64.2,65,"FF-05",[2.5,1.4]],
- ["ff-bed2-lobby","Bedroom 4 · Entry","مدخل غرفة النوم ٤",1,55.7,65.1,94,"FF-02E",null],
- ["ff-bed-2","Bedroom 4","غرفة النوم ٤",1,53.9,75.9,180,"FF-02",[3.7,3.8]],
- ["ff-bath-2","Bathroom 4","دورة المياه ٤",1,69.6,62.5,104,"FF-03",[2.4,1.6]],
- ["sf-stairs","Roof Lobby","بهو السطح",2,33.5,38.9,355,"RF-01",[1.2,3.7]],
- ["sf-hall","Guest Suite Hall","ممر جناح الضيوف",2,32.8,50.5,80,"RF-H",null],
- ["sf-pantry","Pantry","المطبخ التحضيري",2,25.0,51.0,0,"RF-03",[1.1,2.5]],
- ["sf-bath","Bathroom","دورة المياه",2,12.7,51.0,0,"RF-04",[1.8,2.5]],
- ["sf-guest-room","Guest Suite","جناح الضيوف",2,28.0,65.9,10,"RF-02",[3.7,4.0]],
- ["sf-guest-terrace","Guest Terrace","تراس جناح الضيوف",2,23.9,75.7,66,"RF-T",null],
- ["sf-roof","Roof Terrace","تراس السطح",2,45.7,36.6,155,"RF-R",null],
- ["sf-roof-sitting","Roof Lounge","جلسة السطح",2,59.1,69.0,155,"RF-S",null]
+ ["gf-porch", "Villa Entrance", "مدخل الفيلا", 0, 42.8, 86.8, 270, "GF-P", null],
+ ["gf-majlis-entrance", "Main Entrance", "المدخل الرئيسي", 0, 41.5, 68.1, 175, "GF-01", [1.8, 4.5]],
+ ["gf-lobby", "Entrance Lobby", "بهو المدخل", 0, 42.8, 61.7, 90, "GF-L", null],
+ ["gf-majlis", "Men Majlis", "مجلس الرجال", 0, 24.6, 71.9, 3, "GF-02", [3.7, 5.3]],
+ ["gf-wash", "Guest Wash Area", "مغاسل الضيوف", 0, 14.4, 54.9, 0, "GF-03", [1.7, 2.1]],
+ ["gf-wc", "Guest Toilet", "دورة مياه الضيوف", 0, 9.7, 48.3, 260, "GF-04", [1.7, 1.4]],
+ ["gf-office", "Office", "المكتب", 0, 61.9, 64.3, 90, "GF-05", [3.7, 3.5]],
+ ["gf-dining", "Dining Room", "غرفة الطعام", 0, 34.7, 51.5, 97, "GF-06", [4.5, 3.5]],
+ ["gf-living-2", "Family Hall", "صالة العائلة · الممر", 0, 55.1, 40.9, 180, "GF-08", [3.9, 3.6]],
+ ["gf-entrance", "Family Entrance", "مدخل العائلة", 0, 69.5, 43.4, 257, "GF-07", [3.0, 1.5]],
+ ["gf-living", "Family Living", "صالة المعيشة", 0, 38.1, 28.5, 180, "GF-08", [3.9, 3.6]],
+ ["gf-living-3", "Family Seating", "جلسة العائلة", 0, 56.5, 29.7, 72, "GF-08S", null],
+ ["gf-women-wash", "Family Wash Area", "مغسلة العائلة", 0, 19.9, 28.5, 270, "GF-09", [1.1, 1.6]],
+ ["gf-women-wc", "Family Toilet", "دورة مياه العائلة", 0, 10.2, 28.1, 345, "GF-10", [1.2, 1.6]],
+ ["gf-kitchen", "Closed Kitchen", "المطبخ المغلق", 0, 38.1, 16.6, 180, "GF-11", [4.0, 3.5]],
+ ["gf-storage", "Storage", "المخزن", 0, 30.2, 8.3, 281, "GF-11S", null],
+ ["gf-maid-room", "Maid Room", "غرفة الخادمة", 0, 16.9, 15.1, 198, "GF-12", [2.4, 2.2]],
+ ["gf-maid-bath", "Maid Bathroom", "دورة مياه الخادمة", 0, 15.3, 20.4, 90, "GF-13", [2.4, 1.6]],
+ ["gf-laundry", "Laundry", "غرفة الغسيل", 0, 16.1, 5.7, 277, "GF-13L", [2.4, 1.5]],
+ ["gf-guard-room", "Driver Room", "غرفة السائق", 0, 24.6, 94.0, 281, "GF-16", [2.2, 2.2]],
+ ["gf-guard-bath", "Driver Bathroom", "دورة مياه السائق", 0, 10.2, 92.3, 335, "GF-17", [1.2, 1.8]],
+ ["ff-living-2", "Family Lounge · Hall", "صالة العائلة العلوية · الممر", 1, 42.6, 50.0, 275, "FF-01", [3.2, 3.6]],
+ ["ff-living", "Family Lounge", "صالة العائلة العلوية", 1, 18.3, 53.0, 90, "FF-01", [3.2, 3.6]],
+ ["ff-terrace", "Family Terrace", "تراس العائلة", 1, 58.6, 52.0, 180, "FF-T", [1.2, 3.0]],
+ ["ff-hall", "Upper Hall", "الممر العلوي", 1, 34.3, 26.5, 69, "FF-H", null],
+ ["ff-pantry", "Pantry", "المطبخ التحضيري", 1, 15.7, 28.0, 270, "FF-12", [2.4, 1.5]],
+ ["ff-bed-4", "Main Suite", "الغرفة الرئيسية", 1, 44.3, 12.5, 90, "FF-09", [4.0, 3.5]],
+ ["ff-wardrobe-4", "Walk-in Wardrobe", "غرفة الملابس", 1, 20.0, 13.8, 0, "FF-10", [2.4, 1.7]],
+ ["ff-bath-4", "Main Suite Bathroom", "دورة مياه الغرفة الرئيسية", 1, 13.9, 20.3, 180, "FF-11", [2.4, 1.7]],
+ ["ff-bed3-lobby", "Bedroom 2 · Entry", "مدخل غرفة النوم ٢", 1, 47.1, 26.8, 173, "FF-07E", null],
+ ["ff-bed-3", "Bedroom 2", "غرفة النوم ٢", 1, 67.8, 27.1, 90, "FF-07", [3.5, 3.7]],
+ ["ff-bath-3", "Bathroom 2", "دورة المياه ٢", 1, 44.8, 34.1, 343, "FF-08", [2.2, 2.6]],
+ ["ff-corridor", "Bedroom Corridor", "ممر غرف النوم", 1, 41.3, 62.9, 90, "FF-C", null],
+ ["ff-bed1-lobby", "Bedroom 3 · Entry", "مدخل غرفة النوم ٣", 1, 28.7, 64.9, 90, "FF-04E", null],
+ ["ff-bed-1", "Bedroom 3", "غرفة النوم ٣", 1, 27.8, 76.3, 0, "FF-04", [3.7, 3.9]],
+ ["ff-bath-1", "Bathroom 3", "دورة المياه ٣", 1, 15.7, 64.2, 65, "FF-05", [2.5, 1.4]],
+ ["ff-bed2-lobby", "Bedroom 4 · Entry", "مدخل غرفة النوم ٤", 1, 55.7, 65.1, 94, "FF-02E", null],
+ ["ff-bed-2", "Bedroom 4", "غرفة النوم ٤", 1, 53.9, 75.9, 180, "FF-02", [3.7, 3.8]],
+ ["ff-bath-2", "Bathroom 4", "دورة المياه ٤", 1, 69.6, 62.5, 104, "FF-03", [2.4, 1.6]],
+ ["sf-stairs", "Roof Lobby", "بهو السطح", 2, 33.5, 38.9, 355, "RF-01", [1.2, 3.7]],
+ ["sf-hall", "Guest Suite Hall", "ممر جناح الضيوف", 2, 32.8, 50.5, 80, "RF-H", null],
+ ["sf-pantry", "Pantry", "المطبخ التحضيري", 2, 25.0, 51.0, 0, "RF-03", [1.1, 2.5]],
+ ["sf-bath", "Bathroom", "دورة المياه", 2, 12.7, 51.0, 0, "RF-04", [1.8, 2.5]],
+ ["sf-guest-room", "Guest Suite", "جناح الضيوف", 2, 28.0, 65.9, 10, "RF-02", [3.7, 4.0]],
+ ["sf-guest-terrace", "Guest Terrace", "تراس جناح الضيوف", 2, 23.9, 75.7, 66, "RF-T", [3.7, 2.3]],
+ ["sf-roof", "Roof Terrace", "تراس السطح", 2, 45.7, 36.6, 155, "RF-R", null],
+ ["sf-roof-sitting", "Roof Lounge", "جلسة السطح", 2, 59.1, 69.0, 155, "RF-S", null]
 ];
 const GROUP_START=new Set(["gf-majlis","gf-office","gf-living-2","gf-kitchen","gf-guard-room","ff-hall","ff-bed-4","ff-bed3-lobby","ff-corridor","sf-hall","sf-guest-room","sf-roof"]);
 const SPOTS={
@@ -1875,7 +1875,7 @@ function stopTour(){if(!tourOn)return;if(!window._pw&&($("big").classList.contai
   if(dCine){dCine=false;dollOn=false;anim=null;busy=false;$("doll").classList.remove("on","cine");document.body.classList.remove("doll")}tourUI()}
 /* end of tour: the key selling points; replays by itself after a while (for screens in the sales centre) */
 function endTour(){stopTour();const S=SUMMARY[lang];$("sumTitle").textContent=S.title;$("sumList").innerHTML=S.items.map(x=>"<li>"+x+"</li>").join("");
-  $("sumReplay").textContent=S.replay;$("sumExplore").textContent=S.explore;$("sumLead").textContent=S.lead;$("sumCta").textContent=S.cta;$("sumCta").href=ANARA_URL.replace("/en/","/"+lang+"/");$("summary").hidden=false;autoRotate=true;$("bRotate").setAttribute("aria-pressed",true);
+  $("sumReplay").textContent=S.replay;$("sumExplore").textContent=S.explore;$("sumLead").textContent=S.lead;$("sumCta").textContent=S.cta;$("sumCta").href=ANARA_URL.replace("lang=en","lang="+lang);$("summary").hidden=false;autoRotate=true;$("bRotate").setAttribute("aria-pressed",true);
   clearTimeout(summaryT);summaryT=setTimeout(()=>{if(!$("summary").hidden)startTour(0)},20000)}
 function closeSummary(){clearTimeout(summaryT);$("summary").hidden=true}
 $("sumReplay").onclick=()=>startTour(0);$("sumExplore").onclick=closeSummary;
