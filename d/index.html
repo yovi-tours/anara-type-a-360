@@ -3044,7 +3044,7 @@ $("shMore").onclick=()=>{try{navigator.share({title:document.title,url:shareURL(
  const f=$$("regPop");if(f)f.addEventListener("submit",()=>setTimeout(()=>{if($$("rgErr")&&!$$("rgErr").hidden)track("lead_form_error",{plot});else track("lead_form_submit",{plot})},0),true);
 })();</script>
 <style id="dringCss">
-.dring{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;transition:opacity .35s}
+/* no rings on the floor (client, 5 Dec): only the name chips on closed and glass doors stay */.dring{display:none!important;position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;transition:opacity .35s}
 .dring.on{opacity:1}
 .dring i{position:absolute;left:-14px;top:-7px;width:28px;height:14px;border-radius:50%;background:#fffdf51f;box-shadow:0 0 0 1.5px #fffdf5e6,0 0 12px 2px #0006,inset 0 0 6px #ffffff66}
 .dring i:before{content:"";position:absolute;left:50%;top:50%;width:6px;height:3px;margin:-1.5px 0 0 -3px;border-radius:50%;background:#fffdf5}
