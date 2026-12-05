@@ -614,6 +614,10 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 /* menu map thumbnails: two sizes (laptop / desktop), no district outlines */
 @media (min-width:861px){.ddm{width:300px!important}.ddm img{width:104px!important;height:62px!important;border-radius:10px!important}}
 @media (min-width:1501px){.ddm{width:340px!important}.ddm img{width:136px!important;height:81px!important;border-radius:12px!important}}
+
+#card .acts.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#card .acts.two>.r{grid-column:1/-1}
+#card .acts.two .btn.big{font-size:13px!important;padding:0 10px;gap:6px}#card .acts.two .btn.big svg{width:18px;height:18px;flex:none}
+#cTour2[aria-disabled=true]{background:#ffffff0f!important;color:var(--ink-3)!important;box-shadow:inset 0 0 0 1px #ffffff1f!important;pointer-events:none}
 </style>
 </head>
 <body>
@@ -683,6 +687,6 @@ html.kiosk #fp{top:178px!important;right:100px!important;max-height:calc((100vh 
 <script src="c.js?v=17"></script>
 <script src="share.js?v=4"></script><script src="tour.js?v=8"></script>
 <script src="pano.js?v=26"></script>
-<script src="mp.js?v=125"></script>
+<script src="mp.js?v=126"></script>
 </body>
 </html>
