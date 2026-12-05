@@ -89,7 +89,7 @@ function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far t
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);
   if(PAINT){/* paint: the status hue is laid on the villa's own surfaces, the render keeps its light and shade */
     if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";/* sunlit paving would stay white under a colour blend: a light multiply carries the status onto it */c.globalAlpha=TINT;c.drawImage(OCs[0],0,0);c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
-  else{c.globalAlpha=hz?.62:.5;c.drawImage(OCs[0],0,0);c.globalAlpha=.85;c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*1.1;c.strokeStyle="#ffffff";for(const u of list)c.stroke(u.p)}c.restore();
+  else{c.globalAlpha=hz?.62:.5;c.drawImage(OCs[0],0,0);c.globalAlpha=.16;c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*.9;c.strokeStyle="#ffffff";for(const u of list)c.stroke(u.p)}c.restore();
   c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
 function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
@@ -157,7 +157,13 @@ function pick(cx,cy){const r=map.getBoundingClientRect();const wx=(cx-r.left-vie
 const pts=new Map();let drag=null,pinch=null,moved=0;
 map.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".zl .in,.am,.px"))return;map.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(anim);moved=0;
   if(pts.size===1)drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};else if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:view.s,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,vx:view.x,vy:view.y};drag=null}});
-map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)){if(e.pointerType!=="touch"){const u=pick(e.clientX,e.clientY);const n=u?u.n:null;if(n!==hov){hov=n;map.classList.toggle("hot",!!n);frame()}}return}
+/* hover card: plot, type, status and price without opening the full card (desktop pointer only) */
+function hvTip(u,x,y){let el=document.getElementById("hvTip");if(!el){el=document.createElement("div");el.id="hvTip";el.className="glass dark";el.style.cssText="position:fixed;left:0;top:0;z-index:30;pointer-events:none;padding:9px 13px;border-radius:14px;font-size:12.5px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .15s;color:#f3f1e7";document.body.appendChild(el)}
+  if(!u||sel==u.n||!u.on){el.style.opacity=0;return}const ar=lang==="ar",SN={a:ar?"متاحة":"Available",r:ar?"محجوزة":"Reserved",s:ar?"مباعة":"Sold"}[u.st];
+  if(el._n!==u.n+lang){el._n=u.n+lang;el.innerHTML=`<b style="font-weight:600">${ar?"قطعة":"Plot"} ${u.n} · ${V[u.ty][lang]}</b><br><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[u.st]};margin-inline-end:6px"></span><span style="opacity:.85">${SN}${u.st!=="s"&&u.price?" · "+fmt(u.price)+(ar?" ر.س":" SAR"):""}</span>`}
+  const w=el.offsetWidth,h=el.offsetHeight,W=innerWidth;let X=x+16,Y=y-h-14;if(X+w>W-10)X=x-w-16;if(Y<70)Y=y+20;el.style.transform=`translate(${X}px,${Y}px)`;el.style.opacity=1}
+map.addEventListener("pointerleave",()=>hvTip(null));
+map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)){if(e.pointerType!=="touch"){const u=pick(e.clientX,e.clientY);const n=u?u.n:null;if(n!==hov){hov=n;map.classList.toggle("hot",!!n);frame()}hvTip(u,e.clientX,e.clientY)}return}
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;const s=Math.max(minS,Math.min(maxS,pinch.s*d/pinch.d));if(sel&&byN[sel]&&byN[sel].bb){const u=byN[sel],px=(u.bb[0]+u.bb[2])/2*IW,py=(mob()||cardMode!=="top"?(u.bb[1]+u.bb[3])/2:u.bb[1])*IW,ax=px*pinch.s+pinch.vx,ay=py*pinch.s+pinch.vy;view.s=s;view.x=ax-px*s;view.y=ay-py*s}else{const wx=(pinch.cx-pinch.vx)/pinch.s,wy=(pinch.cy-pinch.vy)/pinch.s;view.s=s;view.x=cx-wx*s;view.y=cy-wy*s}moved=9;frame();return}
   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)>5){moved=1;map.classList.add("drag")}if(moved){view.x=drag.vx+dx;view.y=drag.vy+dy;frame()}}});
