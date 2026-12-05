@@ -330,7 +330,7 @@ body.touring #tags{display:none}
 .kfbox h4 em{font-style:normal;font-weight:500;color:var(--olive-900);font-variant-numeric:tabular-nums}
 .bars{display:flex;flex-direction:column;gap:8px}
 .bar2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.4fr) auto;align-items:center;gap:10px;font-size:12.5px}
-.bar2 .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.bar2 .n{color:var(--ink);line-height:1.25}
 .bar2 .tr{height:8px;border-radius:99px;background:var(--olive-50);overflow:hidden}
 .bar2 .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--olive-500),var(--olive-900));transform-origin:left;animation:barIn .9s var(--ease-soft) both}
 [dir="rtl"] .bar2 .tr i{transform-origin:right;background:linear-gradient(270deg,var(--olive-500),var(--olive-900))}
@@ -1535,7 +1535,7 @@ function ui(){if(!cur)return;const f=cur.floor;
   $("bTourTxt").textContent=t("tour");$("bFactsTxt").textContent=t("facts");$("bRegTxt").textContent=t("reg");
   $("iFacts").innerHTML=t("iFacts").map(([a,b])=>"<li><b>"+a+"</b><span>"+b+"</span></li>").join("");$("iByFloor").textContent=t("byFloor");
   $("iFloors").innerHTML=[["gf-majlis",0],["ff-lobby",1],["sf-sitting",2]].map(([id,f])=>'<button class="fcard" data-id="'+id+'"><b>'+t("floors")[f]+'</b><em>'+fmt(FLOOR_AREA[f],1)+' '+t("m2")+'</em><small>'+t("fcShort")[f]+'</small></button>').join("");
-  $("iFloors").querySelectorAll(".fcard").forEach(b=>b.onclick=()=>enterHome(()=>{if(b.dataset.id!==cur.id)go(b.dataset.id,{look:1});else toast(t("hint"))}));$("bootTxt").textContent=t("boot");
+  $("iFloors").querySelectorAll(".fcard").forEach(b=>b.onclick=()=>enterHome(()=>{if(b.dataset.id!==cur.id)go(b.dataset.id,{look:1});else hintToast()}));$("bootTxt").textContent=t("boot");
   if(!$("factsPop").hidden)renderFacts();if(!$("regPop").hidden)renderReg();
   [["zIn","zin"],["zOut","zout"],["bDoll","doll"],["bMeasure","measure"],["bInfo","info"],["bRotate","rotate"],["bSound","sound"],["bShare","share"],["bFull","full"],["bigClose","close"],["bzIn","zin"],["bzOut","zout"]].forEach(([id,k])=>{$(id).dataset.tip=t(k);$(id).setAttribute("aria-label",t(k))});
   $("bigClose").removeAttribute("data-tip");$("bzIn").removeAttribute("data-tip");$("bzOut").removeAttribute("data-tip");
@@ -1553,7 +1553,9 @@ $("bMeasure").onclick=()=>setMeasure(!measuring);$("mClear").onclick=clearMeasur
 $("bInfo").onclick=()=>{showInfo=!showInfo;$("bInfo").setAttribute("aria-pressed",showInfo);$("room").classList.toggle("collapsed",!showInfo)};
 $("bRotate").onclick=()=>{autoRotate=!autoRotate;$("bRotate").setAttribute("aria-pressed",autoRotate)};
 $("bFull").onclick=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
-let toastT;function toast(s){const el=$("toast");el.textContent=s;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity=0,2600)}
+let toastT;/* the walk hint waits until the floor card has gone, so the two never sit on top of each other */
+function hintToast(n){const fc=$("floorCard");if(fc&&!fc.hidden&&!fc.classList.contains("out")&&(n||0)<30){setTimeout(()=>hintToast((n||0)+1),400);return}toast(t("hint"))}
+function toast(s){const el=$("toast");el.textContent=s;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity=0,2600)}
 
 /* ======================= FLOOR INTRO ======================= */
 let fcT=null,fcLeft=0,fcAt=0;const FC_MS=7500;
@@ -1911,11 +1913,11 @@ let bootP=.08;const bootTick=setInterval(()=>{bootP=Math.min(.9,bootP+.04);$("bo
 const BOOT_T0=performance.now();/* the ANARA by SUMOU loading screen stays at least 3 s so the lockup is seen */
 function bootDone(){clearInterval(bootTick);{const r=3000-(performance.now()-BOOT_T0);if(r>500)$("bootFill").style.transition="width "+Math.round(r-300)+"ms cubic-bezier(.4,0,.2,1)"}$("bootFill").style.width="100%";setTimeout(()=>{$("boot").classList.add("out");setTimeout(()=>$("boot").hidden=true,800)},Math.max(350,3000-(performance.now()-BOOT_T0)))}
 setTimeout(bootDone,9000);
-go(start,{first:true,lon:hLon??(start==="gf-front-garden"?-90:undefined),lat:hLat}).then(()=>Promise.race([Promise.all((SPOTS[start]||[]).slice(0,2).map(x=>tex("pano_"+x[2]+".jpg").catch(()=>{}))),wait(2500)])).then(()=>{bootDone();if(hashId){$("intro").hidden=true;toast(t("hint"));setTimeout(()=>{try{if(!tourOn&&cur)floorIntro(cur.floor)}catch(e){}},900)}});
+go(start,{first:true,lon:hLon??(start==="gf-front-garden"?-90:undefined),lat:hLat}).then(()=>Promise.race([Promise.all((SPOTS[start]||[]).slice(0,2).map(x=>tex("pano_"+x[2]+".jpg").catch(()=>{}))),wait(2500)])).then(()=>{bootDone();if(hashId){$("intro").hidden=true;hintToast();setTimeout(()=>{try{if(!tourOn&&cur)floorIntro(cur.floor)}catch(e){}},900)}});
 function enterHome(then){const it=$("intro");it.classList.add("out");setTimeout(()=>it.hidden=true,900);targetFov=FOV0;
   const l0=lon,dl=cur&&cur.id==="gf-front-garden"?norm(VIEW["gf-front-garden"]-lon):0;heroA=null;lastInteract=performance.now();const s=spheres[front],dir=dirVec(l0+dl,0);busy=true;s.position.copy(dir).multiplyScalar(R*.5);camera.fov=58;
   return tween(reduceMotion()?1:1800,k=>{window.__arrT=Date.now()-300;const e=1-Math.pow(1-k,3);lon=l0+dl*Math.min(1,k*1.6>1?1:1-Math.pow(1-k*1.6,3));s.position.copy(dir).multiplyScalar(R*.5*(1-e));camera.fov=58+(targetFov-58)*e}).then(()=>{s.position.set(0,0,0);busy=false;then&&then();setTimeout(()=>{try{if(!tourOn&&cur&&$("floorCard").hidden)floorIntro(cur.floor)}catch(e){}},450)})}
-$("enter").onclick=()=>enterHome(()=>toast(t("hint")));
+$("enter").onclick=()=>enterHome(()=>hintToast());
 /* logo: back to the start — the majlis entrance and the welcome card */
 $("home").onclick=()=>{stopTour();closeSummary();if(dollOn)closeDoll();closeBig();closePops();if(measuring)setMeasure(false);
   const show=()=>{lon=-36;lat=-5;targetFov=68;const it=$("intro");it.hidden=false;it.classList.remove("out");const inn=it.querySelector(".in");inn.style.animation="none";void inn.offsetWidth;inn.style.animation=""};
