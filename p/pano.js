@@ -25,7 +25,7 @@ const TG={retail:{en:"Retail centre",ar:"الوجهة التجارية"},park:{e
 const TI={retail:'<path d="M4 9h16l-1-4H5zM5 9v10h14V9M9 19v-5h6v5"/>',park:'<path d="M12 21v-6M7 15h10l-5-11z"/>',mosque:'<path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4V2M10 21v-4a2 2 0 0 1 4 0v4"/>',homes:'<path d="M3 11 12 4l9 7v9H3zM9 20v-6h6v6"/>',
  wadi:'<path d="M3 17c3-3 6 3 9 0s6 3 9 0M3 12c3-3 6 3 9 0s6 3 9 0"/>',kids:'<circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 10h8M9 21l3-7 3 7"/>',fajr:'<path d="M3 11 12 4l9 7v9H3zM9 20v-6h6v6"/>',spine:'<path d="M12 21v-6M7 15h10l-5-11z"/>',
  school:'<path d="m3 9 9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5"/>',court:'<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M12 5v14M4 12h16"/>'};
-const L={en:{t:"360° views",hint:"Drag to look around",close:"Close",share:"Share",of:"of"},ar:{t:"مشاهد ٣٦٠°",hint:"اسحب للتجول",close:"إغلاق",share:"مشاركة",of:"من"}};
+const L={en:{t:"360° views",hint:"Drag to look around",close:"Close",share:"Share",of:"of"},ar:{t:"مشاهد 360°",hint:"اسحب للتجول",close:"إغلاق",share:"مشاركة",of:"من"}};
 const css=`#pano{position:fixed;inset:0;z-index:300;background:#0f1208;opacity:0;pointer-events:none;transition:opacity .45s}
 #pano.on{opacity:1;pointer-events:auto}
 #pano canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -194,7 +194,7 @@ function build(){const st=document.createElement("style");st.textContent=css;doc
  cv.addEventListener("wheel",e=>{e.preventDefault();fov=Math.max(35,Math.min(85,fov+e.deltaY*.04));idle=performance.now();auto=0},{passive:false});
  el.querySelector(".x").onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&el.classList.contains("on"))close()});
  el.querySelector(".sh").onclick=()=>{const p=PTS[cur],l=lang();const u=new URL(location.href);u.search="";u.searchParams.set("p360",p.id);u.searchParams.set("lang",l);
-  window.AnaraShare&&AnaraShare({url:u+"",title:(l==="ar"?"مشهد ٣٦٠° · ":"360° view · ")+p[l],text:(l==="ar"?"تجوّل في ":"Look around ")+p[l],img:`pano/x${p.id}_s.webp`})};
+  window.AnaraShare&&AnaraShare({url:u+"",title:(l==="ar"?"مشهد 360° · ":"360° view · ")+p[l],text:(l==="ar"?"تجوّل في ":"Look around ")+p[l],img:`pano/x${p.id}_s.webp`})};
  const MM=el.querySelector(".mm"),TIP=el.querySelector(".mtip");let mmH=-1;mmT=i=>mmTip(i);
  const mmGo=i=>{if(i===cur)return;const L=(LINKS[PTS[cur].id]||[]).find(x=>x[0]===PTS[i].id);mmTip(-1);if(L)fly(i,L[1],L[2])};
  function mmTip(i){mmH=i;MM.querySelectorAll(".pt").forEach(g=>g.classList.toggle("hv",+g.dataset.i===i));const ln=MM.querySelector(".lnk");if(i<0){TIP.classList.remove("on");ln.classList.remove("on");return}
