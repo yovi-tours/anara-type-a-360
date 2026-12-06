@@ -34,7 +34,7 @@ function build(){const s=document.createElement("style");s.textContent=css;docum
  el.addEventListener("click",e=>{if(e.target===el||e.target.closest(".x"))close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()})}
 function close(){el&&el.classList.remove("on")}
 async function copy(u,btn){const l=L[lang()];try{await navigator.clipboard.writeText(u)}catch(e){const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}if(btn){const o=btn.textContent;btn.textContent=l.copied;setTimeout(()=>btn.textContent=o,1600)}}
-window.AnaraShare=function(o){const l=L[lang()],ar=lang()==="ar",url=o.url||location.href,brand=ar?"أنارا من سمو":"Anara by Sumou",title=(o.title||document.title).replace(/\s*·\s*(Anara|أنارا)$/,"")+" · "+brand,text=(o.text||title)+"\n— "+brand;
+window.AnaraShare=function(o){const l=L[lang()],ar=lang()==="ar",url=o.url||location.href,brand=ar?"أنارا من شركة سمو العقارية":"Anara by Sumou",title=(o.title||document.title).replace(/\s*·\s*(Anara|أنارا)$/,"")+" · "+brand,text=(o.text||title)+"\n— "+brand;
  if(!el)build();const msg=encodeURIComponent(text+"\n"+url),u=encodeURIComponent(url),tt=encodeURIComponent(text);
  const it=[["wa",l.wa,`https://wa.me/?text=${msg}`],["x",l.x,`https://twitter.com/intent/tweet?text=${tt}&url=${u}`],["li",l.li,`https://www.linkedin.com/sharing/share-offsite/?url=${u}`],["mail",l.mail,`mailto:?subject=${encodeURIComponent(title)}&body=${msg}`]];
  const nat=!!navigator.share;
