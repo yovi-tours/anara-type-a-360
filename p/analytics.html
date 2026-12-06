@@ -48,12 +48,12 @@ button.pri{background:var(--blue);color:#fff}
 /* sections */
 section{margin-top:46px}
 .sh{display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);margin-bottom:10px}
-.sh .no{font:400 11px/1 "Andale Mono",monospace;color:var(--blue);letter-spacing:.06em;flex:none}
+.sh .no{font:800 22px/1 "Neue Machina",sans-serif;color:var(--blue);flex:none}
 h2{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size:clamp(21px,2.5vw,27px);line-height:1.15;letter-spacing:0;margin:0}
 .sub{color:var(--ink2);margin:0 0 18px;max-width:84ch}
 h3{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size:13.5px;margin:0 0 10px;letter-spacing:0}
 .blk{break-inside:avoid;margin-top:22px}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--soft);border:1px solid var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--soft);border:1px solid var(--soft);border-top:3px solid var(--blue)}
 .kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .kpi{padding:14px 14px 13px;background:var(--panel)}
 .kpi b{display:block;font-family:"Neue Machina",sans-serif;font-weight:800;font-size:27px;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -66,6 +66,29 @@ h3{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size
 .ins li:before{content:counter(i) ".";color:var(--blue);font-family:"Andale Mono",monospace}
 .ins li.m{background:var(--mintbg);padding-inline:10px;margin-inline:-10px}
 .ins li.m:before{color:var(--mintink)}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ic{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:start;padding:16px 16px 15px;background:var(--panel);border-top:3px solid var(--blue);break-inside:avoid}
+.ic b{display:block;font-family:"Neue Machina",sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--blue);letter-spacing:-.01em}
+.ic small{display:block;margin-top:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);line-height:1.4}
+[dir=rtl] .ic small{letter-spacing:0;font-size:12.5px}
+.ic p{margin:0;color:var(--ink)}
+.ic.m{background:var(--mintbg);border-top-color:var(--mint)}.ic.m b{color:var(--mintink)}
+.fn{display:grid;gap:6px}
+.fn .s{display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:14px;align-items:center}
+.fn .s span{color:var(--ink2)}
+.fn .tr{display:flex;justify-content:center}
+.fn .tr i{display:flex;align-items:center;justify-content:center;height:34px;min-width:64px;color:#fff;font:800 14px "Neue Machina",sans-serif;font-style:normal;background:linear-gradient(90deg,#0b3477,#3160ec)}
+.fn .s:last-child .tr i{background:var(--mint);color:#06402d}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mc{background:var(--panel);break-inside:avoid}
+.mc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.mc div{padding:12px 14px 14px}
+.mc h3{margin:0 0 10px;font-size:16px}
+.mc dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.mc dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);line-height:1.35;order:2}
+[dir=rtl] .mc dt{letter-spacing:0;font-size:12px}
+.mc dd{margin:0;font:800 24px/1 "Neue Machina",sans-serif;color:var(--blue)}
+.mc dl>div{display:flex;flex-direction:column;gap:6px;padding:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .chart{position:relative}
@@ -96,17 +119,16 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 .hcap{font-size:11.5px;color:var(--ink2);margin-top:6px}
 .note{font-size:11.5px;color:var(--ink2);margin-top:30px;padding:14px;background:var(--panel)}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media screen and (max-width:820px){.kpis,.kpis.k5{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}}
+@media screen and (max-width:820px){.cards,.models{grid-template-columns:1fr}.ic{grid-template-columns:96px minmax(0,1fr)}.kpis,.kpis.k5{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}}
 @media screen and (max-width:460px){.kpis,.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @page{size:A4;margin:16mm 14mm 16mm;@top-left{content:"YOVI";font:800 9pt "Neue Machina",sans-serif;color:#3160ec}@top-right{content:"ANARA PLATFORM ANALYTICS";font:400 6.5pt "Andale Mono",monospace;letter-spacing:.2em;color:#8a93a3}@bottom-right{content:"\202A" counter(page) " / " counter(pages) "\202C";font:400 7pt "Andale Mono",monospace;color:#8a93a3}@bottom-left{content:"YOVI STUDIOS  ·  YOVISTUDIOS.COM  ·  HELLO@YOVISTUDIOS.COM";font:400 6.5pt "Andale Mono",monospace;letter-spacing:.18em;color:#8a93a3}}
 @page :first{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
-@media print{.noprint,.strip{display:none!important}.wrap{max-width:none;padding:0}body{font-size:9.6pt}[dir=rtl] body{font-size:11pt}.cover{margin:0;min-height:0;height:297mm;padding:22mm 18mm 14mm;break-after:page}.cover .mid{margin-top:auto}h1{font-size:44pt}section{margin-top:22px}section:first-of-type{margin-top:0}.blk{margin-top:14px}.kpi b{font-size:19pt}.kpi{padding:10px}.tip{display:none}footer{display:none}section.pb{break-before:page}.r{padding:4px 0;gap:8px}.sh{break-after:avoid;break-inside:avoid}.sub{break-after:avoid}.kpis,.ins li,.heat,.chart,table{break-inside:avoid}h3{break-after:avoid}.src{break-before:avoid}}
+@media print{.noprint,.strip{display:none!important}.wrap{max-width:none;padding:0}body{font-size:9.6pt}[dir=rtl] body{font-size:11pt}.cover{margin:0;min-height:0;height:297mm;padding:22mm 18mm 14mm;break-after:page}.cover .mid{margin-top:auto}h1{font-size:44pt}section{margin-top:22px}section:first-of-type{margin-top:0}.blk{margin-top:14px}.kpi b{font-size:19pt}.kpi{padding:10px}.tip{display:none}footer{display:none}section.pb{break-before:page}.r{padding:4px 0;gap:8px}.sh{break-after:avoid;break-inside:avoid}.sub{break-after:avoid}.kpis,.ins li,.heat,.chart,table,.fn,.models{break-inside:avoid}.ic b{font-size:24pt}.ic{grid-template-columns:96px minmax(0,1fr);padding:12px}.cards{gap:10px}.mc dd{font-size:18pt}h3{break-after:avoid}.src{break-before:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <div class="cover">
-  <svg class="shape" viewBox="0 0 330 160" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient><linearGradient id="sg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="80" cy="80" r="80" fill="#fff"/><path d="M168 0a80 80 0 0 1 0 160z" fill="url(#sg1)"/><path d="M246 0a80 80 0 0 1 0 160z" fill="url(#sg2)"/></svg>
   <img class="logo" src="img/yovilogo.png" alt="YOVI">
   <div class="mid"><span class="cap" id="tFor"></span><h1 id="tH1"></h1><p class="lede" id="tLede"></p></div>
   <div class="ft"><span class="cap num" id="tDate"></span><span class="cap">YOVISTUDIOS.COM</span><span class="cap">HELLO@YOVISTUDIOS.COM</span></div>
@@ -130,6 +152,7 @@ const S={en:{strip:"Anara platform analytics",for:"YOVI Studios · Analytics rep
   s1:"What the numbers say",s1s:"The points sales and marketing can act on, drawn from every figure in this report.",
   s2:"Activity so far",s2s:"Everything recorded since the platform went up for review, from the two tracking tools that were already running.",
   sx:"What buyers explored",sxs:"Plot, model, room and place detail kept by Google Analytics from 4 December 2026. Figures count how many times each was opened.",xPlots:n=>`Most viewed plots (of ${n} opened)`,xRooms:n=>`Most visited tour rooms (of ${n} entered)`,xTours:"Villa tours opened",xPlaces:"Nearby places opened",xCats:"Place categories",xLead:"Interest form opened, by plot",xLeadFrom:"Where the interest form was opened",pc:{health:"Health",education:"Education",leisure:"Leisure",airport:"Airport",shopping:"Shopping",landmark:"Landmarks"},lf:{tour:"Inside a villa tour",mp:"On the masterplan"},
+  kl:{reach:"sessions so far",time:"per visitor on the masterplan",tours:"villa tours opened",depth:"room moves in the tours",lead:"enquiries sent",lang:"sessions switched language",sold:"of plot views were unavailable villas",place:"opens of the hospital on the map",own:"sessions opened it"},path:"The path to an enquiry so far",pathS:"Sessions that reached each step.",ps:["Visited the platform","Opened a villa tour","Opened a plot card","Opened the interest form","Sent an enquiry"],mdl:"The three models",mdlK:["of plot views","tours opened"],amap:"Where attention goes on the masterplan",amapS:"The most opened plots. Larger circles were opened more often.",
   s3:"Who is visiting, and when",s3s:"Sessions recorded by the YOVI visit log, which keeps per-visit detail from 6 December 2026.",
   s4:"The buyer's journey",s4s:"How far each session goes, and where the time is spent.",
   s5:"What buyers are looking at",s5s:"Demand signals from the masterplan: the plots, models, districts and price bands that draw attention.",
@@ -165,6 +188,7 @@ const S={en:{strip:"Anara platform analytics",for:"YOVI Studios · Analytics rep
   s1:"ماذا تقول الأرقام",s1s:"النقاط التي يمكن للمبيعات والتسويق العمل عليها، مستخلصة من كل أرقام التقرير.",
   s2:"النشاط حتى الآن",s2s:"كل ما سُجّل منذ إتاحة المنصة للمراجعة، من أداتي التتبع العاملتين من قبل.",
   sx:"ما الذي استكشفه المشترون",sxs:"تفاصيل القطع والنماذج والغرف والأماكن المحفوظة في Google Analytics منذ 4 ديسمبر 2026. الأرقام عدد مرات فتح كل عنصر.",xPlots:n=>`أكثر القطع مشاهدة (من ${n} قطعة فُتحت)`,xRooms:n=>`أكثر غرف الجولات زيارة (من ${n} غرفة)`,xTours:"جولات الفلل المفتوحة",xPlaces:"الأماكن القريبة المفتوحة",xCats:"فئات الأماكن",xLead:"فتح نموذج الاهتمام حسب القطعة",xLeadFrom:"أين فُتح نموذج الاهتمام",pc:{health:"الصحة",education:"التعليم",leisure:"الترفيه",airport:"المطار",shopping:"التسوق",landmark:"المعالم"},lf:{tour:"داخل جولة فيلا",mp:"على المخطط العام"},
+  kl:{reach:"جلسة حتى الآن",time:"لكل زائر على المخطط العام",tours:"جولة فيلا فُتحت",depth:"تنقل بين غرف الجولات",lead:"استفسار مُرسل",lang:"جلسة بدّلت اللغة",sold:"من مشاهدات القطع لفلل غير متاحة",place:"مرة فُتح المستشفى على الخريطة",own:"جلسة فتحتها"},path:"الطريق إلى الاستفسار حتى الآن",pathS:"الجلسات التي وصلت إلى كل خطوة.",ps:["زيارة المنصة","دخول جولة فيلا","فتح بطاقة قطعة","فتح نموذج الاهتمام","إرسال استفسار"],mdl:"النماذج الثلاثة",mdlK:["من مشاهدات القطع","جولة مفتوحة"],amap:"أين يتركز الاهتمام على المخطط العام",amapS:"أكثر القطع فتحًا. الدائرة الأكبر فُتحت أكثر.",
   s3:"من يزور ومتى",s3s:"الجلسات المسجلة في سجل زيارات يوفي، الذي يحفظ تفاصيل كل زيارة منذ 6 ديسمبر 2026.",
   s4:"رحلة المشتري",s4s:"إلى أين تصل كل جلسة، وأين يُقضى الوقت.",
   s5:"ما الذي ينظر إليه المشترون",s5s:"إشارات الطلب من المخطط العام: القطع والنماذج والأحياء والفئات السعرية الأكثر جذبًا.",
@@ -221,19 +245,26 @@ function draw(){const t=S[L];SEC=0;document.documentElement.lang=L;document.docu
  const cnt=get=>{const c={};sess.forEach(g=>{const seen=new Set();g.forEach(r=>get(r).forEach(x=>seen.add(x)));seen.forEach(x=>c[x]=(c[x]||0)+1)});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
  const pc=cnt(r=>r.pl||[]);const share=(k,names)=>{const c={};let n=0;pc.forEach(([p,v])=>{const u=UNITS[p];if(!u)return;const key=k(u);c[key]=(c[key]||0)+v;n+=v});return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([x,v])=>[names[x]||x,v,N(v)+" · "+pct(v,n)+"%"])};
  let h="";
- /* 1 insights */{const li=[];if(C)li.push(t.I.reach(N(C.sessions),N(C.users)));if(G&&G.time&&G.time.mp)li.push(t.I.time(0,L==="ar"?G.time.mp[0].replace(/(\d+)m (\d+)s/,"$1 دقيقة و$2 ثانية"):G.time.mp[0].replace(/(\d+)m (\d+)s/,"$1 min $2 s")));const X=G&&G.detail;if(X){const tt=X.tours.F+X.tours.D+X.tours.A,pt=X.types.A+X.types.D+X.types.F;li.push(t.I.tours(tt,X.tours.F,X.tours.D,X.tours.A,pct(X.types.A,pt),pct(X.types.F,pt)))}if(G)li.push(t.I.depth(N(G.counts.room_view),N(G.counts.villa_view)));
-  if(G)li.push(["m",t.I.lead(G.counts.lead_form_open,G.counts.whatsapp_click,G.counts.generate_lead+R.reduce((a,r)=>a+((r.x&&r.x.lead)||0),0))]);if(C&&C.events.language_change)li.push(t.I.lang(C.events.language_change));
-  if(X){const st=X.status,ls=X.leadStatus,lt=ls.s+ls.a+ls.r;li.push(["m",t.I.soldH(pct(st.s+st.r,st.a+st.s+st.r),X.plots[0][0],ls.s,lt)]);const P=X.places;li.push(t.I.place(P[0][0],P[1][0],P[2][0]))}if(pc.length&&pc[0][1]>1)li.push(t.I.own(t.plot+pc[0][0],pc[0][1]));{let tot=0,ns=0;pc.forEach(([p,v])=>{const u=UNITS[p];if(u){tot+=v;if(u.st!=="a")ns+=v}});if(tot>=10&&ns/tot>=.2)li.push(t.I.sold(pct(ns,tot)))}
-  if(li.length)h+=`<section>${hd(t.s1,t.s1s)}<ul class="ins">`+li.map(x=>Array.isArray(x)?`<li class="m">${esc(x[1])}</li>`:`<li>${esc(x)}</li>`).join("")+`</ul></section>`}
- /* 2 history */if(C||G){h+=`<section class="pb">${hd(t.s2,t.s2s)}`;
-  if(C){const ev=Object.entries(C.events).filter(x=>t.ev[x[0]]).sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>[t.ev[x[0]],x[1],N(x[1])+" · "+pct(x[1],C.sessions)+"%"]),pg=Object.entries(C.pages).sort((a,b)=>b[1]-a[1]).map(x=>[t.pg[x[0]]||x[0],x[1]]);
-   h+=kp([[N(C.sessions),t.hk[0]],[N(C.users),t.hk[1]],[pct(C.newSessions,C.sessions)+"%",t.hk[2]],[C.pagesPerSession,t.hk[3]],[C.activeMin,t.hk[4]]],"k5")+`<span class="src">${t.srcC(C)}</span><div class="two">${blk(t.histE,bars(ev,C.sessions))}${blk(t.histP,bars(pg))}</div>`}
-  if(G){const ev=Object.entries(G.counts).filter(x=>t.ev[x[0]]&&x[1]).sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>[t.ev[x[0]],x[1]]),tm=Object.entries(G.time).map(([k,v])=>{const p=v[0].match(/(\d+)m (\d+)s/),s=p?+p[1]*60+ +p[2]:0;return [t.pg[k]||k,s,dur(s)]}).sort((a,b)=>b[1]-a[1]);
-   h+=`<div class="blk" style="margin-top:28px">`+kp([[N(G.users),t.gk[0]],[N(G.sessions),t.gk[1]],[N(G.events),t.gk[2]],[G.engagePerUser.replace("m ",":").replace("s"," "+t.min),t.gk[3]]],"k4")+`<span class="src">${t.srcG(G)}</span></div><div class="two">${blk(t.gaC,bars(ev))}${blk(t.gaT,bars(tm,0,"mnt"))}</div>`}
+ /* 1 insights */{const li=[],X=G&&G.detail,K=t.kl,sentG=(G?G.counts.generate_lead:0)+R.reduce((a,r)=>a+((r.x&&r.x.lead)||0),0);
+  if(C)li.push([N(C.sessions),K.reach,t.I.reach(N(C.sessions),N(C.users))]);
+  if(G&&G.time&&G.time.mp){const mm=G.time.mp[0].match(/(\d+)m (\d+)s/);li.push([mm?mm[1]+":"+mm[2]:G.time.mp[0],K.time,t.I.time(0,L==="ar"?G.time.mp[0].replace(/(\d+)m (\d+)s/,"$1 دقيقة و$2 ثانية"):G.time.mp[0].replace(/(\d+)m (\d+)s/,"$1 min $2 s"))])}
+  if(X){const tt=X.tours.F+X.tours.D+X.tours.A,pt=X.types.A+X.types.D+X.types.F;li.push([N(tt),K.tours,t.I.tours(tt,X.tours.F,X.tours.D,X.tours.A,pct(X.types.A,pt),pct(X.types.F,pt))])}
+  if(G)li.push([N(G.counts.room_view),K.depth,t.I.depth(N(G.counts.room_view),N(G.counts.villa_view))]);
+  if(G)li.push([N(sentG),K.lead,t.I.lead(G.counts.lead_form_open,G.counts.whatsapp_click,sentG),"m"]);
+  if(X){const st=X.status,ls=X.leadStatus,lt=ls.s+ls.a+ls.r,sp=pct(st.s+st.r,st.a+st.s+st.r);li.push([sp+"%",K.sold,t.I.soldH(sp,X.plots[0][0],ls.s,lt),"m"]);const P=X.places;li.push([N(P[0][1]),K.place,t.I.place(P[0][0],P[1][0],P[2][0])])}
+  if(C&&C.events.language_change)li.push([N(C.events.language_change),K.lang,t.I.lang(C.events.language_change)]);
+  if(pc.length&&pc[0][1]>1)li.push([N(pc[0][1]),K.own,t.I.own(t.plot+pc[0][0],pc[0][1])]);
+  if(li.length)h+=`<section>${hd(t.s1,t.s1s)}<div class="cards">`+li.map(x=>`<div class="ic ${x[3]||""}"><div><b class="num">${x[0]}</b><small>${esc(x[1])}</small></div><p>${esc(x[2])}</p></div>`).join("")+`</div></section>`}
+ /* 2 history */if(C||G){h+=`<section class="pb">${hd(t.s2,t.s2s)}`;if(C){const fv=[C.sessions,C.events.tour_view||0,C.events.villa_view||0,C.events.lead_form_open||0,(G?G.counts.generate_lead:0)];h+=blk(t.path,`<div class="fn">`+t.ps.map((n,i)=>`<div class="s"><span>${n}</span><div class="tr"><i class="num" style="width:${Math.max(9,fv[i]/fv[0]*100)}%">${N(fv[i])}${i?" · "+pct(fv[i],fv[0])+"%":""}</i></div></div>`).join("")+`</div>`)+`<div style="height:10px"></div>`}
+  {const cev=C?Object.entries(C.events).filter(x=>t.ev[x[0]]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>[t.ev[x[0]],x[1],N(x[1])+" · "+pct(x[1],C.sessions)+"%"]):[],cpg=C?Object.entries(C.pages).sort((a,b)=>b[1]-a[1]).map(x=>[t.pg[x[0]]||x[0],x[1]]):[];
+   const gev=G?Object.entries(G.counts).filter(x=>t.ev[x[0]]&&x[1]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>[t.ev[x[0]],x[1]]):[],gtm=G?Object.entries(G.time).map(([k,v])=>{const p=v[0].match(/(\d+)m (\d+)s/),s=p?+p[1]*60+ +p[2]:0;return [t.pg[k]||k,s,dur(s)]}).sort((a,b)=>b[1]-a[1]):[];
+   if(C)h+=kp([[N(C.sessions),t.hk[0]],[N(C.users),t.hk[1]],[pct(C.newSessions,C.sessions)+"%",t.hk[2]],[C.pagesPerSession,t.hk[3]],[C.activeMin,t.hk[4]]],"k5")+`<span class="src">${t.srcC(C)}</span>`;
+   if(G)h+=`<div class="blk" style="margin-top:14px">`+kp([[N(G.users),t.gk[0]],[N(G.sessions),t.gk[1]],[N(G.events),t.gk[2]],[G.engagePerUser.replace("m ",":").replace("s"," "+t.min),t.gk[3]]],"k4")+`<span class="src">${t.srcG(G)}</span></div>`;
+   h+=`<div class="two">${C?blk(t.histP,bars(cpg)):""}${G?blk(t.gaT,bars(gtm,0,"mnt")):""}</div><div class="two">${C?blk(t.histE,bars(cev,C.sessions)):""}${G?blk(t.gaC,bars(gev)):""}</div>`}
   h+=`</section>`}
  /* 2b explored */if(G&&G.detail){const X=G.detail,rn=id=>{const vs=["A","D","F"].filter(v=>ROOMS[v]&&ROOMS[v][id]);if(!vs.length)return id;const nm=ROOMS[vs[0]][id][L==="ar"?1:0];return vs.length===1?t.ty[vs[0]]+" · "+nm:nm},sm=o=>Object.values(o).reduce((a,b)=>a+b,0),sh=(o,names)=>{const n=sm(o);return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[names[k]||k,v,N(v)+" · "+pct(v,n)+"%"])};
-  h+=`<section class="pb">${hd(t.sx,t.sxs)}<div class="two">${blk(t.xPlots(X.plotsDistinct),bars(X.plots.slice(0,10).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.ty[u.ty]:""),x[1],u?t.st[u.st]+" · "+x[1]:x[1]]})))}<div>${blk(t.types,bars(sh(X.types,t.ty)))}${blk(t.stat,bars(sh(X.status,t.st)))}${blk(t.xTours,bars(sh(X.tours,t.ty)))}</div></div><div class="two"><div>${blk(t.xRooms(X.roomsDistinct),bars(X.rooms.slice(0,11).map(x=>[rn(x[0]),x[1]])))}${blk(t.xLeadFrom,bars(sh(X.leadFrom,t.lf),0,"mnt"))}</div><div>${blk(t.xPlaces,bars(X.places.slice(0,6)))}${blk(t.xCats,bars(sh(X.placeCats,t.pc)))}${blk(t.xLead,bars(X.leadPlots.slice(0,4).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.st[u.st]:""),x[1]]}),0,"mnt"))}</div></div></section>`}
- /* 3 traffic */h+=`<section class="pb">${hd(t.s3,t.s3s)}`;
+  {const pt=sm(X.types);h+=`<section>${hd(t.sx,t.sxs)}`+blk(t.mdl,`<div class="models">`+[["A","shurooq"],["D","v_dhuha"],["F","v_fajr"]].map(([k,im])=>`<div class="mc"><img src="img/${im}.webp" alt=""><div><h3>${t.ty[k]}</h3><dl><div><dd class="num">${pct(X.types[k],pt)}%</dd><dt>${t.mdlK[0]}</dt></div><div><dd class="num">${N(X.tours[k])}</dd><dt>${t.mdlK[1]}</dt></div></dl></div></div>`).join("")+`</div>`)+blk(t.amap,`<div class="heat" id="hGA"><img src="mp/01/b.webp" alt=""><canvas></canvas></div><p class="hcap">${t.amapS}</p>`)+`</section>`}h+=`<section class="pb"><div class="two">${blk(t.xPlots(X.plotsDistinct),bars(X.plots.slice(0,10).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.ty[u.ty]:""),x[1],u?t.st[u.st]+" · "+x[1]:x[1]]})))}<div>${blk(t.types,bars(sh(X.types,t.ty)))}${blk(t.stat,bars(sh(X.status,t.st)))}${blk(t.xTours,bars(sh(X.tours,t.ty)))}</div></div><div class="two"><div>${blk(t.xRooms(X.roomsDistinct),bars(X.rooms.slice(0,11).map(x=>[rn(x[0]),x[1]])))}${blk(t.xLeadFrom,bars(sh(X.leadFrom,t.lf),0,"mnt"))}</div><div>${blk(t.xPlaces,bars(X.places.slice(0,6)))}${blk(t.xCats,bars(sh(X.placeCats,t.pc)))}${blk(t.xLead,bars(X.leadPlots.slice(0,4).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.st[u.st]:""),x[1]]}),0,"mnt"))}</div></div></section>`}
+ /* 3 traffic */h+=`<section>${hd(t.s3,t.s3s)}`;
  if(!nS)h+=`<div class="empty">${t.empty}</div></section>`;else{
   const visitors=new Set(R.map(r=>r.u)).size,newV=new Set(R.filter(r=>r.f).map(r=>r.u)).size,tw=R.reduce((a,r)=>a+(r.w||0),0);
   h+=kp([[N(visitors),t.k[0]+(newV?` · ${N(newV)} ${t.newv}`:"")],[N(nS),t.k[1]],[N(R.length),t.k[2]],[dur(tw/nS),t.k[3]],[N(pc.length),t.k[4]],[N(leadS),t.k[5],"m"]]);
@@ -258,8 +289,9 @@ function draw(){const t=S[L];SEC=0;document.documentElement.lang=L;document.docu
   /* 8 heat */h+=`<section class="pb">${hd(t.s8,t.s8s)}<div class="three">`+["mp","home","loc"].map(p=>["d","m"].map(d=>{const pts=[];R.forEach(r=>{if(r.p===p&&(d==="m"?r.d==="m":r.d!=="m")&&r.l===L)(r.c||[]).forEach(c=>pts.push(c))});return `<div class="blk"><h3>${t.hp[p]} · ${t.hd[d]}</h3><div class="heat tap" data-pts="${esc(JSON.stringify(pts))}"><img src="img/heat_${p}_${d}_${L}.webp" alt=""><canvas></canvas></div><p class="hcap num">${t.taps(pts.length)}</p></div>`}).join("")).join("")+`</div></section>`}
  h+=`<p class="note">${t.note}</p>`;$("#body").innerHTML=h;
  const tip=$("#tip");document.querySelectorAll(".chart").forEach(c=>{c.addEventListener("pointermove",e=>{const g=e.target.closest("[data-tip]");if(!g){tip.style.opacity=0;return}tip.textContent=g.dataset.tip;tip.style.left=e.pageX+"px";tip.style.top=e.pageY+"px";tip.style.opacity=1});c.addEventListener("pointerleave",()=>tip.style.opacity=0)});
- /* plot heat */const hp=$("#hPlots");if(hp){const im=hp.querySelector("img"),go=()=>{const cv=hp.querySelector("canvas"),W=cv.width=1600,Hh=cv.height=Math.round(1600*im.naturalHeight/im.naturalWidth),x=cv.getContext("2d");const mx=Math.max(1,...pc.map(p=>p[1]));hp.querySelectorAll(".lab").forEach(e=>e.remove());
-   pc.forEach(([n,v],i)=>{const p=POS[n];if(!p)return;const r=7+18*Math.sqrt(v/mx);x.beginPath();x.arc(p[0]*W,p[1]*Hh,r,0,7);x.fillStyle=`rgba(49,96,236,${.35+.5*v/mx})`;x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke();if(i<5){const l=document.createElement("span");l.className="lab num";l.textContent=n+" · "+v;l.style.left=p[0]*100+"%";l.style.top=p[1]*100+"%";hp.appendChild(l)}})};if(im.complete&&im.naturalWidth)go();else im.onload=go}
+ /* plot heat */const plotHeat=(hp,list)=>{if(!hp)return;const im=hp.querySelector("img"),go=()=>{const cv=hp.querySelector("canvas"),W=cv.width=1600,Hh=cv.height=Math.round(1600*im.naturalHeight/im.naturalWidth),x=cv.getContext("2d");const mx=Math.max(1,...list.map(p=>p[1]));hp.querySelectorAll(".lab").forEach(e=>e.remove());
+   list.forEach(([n,v],i)=>{const p=POS[n];if(!p)return;const r=9+22*Math.sqrt(v/mx);x.beginPath();x.arc(p[0]*W,p[1]*Hh,r,0,7);x.fillStyle=`rgba(49,96,236,${.4+.45*v/mx})`;x.fill();x.lineWidth=2.5;x.strokeStyle="#fff";x.stroke();if(i<6){const l=document.createElement("span");l.className="lab num";l.textContent=n+" · "+v;l.style.left=p[0]*100+"%";l.style.top=p[1]*100+"%";hp.appendChild(l)}})};if(im.complete&&im.naturalWidth)go();else im.onload=go};
+ plotHeat($("#hPlots"),pc);if(G&&G.detail)plotHeat($("#hGA"),G.detail.plots);
  /* tap heat */document.querySelectorAll(".heat.tap").forEach(el=>{const im=el.querySelector("img"),go=()=>{const pts=JSON.parse(el.dataset.pts||"[]"),cv=el.querySelector("canvas"),W=cv.width=400,Hh=cv.height=Math.round(400*im.naturalHeight/im.naturalWidth),x=cv.getContext("2d");pts.forEach(p=>{const cx=(p[0]+.5)/100*W,cy=(p[1]+.5)/100*Hh,g=x.createRadialGradient(cx,cy,0,cx,cy,26);g.addColorStop(0,"rgba(11,52,119,.5)");g.addColorStop(.5,"rgba(49,96,236,.28)");g.addColorStop(1,"rgba(49,96,236,0)");x.fillStyle=g;x.fillRect(cx-26,cy-26,52,52)})};if(im.complete&&im.naturalWidth)go();else im.onload=go;im.onerror=()=>{el.style.minHeight="120px"}})}
 $("#days").onchange=load;$("#reload").onclick=load;$("#print").onclick=()=>window.print();
 $("#lng").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;L=b.dataset.l;document.querySelectorAll("#lng button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
