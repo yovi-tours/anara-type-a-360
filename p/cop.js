@@ -538,13 +538,46 @@ let el,log,inp,micB,open=0,greeted=0,hist=[],busy=0,rec=null,listening=0;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* same log and feedback channel as the villa tour assistants, so the weekly report covers the masterplan too */
 function aPost(path,body){try{fetch("https://anara-guide.yovitech.workers.dev/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}}
-function micStop(hard){listening=0;document.body.classList.remove("copL");micB&&micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const r0=rec;if(r0){if(hard)r0.dead=micStart.n;try{r0.stop()}catch(e){}}if(hard)rec=null}
+function micStop(hard){if(VR){vrStop(hard);return}listening=0;document.body.classList.remove("copL");micB&&micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const r0=rec;if(r0){if(hard)r0.dead=micStart.n;try{r0.stop()}catch(e){}}if(hard)rec=null}
 let micL="";
 function micLang(){return micL||cl()}
 function micPaint(){const b=el.querySelector(".ml");if(!b)return;const to=cl()==="ar"?"en":"ar";b.textContent=to==="ar"?"العربية":"English";b.setAttribute("aria-label",to==="ar"?"التحويل إلى العربية":"Switch to English");b.lang=to}
 function freshChat(){try{spotStop()}catch(e){}hist=[];log.innerHTML="";greeted=1;greet();log.scrollTop=0}
 function setChatLang(l){CL=l;L=l;micL="";labels();freshChat();save()}
-function micStart(){if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
+/* iPhone and iPad (and browsers without speech recognition): record the question and transcribe it on the server.
+   Safari's built-in recognition is unreliable there (deaf after the first use). */
+const IOSW=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function useVR(){return (IOSW||!SR)&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)}
+let VR=null;
+function vrHint(ML,ar,en){clearTimeout(vrHint.t);inp.placeholder=ML==="ar"?ar:en;vrHint.t=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)}
+function vrUI(on,ML){listening=on?1:0;micB.setAttribute("aria-pressed",on?"true":"false");document.body.classList.toggle("copL",!!on);if(on){inp.value="";inp.placeholder=ML==="ar"?"أسمعك… تكلّم، وأرسل لحالي إذا سكتّ":"Listening… speak, I send when you pause"}else inp.placeholder=UI().ph}
+async function vrStart(){if(VR){vrStop();return}
+ const ML=micLang();let st;VR={pending:1};vrUI(1,ML);
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VR=null;vrUI(0);post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);return}
+ if(!VR||!VR.pending){st.getTracks().forEach(t=>t.stop());return}
+ const mt=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
+ let mr;try{mr=new MediaRecorder(st,mt?{mimeType:mt}:{})}catch(e){st.getTracks().forEach(t=>t.stop());VR=null;vrUI(0);return}
+ const v={mr,st,ch:[],ML,spoke:0,cancel:0,an:0};VR=v;
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)v.ch.push(e.data)};
+ mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());try{v.ac&&v.ac.close()}catch(e){}if(!v.cancel)vrSend(v)};
+ const t0=Date.now();
+ try{const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();v.ac=ac;if(ac.state==="suspended")ac.resume();const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0;v.an=1;
+  v.iv=setInterval(()=>{if(VR!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
+   if(rms>.035){loud+=dt;if(loud>150)v.spoke=1;quiet=0}else{quiet+=dt;loud=Math.max(0,loud-dt)}
+   if((v.spoke&&quiet>1400)||(!v.spoke&&now-t0>7000)||now-t0>15000)vrStop()},90)}
+ catch(e){v.to=setTimeout(()=>{if(VR===v)vrStop()},8000)}
+ try{mr.start(250)}catch(e){vrStop(1)}}
+function vrStop(cancel){const v=VR;VR=null;vrUI(0);if(!v)return;if(v.pending){return}clearInterval(v.iv);clearTimeout(v.to);v.cancel=cancel?1:0;try{v.mr.state!=="inactive"?v.mr.stop():v.mr.onstop()}catch(e){try{v.st.getTracks().forEach(t=>t.stop())}catch(_){}}}
+async function vrSend(v){const ML=v.ML,miss=()=>vrHint(ML,"ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.");
+ if(v.an&&!v.spoke)return miss();
+ const blob=new Blob(v.ch,{type:(v.mr.mimeType||"audio/mp4")});if(blob.size<1200)return miss();
+ inp.placeholder=ML==="ar"?"لحظة…":"One moment…";
+ let b64="";try{b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)})}catch(e){return miss()}
+ let t="";try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,lang:ML}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim()}}catch(e){}
+ inp.placeholder=UI().ph;
+ if(!t||/^[\s.…,"']*$/.test(t))return miss();
+ if(!busy)ask(t,1)}
+function micStart(){if(useVR()){vrStart();return}if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
  const prev=rec;micStop(true);let r1;try{r1=micStart.R||(micStart.R=new SR())}catch(e){return}const my=(micStart.n=(micStart.n||0)+1);rec=r1;r1.t0=Date.now();const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
  const hint=(ar,en)=>{clearTimeout(micStart.ht);inp.placeholder=ML==="ar"?ar:en;micStart.ht=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)};clearTimeout(micStart.ht);
  const done=()=>{tm.forEach(clearTimeout);if(rec===r1)rec=null;listening=0;micB.setAttribute("aria-pressed","false");document.body.classList.remove("copL");inp.placeholder=UI().ph};
@@ -575,7 +608,7 @@ function build(){const st=document.createElement("style");st.textContent=CSS;doc
  el=document.createElement("section");el.id="cop";el.className="glass card";el.setAttribute("role","dialog");el.setAttribute("aria-label","Yovi");
  el.innerHTML=`<div class="hd"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><div><b></b><small></small></div><button class="x" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="log" aria-live="polite"></div><form autocomplete="off"><input type="text" enterkeyhint="send" maxlength="240"><button class="ml" type="button" aria-label="Voice language"></button><button class="mic" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="snd" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
  document.body.appendChild(el);log=el.querySelector(".log");inp=el.querySelector("input");
- el.querySelector(".x").onclick=()=>toggle(0);inp.addEventListener("keydown",e=>{if(listening&&e.key.length===1){const v=inp.value;micStop(true);inp.value="";inp.placeholder=UI().ph}});micB=el.querySelector(".mic");micB.onclick=()=>{if(listening&&rec&&Date.now()-(rec.t||rec.t0||0)<20000)micStop();else micStart()};
+ el.querySelector(".x").onclick=()=>toggle(0);inp.addEventListener("keydown",e=>{if(listening&&e.key.length===1){const v=inp.value;micStop(true);inp.value="";inp.placeholder=UI().ph}});micB=el.querySelector(".mic");micB.onclick=()=>{if(VR){vrStop();return}if(listening&&rec&&Date.now()-(rec.t||rec.t0||0)<20000)micStop();else micStart()};
  /* a tap or click outside the chat closes it (a drag on the map does not) */
  {let dn=null;document.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY,e.target]},true);document.addEventListener("pointerup",e=>{if(!open||!dn)return;const t=dn[2],mv=Math.hypot(e.clientX-dn[0],e.clientY-dn[1]);dn=null;if(mv>8||!t||!t.closest)return;if(t.closest("#cop,#copB,#modal,#toast,.ats,#ats,#pano"))return;toggle(0)},true)}
  el.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(listening)micStop(true);if(!v||busy)return;inp.value="";ask(v)};el.querySelector(".ml").onclick=()=>{const was=listening;if(was)micStop(true);setChatLang(cl()==="ar"?"en":"ar");if(was)micStart()};micPaint();
