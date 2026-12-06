@@ -465,6 +465,7 @@ body.copO #cop{opacity:1;visibility:visible;transform:none;transition:opacity .2
 #cop .snd{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,#d9cfa6,#b3a674);color:#12150a;flex:none;transition:transform .35s var(--swell),opacity .2s}#cop .snd:active{transform:scale(.9)}#cop .snd:disabled{opacity:.4}#cop .snd svg{width:20px;height:20px}html[dir=rtl] #cop .snd svg{transform:scaleX(-1)}
 #cop .ml{min-width:44px;padding:0 10px;height:44px;border-radius:12px;flex:none;font:600 12.5px var(--f);color:var(--gold-200);background:#d9cfa612;border:1px solid #d9cfa640}
 #cop .mic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:#ffffff12;border:1px solid #ffffff14;color:var(--ink);transition:background .2s,transform .35s var(--swell)}#cop .mic svg{width:20px;height:20px}#cop .mic:active{transform:scale(.9)}
+body.copL #cop form input{border-color:#d9534f99;box-shadow:0 0 0 3px #d9534f22}
 #cop .mic[aria-pressed=true]{background:#d9534f;border-color:#d9534f;color:#fff;animation:copMic 1.2s ease-in-out infinite}@keyframes copMic{0%,100%{box-shadow:0 0 0 0 #d9534f99}50%{box-shadow:0 0 0 9px #d9534f00}}
 #cop .fb{align-self:flex-start;display:flex;gap:4px;margin-top:-4px;opacity:.55;transition:opacity .2s}#cop .fb:hover{opacity:1}#cop .fb button{width:30px;height:26px;border-radius:9px;display:grid;place-items:center;color:var(--ink-2)}#cop .fb button:hover{background:#ffffff14}#cop .fb button[aria-pressed=true]{color:#d9cfa6;background:#d9cfa61f}#cop .fb svg{width:15px;height:15px}
 #pins .am.copP .dot{animation:copPin 1.2s ease-in-out 3}@keyframes copPin{0%,100%{box-shadow:0 0 0 0 #d9cfa6cc}50%{box-shadow:0 0 0 14px #d9cfa600}}
@@ -508,26 +509,42 @@ let el,log,inp,micB,open=0,greeted=0,hist=[],busy=0,rec=null,listening=0;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* same log and feedback channel as the villa tour assistants, so the weekly report covers the masterplan too */
 function aPost(path,body){try{fetch("https://anara-guide.yovitech.workers.dev/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}}
-function micStop(hard){listening=0;micB&&micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const r0=rec;if(r0){try{if(hard){r0.onresult=null;r0.onend=null;r0.onerror=null;r0.abort()}else r0.stop()}catch(e){}}if(hard)rec=null}
+function micStop(hard){listening=0;document.body.classList.remove("copL");micB&&micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const r0=rec;if(r0){try{if(hard){r0.onresult=null;r0.onend=null;r0.onerror=null;r0.abort()}else r0.stop()}catch(e){}}if(hard)rec=null}
 let micL="";
 function micLang(){return micL||cl()}
 function micPaint(){const b=el.querySelector(".ml");if(!b)return;const to=cl()==="ar"?"en":"ar";b.textContent=to==="ar"?"العربية":"English";b.setAttribute("aria-label",to==="ar"?"التحويل إلى العربية":"Switch to English");b.lang=to}
 function freshChat(){try{spotStop()}catch(e){}hist=[];log.innerHTML="";greeted=1;greet();log.scrollTop=0}
 function setChatLang(l){CL=l;L=l;micL="";labels();freshChat();save()}
 function micStart(){if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
- micStop(true);let r1;try{r1=new SR()}catch(e){return}rec=r1;r1.lang=micLang()==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=1;let heard="",sent=0;
- r1.onresult=e=>{if(rec!==r1)return;const x=e.results[e.results.length-1];heard=(x&&x[0]&&x[0].transcript||"").trim();inp.value=heard};
- r1.onend=()=>{if(rec!==r1||sent)return;sent=1;rec=null;listening=0;micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const v=(inp.value||heard).trim();inp.value="";if(v&&!busy)ask(v,1)};
- r1.onerror=e=>{if(rec!==r1)return;if(e.error==="not-allowed"||e.error==="service-not-allowed")post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);sent=1;micStop(true)};
- try{r1.start();listening=1;micB.setAttribute("aria-pressed","true");inp.value="";inp.placeholder=micLang()==="ar"?"أسمعك بالعربي…":"Listening in English…"}catch(e){}}
+ const prev=rec;micStop(true);let r1;try{r1=new SR()}catch(e){return}rec=r1;const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
+ const hint=(ar,en)=>{clearTimeout(micStart.ht);inp.placeholder=ML==="ar"?ar:en;micStart.ht=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)};clearTimeout(micStart.ht);
+ const done=()=>{tm.forEach(clearTimeout);if(rec===r1)rec=null;listening=0;micB.setAttribute("aria-pressed","false");document.body.classList.remove("copL");inp.placeholder=UI().ph};
+ /* pick the reading the assistant understands best: plot numbers, models, filters */
+ const best=res=>{let top="",sc=-1;for(let i=0;i<res.length;i++){const t=(res[i].transcript||"").trim();if(!t)continue;let k=0;try{const s=slots(nz(fixQ(t)));k=s.k*2+s.plots.length*3+(s.sup?2:0)}catch(e){}k+=(res[i].confidence||0)+(i===0?.3:0);if(k>sc){sc=k;top=t}}return top};
+ r1.onstart=()=>{live=1};
+ r1.onresult=e=>{if(rec!==r1)return;live=1;const x=e.results[e.results.length-1];if(!x)return;heard=(x.isFinal?best(x):(x[0]&&x[0].transcript||"")).trim()||heard;inp.value=heard};
+ r1.onend=()=>{if(rec!==r1||sent)return;sent=1;done();const v=(heard||"").trim();inp.value="";if(v&&!busy){inp.placeholder=UI().ph;ask(v,1)}else if(!v)hint("ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.")};
+ r1.onerror=e=>{if(rec!==r1)return;const c=e.error;if(c==="no-speech"||c==="aborted")return;/* onend follows and reports */
+  sent=1;done();inp.value="";
+  if(c==="not-allowed"||c==="service-not-allowed")post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);
+  else if(c==="audio-capture")post("a",`<p>${tr("ما لقيت مايكروفون شغّال على جهازك. اكتب سؤالك طال عمرك.","I could not find a working microphone on this device. Please type your question.")}</p>`);
+  else if(c==="network")post("a",`<p>${tr("خدمة التعرف على الصوت ما اتصلت. جرّب مرة ثانية أو اكتب سؤالك.","The voice service could not connect. Please try again or type your question.")}</p>`);
+  else if(c==="language-not-supported")post("a",`<p>${tr("المتصفح هذا ما يدعم الصوت بهاللغة. اكتب سؤالك طال عمرك.","This browser does not support voice in this language. Please type your question.")}</p>`);
+  else hint("ما ضبط الصوت. اضغط المايك مرة ثانية.","Voice did not start. Tap the mic again.")};
+ const begin=()=>{if(rec!==r1)return;try{r1.start();listening=1;micB.setAttribute("aria-pressed","true");document.body.classList.add("copL");inp.value="";inp.placeholder=ML==="ar"?"أسمعك بالعربي… تكلّم":"Listening in English… speak now";
+   tm.push(setTimeout(()=>{if(rec===r1&&!live&&!sent){sent=1;try{r1.onend=null;r1.abort()}catch(e){}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}},3500));
+   tm.push(setTimeout(()=>{if(rec===r1&&!sent){try{r1.stop()}catch(e){}}},15000))}
+  catch(e){done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}};
+ /* a recognition that is still closing makes the next one fail, so give it a moment */
+ if(prev)setTimeout(begin,280);else begin()}
 let CL="";const cl=()=>CL||lang;
 const UI=()=>({name:cl()==="ar"?"يوفي":"Yovi",sub:cl()==="ar"?"مساعد مشروع أنارا":"Anara project assistant",ask:cl()==="ar"?"اسأل يوفي":"Ask Yovi",ph:cl()==="ar"?"اكتب سؤالك أو طلبك…":"Type a question or a request…",close:cl()==="ar"?"إغلاق":"Close",send:cl()==="ar"?"إرسال":"Send"});
 function build(){const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
- const b=document.createElement("button");b.id="copB";b.type="button";b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><i class="pl"></i>`;document.body.appendChild(b);b.onclick=()=>toggle(1);
+ const b=document.createElement("button");b.id="copB";b.type="button";b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><i class="pl"></i>`;document.body.appendChild(b);b.onclick=()=>{const was=open;toggle(1);if(!was&&SR&&!listening){try{micStart()}catch(e){}}};
  el=document.createElement("section");el.id="cop";el.className="glass card";el.setAttribute("role","dialog");el.setAttribute("aria-label","Yovi");
  el.innerHTML=`<div class="hd"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><div><b></b><small></small></div><button class="x" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="log" aria-live="polite"></div><form autocomplete="off"><input type="text" enterkeyhint="send" maxlength="240"><button class="ml" type="button" aria-label="Voice language"></button><button class="mic" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="snd" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
  document.body.appendChild(el);log=el.querySelector(".log");inp=el.querySelector("input");
- el.querySelector(".x").onclick=()=>toggle(0);micB=el.querySelector(".mic");micB.onclick=()=>listening?micStop():micStart();
+ el.querySelector(".x").onclick=()=>toggle(0);inp.addEventListener("keydown",e=>{if(listening&&e.key.length===1){const v=inp.value;micStop(true);inp.value="";inp.placeholder=UI().ph}});micB=el.querySelector(".mic");micB.onclick=()=>listening?micStop():micStart();
  /* a tap or click outside the chat closes it (a drag on the map does not) */
  {let dn=null;document.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY,e.target]},true);document.addEventListener("pointerup",e=>{if(!open||!dn)return;const t=dn[2],mv=Math.hypot(e.clientX-dn[0],e.clientY-dn[1]);dn=null;if(mv>8||!t||!t.closest)return;if(t.closest("#cop,#copB,#modal,#toast,.ats,#ats,#pano"))return;toggle(0)},true)}
  el.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(listening)micStop(true);if(!v||busy)return;inp.value="";ask(v)};el.querySelector(".ml").onclick=()=>{const was=listening;if(was)micStop(true);setChatLang(cl()==="ar"?"en":"ar");if(was)micStart()};micPaint();
@@ -559,7 +576,7 @@ function act(a){const [k,v]=a.split(":");const n=+v;
  else if(k==="cmp"&&byN[n]){if(!cmp.includes(n)){if(cmp.length>=3)cmp.shift();cmp.push(n)}trayDraw();if(cmp.length>=2){doCompare([...cmp])}else{post("a",`<p>${tr(`أضفت القطعة ${n} للمقارنة. اختر قطعة ثانية أو قل لي رقمها.`,`Plot ${n} is added to the comparison. Pick another plot or tell me its number.`)}</p>`);save()}}
  else if(k==="list"){toggle(0);setTimeout(()=>{fp(true);const b=$('#fp [data-tab="l"]');b&&b.click()},200)}
  else if(k==="reset"){fReset();fApply();fitSite(900);post("a",`<p>${tr("رجّعت المخطط يعرض كل الفلل.","The plan shows all villas again.")}</p>`);save()}
- else if(k==="lang"){setChatLang(v);setTimeout(micStart,350);return}
+ else if(k==="lang"){setChatLang(v);try{micStart()}catch(e){}return}
  else if(k==="tel"){location.href="tel:"+TELN}else if(k==="href"){location.href=v+"?lang="+lang}
  window.track&&track("copilot_action",{action:k})}
 let lastQ="",lastQT=0;
