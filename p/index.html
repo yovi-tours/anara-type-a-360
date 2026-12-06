@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0f1208">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero5_p.webp" media="(max-width:900px)"><link rel="preload" as="image" href="img/hero5.webp" media="(min-width:901px)">
+<link rel="preload" as="image" href="img/hero6_p.webp" media="(max-width:900px)"><link rel="preload" as="image" href="img/hero6.webp" media="(min-width:901px)">
 <link rel="stylesheet" href="a.css?v=28">
 <style>
 html{scroll-behavior:smooth}
@@ -23,10 +23,10 @@ body{overflow-x:hidden}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
-.hero .bg{position:absolute;inset:0;background:url(img/hero5_p.webp) center top/cover;transform:scale(1.08);transition:transform 2.6s var(--ease)}
-@media (min-width:901px){.hero .bg{background-image:url(img/hero5.webp);background-position:center}}
+.hero .bg{position:absolute;inset:0;background:url(img/hero6_p.webp) center top/cover;transform:scale(1.08);transition:transform 2.6s var(--ease)}
+@media (min-width:901px){.hero .bg{background-image:url(img/hero6.webp);background-position:center}}
 /* English reads from the left: the render is mirrored there so the runner stays clear of the headline */
-@media (min-width:901px){html:not([dir=rtl]) .hero .bg{background-image:url(img/hero5_m.webp)}}
+@media (min-width:901px){html:not([dir=rtl]) .hero .bg{background-image:url(img/hero6_m.webp)}}
 body.ready .hero .bg{transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0f1208 0%,#0f1208cc 18%,#0f120833 48%,#0f120800 70%),linear-gradient(180deg,#0f120866,#0f120800 22%)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0f1208d9 0%,#0f120899 32%,#0f120800 62%)}[dir=rtl] .hero::before{background:linear-gradient(270deg,#0f1208d9 0%,#0f120899 32%,#0f120800 62%)}
