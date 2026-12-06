@@ -215,3 +215,6 @@ body:has(.ddm.on) #flyB{opacity:0!important;pointer-events:none}
 .cats .chip.all{flex:none!important;width:auto!important;min-width:max-content!important}
 @media (max-width:860px){body:has(#fp:not(.hide)) #bar,body:has(#fp:not(.hide)) #ctrl,body:has(#fp:not(.hide)) #flyB{opacity:0!important;pointer-events:none!important;transition:opacity .2s}}
 .chip.all{flex:none!important;width:auto;min-width:max-content;padding-inline:14px}
+
+/* one language button: it shows the language you can switch to */
+.lang .chip[aria-pressed=true]{display:none!important}

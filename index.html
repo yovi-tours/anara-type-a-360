@@ -13,7 +13,7 @@
 .seg,#regPop .seg{border-radius:14px!important}.seg .chip,#regPop .seg .chip{border-radius:10px!important}
 .ibtn{border-radius:12px!important}
 html body #askForm#askForm{border-radius:16px!important}html body #askForm #askIn#askIn{border-radius:12px!important}
-</style>
+</style><style id="langOne">.lang .chip[aria-pressed=true]{display:none!important}</style>
 <script>/* analytics (same GA4 property as the platform) */
 const ANALYTICS={ga4:"G-2HT9KJSP9V",clarity:"znshyx1qd0"};window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 (function(c,l,a,r,i,t,y){if(!i)return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",ANALYTICS.clarity);
@@ -3073,6 +3073,7 @@ function micStart(){try{askPeek(false)}catch(e){}if(!SR){toast(L[askL].noSR);ret
   try{try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(x){}rec.start();listening=true;$("askMic").setAttribute("aria-pressed","true");$("askIn").value="";$("askIn").placeholder=L[askL].listen;try{duck(true)}catch(e){}}catch(e){}}
 /* panel */
 function paint(){const R=L[askL];$("bAskTxt").textContent=L[lang].btn;$("askTitle").innerHTML=R.title.replace("YOVI",'<img class="yl" src="yovilogo.png" alt="YOVI">');$("askSub").textContent=R.sub;$("askIn").placeholder=R.ph;$("askPop").dir=askL==="ar"?"rtl":"ltr";sugs()}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".lang .chip[data-l]");if(b)setTimeout(()=>{try{askL=lang;paint()}catch(x){}},80)});/* __langFollow */
 function openAsk(){closePops();askL=lang;paint();$("askPop").hidden=false;document.body.classList.add("asking");setTimeout(()=>{if(!matchMedia("(hover:none)").matches)$("askIn").focus()},60)}
 function closeAsk(){if(listening)micStop(1);clearTimeout(askVT);$("askPop").hidden=true;document.body.classList.remove("asking");try{TTS&&TTS.cancel();if(!voBusy)duck(false)}catch(e){}}
 window.closeAsk=closeAsk;

@@ -943,7 +943,7 @@ html body #askForm#askForm{border-radius:16px!important}html body #askForm #askI
 .primary:not(.dback),#enter{background:linear-gradient(180deg,#e6dbb0,#b8aa76)!important;color:#12150a!important;box-shadow:inset 0 1px 0 #ffffff80,0 10px 24px -12px #000c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .primary:not(.dback):hover,#enter:hover{background:linear-gradient(180deg,#efe4bd,#c4b682)!important}
 .primary:not(.dback) svg,#enter svg{stroke:currentColor}
-</style>
+</style><style id="langOne">.lang .chip[aria-pressed=true]{display:none!important}</style>
 <style>/* phone held sideways: little height, so the intro text sits low and compact under the language switch */
 @media (max-height:480px) and (orientation:landscape){#intro .in{top:auto!important;bottom:calc(var(--bot) + 6px)!important;transform:none!important;zoom:.8}}
 /* nor under the assistant panel */
@@ -2962,6 +2962,7 @@ function micStart(){try{askPeek(false)}catch(e){}if(!SR){toast(L[askL].noSR);ret
   try{try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(x){}rec.start();listening=true;$("askMic").setAttribute("aria-pressed","true");$("askIn").value="";$("askIn").placeholder=L[askL].listen;try{duck(true)}catch(e){}}catch(e){}}
 /* panel */
 function paint(){const R=L[askL];$("bAskTxt").textContent=L[lang].btn;$("askTitle").innerHTML=R.title.replace("YOVI",'<img class="yl" src="yovilogo.png" alt="YOVI">');$("askSub").textContent=R.sub;$("askIn").placeholder=R.ph;$("askPop").dir=askL==="ar"?"rtl":"ltr";sugs()}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".lang .chip[data-l]");if(b)setTimeout(()=>{try{askL=lang;paint()}catch(x){}},80)});/* __langFollow */
 function openAsk(){closePops();askL=lang;paint();$("askPop").hidden=false;document.body.classList.add("asking");setTimeout(()=>{if(!matchMedia("(hover:none)").matches)$("askIn").focus()},60)}
 function closeAsk(){if(listening)micStop(1);clearTimeout(askVT);$("askPop").hidden=true;document.body.classList.remove("asking");try{TTS&&TTS.cancel();if(!voBusy)duck(false)}catch(e){}}
 window.closeAsk=closeAsk;

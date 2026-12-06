@@ -338,7 +338,7 @@ function flyOK(k){return !!(S&&S.am&&S.am[k]&&S.am[k].length)}
 function starters(){return [chipQ("ورني فلل ضي","Show Dhai villas"),chipQ("فلل ركنية قريبة من المسجد","Corner villas near the mosque"),chipQ("وين المشروع؟","Where is the project?"),chipQ("قارن بين النماذج","Compare the models"),chipQ("سجّل اهتمامي","Register my interest")]}
 
 /* ---------- a whole message ---------- */
-function answer(raw){L=isAr(raw)?"ar":/[a-z]/i.test(raw)?"en":L||lang;micL="";try{micPaint()}catch(e){}
+function answer(raw){L=isAr(raw)?"ar":/[a-z]/i.test(raw)?"en":L||cl();if(L!==cl()){CL=L;try{labels();greet()}catch(e){}}micL="";
  const parts=raw.split(/[؟?\n]+|\s+(?:ثم|وبعدين|وبعدها|and then|then|after that)\s+|\s+(?=و(?:سجل|قارن|ودني|ورني|افتح|احجز|امسح)[ء-ي]*(?:\s|$))|\s+and\s+(?=(?:register|compare|show|open|take|book|clear|reset)\b)/i).map(x=>x.trim()).filter(Boolean);
  const out=R();let any=0,unk=0;
  for(const p of parts.slice(0,4)){let r=null;try{r=clause(p)}catch(e){console.warn("copilot",e)}if(r){any=1;if(r.off)out.off=1;out.t.push(...r.t);out.cards.push(...r.cards);out.chips.push(...r.chips);out.run.push(...r.run)}else unk++}
@@ -385,7 +385,7 @@ body.copO #cop{opacity:1;visibility:visible;transform:none;transition:opacity .2
 #cop form{display:flex;align-items:center;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
 #cop input{flex:1;min-width:0;height:44px;padding:0 15px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff14;font-size:16px;outline:none;transition:border-color .2s,background .2s}#cop input:focus{border-color:#d9cfa680;background:#ffffff18}#cop input::placeholder{color:var(--ink-3)}
 #cop .snd{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,#d9cfa6,#b3a674);color:#12150a;flex:none;transition:transform .35s var(--swell),opacity .2s}#cop .snd:active{transform:scale(.9)}#cop .snd:disabled{opacity:.4}#cop .snd svg{width:20px;height:20px}html[dir=rtl] #cop .snd svg{transform:scaleX(-1)}
-#cop .ml{width:34px;height:44px;border-radius:12px;flex:none;font:600 12.5px var(--f);color:var(--gold-200);background:#d9cfa612;border:1px solid #d9cfa640}
+#cop .ml{min-width:44px;padding:0 10px;height:44px;border-radius:12px;flex:none;font:600 12.5px var(--f);color:var(--gold-200);background:#d9cfa612;border:1px solid #d9cfa640}
 #cop .mic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:#ffffff12;border:1px solid #ffffff14;color:var(--ink);transition:background .2s,transform .35s var(--swell)}#cop .mic svg{width:20px;height:20px}#cop .mic:active{transform:scale(.9)}
 #cop .mic[aria-pressed=true]{background:#d9534f;border-color:#d9534f;color:#fff;animation:copMic 1.2s ease-in-out infinite}@keyframes copMic{0%,100%{box-shadow:0 0 0 0 #d9534f99}50%{box-shadow:0 0 0 9px #d9534f00}}
 #cop .fb{align-self:flex-start;display:flex;gap:4px;margin-top:-4px;opacity:.55;transition:opacity .2s}#cop .fb:hover{opacity:1}#cop .fb button{width:30px;height:26px;border-radius:9px;display:grid;place-items:center;color:var(--ink-2)}#cop .fb button:hover{background:#ffffff14}#cop .fb button[aria-pressed=true]{color:#d9cfa6;background:#d9cfa61f}#cop .fb svg{width:15px;height:15px}
@@ -408,15 +408,17 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function aPost(path,body){try{fetch("https://anara-guide.yovitech.workers.dev/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}}
 function micStop(hard){listening=0;micB&&micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const r0=rec;if(r0){try{if(hard){r0.onresult=null;r0.onend=null;r0.onerror=null;r0.abort()}else r0.stop()}catch(e){}}if(hard)rec=null}
 let micL="";
-function micLang(){return micL||L||lang}
-function micPaint(){const b=el.querySelector(".ml");if(b)b.textContent=micLang()==="ar"?"ع":"EN"}
+function micLang(){return micL||cl()}
+function micPaint(){const b=el.querySelector(".ml");if(!b)return;const to=cl()==="ar"?"en":"ar";b.textContent=to==="ar"?"العربية":"English";b.setAttribute("aria-label",to==="ar"?"التحويل إلى العربية":"Switch to English");b.lang=to}
+function setChatLang(l){CL=l;L=l;micL="";labels();greet();save()}
 function micStart(){if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
  micStop(true);let r1;try{r1=new SR()}catch(e){return}rec=r1;r1.lang=micLang()==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=1;let heard="",sent=0;
  r1.onresult=e=>{if(rec!==r1)return;const x=e.results[e.results.length-1];heard=(x&&x[0]&&x[0].transcript||"").trim();inp.value=heard};
  r1.onend=()=>{if(rec!==r1||sent)return;sent=1;rec=null;listening=0;micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const v=(inp.value||heard).trim();inp.value="";if(v&&!busy)ask(v,1)};
  r1.onerror=e=>{if(rec!==r1)return;if(e.error==="not-allowed"||e.error==="service-not-allowed")post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);sent=1;micStop(true)};
  try{r1.start();listening=1;micB.setAttribute("aria-pressed","true");inp.value="";inp.placeholder=micLang()==="ar"?"أسمعك بالعربي…":"Listening in English…"}catch(e){}}
-const UI=()=>({name:lang==="ar"?"يوفي":"Yovi",sub:lang==="ar"?"مساعد مشروع أنارا":"Anara project assistant",ask:lang==="ar"?"اسأل يوفي":"Ask Yovi",ph:lang==="ar"?"اكتب سؤالك أو طلبك…":"Type a question or a request…",close:lang==="ar"?"إغلاق":"Close",send:lang==="ar"?"إرسال":"Send"});
+let CL="";const cl=()=>CL||lang;
+const UI=()=>({name:cl()==="ar"?"يوفي":"Yovi",sub:cl()==="ar"?"مساعد مشروع أنارا":"Anara project assistant",ask:cl()==="ar"?"اسأل يوفي":"Ask Yovi",ph:cl()==="ar"?"اكتب سؤالك أو طلبك…":"Type a question or a request…",close:cl()==="ar"?"إغلاق":"Close",send:cl()==="ar"?"إرسال":"Send"});
 function build(){const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
  const b=document.createElement("button");b.id="copB";b.type="button";b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><i class="pl"></i>`;document.body.appendChild(b);b.onclick=()=>toggle(1);
  el=document.createElement("section");el.id="cop";el.className="glass card";el.setAttribute("role","dialog");el.setAttribute("aria-label","Yovi");
@@ -425,7 +427,7 @@ function build(){const st=document.createElement("style");st.textContent=CSS;doc
  el.querySelector(".x").onclick=()=>toggle(0);micB=el.querySelector(".mic");micB.onclick=()=>listening?micStop():micStart();
  /* a tap or click outside the chat closes it (a drag on the map does not) */
  {let dn=null;document.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY,e.target]},true);document.addEventListener("pointerup",e=>{if(!open||!dn)return;const t=dn[2],mv=Math.hypot(e.clientX-dn[0],e.clientY-dn[1]);dn=null;if(mv>8||!t||!t.closest)return;if(t.closest("#cop,#copB,#modal,#toast,.ats,#ats,#pano"))return;toggle(0)},true)}
- el.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(listening)micStop(true);if(!v||busy)return;inp.value="";ask(v)};el.querySelector(".ml").onclick=()=>{micL=micLang()==="ar"?"en":"ar";micPaint();if(listening){micStop(true);micStart()}};micPaint();
+ el.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(listening)micStop(true);if(!v||busy)return;inp.value="";ask(v)};el.querySelector(".ml").onclick=()=>{const was=listening;if(was)micStop(true);setChatLang(cl()==="ar"?"en":"ar");if(was)micStart()};micPaint();
  el.addEventListener("click",e=>{const f=e.target.closest("[data-fb]");if(f){const [id,v]=f.dataset.fb.split(":");f.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===f));aPost("fb",{id,v:+v});return}const q=e.target.closest("[data-q]");if(q&&!busy){ask(q.dataset.q);return}const a=e.target.closest("[data-a]");if(a){e.stopPropagation();act(a.dataset.a);return}const pc=e.target.closest(".pc");if(pc){const n=+pc.dataset.n;showPlot(n);if(mob())toggle(0)}});
  ["pointerdown","wheel","touchstart","touchmove"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open&&!$("#modal").classList.contains("on"))toggle(0)});
@@ -434,10 +436,12 @@ function build(){const st=document.createElement("style");st.textContent=CSS;doc
  /* keep the button clear of the plot card on phones */
  new MutationObserver(()=>{if(mob()&&document.body.classList.contains("sel"))requestAnimationFrame(()=>document.documentElement.style.setProperty("--copC",(card.offsetHeight||400)+"px"))}).observe(document.body,{attributes:true,attributeFilter:["class"]});
  try{const s=JSON.parse(sessionStorage.getItem("anara-cop")||"null");if(s&&s.h&&s.h.length){hist=s.h;log.innerHTML=hist.join("");greeted=1;if(s.o&&!mob())toggle(1,1)}}catch(e){}}
-function labels(){const u=UI();$("#copB").setAttribute("aria-label",u.ask);$("#copB").title=u.ask;el.querySelector(".hd b").innerHTML=(lang==="ar"?"اسأل ":"Ask ")+'<img class="yl" src="img/yovilogo.png" alt="YOVI">';el.querySelector(".hd small").textContent=u.sub;inp.placeholder=u.ph;el.querySelector(".x").setAttribute("aria-label",u.close);el.querySelector(".snd").setAttribute("aria-label",u.send);micB&&micB.setAttribute("aria-label",lang==="ar"?"تحدث":"Speak")}
+function labels(){const u=UI();$("#copB").setAttribute("aria-label",u.ask);$("#copB").title=u.ask;el.dir=cl()==="ar"?"rtl":"ltr";el.querySelector(".hd b").innerHTML=(cl()==="ar"?"اسأل ":"Ask ")+'<img class="yl" src="img/yovilogo.png" alt="YOVI">';el.querySelector(".hd small").textContent=u.sub;inp.placeholder=u.ph;el.querySelector(".x").setAttribute("aria-label",u.close);el.querySelector(".snd").setAttribute("aria-label",u.send);micB&&micB.setAttribute("aria-label",cl()==="ar"?"تحدث":"Speak");try{micPaint()}catch(e){}}
+function greet(){L=cl();log.querySelectorAll(".g").forEach(x=>x.remove());const a=document.createElement("div");a.className="m a g";a.innerHTML=`<p>${tr("هلا بك طال عمرك، أنا يوفي مساعدك في مشروع أنارا. اسألني عن المشروع، أو قل لي وش تدوّر عليه وأوريك إياه على المخطط.","Welcome. I am Yovi, your assistant for the Anara project. Ask me about the project, or tell me what you are looking for and I will show it on the plan.")}</p>`;
+ const c=document.createElement("div");c.className="ch g";c.innerHTML=starters().map(x=>`<button type="button" data-q="${esc(x.q)}">${esc(x.q)}</button>`).join("");log.prepend(a,c);[a,c].forEach(x=>x.dir=cl()==="ar"?"rtl":"ltr");hist=[...log.children].filter(x=>!x.classList.contains("ty")).map(x=>x.outerHTML);if(log.children.length<=2)log.scrollTop=0}
 function save(){try{sessionStorage.setItem("anara-cop",JSON.stringify({h:hist.slice(-40),o:open}))}catch(e){}}
 function toggle(v,quiet){open=v?1:0;document.body.classList.toggle("copO",!!open);if(open){try{fp(false)}catch(e){}barShut&&barShut();if(!quiet)window.track&&track("copilot_open",{});
-  if(!greeted){greeted=1;L=lang;post("a",`<p>${tr("هلا بك طال عمرك، أنا يوفي مساعدك في مشروع أنارا. اسألني عن المشروع، أو قل لي وش تدوّر عليه وأوريك إياه على المخطط.","Welcome. I am Yovi, your assistant for the Anara project. Ask me about the project, or tell me what you are looking for and I will show it on the plan.")}</p>`);chipsRow(starters())}
+  if(!greeted){greeted=1;greet()}
   setTimeout(()=>{log.scrollTop=log.scrollHeight;if(!mob())inp.focus();if(sel&&!mob()){try{cardPos()}catch(e){}}},80);if(sel&&mob()){/* keep the chosen plot in view above the sheet */}}
  else{if(listening)micStop(true);inp.blur();if(sel)requestAnimationFrame(()=>{try{cardPos()}catch(e){}})}save();requestAnimationFrame(()=>{try{frame()}catch(e){}})}
 function post(role,html,cls){const d=document.createElement("div");d.className=cls||("m "+role);d.innerHTML=html;log.appendChild(d);hist.push(d.outerHTML);log.scrollTo({top:log.scrollHeight,behavior:"smooth"});return d}
@@ -468,7 +472,7 @@ function hook(){/* leave room for the chat when the map frames something */
  const _av=window.availX;window.availX=function(w){let [a,b]=_av(w);if(open&&!mob()){const r=el.getBoundingClientRect();if(r.left<w/2)a=Math.max(a,r.right+8);else b=Math.min(b,r.left-8)}return[a,b]};
  /* a plot tapped on the map while the chat is open on a phone: show it in the chat, since the card is hidden */
  const _sel=window.select;window.select=function(n,o){_sel(n,o);if(byN[n])seen(n);if(open&&mob()&&byN[n]&&!(o&&o.from==="copilot")){lastPlot=n;seen(n);plotCard(n);save()}};
- const _r=window.render;window.render=function(){_r.apply(this,arguments);try{labels()}catch(e){}}}
+ const _r=window.render;let _pl=lang;window.render=function(){_r.apply(this,arguments);try{if(lang!==_pl){_pl=lang;CL="";L=lang;micL="";labels();if(greeted)greet();save()}else labels()}catch(e){}}}
 function start(){if(typeof U==="undefined"||!U.length||typeof S==="undefined"||!S){return setTimeout(start,250)}build();hook();window.AnaraCopilot={ask:t=>{toggle(1);ask(t)},answer,open:()=>toggle(1),close:()=>toggle(0)}}
 start();
 })();
