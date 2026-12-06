@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0f1208">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero6_p.webp" media="(max-width:900px)"><link rel="preload" as="image" href="img/hero6.webp" media="(min-width:901px)">
+<link rel="preload" as="image" href="img/hero7_p.webp" media="(max-width:900px)"><link rel="preload" as="image" href="img/hero6.webp" media="(min-width:901px)">
 <link rel="stylesheet" href="a.css?v=28">
 <style>
 html{scroll-behavior:smooth}
@@ -23,7 +23,7 @@ body{overflow-x:hidden}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
-.hero .bg{position:absolute;inset:0;background:url(img/hero6_p.webp) center top/cover;transform:scale(1.08);transition:transform 2.6s var(--ease)}
+.hero .bg{position:absolute;inset:0;background:url(img/hero7_p.webp) center 30%/cover;transform:scale(1.08);transition:transform 2.6s var(--ease)}
 @media (min-width:901px){.hero .bg{background-image:url(img/hero6.webp);background-position:center}}
 /* English reads from the left: the render is mirrored there so the runner stays clear of the headline */
 @media (min-width:901px){html:not([dir=rtl]) .hero .bg{background-image:url(img/hero6_m.webp)}}
@@ -320,7 +320,7 @@ footer .lockf{gap:16px}footer .lockf .fl{height:56px;overflow:visible}footer .lo
 .hloc svg{width:16px;height:16px;stroke:var(--gold-300);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hloc svg.arr{width:14px;height:14px;stroke:currentColor;opacity:.7}[dir=rtl] .hloc svg.arr{transform:scaleX(-1)}
 .panel .btn span{color:inherit;font-size:inherit}
-@media (max-width:900px){.hero::after{background:linear-gradient(0deg,#0f1208 0%,#0f1208e0 34%,#0f120866 56%,#0f120814 78%,#0f120859 100%)!important}.hero::before{display:none}.hero .bg{background-position:52% 30%!important}.hero{min-height:0!important;padding-bottom:8px}#about{padding-top:56px!important}}
+@media (max-width:900px){.hero::after{background:linear-gradient(0deg,#0f1208 0%,#0f1208e0 34%,#0f120866 56%,#0f120814 78%,#0f120859 100%)!important}.hero::before{display:none}.hero .bg{background-position:50% 78%!important}.hero{min-height:0!important;padding-bottom:8px}#about{padding-top:56px!important}}
 #invest{padding-bottom:clamp(50px,6vw,80px)}#sumou{padding-top:clamp(60px,7vw,100px)}
 .smlogo{height:48px}
 #faq{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:clamp(24px,5vw,80px);align-items:start}
