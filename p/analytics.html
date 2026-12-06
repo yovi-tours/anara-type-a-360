@@ -8,112 +8,110 @@
 <title>Anara Platform Analytics</title>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <style>
-/* YOVI document language (as in the YOVI Bibles): light only. White page, light-blue panels, Tech Blue leads, Navy for figures,
-   Mint for the enquiry moments, the brand circle shapes on the cover. Neue Machina for display, The Year of Handicrafts for Arabic. */
+/* YOVI document theme, as in the YOVI 360 Interior Tour Bible: blue gradient cover with white type, white pages,
+   Andale Mono text, Neue Machina headings with a small blue section number and a rule, light-blue table bands, tracked caps in header and footer. */
 @font-face{font-family:"Neue Machina";src:url(img/neuemachina400.otf) format("opentype");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Machina";src:url(img/neuemachina800.otf) format("opentype");font-weight:800;font-display:swap}
+@font-face{font-family:"Andale Mono";src:url(img/andalemono.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Handicrafts";src:url(img/handicrafts.otf) format("opentype");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans";src:url(img/plex400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url(img/plexar400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans";src:url(img/plex500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url(img/plexar500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans";src:url(img/plex600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url(img/plexar600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-
-:root{color-scheme:light;--bg:#fff;--panel:#eef3fd;--panel2:#f6f8fe;--ink:#020202;--ink2:#4a5363;--ink3:#8a93a3;--rule:#dcdedd;--blue:#3160ec;--ocean:#4f8fff;--navy:#0b3477;--soft:#cfdaf5;--mint:#3cdaa2;--mintbg:#e3faf2;--mintink:#0b6b4b}
+:root{color-scheme:light;--bg:#fff;--panel:#eef3fd;--panel2:#f6f8fe;--ink:#020202;--ink2:#3d4553;--ink3:#8a93a3;--rule:#dcdedd;--blue:#3160ec;--navy:#0b3477;--soft:#cfdaf5;--mint:#3cdaa2;--mintbg:#e3faf2;--mintink:#0b6b4b;--mono:"Andale Mono","Handicrafts",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans","Handicrafts","IBM Plex Sans Arabic",system-ui,sans-serif}
-[dir=rtl] body,[dir=rtl] button,[dir=rtl] select{font-family:"Handicrafts","IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;font-size:15.5px}
-.num{font-variant-numeric:tabular-nums;font-family:"IBM Plex Sans",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,4vw) 60px}
-.cap{font:500 11px/1 "IBM Plex Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
-[dir=rtl] .cap{letter-spacing:0;font-family:"Handicrafts","IBM Plex Sans Arabic",sans-serif;font-size:12.5px}
-.strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
-.strip b{font-family:"Neue Machina",sans-serif;font-weight:800;color:var(--blue);font-size:14px;letter-spacing:.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.65 var(--mono)}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] select{font-family:"Handicrafts","Andale Mono",sans-serif;font-size:15px;line-height:1.7}
+.num{font-variant-numeric:tabular-nums;font-family:"Andale Mono",monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px,4vw) 60px}
+.cap{font:400 10.5px/1 "Andale Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+[dir=rtl] .cap{letter-spacing:0;font-family:"Handicrafts",sans-serif;font-size:12.5px}
 /* cover */
-.cover{position:relative;overflow:hidden;border-radius:6px;padding:34px clamp(22px,4vw,44px) 30px;background:linear-gradient(118deg,#fff 0%,#eef3fd 46%,#cfdaf5 100%)}
-.cover:after{content:"";position:absolute;inset-inline-end:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#3cdaa2aa 0,#3cdaa233 45%,#3cdaa200 70%);pointer-events:none}
-.cover .shape{position:absolute;inset-inline-end:clamp(18px,4vw,44px);bottom:26px;width:clamp(150px,24vw,270px);height:auto;pointer-events:none}
+.cover{position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;min-height:min(78vh,620px);margin:0 calc(-1*max(20px,4vw));padding:clamp(28px,5vw,56px) clamp(24px,5vw,60px) clamp(20px,3vw,30px);background:linear-gradient(140deg,#d4dbea 0%,#aec3f1 9%,#6f9bf9 24%,#477efb 40%,#3160ec 56%,#1b3fb0 72%,#0a1a58 88%,#03091e 100%)}
+[dir=rtl] .cover{background:linear-gradient(220deg,#d4dbea 0%,#aec3f1 9%,#6f9bf9 24%,#477efb 40%,#3160ec 56%,#1b3fb0 72%,#0a1a58 88%,#03091e 100%)}
+.cover .shape{position:absolute;inset-inline-end:clamp(18px,5vw,60px);bottom:clamp(80px,12vw,120px);width:clamp(120px,20vw,230px);height:auto;opacity:.14;pointer-events:none}
 [dir=rtl] .cover .shape{transform:scaleX(-1)}
-.cover img.logo{height:30px;width:auto;display:block;position:relative}
-.cover .cap{display:block;margin-top:34px;color:var(--navy);position:relative}
-h1{position:relative;font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.02em;margin:12px 0 12px;max-width:14ch}
-h1 b{color:var(--blue);font-weight:inherit}
-[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:"Handicrafts","IBM Plex Sans Arabic",sans-serif;font-weight:400;letter-spacing:0;line-height:1.3}
+.cover img.logo{height:34px;width:auto;display:block;position:relative;align-self:flex-start}
+.cover .mid{margin-top:auto;padding-top:60px;position:relative}
+.cover .cap{display:block;color:#ffffffb3}
+h1{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size:clamp(34px,5.6vw,60px);line-height:1.06;letter-spacing:-.01em;margin:16px 0 28px;max-width:13ch;color:#fff}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:"Handicrafts",sans-serif;font-weight:400;letter-spacing:0;line-height:1.3}
 [dir=rtl] h1{max-width:none}
-.lede{position:relative;color:var(--ink2);margin:0;max-width:56ch}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
-select,button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:0;border-radius:4px;min-height:40px;padding:0 14px;cursor:pointer}
-button.pri{background:var(--blue);color:#fff;font-weight:500}
-.seg{display:flex;gap:4px;padding:3px;border-radius:4px;background:var(--panel)}
+.lede{color:#ffffffd9;margin:0;max-width:58ch}
+.cover .ft{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(30px,6vw,70px);padding-top:14px;border-top:1px solid #ffffff40;position:relative}
+.cover .ft .cap{color:#ffffffa6}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 12px;border-bottom:1px solid var(--rule);margin-top:26px}
+.strip img{height:15px;width:auto;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+select,button{font:inherit;font-size:12.5px;color:var(--ink);background:var(--panel);border:0;border-radius:0;min-height:40px;padding:0 14px;cursor:pointer}
+button.pri{background:var(--blue);color:#fff}
+.seg{display:flex;gap:4px;padding:3px;background:var(--panel)}
 .seg button{min-height:34px;background:none;color:var(--ink2);padding:0 12px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--soft)}
 /* sections */
-section{margin-top:44px}
-.sh{display:grid;gap:4px;margin-bottom:16px;padding-top:14px;border-top:2px solid var(--ink)}
-.sh .no{font:600 12px/1 "IBM Plex Sans",sans-serif;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
-[dir=rtl] .sh .no{letter-spacing:0;font-family:"Handicrafts",sans-serif;font-size:13.5px}
-h2{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.15;letter-spacing:-.01em;margin:4px 0 0}
-.sub{color:var(--ink2);font-size:13.5px;margin:0;max-width:76ch}
-h3{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size:15px;margin:0 0 10px;letter-spacing:0}
+section{margin-top:46px}
+.sh{display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);margin-bottom:10px}
+.sh .no{font:400 11px/1 "Andale Mono",monospace;color:var(--blue);letter-spacing:.06em;flex:none}
+h2{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size:clamp(21px,2.5vw,27px);line-height:1.15;letter-spacing:0;margin:0}
+.sub{color:var(--ink2);margin:0 0 18px;max-width:84ch}
+h3{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size:13.5px;margin:0 0 10px;letter-spacing:0}
 .blk{break-inside:avoid;margin-top:22px}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--soft);border:1px solid var(--soft)}
 .kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpi{padding:14px 14px 13px;border-radius:4px;background:var(--panel)}
-.kpi b{display:block;font-family:"Neue Machina","IBM Plex Sans",sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
-.kpi span{display:block;font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.3}
+.kpi{padding:14px 14px 13px;background:var(--panel)}
+.kpi b{display:block;font-family:"Neue Machina",sans-serif;font-weight:800;font-size:27px;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:11.5px;color:var(--ink2);margin-top:9px;line-height:1.35}
+[dir=rtl] .kpi span{font-size:13px}
 .kpi.m{background:var(--mintbg)}.kpi.m b{color:var(--mintink)}
-.src{display:block;margin-top:8px;font-size:12px;color:var(--ink3)}
-.ins{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.ins li{display:grid;grid-template-columns:10px 1fr;gap:12px;align-items:start;padding:12px 14px;background:var(--panel2);border-radius:4px}
-.ins li:before{content:"";width:9px;height:9px;background:var(--blue);margin-top:7px}
-.ins li.m{background:var(--mintbg)}.ins li.m:before{background:var(--mint)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.src{display:block;margin-top:8px;font-size:11px;color:var(--ink3)}
+.ins{display:grid;gap:0;margin:0;padding:0;list-style:none;counter-reset:i}
+.ins li{counter-increment:i;display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:start;padding:11px 0;border-bottom:1px solid var(--rule)}
+.ins li:before{content:counter(i) ".";color:var(--blue);font-family:"Andale Mono",monospace}
+.ins li.m{background:var(--mintbg);padding-inline:10px;margin-inline:-10px}
+.ins li.m:before{color:var(--mintink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
-.chart .ax{fill:var(--ink3);font-size:11px;font-family:"IBM Plex Sans",sans-serif}
+.chart .ax{fill:var(--ink3);font-size:11px;font-family:"Andale Mono",monospace}
 .chart .gr{stroke:var(--rule);stroke-width:1}
 .chart .b{fill:var(--blue)}.chart .hit{fill:transparent}.chart g:hover .b{fill:var(--navy)}
-.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-125%);opacity:0;transition:opacity .15s;z-index:5}
-.rows{display:grid;gap:7px}
-.r{display:grid;grid-template-columns:minmax(90px,46%) minmax(0,1fr) minmax(40px,auto);align-items:center;gap:10px;font-size:14px}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:12px;padding:6px 9px;white-space:nowrap;transform:translate(-50%,-125%);opacity:0;transition:opacity .15s;z-index:5}
+.rows{display:grid;gap:0}
+.r{display:grid;grid-template-columns:minmax(90px,56%) minmax(0,1fr) minmax(36px,auto);align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)}
 .r .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r .bw{height:12px;border-radius:2px;background:var(--panel);overflow:hidden}.r .bw i{display:block;height:100%;border-radius:2px;background:var(--blue)}
-.r em{font-style:normal;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r .bw{height:9px;background:var(--panel);overflow:hidden}.r .bw i{display:block;height:100%;background:var(--blue)}
+.r em{font-style:normal;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .fun .r .bw i{background:var(--navy)}.fun .r:last-child .bw i{background:var(--mint)}
 .mnt .r .bw i{background:var(--mint)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:start}
-th{font-weight:500;color:var(--blue);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--blue)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:start}
+th{font-weight:400;color:var(--blue);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--panel);border-bottom:1.5px solid var(--blue)}
 [dir=rtl] th{letter-spacing:0;font-size:13px}
+td:first-child{color:var(--blue)}
 td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
-.empty{padding:18px;border-radius:4px;background:var(--panel2);color:var(--ink2);font-size:13.5px}
-.heat{position:relative;border-radius:4px;overflow:hidden;background:var(--panel)}
+.empty{padding:14px;background:var(--panel);color:var(--ink2)}
+.heat{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--soft)}
 .heat img{display:block;width:100%;height:auto;filter:saturate(.25) brightness(1.12) contrast(.9)}
 .heat canvas{position:absolute;inset:0;width:100%;height:100%}
 .heat.tap{max-height:560px}.heat.tap canvas{inset:0 0 auto 0;height:auto}
-.heat .lab{position:absolute;transform:translate(-50%,-150%);background:var(--navy);color:#fff;font:600 11px "IBM Plex Sans",sans-serif;padding:3px 6px;border-radius:3px;white-space:nowrap}
-.hcap{font-size:12.5px;color:var(--ink2);margin-top:6px}
-.note{font-size:12.5px;color:var(--ink2);margin-top:26px;padding:14px;background:var(--panel2);border-radius:4px}
+.heat .lab{position:absolute;transform:translate(-50%,-150%);background:var(--navy);color:#fff;font:400 10.5px "Andale Mono",monospace;padding:3px 6px;white-space:nowrap}
+.hcap{font-size:11.5px;color:var(--ink2);margin-top:6px}
+.note{font-size:11.5px;color:var(--ink2);margin-top:30px;padding:14px;background:var(--panel)}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media screen and (max-width:820px){.kpis,.kpis.k5{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}.cover .shape{opacity:.5}}
+@media screen and (max-width:820px){.kpis,.kpis.k5{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}}
 @media screen and (max-width:460px){.kpis,.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@page{size:A4;margin:14mm 13mm 16mm;@bottom-right{content:"\202A" counter(page) " / " counter(pages) "\202C";font:500 8pt "IBM Plex Sans",sans-serif;color:#8a93a3}@bottom-left{content:"YOVI STUDIOS  ·  YOVISTUDIOS.COM  ·  HELLO@YOVISTUDIOS.COM";font:500 7pt "IBM Plex Sans",sans-serif;letter-spacing:.14em;color:#8a93a3}}
-@media print{.noprint{display:none!important}.wrap{max-width:none;padding:0}body{font-size:12px}[dir=rtl] body{font-size:12.5px}.strip{padding:0 0 10px}.cover{padding:26px 28px 24px}h1{font-size:40px}section{margin-top:26px}.sh{margin-bottom:12px}.blk{margin-top:16px}.kpi b{font-size:22px}.kpi{padding:11px}.tip{display:none}footer{display:none}section.pb{break-before:page}.sh{break-after:avoid;break-inside:avoid}.kpis,.ins li,.heat,.chart,table{break-inside:avoid}h3{break-after:avoid}.src{break-before:avoid}.r{font-size:12px;gap:8px}.rows{gap:5px}.r .bw{height:9px}}
+@page{size:A4;margin:16mm 14mm 16mm;@top-left{content:"YOVI";font:800 9pt "Neue Machina",sans-serif;color:#3160ec}@top-right{content:"ANARA PLATFORM ANALYTICS";font:400 6.5pt "Andale Mono",monospace;letter-spacing:.2em;color:#8a93a3}@bottom-right{content:"\202A" counter(page) " / " counter(pages) "\202C";font:400 7pt "Andale Mono",monospace;color:#8a93a3}@bottom-left{content:"YOVI STUDIOS  ·  YOVISTUDIOS.COM  ·  HELLO@YOVISTUDIOS.COM";font:400 6.5pt "Andale Mono",monospace;letter-spacing:.18em;color:#8a93a3}}
+@page :first{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+@media print{.noprint,.strip{display:none!important}.wrap{max-width:none;padding:0}body{font-size:9.6pt}[dir=rtl] body{font-size:11pt}.cover{margin:0;min-height:0;height:297mm;padding:22mm 18mm 14mm;break-after:page}.cover .mid{margin-top:auto}h1{font-size:44pt}section{margin-top:22px}section:first-of-type{margin-top:0}.blk{margin-top:14px}.kpi b{font-size:19pt}.kpi{padding:10px}.tip{display:none}footer{display:none}section.pb{break-before:page}.r{padding:4px 0;gap:8px}.sh{break-after:avoid;break-inside:avoid}.sub{break-after:avoid}.kpis,.ins li,.heat,.chart,table{break-inside:avoid}h3{break-after:avoid}.src{break-before:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
- <div class="strip"><b>YOVI</b><span class="cap" id="tStrip"></span></div>
  <div class="cover">
-  <svg class="shape" viewBox="0 0 330 160" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" x2="1"><stop offset="0" stop-color="#3160ec"/><stop offset="1" stop-color="#3160ec" stop-opacity=".45"/></linearGradient><linearGradient id="sg2" x1="0" x2="1"><stop offset="0" stop-color="#3160ec" stop-opacity=".55"/><stop offset="1" stop-color="#3160ec" stop-opacity="0"/></linearGradient></defs><circle cx="80" cy="80" r="80" fill="#3160ec"/><path d="M168 0a80 80 0 0 1 0 160z" fill="url(#sg1)"/><path d="M246 0a80 80 0 0 1 0 160z" fill="url(#sg2)"/></svg>
-  <img class="logo" src="img/yovi_blue.png" alt="YOVI">
-  <span class="cap" id="tFor"></span>
-  <h1 id="tH1"></h1>
-  <p class="lede" id="tLede"></p>
+  <svg class="shape" viewBox="0 0 330 160" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient><linearGradient id="sg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="80" cy="80" r="80" fill="#fff"/><path d="M168 0a80 80 0 0 1 0 160z" fill="url(#sg1)"/><path d="M246 0a80 80 0 0 1 0 160z" fill="url(#sg2)"/></svg>
+  <img class="logo" src="img/yovilogo.png" alt="YOVI">
+  <div class="mid"><span class="cap" id="tFor"></span><h1 id="tH1"></h1><p class="lede" id="tLede"></p></div>
+  <div class="ft"><span class="cap num" id="tDate"></span><span class="cap">YOVISTUDIOS.COM</span><span class="cap">HELLO@YOVISTUDIOS.COM</span></div>
  </div>
+ <div class="strip"><img src="img/yovi_blue.png" alt="YOVI"><span class="cap" id="tStrip"></span></div>
  <div class="bar noprint">
   <select id="days"><option value="1"></option><option value="7" selected></option><option value="30"></option><option value="90"></option></select>
   <div class="seg" id="lng"><button data-l="en" aria-pressed="true">English</button><button data-l="ar" aria-pressed="false">العربية</button></div>
@@ -128,7 +126,7 @@ const API="https://anara-guide.yovitech.workers.dev";
 let L="en",ROWS=[],ASK=[],ERR=0,HIST=null,UNITS={},POS={},SEC=0;
 const ROOMS={"A":{"gf-porch":["Villa Entrance","مدخل الفيلا"],"gf-majlis-entrance":["Main Entrance","المدخل الرئيسي"],"gf-lobby":["Entrance Lobby","بهو المدخل"],"gf-majlis":["Men Majlis","مجلس الرجال"],"gf-wash":["Guest Wash Area","مغاسل الضيوف"],"gf-wc":["Guest Toilet","دورة مياه الضيوف"],"gf-office":["Office","المكتب"],"gf-dining":["Dining Room","غرفة الطعام"],"gf-living-2":["Family Hall","صالة العائلة · الممر"],"gf-entrance":["Family Entrance","مدخل العائلة"],"gf-living":["Family Living","صالة المعيشة"],"gf-living-3":["Family Seating","جلسة العائلة"],"gf-women-wash":["Family Wash Area","مغسلة العائلة"],"gf-women-wc":["Family Toilet","دورة مياه العائلة"],"gf-kitchen":["Closed Kitchen","المطبخ المغلق"],"gf-storage":["Storage","المخزن"],"gf-maid-room":["Maid Room","غرفة الخادمة"],"gf-maid-bath":["Maid Bathroom","دورة مياه الخادمة"],"gf-laundry":["Laundry","غرفة الغسيل"],"gf-guard-room":["Driver Room","غرفة السائق"],"gf-guard-bath":["Driver Bathroom","دورة مياه السائق"],"ff-living-2":["Family Lounge · Hall","صالة العائلة العلوية · الممر"],"ff-living":["Family Lounge","صالة العائلة العلوية"],"ff-terrace":["Family Terrace","تراس العائلة"],"ff-hall":["Upper Hall","الممر العلوي"],"ff-pantry":["Pantry","المطبخ التحضيري"],"ff-bed-4":["Main Suite","الغرفة الرئيسية"],"ff-wardrobe-4":["Walk-in Wardrobe","غرفة الملابس"],"ff-bath-4":["Main Suite Bathroom","دورة مياه الغرفة الرئيسية"],"ff-bed3-lobby":["Bedroom 2 · Entry","مدخل غرفة النوم 2"],"ff-bed-3":["Bedroom 2","غرفة النوم 2"],"ff-bath-3":["Bathroom 2","دورة المياه 2"],"ff-corridor":["Bedroom Corridor","ممر غرف النوم"],"ff-bed1-lobby":["Bedroom 3 · Entry","مدخل غرفة النوم 3"],"ff-bed-1":["Bedroom 3","غرفة النوم 3"],"ff-bath-1":["Bathroom 3","دورة المياه 3"],"ff-bed2-lobby":["Bedroom 4 · Entry","مدخل غرفة النوم 4"],"ff-bed-2":["Bedroom 4","غرفة النوم 4"],"ff-bath-2":["Bathroom 4","دورة المياه 4"],"sf-stairs":["Roof Lobby","بهو السطح"],"sf-hall":["Guest Suite Hall","ممر جناح الضيوف"],"sf-pantry":["Pantry","المطبخ التحضيري"],"sf-bath":["Bathroom","دورة المياه"],"sf-guest-room":["Guest Suite","جناح الضيوف"],"sf-guest-terrace":["Guest Terrace","تراس جناح الضيوف"],"sf-roof":["Roof Terrace","تراس السطح"],"sf-roof-sitting":["Roof Lounge","جلسة السطح"]},"D":{"gf-porch":["Villa Entrance","مدخل الفيلا"],"gf-entrance":["Guest Entrance","مدخل الضيوف"],"gf-majlis":["Men Majlis","مجلس الرجال"],"gf-wash":["Wash Area","المغاسل"],"gf-wc":["Guest Toilet","دورة مياه الضيوف"],"gf-living":["Living Area","صالة المعيشة"],"gf-hall":["Family Hall","صالة العائلة · الدرج"],"gf-hall-2":["Hall by the Kitchen","الممر عند المطبخ"],"gf-toilet":["Family Toilet","دورة مياه العائلة"],"gf-kitchen":["Kitchen","المطبخ"],"gf-family-entrance":["Family Entrance","مدخل العائلة"],"gf-garden":["Garden Lounge","الجلسة الخارجية"],"gf-driver-room":["Driver Room","غرفة السائق"],"gf-driver-bath":["Driver Bathroom","دورة مياه السائق"],"ff-mb01":["Master Bedroom 01","غرفة النوم الرئيسية 1"],"ff-dressing":["Dressing Area","غرفة الملابس"],"ff-mb01-bath":["Bathroom · Master Bedroom 01","دورة مياه الغرفة الرئيسية 1"],"ff-mb02-entry":["Master Bedroom 02 · Entry","مدخل الغرفة الرئيسية 2"],"ff-mb02":["Master Bedroom 02","غرفة النوم الرئيسية 2"],"ff-mb02-bath":["Bathroom · Master Bedroom 02","دورة مياه الغرفة الرئيسية 2"],"ff-lobby":["Lobby","الردهة"],"ff-lobby-2":["Lobby · Stairs","الردهة · الدرج"],"ff-bed01-entry":["Bedroom 01 · Entry","مدخل غرفة النوم 1"],"ff-bed01":["Bedroom 01","غرفة النوم 1"],"ff-bed02-entry":["Bedroom 02 · Entry","مدخل غرفة النوم 2"],"ff-bed02":["Bedroom 02","غرفة النوم 2"],"ff-bath":["Bathroom","دورة المياه"],"sf-lobby":["Lobby","الردهة"],"sf-lobby-2":["Lobby · Terrace Door","الردهة · باب السطح"],"sf-maid-room":["Maid Room","غرفة الخادمة"],"sf-maid-bath":["Maid Bathroom","دورة مياه الخادمة"],"sf-balcony":["Maid Room Balcony","شرفة غرفة الخادمة"],"sf-terrace-2":["Roof Terrace · Lounge","السطح · الجلسة"],"sf-terrace":["Roof Terrace · Dining","السطح · طاولة الطعام"]},"F":{"gf-porch":["Family Entrance","مدخل العائلة"],"gf-entrance-hall":["Entrance Hall","ردهة المدخل"],"gf-garden":["Garden","الحديقة"],"gf-front-garden":["Front Entrance","المدخل الأمامي"],"gf-majlis":["Men Majlis","مجلس الرجال"],"gf-men-wash":["Majlis Wash Area","مغسلة المجلس"],"gf-men-bath":["Majlis Toilet","دورة مياه المجلس"],"gf-dining":["Dining Area","غرفة الطعام"],"gf-living":["Living Area","صالة المعيشة"],"gf-stairs":["Living Area · Stairs","صالة المعيشة · الدرج"],"gf-lobby":["Lobby","الردهة"],"gf-kitchen":["Kitchen","المطبخ"],"gf-laundry":["Laundry","غرفة الغسيل"],"gf-women-wash":["Family Wash Area","مغسلة العائلة"],"gf-women-bath":["Family Toilet","دورة مياه العائلة"],"gf-maid-room":["Maid Room","غرفة الخادمة"],"gf-maid-bath":["Maid Bathroom","دورة مياه الخادمة"],"gf-courtyard":["Open-to-Sky Courtyard","الفناء المكشوف"],"gf-driver-room":["Driver Room","غرفة السائق"],"gf-driver-bath":["Driver Bathroom","دورة مياه السائق"],"ff-lobby":["Lobby","الردهة"],"ff-lobby-2":["Lobby · Stairs","الردهة · الدرج"],"ff-bed-4-entry":["Master Bedroom 04 · Entry","غرفة النوم الرئيسية 4 · المدخل"],"ff-bed-4":["Master Bedroom 04","غرفة النوم الرئيسية 4"],"ff-bed-4-dressing":["Dressing Area","غرفة الملابس"],"ff-bath-1":["Bathroom · Master Bedroom 03","دورة مياه الغرفة الرئيسية 3"],"ff-bed-3":["Master Bedroom 03","غرفة النوم الرئيسية 3"],"ff-bath-2":["Bathroom · Bedroom 02","دورة مياه غرفة النوم 2"],"ff-bed-2-entry":["Master Bedroom 02 · Entry","غرفة النوم الرئيسية 2 · المدخل"],"ff-bed-2":["Master Bedroom 02","غرفة النوم الرئيسية 2"],"ff-balcony":["Balcony · Bedroom 02","البلكونة · غرفة النوم 2"],"ff-bed-1-entry":["Master Bedroom 01 · Entry","غرفة النوم الرئيسية 1 · المدخل"],"ff-bath-4":["Bathroom · Bedroom 01","دورة مياه غرفة النوم 1"],"ff-bath-3":["Bathroom · Dressing","دورة مياه غرفة الملابس"],"sf-lobby":["Lobby","الردهة"],"sf-sitting":["Sitting Area","الجلسة"],"sf-pantry":["Pantry","المطبخ التحضيري"],"sf-bedroom":["Bedroom","غرفة النوم"],"sf-wash":["Wash Area","المغسلة"],"sf-bath":["Bathroom","دورة المياه"],"sf-terrace":["Roof Terrace · Lounge","السطح · الجلسة الخارجية"],"sf-terrace-2":["Roof Terrace · Dining","السطح · طاولة الطعام"],"sf-terrace-3":["Roof Terrace · Planters","السطح · أحواض الزرع"]}};
 const DAYS={en:{1:"Today",7:"Last 7 days",30:"Last 30 days",90:"Last 90 days"},ar:{1:"اليوم",7:"آخر 7 أيام",30:"آخر 30 يومًا",90:"آخر 90 يومًا"}};
-const S={en:{strip:"Analytics report · Anara",for:"YOVI Studios · Prepared for Sumou Real Estate",h1:"Anara platform <b>analytics</b>",lede:(a,b,g)=>`How buyers use the Anara online sales platform and its three villa tours. Period ${a} to ${b}. Generated ${g}.`,reload:"Refresh",print:"Print or save as PDF",sec:"Section",
+const S={en:{strip:"Anara platform analytics",for:"YOVI Studios · Analytics report · Prepared for Sumou Real Estate",h1:"Anara Platform Analytics",lede:(a,b,g)=>`How buyers use the Anara online sales platform and its three villa tours. Period ${a} to ${b}. Generated ${g}.`,reload:"Refresh",print:"Print or save as PDF",sec:"Section",
   s1:"What the numbers say",s1s:"The points sales and marketing can act on, drawn from every figure in this report.",
   s2:"Activity so far",s2s:"Everything recorded since the platform went up for review, from the two tracking tools that were already running.",
   sx:"What buyers explored",sxs:"Plot, model, room and place detail kept by Google Analytics from 4 December 2026. Figures count how many times each was opened.",xPlots:n=>`Most viewed plots (of ${n} opened)`,xRooms:n=>`Most visited tour rooms (of ${n} entered)`,xTours:"Villa tours opened",xPlaces:"Nearby places opened",xCats:"Place categories",xLead:"Interest form opened, by plot",xLeadFrom:"Where the interest form was opened",pc:{health:"Health",education:"Education",leisure:"Leisure",airport:"Airport",shopping:"Shopping",landmark:"Landmarks"},lf:{tour:"Inside a villa tour",mp:"On the masterplan"},
@@ -163,7 +161,7 @@ const S={en:{strip:"Analytics report · Anara",for:"YOVI Studios · Prepared for
      lead:(o,w,g)=>`The interest form was opened ${o} times and WhatsApp tapped ${w} times, but ${g?g+" enquiries were":"no enquiry was"} sent. The step from interest to a sent enquiry is where buyers are lost.`,
      lang:(n)=>`Language was switched in ${n} sessions, so both Arabic and English buyers are using it.`,
      own:(p,n)=>`Most viewed plot in this period: ${p}, opened in ${n} sessions.`,sold:(p)=>`${p}% of plot views were of sold or reserved villas. Offer those buyers the closest available alternative.`}},
- ar:{strip:"تقرير التحليلات · أنارا",for:"يوفي ستوديوز · أُعدّ لشركة سمو العقارية",h1:"<b>تحليلات</b> منصة أنارا",lede:(a,b,g)=>`كيف يستخدم المشترون منصة أنارا للمبيعات وجولات الفلل الثلاث. الفترة من ${a} إلى ${b}. صدر في ${g}.`,reload:"تحديث",print:"طباعة أو حفظ PDF",sec:"القسم",
+ ar:{strip:"تقرير التحليلات · أنارا",for:"يوفي ستوديوز · تقرير التحليلات · أُعدّ لشركة سمو العقارية",h1:"تحليلات منصة أنارا",lede:(a,b,g)=>`كيف يستخدم المشترون منصة أنارا للمبيعات وجولات الفلل الثلاث. الفترة من ${a} إلى ${b}. صدر في ${g}.`,reload:"تحديث",print:"طباعة أو حفظ PDF",sec:"القسم",
   s1:"ماذا تقول الأرقام",s1s:"النقاط التي يمكن للمبيعات والتسويق العمل عليها، مستخلصة من كل أرقام التقرير.",
   s2:"النشاط حتى الآن",s2s:"كل ما سُجّل منذ إتاحة المنصة للمراجعة، من أداتي التتبع العاملتين من قبل.",
   sx:"ما الذي استكشفه المشترون",sxs:"تفاصيل القطع والنماذج والغرف والأماكن المحفوظة في Google Analytics منذ 4 ديسمبر 2026. الأرقام عدد مرات فتح كل عنصر.",xPlots:n=>`أكثر القطع مشاهدة (من ${n} قطعة فُتحت)`,xRooms:n=>`أكثر غرف الجولات زيارة (من ${n} غرفة)`,xTours:"جولات الفلل المفتوحة",xPlaces:"الأماكن القريبة المفتوحة",xCats:"فئات الأماكن",xLead:"فتح نموذج الاهتمام حسب القطعة",xLeadFrom:"أين فُتح نموذج الاهتمام",pc:{health:"الصحة",education:"التعليم",leisure:"الترفيه",airport:"المطار",shopping:"التسوق",landmark:"المعالم"},lf:{tour:"داخل جولة فيلا",mp:"على المخطط العام"},
@@ -209,13 +207,13 @@ async function load(){$("#body").innerHTML='<div class="empty" style="margin-top
   const m=new Map();for(const r of a.rows||[]){const o=m.get(r.v);if(!o||r.t>o.t)m.set(r.v||Math.random(),r)}ROWS=[...m.values()];ASK=((b&&b.rows)||[]).filter(x=>x.id!=="cptest");HIST=h;
   UNITS={};((un&&un.u)||[]).forEach(u=>UNITS[u[0]]={ty:u[1],st:u[2],z:u[3],price:u[6]});POS={};if(ps&&ps.u)for(const n in ps.u){let p=ps.u[n];while(Array.isArray(p)&&Array.isArray(p[0]))p=p[0];if(p&&p.length>1)POS[n]=[p[0]/8000,p[1]/4500]}}catch(e){ERR=1}draw()}
 function bars(list,max,cls){if(!list.length)return `<div class="empty">${S[L].none}</div>`;max=max||Math.max(1,...list.map(x=>x[1]));return `<div class="rows ${cls||""}">`+list.map(x=>`<div class="r"><span class="t" title="${esc(x[0])}">${esc(x[0])}</span><span class="bw"><i style="width:${x[1]?Math.max(1.5,x[1]/max*100):0}%"></i></span><em class="num">${x[2]!=null?x[2]:N(x[1])}</em></div>`).join("")+"</div>"}
-const hd=(title,sub)=>`<div class="sh"><span class="no">${S[L].sec}&nbsp;&nbsp;${String(++SEC).padStart(2,"0")}</span><h2>${title}</h2><p class="sub">${sub}</p></div>`;
+const hd=(title,sub)=>`<div class="sh"><span class="no num">${String(++SEC).padStart(2,"0")}</span><h2>${title}</h2></div><p class="sub">${sub}</p>`;
 const kp=(list,cls)=>`<div class="kpis ${cls||""}">`+list.map(k=>`<div class="kpi ${k[2]||""}"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join("")+`</div>`;
 const blk=(title,body)=>`<div class="blk">${title?`<h3>${title}</h3>`:""}${body}</div>`;
 function draw(){const t=S[L];SEC=0;document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";document.title=L==="ar"?"تحليلات منصة أنارا":"Anara Platform Analytics";
  [...$("#days").options].forEach(o=>o.textContent=DAYS[L][o.value]);$("#tStrip").textContent=t.strip;$("#tFor").textContent=t.for;$("#tH1").innerHTML=t.h1;$("#reload").textContent=t.reload;$("#print").textContent=t.print;
  const days=+$("#days").value,end=day(Date.now()),start=day(Date.now()-(days-1)*864e5);
- $("#tLede").textContent=t.lede(fmtD(start),fmtD(end),new Date().toLocaleString(L==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}));
+ $("#tDate").textContent=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Riyadh"});$("#tLede").textContent=t.lede(fmtD(start),fmtD(end),new Date().toLocaleString(L==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}));
  if(ERR){$("#body").innerHTML=`<div class="empty" style="margin-top:24px">${t.err}</div>`;return}
  const R=ROWS.filter(r=>day(r.t)>=start);const bySess={};R.forEach(r=>{(bySess[r.s]=bySess[r.s]||[]).push(r)});const sess=Object.values(bySess),nS=sess.length,H=HIST||{},C=H.clarity,G=H.ga;
  const has=(g,f)=>g.some(f),evs=(g,n)=>g.some(r=>r.e&&r.e[n]);
@@ -234,7 +232,7 @@ function draw(){const t=S[L];SEC=0;document.documentElement.lang=L;document.docu
    h+=`<div class="blk" style="margin-top:28px">`+kp([[N(G.users),t.gk[0]],[N(G.sessions),t.gk[1]],[N(G.events),t.gk[2]],[G.engagePerUser.replace("m ",":").replace("s"," "+t.min),t.gk[3]]],"k4")+`<span class="src">${t.srcG(G)}</span></div><div class="two">${blk(t.gaC,bars(ev))}${blk(t.gaT,bars(tm,0,"mnt"))}</div>`}
   h+=`</section>`}
  /* 2b explored */if(G&&G.detail){const X=G.detail,rn=id=>{const vs=["A","D","F"].filter(v=>ROOMS[v]&&ROOMS[v][id]);if(!vs.length)return id;const nm=ROOMS[vs[0]][id][L==="ar"?1:0];return vs.length===1?t.ty[vs[0]]+" · "+nm:nm},sm=o=>Object.values(o).reduce((a,b)=>a+b,0),sh=(o,names)=>{const n=sm(o);return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[names[k]||k,v,N(v)+" · "+pct(v,n)+"%"])};
-  h+=`<section class="pb">${hd(t.sx,t.sxs)}<div class="two">${blk(t.xPlots(X.plotsDistinct),bars(X.plots.slice(0,10).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.ty[u.ty]+" · "+t.st[u.st]:""),x[1]]})))}<div>${blk(t.types,bars(sh(X.types,t.ty)))}${blk(t.stat,bars(sh(X.status,t.st)))}${blk(t.xTours,bars(sh(X.tours,t.ty)))}</div></div><div class="two">${blk(t.xRooms(X.roomsDistinct),bars(X.rooms.slice(0,11).map(x=>[rn(x[0]),x[1]])))}<div>${blk(t.xPlaces,bars(X.places.slice(0,6)))}${blk(t.xCats,bars(sh(X.placeCats,t.pc)))}</div></div><div class="two">${blk(t.xLead,bars(X.leadPlots.slice(0,5).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.st[u.st]:""),x[1]]}),0,"mnt"))}${blk(t.xLeadFrom,bars(sh(X.leadFrom,t.lf),0,"mnt"))}</div></section>`}
+  h+=`<section class="pb">${hd(t.sx,t.sxs)}<div class="two">${blk(t.xPlots(X.plotsDistinct),bars(X.plots.slice(0,10).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.ty[u.ty]:""),x[1],u?t.st[u.st]+" · "+x[1]:x[1]]})))}<div>${blk(t.types,bars(sh(X.types,t.ty)))}${blk(t.stat,bars(sh(X.status,t.st)))}${blk(t.xTours,bars(sh(X.tours,t.ty)))}</div></div><div class="two"><div>${blk(t.xRooms(X.roomsDistinct),bars(X.rooms.slice(0,11).map(x=>[rn(x[0]),x[1]])))}${blk(t.xLeadFrom,bars(sh(X.leadFrom,t.lf),0,"mnt"))}</div><div>${blk(t.xPlaces,bars(X.places.slice(0,6)))}${blk(t.xCats,bars(sh(X.placeCats,t.pc)))}${blk(t.xLead,bars(X.leadPlots.slice(0,4).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.st[u.st]:""),x[1]]}),0,"mnt"))}</div></div></section>`}
  /* 3 traffic */h+=`<section class="pb">${hd(t.s3,t.s3s)}`;
  if(!nS)h+=`<div class="empty">${t.empty}</div></section>`;else{
   const visitors=new Set(R.map(r=>r.u)).size,newV=new Set(R.filter(r=>r.f).map(r=>r.u)).size,tw=R.reduce((a,r)=>a+(r.w||0),0);
