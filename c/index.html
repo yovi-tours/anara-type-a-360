@@ -3092,3 +3092,11 @@ try{buildSpots()}catch(e){}})();
 <style id="capHide">.wh .cap.cv,.dchip.cv{opacity:0!important;pointer-events:none!important}body:has(.pop:not([hidden])) #floorCard{opacity:0!important;pointer-events:none}</style>
 <script>/* a floating label never sits on the mini plan or the floor card */
 setInterval(()=>{try{const B=["mini","floorCard"].map(i=>document.getElementById(i)).filter(e=>e&&!e.hidden&&e.offsetWidth&&+getComputedStyle(e).opacity>.05).map(e=>e.getBoundingClientRect());document.querySelectorAll(".wh .cap,.dchip").forEach(c=>{c.classList.remove("cv");const r=c.getBoundingClientRect();if(!r.width)return;c.classList.toggle("cv",B.some(b=>r.left<b.right+6&&r.right>b.left-6&&r.top<b.bottom+6&&r.bottom>b.top-6))})}catch(e){}},50);</script>
+<script id="tagFit">/* an open info card always stays on screen and clear of the tool column, the room strip, the room card and the plan */
+setInterval(()=>{try{const t=document.querySelector(".ftag.open");if(!t)return;const c=t.querySelector(".ftc"),d=t.getBoundingClientRect(),X=d.left,Y=d.top,W=innerWidth,H=innerHeight,w=c.offsetWidth,h=c.offsetHeight;
+ const vis=e=>e&&!e.hidden&&e.offsetWidth&&+getComputedStyle(e).opacity>.05;const O=[".tools","#room","#mini","#strip",".strip","#floors",".floors","#bar",".bar","#brand",".brand"].map(q=>document.querySelector(q)).filter(vis).map(e=>e.getBoundingClientRect());
+ const top0=Math.max(8,...O.filter(r=>r.top<H*.3&&r.width>W*.5).map(r=>r.bottom+8)),bot0=Math.min(H-8,...O.filter(r=>r.top>H*.6&&r.width>W*.5).map(r=>r.top-8));
+ const hit=(x,y)=>x<8||x+w>W-8||O.some(r=>x<r.right+6&&x+w>r.left-6&&y<r.bottom+6&&y+h>r.top-6);
+ const cy=y=>Math.max(top0,Math.min(Math.max(top0,bot0-h),y));const C=[[X-22-w,cy(Y-26)],[X+24,cy(Y-26)],[Math.max(10,Math.min(W-w-10,X-w/2)),cy(Y+26)],[Math.max(10,Math.min(W-w-10,X-w/2)),cy(Y-26-h)]];
+ let p=C.find(q=>!hit(q[0],q[1]));if(!p){p=C[2];for(let y=top0;y<=bot0-h;y+=12){const q=[10,W-w-10,(W-w)/2].map(x=>[x,y]).find(q=>!hit(q[0],q[1]));if(q){p=q;break}}}
+ c.style.left=(p[0]-X)+"px";c.style.right="auto";c.style.top=(p[1]-Y)+"px"}catch(e){}},60);</script>
