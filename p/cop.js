@@ -106,7 +106,7 @@ function fSet(s){if(s.ty.size)F.ty=new Set(s.ty);if(s.st.size)F.st=new Set(s.st)
  if(s.ar)F.ar=[Math.max(LIM.ar[0],s.ar[0]==null?LIM.ar[0]:s.ar[0]),Math.min(LIM.ar[1],s.ar[1]==null?LIM.ar[1]:s.ar[1])];
  if(s.sw.size)F.sw=new Set(s.sw);if(s.nr.size)F.nr=new Set(s.nr);if(s.corner)F.corner=1;if(s.land)F.land=1;if(s.park)F.park=1}
 const onList=()=>U.filter(u=>u.on);
-function fitOn(){const l=onList().filter(u=>u.bb);if(l.length&&l.length<U.length)go(fitBox(bbox(l),.86),1100);else if(S)fitSite(900)}
+function fitOn(){MA=1;const l=onList().filter(u=>u.bb);if(l.length&&l.length<U.length)go(fitBox(bbox(l),.86),1100);else if(S)fitSite(900)}
 
 /* ---------- reply object ---------- */
 const R=()=>({t:[],cards:[],chips:[],run:[]});
@@ -194,7 +194,7 @@ function tourChips(){return ["A","D","F"].map(k=>({l:tr("جولة "+V[k].ar,V[k]
 function typeInfo(k){const nsa={A:388.88,D:274.78,F:346.13}[k],v=V[k];return v.duplex?tr(`فجر دوبلكس: وحدتان، كل وحدة ${v.beds} غرف نوم ومساحتها البيعية حوالي ${Math.round(nsa)} م²`,`Fajr is a duplex: two units, each with ${v.beds} bedrooms and a saleable area of about ${Math.round(nsa)} m²`):tr(`${v.ar}: ${v.beds} غرف نوم، والمساحة البيعية حوالي ${Math.round(nsa)} م²`,`${v.en}: ${v.beds} bedrooms, saleable area about ${Math.round(nsa)} m²`)}
 
 /* ---------- actions on the page ---------- */
-function showPlot(n,fast){seen(n);select(n,{from:"copilot",fast:!!fast})}
+function showPlot(n,fast){MA=1;try{ping(n)}catch(e){}seen(n);select(n,{from:"copilot",fast:!!fast})}
 function openReg(n,pref){const u=n&&byN[n];if(u){if(sel!==u.n)showPlot(u.n,1);setTimeout(()=>{$("#cReg").click();if(pref){const b=$$("#rPf button")[pref];b&&b.click()}},sel===u.n?60:420);return}
  /* no plot chosen: general interest form, same fields and same channel as the plot form */
  let pf=pref||0;window.track&&track("lead_form_open",{plot:0,from:"copilot"});
@@ -206,14 +206,24 @@ function openReg(n,pref){const u=n&&byN[n];if(u){if(sel!==u.n)showPlot(u.n,1);se
   const wa="https://wa.me/"+(window.SALES_WA||"")+"?text="+encodeURIComponent(msg);window.open(wa,"_blank","noopener");
   $("#mB").innerHTML=`<div class="rgf rgok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.6"/></svg><h4>${t("rThx")}</h4><p class="sub">${t("rThx2")}</p><div class="row"><a class="go" href="${wa}" target="_blank" rel="noopener">${t("rWaAgain")}</a><button type="button" class="cl" id="rCl2">${t("close")}</button></div></div>`;$("#rCl2").onclick=modalOff}}
 function openTour(k,plot){if(window.AnaraTours&&AnaraTours.open){AnaraTours.open(k,plot||"")}else location.href=`${V[k].tour}?${plot?"plot="+plot+"&":""}lang=${lang}`}
-function flyAm(k){const pts=(S&&S.am&&S.am[k])||[];if(!pts.length)return 0;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const pad=pts.length>1?.03:.06;go(fitBox([Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad],.8),1200);
+function flyAm(k){MA=1;const pts=(S&&S.am&&S.am[k])||[];if(!pts.length)return 0;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const pad=pts.length>1?.03:.06;go(fitBox([Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad],.8),1200);
  setTimeout(()=>$$("#pins .am").forEach(el=>{if(el.innerHTML.includes(AMI[k].slice(0,40))){el.classList.add("copP");setTimeout(()=>el.classList.remove("copP"),3600)}}),700);return pts.length}
 function doCompare(list){cmp.length=0;list.slice(0,3).forEach(n=>cmp.push(n));trayDraw();if(sel)deselect();setTimeout(openCmp,250)}
 
 /* ---------- spotlight: a guided camera over points on the plan ---------- */
 let SP=null;
+/* MA: an answer moved the map. On a phone the chat then steps aside into a small bubble by the mic so the plan is seen. */
+let MA=0,PK=null,PKT=0,PG=[];
+function ping(n){const it=plotItem(n);if(!it||matchMedia("(prefers-reduced-motion: reduce)").matches)return;PG.forEach(g=>g.el.remove());PG=[];const m=document.createElement("div");m.className="copPing";m.innerHTML="<i></i><i></i><i></i>";$("#pins").appendChild(m);const g={el:m,p:it.p};PG.push(g);setTimeout(()=>{m.remove();PG=PG.filter(x=>x!==g)},4600)}
+function peekOff(){clearTimeout(PKT);if(PK){const e=PK;PK=null;e.classList.remove("on");setTimeout(()=>e.remove(),320)}}
+function peek(txt){peekOff();txt=String(txt||"").trim();if(!txt)return;const e=document.createElement("div");e.id="copPk";e.className="glass";e.dir=cl()==="ar"?"rtl":"ltr";
+ e.innerHTML=`<p></p><span class="mo">${tr("فتح المحادثة","Open chat")}<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span><button type="button" aria-label="${tr("إغلاق","Close")}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><i class="life"></i>`;
+ e.querySelector("p").textContent=txt;e.onclick=ev=>{ev.stopPropagation();if(ev.target.closest("button")){peekOff();return}peekOff();toggle(1,1)};
+ ["pointerdown","pointerup"].forEach(v=>e.addEventListener(v,x=>x.stopPropagation()));
+ document.body.appendChild(e);PK=e;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("on")));
+ const life=()=>{clearTimeout(PKT);PKT=setTimeout(()=>{if(SP){life();return}peekOff()},16000)};life()}
 function spotStop(fin){if(!SP)return;const ff=fin&&SP.final;SP.t.forEach(clearTimeout);SP.mk.forEach(m=>m.remove());$$("#pins .am.copOn,#pins .am.copAct").forEach(e=>e.classList.remove("copOn","copAct"));document.body.classList.remove("copSp","copSpA");const c=$("#copCap");c&&c.remove();SP=null;try{frame()}catch(e){}if(ff){try{ff()}catch(e){}}}
-function spot(items,title,opt){opt=opt||{};spotStop();items=items.filter(it=>it&&it.p);if(!items.length)return;
+function spot(items,title,opt){MA=1;opt=opt||{};spotStop();items=items.filter(it=>it&&it.p);if(!items.length)return;
  const veil=$("#copVeil")||(()=>{const v=document.createElement("div");v.id="copVeil";$("#map").insertBefore(v,$("#pins"));return v})();
  SP={items,i:-1,t:[],mk:[],veil,final:opt.done||null};
  items.forEach((it,i)=>{if(it.el)it.el.classList.add("copOn");else{const m=document.createElement("div");m.className="copMk";m.innerHTML=`<i></i>${it.label?`<b>${esc(it.label)}</b>`:""}`;m.onclick=e=>{e.stopPropagation();if(it.n){spotStop();showPlot(it.n)}};$("#pins").appendChild(m);it.mk=m;SP.mk.push(m)}});
@@ -430,6 +440,23 @@ function answer(raw){L=isAr(raw)?"ar":/[a-z]/i.test(raw)?"en":L||cl();if(L!==cl(
 
 /* ---------- interface ---------- */
 const CSS=`
+#copPk{position:fixed;z-index:45;inset-inline-start:calc(var(--g) + 54px);bottom:calc(var(--copY,122px) + env(safe-area-inset-bottom));max-width:calc(100vw - 2*var(--g) - 54px - 52px);min-height:46px;padding:9px 34px 9px 14px;border-radius:18px;border-end-start-radius:6px;display:grid;gap:3px;color:var(--ink,#f3f1e7);background:linear-gradient(180deg,#2a3018f5,#151a0cf7);box-shadow:inset 0 0 0 1px #f3f1e71f,inset 0 1px 0 #f3f1e72e,0 22px 44px -20px #000;font-family:var(--f);cursor:pointer;overflow:hidden;opacity:0;transform:translateY(10px) scale(.92);transform-origin:0 100%;transition:opacity .3s,transform .55s cubic-bezier(.22,1.28,.36,1),bottom .4s}
+#copPk[dir=rtl]{padding:9px 14px 9px 34px;transform-origin:100% 100%}
+#copPk.on{opacity:1;transform:none}
+body.sel #copPk{bottom:calc(var(--copC,400px) + 10px)}
+body:has(#modal.on) #copPk,body:has(#fp:not(.hide)) #copPk{opacity:0;pointer-events:none}
+#copPk p{margin:0;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#copPk .mo{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--gold-300,#d3ccb3)}
+#copPk svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#copPk button{position:absolute;top:4px;inset-inline-end:4px;width:28px;height:28px;display:grid;place-items:center;border:0;background:none;color:var(--ink-3,#f3f1e780);cursor:pointer}
+#copPk .life{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#d9cfa6,#b3a674);transform-origin:0 50%;animation:copLife 16s linear both}
+#copPk[dir=rtl] .life{transform-origin:100% 50%}
+@keyframes copLife{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.copPing{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:3}
+.copPing i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid #d9cfa6;box-shadow:0 0 18px #d9cfa680;opacity:0;animation:copPing 2.2s cubic-bezier(.2,.7,.2,1) 2 both}
+.copPing i:nth-child(2){animation-delay:.35s}.copPing i:nth-child(3){animation-delay:.7s}
+@keyframes copPing{0%{transform:scale(.3);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+
 #copB{position:fixed;z-index:44;inset-inline-end:calc(var(--g) + 58px);bottom:var(--g);width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;font:600 14px var(--f);color:#12150a;background:linear-gradient(180deg,#e2d8ae,#b3a674);box-shadow:inset 0 1px 0 #ffffff80,0 14px 30px -12px #000d;cursor:pointer;transition:transform .5s var(--swell),opacity .3s,max-width .5s var(--ease),padding .5s var(--ease);}
 #copB svg{width:22px;height:22px;flex:none}#copB:hover{transform:translateY(-2px)}#copB:active{transform:scale(.95)}
 #copB .pl{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 #d9cfa6aa;animation:copPulse 2.6s ease-out 1.2s 3;pointer-events:none}
@@ -488,7 +515,7 @@ body.copSp #pins .px,body.copSp #pins .zl{opacity:0!important;pointer-events:non
 @keyframes copRing2{0%{box-shadow:0 0 0 0 #d9cfa6aa}100%{box-shadow:0 0 0 16px #d9cfa600}}
 #copCap{position:fixed;z-index:60;top:92px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 16px;border-radius:999px;font:500 13.5px var(--f);color:var(--ink,#f3f1e7);animation:copIn .45s both;max-width:calc(100vw - 32px)}
 #copCap[dir=rtl]{padding:0 16px 0 6px}
-#copCap b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#copCap span{color:var(--gold-200,#d9cfa6);font-size:12.5px}
+#copCap b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#copCap span{flex:none;white-space:nowrap}#copCap span{color:var(--gold-200,#d9cfa6);font-size:12.5px}
 #copCap button{width:30px;height:30px;border-radius:50%;border:0;background:#ffffff1a;color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
 #copCap svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 @media (max-width:760px){#copCap{top:118px}}
@@ -560,7 +587,7 @@ function labels(){const u=UI();$("#copB").setAttribute("aria-label",u.ask);$("#c
 function greet(){L=cl();log.querySelectorAll(".g").forEach(x=>x.remove());const a=document.createElement("div");a.className="m a g";a.innerHTML=`<p>${tr("هلا بك طال عمرك، أنا يوفي مساعدك في مشروع أنارا. اسألني عن المشروع، أو قل لي وش تدوّر عليه وأوريك إياه على المخطط.","Welcome. I am Yovi, your assistant for the Anara project. Ask me about the project, or tell me what you are looking for and I will show it on the plan.")}</p>`;
  const c=document.createElement("div");c.className="ch g";c.innerHTML=starters().map(x=>`<button type="button" data-q="${esc(x.q)}">${esc(x.q)}</button>`).join("");log.prepend(a,c);[a,c].forEach(x=>x.dir=cl()==="ar"?"rtl":"ltr");hist=[...log.children].filter(x=>!x.classList.contains("ty")).map(x=>x.outerHTML);if(log.children.length<=2)log.scrollTop=0}
 function save(){try{sessionStorage.setItem("anara-cop",JSON.stringify({h:hist.slice(-40),o:open}))}catch(e){}}
-function toggle(v,quiet){open=v?1:0;document.body.classList.toggle("copO",!!open);if(open){try{fp(false)}catch(e){}barShut&&barShut();if(!quiet)window.track&&track("copilot_open",{});
+function toggle(v,quiet){open=v?1:0;if(open)peekOff();document.body.classList.toggle("copO",!!open);if(open){try{fp(false)}catch(e){}barShut&&barShut();if(!quiet)window.track&&track("copilot_open",{});
   if(!greeted){greeted=1;greet()}
   setTimeout(()=>{log.scrollTop=log.scrollHeight;if(!mob())inp.focus();if(sel&&!mob()){try{cardPos()}catch(e){}}},80);if(sel&&mob()){/* keep the chosen plot in view above the sheet */}}
  else{if(listening)micStop(true);inp.blur();if(sel)requestAnimationFrame(()=>{try{cardPos()}catch(e){}})}save();requestAnimationFrame(()=>{try{frame()}catch(e){}})}
@@ -581,20 +608,21 @@ function act(a){const [k,v]=a.split(":");const n=+v;
  window.track&&track("copilot_action",{action:k})}
 let lastQ="",lastQT=0;
 let viaMic=0;
-function ask(text,mic){try{spotStop(1)}catch(e){}viaMic=mic?1:0;text=String(text||"").replace(/\s+/g," ").trim();{const h=text.split(" ");if(h.length>=4&&h.length%2===0&&h.slice(0,h.length/2).join(" ")===h.slice(h.length/2).join(" "))text=h.slice(0,h.length/2).join(" ")}const now=Date.now();if(!text||(text===lastQ&&now-lastQT<4000))return;lastQ=text;lastQT=now;busy=1;post("u",esc(text));const ty=document.createElement("div");ty.className="ty";ty.innerHTML="<i></i><i></i><i></i>";log.appendChild(ty);log.scrollTo({top:log.scrollHeight,behavior:"smooth"});
+function ask(text,mic){try{spotStop(1)}catch(e){}peekOff();viaMic=mic?1:0;text=String(text||"").replace(/\s+/g," ").trim();{const h=text.split(" ");if(h.length>=4&&h.length%2===0&&h.slice(0,h.length/2).join(" ")===h.slice(h.length/2).join(" "))text=h.slice(0,h.length/2).join(" ")}const now=Date.now();if(!text||(text===lastQ&&now-lastQT<4000))return;lastQ=text;lastQT=now;busy=1;post("u",esc(text));const ty=document.createElement("div");ty.className="ty";ty.innerHTML="<i></i><i></i><i></i>";log.appendChild(ty);log.scrollTo({top:log.scrollHeight,behavior:"smooth"});
  let r;try{r=answer(text)}catch(e){console.warn("copilot",e);L=isAr(text)?"ar":"en";r=R();r.t.push(tr("صار خطأ بسيط، جرّب تكتب طلبك بطريقة ثانية.","Something went wrong. Please try wording it differently."))}
  if(mic&&r.unk){const o=L==="ar"?"en":"ar";r.t.push(o==="ar"?"إذا كنت تتكلم بالعربي، اضغط «العربية» وتكلّم من جديد.":"If you were speaking English, tap English and speak again.");r.chips.unshift({l:o==="ar"?"العربية":"English",a:"lang:"+o})}
  window.track&&track("copilot_ask",Object.assign({ok:r.unk?0:1,len:text.length,reply_lang:L},r.unk?{q:text.slice(0,90)}:{}));
  const qid=(function(){try{let s=sessionStorage.getItem("anara-sid");if(!s){s="z"+Math.random().toString(36).slice(2,7).padEnd(5,"0");sessionStorage.setItem("anara-sid",s)}return s}catch(e){return "z"+Math.random().toString(36).slice(2,7).padEnd(5,"0")}})()+Date.now().toString(36).slice(-6)+Math.random().toString(36).slice(2,6);aPost("log",{id:qid,q:text,lang:L,room:"MP:"+(sel||"plan")+(viaMic?":v":""),src:r.unk?"unk":r.off?"off":"rule",key:"masterplan",a:r.t.join(" ")});
- setTimeout(()=>{ty.remove();if(r.t.length)post("a",r.t.map(x=>`<p>${esc(x)}</p>`).join(""));r.run.forEach(f=>{try{f()}catch(e){console.warn("copilot run",e)}});r.cards.filter(n=>mob()||n!==sel||r.cards.length>1).forEach(plotCard);chipsRow(r.chips);post("a",`<button type="button" data-fb="${qid}:1" aria-label="Helpful"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.300 20H7"/></svg></button><button type="button" data-fb="${qid}:-1" aria-label="Not helpful"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13V4h3v9zM17 13l-4 8a2.5 2.5 0 0 1-2.500-2.500V15h-5a2 2 0 0 1-2-2.300l1.200-7A2 2 0 0 1 6.700 4H17"/></svg></button>`,"fb");busy=0;save()},Math.min(900,380+text.length*8))}
+ setTimeout(()=>{ty.remove();if(r.t.length)post("a",r.t.map(x=>`<p>${esc(x)}</p>`).join(""));MA=0;r.run.forEach(f=>{try{f()}catch(e){console.warn("copilot run",e)}});const moved=MA&&r.run.length&&!r.unk;r.cards.filter(n=>mob()||n!==sel||r.cards.length>1).forEach(plotCard);chipsRow(r.chips);post("a",`<button type="button" data-fb="${qid}:1" aria-label="Helpful"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.300 20H7"/></svg></button><button type="button" data-fb="${qid}:-1" aria-label="Not helpful"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13V4h3v9zM17 13l-4 8a2.5 2.5 0 0 1-2.500-2.500V15h-5a2 2 0 0 1-2-2.300l1.200-7A2 2 0 0 1 6.700 4H17"/></svg></button>`,"fb");busy=0;save();if(moved&&open&&mob()&&!$("#modal.on")){const t=r.t.join(" ");setTimeout(()=>{if(!open||busy)return;toggle(0,1);peek(t);try{frame()}catch(e){}},viaMic?350:900)}},Math.min(900,380+text.length*8))}
 
 /* ---------- wiring into the page ---------- */
-function hook(){/* leave room for the chat when the map frames something */
+function hook(){{const _go=window.go;if(typeof _go==="function")window.go=function(){MA=1;return _go.apply(this,arguments)}}
+/* leave room for the chat when the map frames something */
  const _in=window.insets;window.insets=function(){const I=_in();if(open){if(mob())I.b=Math.max(I.b,el.offsetHeight+10);else{const r=el.getBoundingClientRect();if(r.left<innerWidth/2)I.l=Math.max(I.l,r.right+8);else I.r=Math.max(I.r,innerWidth-r.left+8)}}return I};
  const _av=window.availX;window.availX=function(w){let [a,b]=_av(w);if(open&&!mob()){const r=el.getBoundingClientRect();if(r.left<w/2)a=Math.max(a,r.right+8);else b=Math.min(b,r.left-8)}return[a,b]};
  /* a plot tapped on the map while the chat is open on a phone: show it in the chat, since the card is hidden */
  const _sel=window.select;window.select=function(n,o){_sel(n,o);if(byN[n])seen(n);if(open&&mob()&&byN[n]&&!(o&&o.from==="copilot")){lastPlot=n;seen(n);plotCard(n);save()}};
- const _p=window.pins;window.pins=function(){_p.apply(this,arguments);if(!SP)return;try{const sc=view.s;for(let i=0;i<SP.items.length;i++){const it=SP.items[i];if(it.el&&!it.el.isConnected){spotStop();return}const x=it.p[0]*IW*sc+view.x,y=it.p[1]*IW*sc+view.y;if(it.mk)it.mk.style.transform=`translate(${x}px,${y}px)`;if(i===SP.i){SP.veil.style.setProperty("--sx",x+"px");SP.veil.style.setProperty("--sy",y+"px")}}}catch(e){}};
+ const _p=window.pins;window.pins=function(){_p.apply(this,arguments);try{PG.forEach(g=>{g.el.style.transform=`translate(${g.p[0]*IW*view.s+view.x}px,${g.p[1]*IW*view.s+view.y}px)`})}catch(e){}if(!SP)return;try{const sc=view.s;for(let i=0;i<SP.items.length;i++){const it=SP.items[i];if(it.el&&!it.el.isConnected){spotStop();return}const x=it.p[0]*IW*sc+view.x,y=it.p[1]*IW*sc+view.y;if(it.mk)it.mk.style.transform=`translate(${x}px,${y}px)`;if(i===SP.i){SP.veil.style.setProperty("--sx",x+"px");SP.veil.style.setProperty("--sy",y+"px")}}}catch(e){}};
  /* the visitor takes the map back: the guided camera lets go */
  {const m=$("#map");const off=e=>{if(SP&&!(e.target.closest&&e.target.closest(".copMk,.am.copOn")))spotStop()};m.addEventListener("pointerdown",off,true);m.addEventListener("wheel",off,{capture:true,passive:true});document.addEventListener("keydown",e=>{if(e.key==="Escape")spotStop()})}
  const _r=window.render;let _pl=lang;window.render=function(){_r.apply(this,arguments);try{if(lang!==_pl){_pl=lang;CL="";L=lang;micL="";labels();if(greeted)freshChat();save()}else labels()}catch(e){}}}
