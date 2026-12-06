@@ -1,0 +1,410 @@
+/* Anara masterplan copilot (Yovi). Text only. Rule based: every fact comes from the plot data on this page
+   or from the approved Assistant Standard. Sentences never quote prices, availability or unit counts (Standard, section 3)
+   unless POL is switched on after the sales team approves the figures. */
+(function(){
+"use strict";
+const POL={price:false,status:false,counts:false};
+const TELN="920028029";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const isAr=s=>/[؀-ۿ]/.test(s);
+let L="ar";/* language of the current reply */
+const tr=(ar,en)=>L==="ar"?ar:en;
+const N=n=>new Intl.NumberFormat("en-US").format(n);
+
+/* ---------- text normalisation ---------- */
+const DIG="٠١٢٣٤٥٦٧٨٩",DIG2="۰۱۲۳۴۵۶۷۸۹";
+function nz(s){return (" "+s+" ").toLowerCase()
+ .replace(/[ً-ْـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+ .replace(/[٠-٩]/g,d=>DIG.indexOf(d)).replace(/[۰-۹]/g,d=>DIG2.indexOf(d)).replace(/٫/g,".").replace(/٬/g,",")
+ .replace(/(\d),(?=\d{3})/g,"$1").replace(/(\d)\s*[-–—]\s*(?=\d)/g,"$1 الي ").replace(/م²|م٢|m²/g," م2 ")
+ .replace(/(\d)\.(?=\d)/g,"$1§").replace(/[^\w؀-ۿ§\s]/g," ").replace(/§/g,".").replace(/_/g," ").replace(/\s+/g," ").trim()}
+const PRE="(?:^| )(?:و|ف)?(?:ب|ل|لل|ك|ع)?(?:ال)?";
+const _rx={};const rx=a=>_rx[a]||(_rx[a]=new RegExp(PRE+"(?:"+a+")(?= |$)"));
+const has=(n,a)=>rx(a).test(n);
+
+/* ---------- vocabulary ---------- */
+const TY={A:"شروق|shurooq|shorouq|shuruq|shorooq|shrooq|type a",D:"ضي|ضيء|ضحي|dhai|dhay|dhuha|dai|type d",F:"فجر|fajr|fajer|type f|دوبلكس|duplex"};
+const AM={mosque:"مسجد|مساجد|جامع|mosque|mosques|masjid",wadi:"وادي|ممشي الوادي|wadi|wadi walk",spine:"ممر الاخضر|ممر اخضر|حديقه|حدائق|منتزه|green spine|spine|park|parks|garden|gardens",hub:"مركز المجتمعي|مركز مجتمعي|مركز اجتماعي|community hub|community centre|community center|hub",retail:"تجاري|تجاريه|وجهه التجاريه|محلات|سوق|اسواق|retail|shops|shop|shopping|stores",club:"نادي|مسبح|جيم|club|clubhouse|pool|gym"};
+const UNIT="land|lands|فلل|فله|فيلا|فيلات|قطع|قطعه|قطعة|وحده|وحدات|بيت|بيوت|ارض|اراضي|villa|villas|plot|plots|unit|units|home|homes|house|houses";
+const FIND="ابي|ابغي|ابغا|ودي|نبي|نبغي|دور|ادور|ندور|دورلي|ورني|وريني|ورينا|اعرض|اعرضلي|شوفلي|صف|صفي|صفلي|فلتر|فلترلي|اقترح|رشح|رشحلي|show|find|want|need|looking|filter|search|suggest|recommend|list|give";
+const REFINE="^(?:و|بس|وبس|كمان|وكمان|ايضا|زود|only|also|and|plus|just) ";
+const NEARW="قريب|قريبه|قرب|جنب|بجنب|بجانب|عند|حول|مقابل|يطل|تطل|near|close|next|beside|by|facing the|overlooking";
+const DEIX="هذي|هذا|هذه|هاذي|ذي|هالقطعه|هالفيلا|نفسها|عليها|فيها|لها|this|it|this one|that one|selected|current";
+
+/* ---------- numbers ---------- */
+function money(n){/* every money mention with its position: [{v,i,e}] */
+ const out=[];const re=/(?:^| )(?:و|ب|ل)?(?:(\d+(?:\.\d+)?) ?(مليون|ملايين|million|mil|mn|m|الف|الاف|k|thousand)?|(مليونين|مليون|نص مليون|نصف مليون|half a million))(?: و ?(نص|نصف|ربع|(\d+) ?(?:الف|k)?))?(?= |$)/g;let m;
+ while((m=re.exec(n))){let v=null;const u=m[2];
+  if(m[3])v=m[3]==="مليونين"?2e6:/نص|half/.test(m[3])?5e5:1e6;
+  else{const x=+m[1];if(u==="m"&&x>=50)continue;if(u&&/مليون|ملايين|million|mil|mn|^m$/.test(u))v=x*1e6;else if(u)v=x*1e3;else if(x>=1e5)v=x;else continue}
+  if(m[4]){if(/نص|نصف/.test(m[4]))v+=5e5;else if(m[4]==="ربع")v+=2.5e5;else if(m[5])v+=(+m[5])*(+m[5]<1000?1e3:1)}
+  out.push({v,i:m.index,e:m.index+m[0].length})}
+ return out}
+const MAXW="اقل|اصغر|ارخص|smaller|lower|cheaper|تحت|دون|يتجاوز|تتجاوز|اقصي|الي|الين|لين|لحد|لغايه|حدود|ميزانيتي|ميزانيه|ميزانيتنا|under|below|less|upto|up to|max|maximum|within|budget|not more";
+const MINW="اكثر|اكبر|اوسع|larger|bigger|greater|wider|فوق|اعلي|تبدا|يبدا|ابتداء|above|over|more|min|minimum|least|starting|from";
+function cmpOf(n,i){const b=n.slice(Math.max(0,i-26),i+1);const mx=b.search(new RegExp("(?:"+MAXW+")(?: من| than)? ?$")),mn=b.search(new RegExp("(?:"+MINW+")(?: من| than)? ?$"));return mx>=0?"max":mn>=0?"min":""}
+function rangeOf(n,vals,ctxRe){/* vals: [{v,i,e}] */
+ if(!vals.length)return null;
+ if(vals.length>=2&&/بين|between|من .* (?:الي|ل|لين|حتي)|from .* to|الي/.test(n.slice(Math.max(0,vals[0].i-12),vals[1].e))){const a=vals[0].v,b=vals[1].v;return[Math.min(a,b),Math.max(a,b)]}
+ const c=cmpOf(n,vals[0].i),v=vals[0].v;return c==="max"?[null,v]:c==="min"?[v,null]:[v,v]}
+
+/* ---------- slots ---------- */
+function dirs(n){const o=[];let s=n.replace(/(شمال|جنوب)[ء-ي]* ?(?:ال)?(شرق|غرب)[ء-ي]*/g,(m,a,b)=>{o.push((a==="شمال"?"N":"S")+(b==="شرق"?"E":"W"));return " "})
+ .replace(/(north|south)[ -]?(east|west)(?:ern)?/g,(m,a,b)=>{o.push((a==="north"?"N":"S")+(b==="east"?"E":"W"));return " "}).replace(/(?:^| )(nw|ne|sw|se)(?= |$)/g,(m,a)=>{o.push(a.toUpperCase());return " "});
+ s.replace(/(?:^| )(?:و)?(?:ال|لل|بال)?(شمال|جنوب|شرق|غرب)(?:ي|يه)?(?= |$)/g,(m,a)=>{o.push({شمال:"N",جنوب:"S",شرق:"E",غرب:"W"}[a])});
+ s.replace(/(?:^| )(north|south|east|west)(?:ern)?(?= |$)/g,(m,a)=>{o.push(a[0].toUpperCase())});return o}
+function slots(n0){const s={plots:[],ty:new Set(),st:new Set(),zn:"",fc:new Set(),pr:null,ar:null,sw:new Set(),nr:new Set(),corner:0,land:0,park:0,sup:"",supAm:"",amb:0,k:0};
+ let n=n0.replace(/park avenue|بارك افينيو|نادي الفروسيه|equestrian club|riding club/g," ");
+ (n.match(/(?:^| )(\d{4})(?= |$)/g)||[]).forEach(x=>{const v=+x;if(byN[v]&&!s.plots.includes(v))s.plots.push(v)});
+ for(const k in TY)if(has(n,TY[k])){s.ty.add(k);s.k++}
+ const b=n.match(/(?:^| )(\d|اربع|خمس|four|five) ?(?:غرف|غرفه|غرف نوم|bed|beds|bedroom|bedrooms)/);if(b&&!s.ty.size){const v=/4|اربع|four/.test(b[1])?4:/5|خمس|five/.test(b[1])?5:0;if(v===4){s.ty.add("D");s.k++}if(v===5){s.ty.add("A");s.ty.add("F");s.k++}}
+ if(has(n,"متاح|متاحه|متاحات|متوفر|متوفره|فاضي|فاضيه|available|free|vacant")){s.st.add("a");s.k++}
+ if(has(n,"محجوز|محجوزه|reserved|booked|on hold")){s.st.add("r");s.k++}
+ if(has(n,"مباع|مباعه|مبيوع|مبيوعه|sold")){s.st.add("s");s.k++}
+ const d=dirs(n);if(d.length){const z=/(?:^| )(?:ال|بال|لل|في ال)?(?:حي|حيي|منطقه|جهه|zone|district|area|quarter|side)(?= |$)/.test(n),f=has(n,"واجهه|واجهتها|واجهته|مدخل|مدخلها|مدخله|تفتح|يفتح|اتجاه|اتجاهها|تطل علي|facing|faces|face|entrance|entry|oriented|orientation");
+  if(z&&!f){const k=d.find(x=>x==="NW"||x==="SE");if(k){s.zn=k;s.k++}}else if(f||!d.every(x=>x==="NW"||x==="SE")){d.forEach(x=>s.fc.add(x));s.k++}else s.amb=d[0]}
+ /* price and land area */
+ const mv=money(n),areaCtx=/(?:^| )(?:متر|امتار|م2|م|sqm|sq m|m2|square|مساحه|المساحه|مساحتها|ارض|الارض|land|area)(?= |$)/.test(n);
+ const priceCtx=mv.length&&(mv.some(x=>x.v>=1e5));if(priceCtx){s.pr=rangeOf(n,mv);s.k++}
+ if(areaCtx){const av=[];const re=/(?:^| )(\d{3}(?:\.\d+)?)(?= |$)/g;let m;while((m=re.exec(n))){const v=+m[1];if(v>=150&&v<=950)av.push({v,i:m.index,e:m.index+m[0].length})}
+  if(av.length){const r=rangeOf(n,av);s.ar=r[0]===r[1]?[Math.floor(r[0]*.95),Math.ceil(r[0]*1.05)]:r;s.k++}}
+ const sw=n.match(/(?:شارع|street|road)[ء-ي ]{0,14}?(\d{2})(?= |$)/)||n.match(/(?:^| )(\d{2}) ?(?:م|متر|m|meter|metre)? ?(?:شارع|street)/);if(sw){const w=+sw[1];s.sw.add(w<=18?"18":w<=20?"20":"21");s.k++}else if(/شارع (?:عريض|واسع|كبير)|wide street|wider street/.test(n)){s.sw.add("21");s.sw.add("20");s.k++}
+ for(const k in AM)if(has(n,AM[k])){s.nr.add(k);s.k++}
+ if(has(n,"ركن|ركنيه|ركنيات|زاويه|زوايا|شارعين|واجهتين|corner|corners|two streets")){s.corner=1;s.k++}
+ if(/تنسيق مميز|تنسيق خاص|special landscap|premium landscap/.test(n)){s.land=1;s.k++}
+ if(/موقفين|موقفان|سيارتين|(?:2|two) (?:parking|cars|car)|double parking/.test(n)){s.park=1;s.k++}
+ if(/ارخص|اقل سعر|اقل سعرا|cheapest|lowest price|least expensive|most affordable/.test(n))s.sup="cheap";else if(/اغلي|اعلي سعر|most expensive|highest price/.test(n))s.sup="exp";
+ else if(/اكبر|اوسع|largest|biggest/.test(n)&&!s.ar)s.sup="big";else if(/اصغر|smallest/.test(n)&&!s.ar)s.sup="small";else if(/اقرب|nearest|closest/.test(n)&&s.nr.size&&has(n,UNIT)){s.sup="near";s.supAm=[...s.nr][0]}
+ return s}
+
+/* ---------- facts ---------- */
+const vName=(k)=>tr("فيلا "+V[k].ar,V[k].en+" villa");
+const amName=k=>T[L].am[k];const AMT={mosque:"المسجد",spine:"الممر الأخضر",hub:"المركز المجتمعي",wadi:"ممشى الوادي",club:"النادي والمسبح",retail:"الوجهة التجارية"};const amThe=k=>L==="ar"?AMT[k]:"the "+T.en.am[k].toLowerCase();const ZA={NW:"الشمالي الغربي",SE:"الجنوبي الشرقي"};const znN=k=>L==="ar"?ZA[k]:ZN[k][0];const r5=m=>Math.round(m/5)*5||5;const dist=m=>m<15?tr("على بعد خطوات منه","steps away from it"):tr(`حوالي ${r5(m)} م`,`about ${r5(m)} m`);
+const faceN=f=>FACE[f]?FACE[f][L==="ar"?1:0]:"";
+function nearList(u,max=3){if(!u.nr)return[];return Object.entries(u.nr).sort((a,b)=>a[1]-b[1]).slice(0,max)}
+function plotFacts(u){const v=V[u.ty],pair=typeof PAIR!=="undefined"&&PAIR[u.n];
+ const a=tr(`القطعة ${u.n}، ${vName(u.ty)}${pair?" و"+vName(pair):""} في الحي ${ZA[u.z]}. مساحة الأرض ${fA(u.area)} م²، والمساحة البيعية حوالي ${nsaS(u,1)} م²، ${bedS(u)} غرف نوم${u.face?"، والمدخل من "+faceN(u.face):""}${u.front?" على شارع "+fA(u.front)+" م":""}.`,
+  `Plot ${u.n} is a ${vName(u.ty)}${pair?" with a "+vName(pair):""} in the ${ZN[u.z][0]} district. Land area ${fA(u.area)} m², saleable area about ${nsaS(u,1)} m², ${bedS(u)} bedrooms${u.face?", entrance facing "+faceN(u.face).toLowerCase():""}${u.front?" on a "+fA(u.front)+" m street":""}.`);
+ const nl=nearList(u);const b=nl.length?tr(" وأقرب شي لها: "+nl.map(([k,m])=>`${amName(k)} ${m<15?"على بعد خطوات":"حوالي "+r5(m)+" م"}`).join("، ")+".",` Closest to it: ${nl.map(([k,m])=>`${amName(k)} ${m<15?"steps away":"about "+r5(m)+" m"}`).join(", ")}.`):"";return a+b}
+function fDesc(){const p=[];const ar=L==="ar";
+ if(F.ty.size<3)p.push(tr("فلل ","")+[...F.ty].map(k=>V[k][L]).join(ar?" و":" and ")+tr(""," villas"));
+ if(F.st.size<3)p.push([...F.st].map(k=>T[L].st[k]).join(ar?" و":" and "));
+ if(F.zn)p.push(tr("الحي "+ZA[F.zn],ZN[F.zn][0]+" district"));
+ if(F.fc.size)p.push(tr("المدخل ","facing ")+[...F.fc].map(faceN).join(ar?" أو ":" or "));
+ if(F.pr[0]>LIM.pr[0]||F.pr[1]<LIM.pr[1])p.push(F.pr[0]>LIM.pr[0]&&F.pr[1]<LIM.pr[1]?tr(`السعر من ${N(F.pr[0])} إلى ${N(F.pr[1])} ر.س`,`price SAR ${N(F.pr[0])} to ${N(F.pr[1])}`):F.pr[1]<LIM.pr[1]?tr(`السعر حتى ${N(F.pr[1])} ر.س`,`price up to SAR ${N(F.pr[1])}`):tr(`السعر من ${N(F.pr[0])} ر.س`,`price from SAR ${N(F.pr[0])}`));
+ if(F.ar[0]>LIM.ar[0]||F.ar[1]<LIM.ar[1])p.push(F.ar[0]>LIM.ar[0]&&F.ar[1]<LIM.ar[1]?tr(`مساحة الأرض من ${N(F.ar[0])} إلى ${N(F.ar[1])} م²`,`land area ${N(F.ar[0])} to ${N(F.ar[1])} m²`):F.ar[1]<LIM.ar[1]?tr(`مساحة الأرض حتى ${N(F.ar[1])} م²`,`land area up to ${N(F.ar[1])} m²`):tr(`مساحة الأرض من ${N(F.ar[0])} م²`,`land area from ${N(F.ar[0])} m²`));
+ if(F.sw.size)p.push(tr("الشارع الأمامي ","street ")+[...F.sw].map(k=>k==="21"?tr("أعرض من 20 م","wider than 20 m"):k+tr(" م"," m")).join(ar?" أو ":" or "));
+ if(F.nr.size)p.push(tr("قرب ","near ")+[...F.nr].map(amThe).join(ar?" و":" and "));
+ if(F.corner)p.push(tr("ركنية","corner"));if(F.land)p.push(tr("تنسيق مميز","special landscaping"));if(F.park)p.push(tr("موقفان أو أكثر","two or more parking spaces"));
+ return p.join(ar?"، ":", ")}
+function fReset(){F.st=new Set(["a","r","s"]);F.ty=new Set(["A","D","F"]);F.zn="";F.pr=[...LIM.pr];F.ar=[...LIM.ar];F.fc=new Set();F.sw=new Set();F.nr=new Set();F.corner=0;F.land=0;F.park=0}
+function fApply(){try{vbDraw()}catch(e){}try{barDraw()}catch(e){}chips();ranges();applyF();try{sessionStorage.setItem("anara-f",JSON.stringify({st:[...F.st],ty:[...F.ty],zn:F.zn,pr:F.pr,ar:F.ar,fc:[...F.fc],sw:[...F.sw],nr:[...F.nr],corner:F.corner,land:F.land,park:F.park}))}catch(e){}}
+function fSet(s){if(s.ty.size)F.ty=new Set(s.ty);if(s.st.size)F.st=new Set(s.st);if(s.zn)F.zn=s.zn;if(s.fc.size)F.fc=new Set(s.fc);
+ if(s.pr)F.pr=[Math.max(LIM.pr[0],s.pr[0]==null?LIM.pr[0]:s.pr[0]===s.pr[1]?LIM.pr[0]:s.pr[0]),Math.min(LIM.pr[1],s.pr[1]==null?LIM.pr[1]:s.pr[1])];
+ if(s.ar)F.ar=[Math.max(LIM.ar[0],s.ar[0]==null?LIM.ar[0]:s.ar[0]),Math.min(LIM.ar[1],s.ar[1]==null?LIM.ar[1]:s.ar[1])];
+ if(s.sw.size)F.sw=new Set(s.sw);if(s.nr.size)F.nr=new Set(s.nr);if(s.corner)F.corner=1;if(s.land)F.land=1;if(s.park)F.park=1}
+const onList=()=>U.filter(u=>u.on);
+function fitOn(){const l=onList().filter(u=>u.bb);if(l.length&&l.length<U.length)go(fitBox(bbox(l),.86),1100);else if(S)fitSite(900)}
+
+/* ---------- reply object ---------- */
+const R=()=>({t:[],cards:[],chips:[],run:[]});
+const chipQ=(ar,en)=>({q:tr(ar,en)});
+const SALES=()=>({l:tr("سجّل اهتمامك","Register interest"),a:"reg:"+(sel||"")});
+
+/* ---------- approved knowledge (Assistant Standard) ---------- */
+const DRIVE=[["airport","مطار|المطار|مطار الملك خالد|airport|kkia",23,"مطار الملك خالد الدولي","King Khalid International Airport"],
+ ["naif","جامعه نايف|نايف|naif",15,"جامعة نايف","Naif University"],["pnu","جامعه الاميره نوره|الاميره نوره|نوره|princess nourah|nourah|pnu",28,"جامعة الأميرة نورة","Princess Nourah University"],
+ ["imam","جامعه الامام|الامام|imam",22,"جامعة الإمام محمد بن سعود","Imam Mohammad bin Saud University"],["eq","نادي الفروسيه|الفروسيه|فروسيه|equestrian|riding club",16,"نادي الفروسية","The equestrian club"],
+ ["pam","بارك افينيو|park avenue",17,"بارك أفينيو مول","Park Avenue Mall"],["gm","غرناطه|granada",21,"غرناطة مول","Granada Mall"],
+ ["hosp","مستشفي|المستشفي|مستشفيات|الحبيب|سليمان الحبيب|hospital|habib",22,"مستشفى سليمان الحبيب","Sulaiman Al Habib Hospital"],
+ ["brit","المدرسه البريطانيه|مدرسه بريطانيه|البريطانيه|british school|british",21,"المدرسة البريطانية","The British school"],["expo","اكسبو|expo",31,"إكسبو الرياض","Expo Riyadh"]];
+const dline=(d)=>tr(`${d[3]} حوالي ${d[2]} دقيقة بالسيارة`,`${d[4]} is about ${d[2]} minutes by car`);
+const HAND=tr.bind(null);
+function know(n){/* returns [{i,text,chips,run}] in order of appearance */
+ const out=[];const add=(re,ar,en,extra)=>{const m=n.search(re);if(m>=0)out.push(Object.assign({i:m,t:tr(ar,en)},extra||{}))};
+ const sales=[SALES()];
+ add(/(?:مين|من|منهو|وش|ايش) ?(?:هو|هي)? ?(?:ال)?(?:مطور|مطورين)|(?:^| )(?:ال)?مطور|تطوير (?:من|مين)|من (?:بني|بنا|سوي|طور)|اللي (?:بني|باني|سوي|طور|مسوي)|developer|developed by|who (?:built|develop|is behind)|(?:وش|من هي|مين) سمو|who is sumou|about sumou/,"أنارا من تطوير شركة سمو العقارية طال عمرك.","Anara is developed by Sumou Real Estate Company.");
+ add(/(?:وش|ايش|ما) اسم(?:ك| حضرتك)|من انت|مين انت|انت مين|your name|who are you|what are you/,"أنا يوفي، مساعدك في مشروع أنارا.","I am Yovi, your assistant for the Anara project.");
+ add(/اسم المشروع|وش المشروع|ايش المشروع|project name|name of the project|what is this (?:project|place)|وش هذا المكان/,"اسمه أنارا.","The project is called Anara.");
+ add(/(?:وش|ايش) تقدر|تقدر تسوي|وش تسوي|كيف تساعد|تساعدني|what can you do|how can you help|help me$|^ ?help ?$|^ ?مساعده ?$/,"أقدر أعرّفك بالمشروع والخدمات حوله، وأصفّي لك الفلل على المخطط، وأوديك لأي قطعة، وأقارن بينها، وأفتح لك الجولة، وأحوّلك لفريق المبيعات.","I can explain the project and nearby services, filter the villas on the plan, take you to any plot, compare plots, open the tour, and connect you with sales.");
+ add(/كم كيلو|كيلومتر|كيلو متر|kilomet|how many km|\bkm\b/,"ما نذكر الكيلومترات، نعطيك الوقت بالسيارة. المطار حوالي 23 دقيقة بالسيارة.","We give driving time only. The airport is about 23 minutes by car.",{id:"km"});
+ if(!out.some(x=>x.id==="km"))DRIVE.forEach(d=>{const m=n.search(rx(d[1]));if(m>=0)out.push({i:m,t:dline(d)+tr("، تقريبًا.",", approximately.")})});
+ if(!DRIVE.some(d=>has(n,d[1]))){
+  add(rx("جامعه|جامعات|university|universities"),"جامعة نايف حوالي 15 دقيقة، وجامعة الأميرة نورة حوالي 28 دقيقة بالسيارة.","Naif University is about 15 minutes, and Princess Nourah University about 28 minutes by car.");
+  add(rx("مول|مولات|mall|malls"),"بارك أفينيو مول حوالي 17 دقيقة، وغرناطة مول حوالي 21 دقيقة بالسيارة.","Park Avenue Mall is about 17 minutes, and Granada Mall about 21 minutes by car.");
+  add(rx("مدرسه|مدارس|school|schools"),"المدرسة البريطانية حوالي 21 دقيقة بالسيارة.","The British school is about 21 minutes by car.")}
+ add(/(?:الاوقات|الوقت|الازمنه|times?) (?:دقيق|مضبوط|exact|accurate)|exact times|are the times/,"الأوقات تقريبية وتتغير حسب الزحمة.","The times are approximate and depend on traffic.");
+ add(/وين (?:يقع )?(?:حي )?الوسام|where is al ?wesam|حي الوسام وين/,"حي الوسام يقع في شرق الرياض طال عمرك.","Al Wesam district is in east Riyadh.",{id:"wes"});
+ if(!out.some(x=>x.id==="wes"))add(/وين (?:موقع )?(?:المشروع|انارا|موقعكم|مكانكم)|موقع المشروع|(?:وش|ايش|اي) (?:الحي|المنطقه|حي)|في اي حي|where is (?:the project|anara|it)|which district|what (?:district|area) is|project location|^ ?(?:location|الموقع) ?$/,"حي الوسام في شرق الرياض طال عمرك.","Al Wesam district, in east Riyadh.",{chips:[{l:tr("صفحة الموقع","Location page"),a:"href:location.html"}]});
+ add(/الحي هادي|هادي|quiet/,"نعم، الحي هادئ وجميل طال عمرك.","Yes, the district is quiet and beautiful.");
+ add(/اسعار الحي|district prices|prices in the (?:area|district)/,"والله ما عندي خبر عن أسعار الحي طال عمرك. أنا هنا لخدمتك في مشروع أنارا فقط.","I do not have information on district prices. I am here to help with the Anara project only.",{id:"dp"});
+ add(/كم دور|عدد الادوار|كم طابق|how many (?:floors|storeys|stories|levels)|number of floors/,"الفيلا دورين ونص طال عمرك.","The villa has two and a half floors.");
+ add(/(?:وين|فين) (?:اقدر )?(?:اركب|اوقف|اصف)|موقف|مواقف|باركن|باركنق|parking|where (?:can|do) i park|garage/,"المواقف خارجية أمام الفيلا.","Parking is outside, in front of the villa.",{id:"park"});
+ add(/مصعد|اصنصير|elevator|lift/,"ما عندي هذي المعلومة، أحوّلك لفريق المبيعات.","I do not have that information. I'll connect you with sales.",{chips:sales});
+ add(/فناء|حوش|courtyard|backyard/,"ما عندي تفاصيل مؤكدة عن الفناء، أحوّلك لفريق المبيعات.","I do not have confirmed details about the courtyard. I will connect you with sales.",{chips:sales});
+ add(/(?:وش|ايش) (?:في|داخل) الفيلا|من الداخل|التقسيم|تقسيم الادوار|inside the villa|interior|layout|floor ?plan/,"تفاصيل الداخل تختلف من فيلا لأخرى، تبي أوريك الجولة؟","Interior layouts differ from villa to villa. Would you like to see the tour?",{chips:tourChips()});
+ /* sensitive topics: always the sales team */
+ const S2=(re,ar,en)=>add(re,ar,en,{chips:sales,sens:1});
+ S2(/تقسيط|اقساط|قسط|دفعات|خطه دفع|خطط الدفع|طريقه الدفع|installment|instalment|payment plan/,"خطط الدفع عند فريق المبيعات.","Payment plans are handled by the sales team.");
+ S2(/عربون|مقدم|deposit|down ?payment/,"العربون والشروط عند فريق المبيعات.","The deposit and terms are with the sales team.");
+ S2(/خصم|خصومات|تخفيض|عرض خاص|discount|offer|promotion/,"الخصومات عند فريق المبيعات، ما أقدر أأكد خصمًا.","Only the sales team can confirm discounts.");
+ S2(/تمويل|بنك|بنوك|قرض|رهن|financ|bank|mortgage|loan/,"التمويل والبنوك المعتمدة عند فريق المبيعات.","Financing and approved banks are handled by the sales team.");
+ S2(/ضريبه|ضرايب|رسوم|سعي|افراغ|عموله|tax|vat|fees|commission|transfer fee/,"الضرائب والرسوم عند فريق المبيعات.","Taxes and fees are handled by the sales team.");
+ S2(/كاش|نقد|نقدي|cash/,"الدفع النقدي عند فريق المبيعات.","Cash payment is handled by the sales team.");
+ S2(/جاهز|جاهزه|تسليم|التسليم|متي (?:تخلص|تجهز|يخلص|استلم)|ready|handover|hand over|delivery|completion|move in/,"حالة الجاهزية عند فريق المبيعات، أحوّلك لهم للتأكد.","Readiness is confirmed by the sales team.");
+ S2(/علي الخارطه|علي الخريطه|بيع الخارطه|off ?plan/,"تفاصيل البيع على الخارطة عند فريق المبيعات.","Off-plan details are handled by the sales team.");
+ S2(/عايد|عوايد|ارباح|ربح|تضمن|ضمان|return|roi|yield|guarantee|profit/,"ما أقدر أعطيك عائدًا مؤكدًا، وفريق المبيعات يوضح لك التفاصيل.","I cannot give you a confirmed return. The sales team will explain the details.");
+ S2(/استثمار|استثمر|invest/,"ما أقدر أعطي رأيًا ماليًا، لكن ننصحك بزيارة المشروع، وفريق المبيعات يوضح لك التفاصيل.","I cannot give a financial opinion, but I recommend visiting the project. The sales team will explain the details.");
+ if(!POL.counts)add(/كم (?:عدد )?(?:ال)?(?:فلل|فيلا|قطع|وحدات|وحده|قطعه)|عدد (?:ال)?(?:فلل|قطع|وحدات)|كم (?:باقي|بقي|متاح|متوفر)|how many (?:villas|plots|units|homes)|how many (?:are )?(?:left|available)/,"التوفر يتغير، فريق المبيعات يأكده لك.","Availability changes, so the sales team confirms it.",{sens:1,chips:[chipQ("ورني الفلل المتاحة","Show available villas"),SALES()]});
+ if(!out.some(x=>x.id==="dp")&&!POL.price)S2(/سعر|اسعار|بكم|كم (?:قيمه|قيمتها|تكلف)|price|prices|cost|how much/,"السعر عند فريق مبيعات أنارا، أحوّلك لهم الحين.","Pricing is with the Anara sales team. I'll connect you now.");
+ /* project */
+ add(/مرافق|خدمات (?:المشروع|داخل)|وش فيه|ايش فيه|وش يميز|مميزات|amenit|facilities|what is (?:in|inside) (?:the project|anara)|features/,"في أنارا: مسجد، وممشى الوادي، والممر الأخضر، والمركز المجتمعي، والنادي والمسبح، والوجهة التجارية. قل لي أي واحد وأوريك مكانه على المخطط.","Anara has a mosque, the Wadi Walk, the green spine, the community hub, the clubhouse and pool, and retail. Name one and I will show you where it is on the plan.",{chips:[chipQ("وين المسجد؟","Where is the mosque?"),chipQ("وين النادي؟","Where is the clubhouse?")]});
+ add(/مساحه المشروع|مساحه انارا|project area|size of the project|how big is (?:the project|anara)/,"مساحة مشروع أنارا 748,022 م².","The Anara masterplan covers 748,022 m².");
+ add(/مساحات خضراء|نسبه الخضر|المسطحات الخضراء|green (?:space|area)/,"المساحات الخضراء 50% من أنارا.","Green spaces make up 50% of Anara.");
+ add(/كم (?:حي|احياء)|الاحياء|احياء المشروع|how many districts|which districts|the districts/,"أنارا فيها حيّان: الحي الشمالي الغربي والحي الجنوبي الشرقي.","Anara has two districts: North-West and South-East.",{chips:[chipQ("ودني الحي الشمالي الغربي","Take me to the North-West district"),chipQ("ودني الحي الجنوبي الشرقي","Take me to the South-East district")]});
+ /* courtesy and scope */
+ add(/^ ?(?:هلا|هلا والله|مرحبا|السلام عليكم|سلام|اهلا|هاي|صباح الخير|مساء الخير|hi|hello|hey|good (?:morning|evening|afternoon)|salam)(?: |$)/,"هلا بك طال عمرك، أنا يوفي مساعدك في مشروع أنارا. وش تبي تشوف؟","Welcome. I am Yovi, your assistant for the Anara project. What would you like to see?",{greet:1});
+ add(/شكرا|مشكور|يعطيك العافيه|تسلم|ما قصرت|thanks|thank you|thx|appreciate/,"العفو طال عمرك، حاضرين.","You are welcome.");
+ add(/مع السلامه|باي|في امان الله|bye|goodbye|see you/,"في أمان الله طال عمرك.","Goodbye, and thank you for visiting Anara.");
+ add(/طقس|جو اليوم|نكته|اخبار|النصر|الهلال|مطعم|الملقا|weather|joke|news|restaurant|football|al ?nassr|al ?hilal|al ?malqa/,"طال عمرك، أنا هنا لخدمتك في مشروع أنارا.","I am here to help you with the Anara project.");
+ out.sort((a,b)=>a.i-b.i);const seen=new Set();return out.filter(x=>!seen.has(x.t)&&seen.add(x.t))}
+function tourChips(){return ["A","D","F"].map(k=>({l:tr("جولة "+V[k].ar,V[k].en+" tour"),a:"tourT:"+k}))}
+function typeInfo(k){const nsa={A:388.88,D:274.78,F:346.13}[k],v=V[k];return v.duplex?tr(`فجر دوبلكس: وحدتان، كل وحدة ${v.beds} غرف نوم ومساحتها البيعية حوالي ${Math.round(nsa)} م²`,`Fajr is a duplex: two units, each with ${v.beds} bedrooms and a saleable area of about ${Math.round(nsa)} m²`):tr(`${v.ar}: ${v.beds} غرف نوم، والمساحة البيعية حوالي ${Math.round(nsa)} م²`,`${v.en}: ${v.beds} bedrooms, saleable area about ${Math.round(nsa)} m²`)}
+
+/* ---------- actions on the page ---------- */
+function showPlot(n,fast){select(n,{from:"copilot",fast:!!fast})}
+function openReg(n,pref){const u=n&&byN[n];if(u){if(sel!==u.n)showPlot(u.n,1);setTimeout(()=>{$("#cReg").click();if(pref){const b=$$("#rPf button")[pref];b&&b.click()}},sel===u.n?60:420);return}
+ /* no plot chosen: general interest form, same fields and same channel as the plot form */
+ let pf=pref||0;window.track&&track("lead_form_open",{plot:0,from:"copilot"});
+ modal(t("regT"),`<div class="rgf"><p class="sub">${t("rText")}</p><p class="pl">${lang==="ar"?"مشروع أنارا":"Anara project"}</p><label>${t("rName")}<input id="rN" autocomplete="name"></label><label>${t("rPhone")}<input id="rP" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></label><div class="seg" id="rPf">${t("rPrefs").map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pf}">${p}</button>`).join("")}</div><p class="err" id="rE" hidden>${t("rErr")}</p><div class="row"><button type="button" class="go" id="rWa">${t("rReg")}</button><button type="button" class="cl" id="rCl">${t("close")}</button></div><a class="call" href="tel:${TELN}">${t("rCall")} · <span class="num">${TELN}</span></a></div>`,"rg");
+ $("#rCl").onclick=modalOff;$("#rPf").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;pf=+b.dataset.i;$$("#rPf button").forEach(c=>c.setAttribute("aria-pressed",c===b))};
+ $("#rWa").onclick=()=>{const nm=$("#rN").value.trim(),p=$("#rP").value.replace(/\D/g,"");if(nm.length<2||p.length<9){$("#rE").hidden=false;window.hap&&hap("edge");return}
+  window.track&&track("generate_lead",{plot:0,preference:["visit","callback"][pf],channel:"whatsapp",from:"copilot"});
+  const msg=lang==="ar"?`مرحباً أنارا، أنا ${nm}. مهتم بمشروع أنارا. ${t("rPrefs")[pf]}. ${t("rPhone")}: ${p}`:`Hello Anara, I am ${nm}. I am interested in the Anara project. ${t("rPrefs")[pf]}. ${t("rPhone")}: ${p}`;
+  const wa="https://wa.me/"+(window.SALES_WA||"")+"?text="+encodeURIComponent(msg);window.open(wa,"_blank","noopener");
+  $("#mB").innerHTML=`<div class="rgf rgok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.6"/></svg><h4>${t("rThx")}</h4><p class="sub">${t("rThx2")}</p><div class="row"><a class="go" href="${wa}" target="_blank" rel="noopener">${t("rWaAgain")}</a><button type="button" class="cl" id="rCl2">${t("close")}</button></div></div>`;$("#rCl2").onclick=modalOff}}
+function openTour(k,plot){if(window.AnaraTours&&AnaraTours.open){AnaraTours.open(k,plot||"")}else location.href=`${V[k].tour}?${plot?"plot="+plot+"&":""}lang=${lang}`}
+function flyAm(k){const pts=(S&&S.am&&S.am[k])||[];if(!pts.length)return 0;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const pad=pts.length>1?.03:.06;go(fitBox([Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad],.8),1200);
+ setTimeout(()=>$$("#pins .am").forEach(el=>{if(el.innerHTML.includes(AMI[k].slice(0,40))){el.classList.add("copP");setTimeout(()=>el.classList.remove("copP"),3600)}}),700);return pts.length}
+function doCompare(list){cmp.length=0;list.slice(0,3).forEach(n=>cmp.push(n));trayDraw();if(sel)deselect();setTimeout(openCmp,250)}
+
+/* ---------- understanding one clause ---------- */
+let lastPlot=null,lastWasFilter=0,pendAmb=null;
+function clause(raw){const n=nz(raw),r=R(),s=slots(n);const words=n.split(" ").length;
+ const deix=has(n,DEIX)||(!!sel&&/(?:^| )(?:ال(?:فيلا|قطعه|وحده)|هي|هو|the (?:villa|plot|unit|house))(?= |$)/.test(n));const ctx=s.plots[0]||sel||null;const cu=ctx&&byN[ctx];
+ const unit=has(n,UNIT),find=has(n,FIND),refine=new RegExp(REFINE).test(n+" ");const faceW=has(n,"واجهه|واجهتها|مدخل|مدخلها|تفتح|اتجاه|facing|faces|entrance|entry");const plotQ=!!(s.plots.length||deix||(sel&&!unit&&!find&&s.k<2&&!s.ty.size));
+ /* answer to "district or entrance?" */
+ if(pendAmb&&/حي|منطقه|district|zone|مدخل|واجهه|entrance|facing/.test(n)&&words<=4){const d=pendAmb;pendAmb=null;if(/حي|منطقه|district|zone/.test(n)){r.run.push(()=>goZone(d));r.t.push(tr(`أبشر، هذا الحي ${ZA[d]}.`,`Here is the ${ZN[d][0]} district.`))}else{F.fc=new Set([d]);r.run.push(()=>{fApply();fitOn()});r.t.push(tr(`أبشر، صفّيت الفلل اللي مدخلها من ${faceN(d)}.`,`Done. Showing villas with the entrance facing ${faceN(d).toLowerCase()}.`));r.chips.push({l:tr("عرض القائمة","Show the list"),a:"list"},{l:tr("إعادة الضبط","Reset"),a:"reset"})}return r}
+ /* 1 reset */
+ if(/(?:امسح|الغ|الغي|شيل|احذف|صفر|رجع|اعاده|reset|clear|remove)[ء-يa-z ]{0,18}(?:فلتر|فلاتر|تصفيه|ضبط|filters?)|^ ?(?:اعاده الضبط|reset) ?$|(?:ورني|اعرض|show)(?: me)? (?:الكل|كل شي|كل الفلل|كل القطع|all|everything)/.test(n)){fReset();r.run.push(()=>{fApply();fitSite(900)});r.t.push(tr("أبشر، رجّعت المخطط يعرض كل الفلل.","Done. The plan shows all villas again."));lastWasFilter=0;return r}
+ /* 2 compare */
+ if(has(n,"قارن|قارني|قارنها|قارنلي|مقارنه|compare|comparison|versus|vs")||/الفرق بين|difference between|فرق بين/.test(n)){
+  if(/(?:ضيف|اضف|زود|حط|add)/.test(n)&&cu){if(!cmp.includes(cu.n)&&cmp.length<3){cmp.push(cu.n);r.run.push(trayDraw)}r.t.push(tr(`أضفت القطعة ${cu.n} للمقارنة. اختر قطعة ثانية أو قل لي رقمها.`,`Plot ${cu.n} is added to the comparison. Pick another plot or tell me its number.`));return r}
+  let list=[...s.plots];if(list.length===1&&sel&&sel!==list[0])list.unshift(sel);
+  if(list.length>=2){r.run.push(()=>doCompare(list));r.t.push(tr(`أبشر، هذي مقارنة القطع ${list.slice(0,3).join(" و")}.`,`Here is the comparison of plots ${list.slice(0,3).join(" and ")}.`));return r}
+  if(s.ty.size>=2||(!list.length&&/نماذج|النماذج|انواع|الانواع|models|types/.test(n))){const ks=s.ty.size>=2?[...s.ty]:["A","D","F"];r.t.push(ks.map(typeInfo).join(tr("؛ ","; "))+tr("، وكل الفلل دورين ونص.",". Every villa has two and a half floors."));r.chips.push(...ks.map(k=>({l:tr("جولة "+V[k].ar,V[k].en+" tour"),a:"tourT:"+k})));return r}
+  if(cmp.length>=2){r.run.push(openCmp);r.t.push(tr("هذي المقارنة.","Here is the comparison."));return r}
+  if(list.length===1){if(!cmp.includes(list[0]))cmp.push(list[0]);r.run.push(trayDraw);r.t.push(tr(`أضفت القطعة ${list[0]} للمقارنة. عطني رقم القطعة الثانية.`,`Plot ${list[0]} is added. Give me the second plot number.`));return r}
+  r.t.push(tr("أبشر، عطني أرقام القطع اللي تبي تقارن بينها، مثل: قارن 2312 و 2314.","Sure. Give me the plot numbers to compare, for example: compare 2312 and 2314."));return r}
+ /* 3 sales number (only when asked) */
+ if(/(?:رقم|جوال|هاتف|تلفون|واتس|واتساب|number|phone|whatsapp)[ء-يa-z ]{0,16}(?:مبيعات|تواصل|sales|contact)|رقم التواصل|رقمكم|ارقامكم|contact number|phone number|sales number|رقم المبيعات/.test(n)){r.t.push(tr(`رقم فريق مبيعات أنارا ${TELN} طال عمرك.`,`The Anara sales team number is ${TELN}.`));r.chips.push({l:tr("اتصل الآن","Call now"),a:"tel"});return r}
+ /* 4 register, visit, sales */
+ if(has(n,"سجل|سجلني|سجلي|تسجيل|مهتم|مهتمه|اهتمام|اهتمامي|احجز|احجزلي|حجز|ازور|زياره|موعد|معاينه|حولني|حولي|register|interested|book|booking|reserve|visit|appointment|viewing|callback")||/(?:كلم|اكلم|تواصل|اتواصل|وصلني)[ء-ي ]{0,10}(?:مبيعات|المبيعات)|فريق المبيعات|(?:talk|speak|contact|connect)[a-z ]{0,10}sales|sales team|call me|contact me|sign me up|اشتري|ابي اشتري|buy/.test(n)){
+  const visit=has(n,"احجز|احجزلي|حجز|ازور|زياره|موعد|معاينه|book|booking|visit|appointment|viewing");const pn=s.plots[0]||sel||null;
+  r.t.push(visit?tr("أبشر، فريق المبيعات يرتب لك الموعد، أحوّلك لهم الحين.","Sure, the sales team arranges the appointment. I'll connect you now."):tr("أبشر، أفتح لك نموذج التسجيل الحين.","Sure, I'm opening the registration form now."));
+  r.run.push(()=>openReg(pn,0));return r}
+ /* 5 tour */
+ if(has(n,"جوله|جولات|tour|tours|360|walkthrough")||/(?:ادخل|دخلني|ادخلها|ندخل|اشوفها من جوا|من جوا|step inside|go inside|see inside|look inside)/.test(n)){
+  const k=s.plots[0]?byN[s.plots[0]].ty:s.ty.size===1?[...s.ty][0]:s.ty.size?null:(cu?cu.ty:null);
+  if(k){const pl=s.plots[0]||(cu&&cu.ty===k?cu.n:"");r.t.push(tr(`أبشر، أفتح لك جولة ${vName(k)} الحين.`,`Opening the ${vName(k)} tour now.`));r.run.push(()=>setTimeout(()=>openTour(k,pl),650));return r}
+  r.t.push(tr("أبشر، أي فيلا تبي تدخلها؟","Sure. Which villa would you like to step into?"));r.chips.push(...tourChips());return r}
+ /* 6 view, light, zoom */
+ {const vw=/(?:من )?(?:الاعلي|فوق|علوي)|top ?down|from above|aerial|bird/.test(n)?"04":/من (?:ال)?شمال|north view|from (?:the )?north/.test(n)?"02":/من (?:ال)?غرب|west view|from (?:the )?west/.test(n)?"03":/طريق الدمام|dammam|المنظر الرييسي|main view/.test(n)?"01":"";
+  if(vw&&(/زاويه|عرض|منظر|ورني|شوف|صوره|view|angle|show|look|see|camera/.test(n)||words<=4)&&!unit&&!faceW){const nm=(T[L].views.find(x=>x[1]===vw)||[""])[0];r.run.push(()=>setView(vw));r.t.push(tr(`أبشر، هذا المخطط ${nm}.`,`Here is the plan, ${nm.toLowerCase()}.`));return r}
+  if((has(n,"ليل|ليلي|بالليل|غروب|مغرب|night|nighttime|sunset|dusk|evening")&&(/وضع|منظر|ورني|شكل|اضاءه|خل|حول|المخطط|mode|view|look|show|light|switch|make|plan/.test(n)||words<=3))&&!has(n,"زياره|موعد|visit|appointment")){r.t.push(tr("العرض الليلي للمخطط غير متوفر حاليًا، والمخطط معروض بالنهار.","The night view of the plan is not available yet. The plan is shown in daylight."));return r}
+  if(/(?:^| )(?:قرب|قربلي|كبر|كبرلي)(?: |$)|zoom in|closer/.test(n)){r.run.push(()=>{const v=map.getBoundingClientRect();zoomAt(1.6,v.width/2,v.height/2,500)});r.t.push(tr("قرّبت لك.","Zoomed in."));return r}
+  if(/zoom out|(?:^| )(?:ابعد|بعد الكاميرا|صغر)(?: |$)/.test(n)){r.run.push(()=>{const v=map.getBoundingClientRect();zoomAt(.6,v.width/2,v.height/2,500)});r.t.push(tr("بعّدت لك.","Zoomed out."));return r}
+  if(/(?:المشروع|المخطط|الخريطه) (?:كامل|كامله|كله|كلها)|whole (?:site|project|plan|map)|reset (?:the )?(?:view|map)|full (?:view|map|plan)|رجع(?:ني)? (?:للبدايه|للمخطط)/.test(n)){r.run.push(()=>{if(sel)deselect();fitSite(1000)});r.t.push(tr("هذا المخطط كاملًا.","Here is the whole plan."));return r}}
+ /* 7 saved, share, similar */
+ if(/محفوظ|المحفوظه|المفضله|saved|favou?rites/.test(n)&&!/احفظ|save this/.test(n)){r.run.push(()=>$("#svOpen").click());r.t.push(tr("هذي القطع المحفوظة.","Here are your saved plots."));return r}
+ if(/(?:^| )(?:احفظ|احفظها|احفظلي|save|bookmark)(?: |$)/.test(n)&&cu){r.run.push(()=>{if(sel!==cu.n)showPlot(cu.n,1);setTimeout(()=>{if($("#cSave").getAttribute("aria-pressed")!=="true")$("#cSave").click()},450)});r.t.push(tr(`حفظت لك القطعة ${cu.n}.`,`Plot ${cu.n} is saved.`));return r}
+ if(/مشابه|مشابهه|زيها|مثلها|بديل|بدايل|similar|alternative|like this/.test(n)&&cu){const sm=simOf(cu).map(x=>x[0].n);if(sm.length){r.t.push(tr(`هذي قطع قريبة من القطعة ${cu.n} ومن النوع نفسه.`,`These plots are close to plot ${cu.n} and of the same type.`));r.cards.push(...sm.slice(0,3))}else r.t.push(tr("ما لقيت قطعًا مشابهة قريبة.","I could not find similar plots nearby."));return r}
+ /* 8 questions about one plot */
+ if(cu&&plotQ){const ask={price:/سعر|بكم|كم (?:قيمه|قيمتها)|price|cost|how much/,status:/متاح|متاحه|محجوز|مباع|حالتها|حاله|available|reserved|sold|status|taken/,land:/مساحه (?:ال)?ارض|الارض|ارضها|land|plot (?:size|area)/,nsa:/بيعيه|البيعيه|مسطح|بناء|saleable|built|bua|living area/,area:/مساحه|مساحتها|كم متر|area|size|how big/,beds:/غرف|غرفه|bed/,face:/واجه|مدخل|اتجاه|تفتح|شمالي|facing|entrance|orientation|which way/,street:/شارع|street|road/,park:/موقف|مواقف|parking/,zone:/اي حي|وين تقع|في اي|which district|where is it/,near:/قريب|قرب|جنب|حول|يبعد|تبعد|المسافه|بعدها|near|close|around|nearby|how far|distance|far from/,type:/اي نموذج|وش نوع|نوعها|which (?:model|type)|what type/,info:/معلومات|تفاصيل|(?:وش|عطني|كلمني|قل لي) عنها|details|about (?:it|this|that|the plot|the villa|plot)|tell me about|info/};
+  const hit=Object.keys(ask).filter(k=>ask[k].test(n));const ext=hit.length===1&&hit[0]==="near"&&!s.nr.size&&know(n).length>0;
+  if(hit.length&&!s.sup&&!ext){const u=cu;if(sel!==u.n)r.run.push(()=>showPlot(u.n));lastPlot=u.n;const p=[];
+   for(const k of hit){
+    if(k==="price")p.push(POL.price&&u.price&&u.st!=="s"?tr(`سعر القطعة ${u.n} ${N(u.price)} ر.س.`,`Plot ${u.n} is SAR ${N(u.price)}.`):tr(`سعر القطعة ${u.n} ظاهر لك في بطاقتها، وخطط الدفع عند فريق مبيعات أنارا.`,`The price of plot ${u.n} is shown on its card. Payment plans are with the Anara sales team.`));
+    else if(k==="status")p.push(POL.status?tr(`القطعة ${u.n} ${T.ar.st[u.st]}.`,`Plot ${u.n} is ${T.en.st[u.st].toLowerCase()}.`):tr(`حالة القطعة ${u.n} ظاهرة لك في بطاقتها. التوفر يتغير، وفريق المبيعات يأكده لك.`,`The status of plot ${u.n} is shown on its card. Availability changes, so the sales team confirms it.`));
+    else if(k==="land"||(k==="area"&&!hit.includes("land")&&!hit.includes("nsa")))p.push(tr(`مساحة أرض القطعة ${u.n} ${fA(u.area)} م²${k==="area"?`، والمساحة البيعية حوالي ${nsaS(u,1)} م²`:""}.`,`Plot ${u.n} has a land area of ${fA(u.area)} m²${k==="area"?` and a saleable area of about ${nsaS(u,1)} m²`:""}.`));
+    else if(k==="nsa")p.push(tr(`المساحة البيعية للقطعة ${u.n} حوالي ${nsaS(u,1)} م².`,`The saleable area of plot ${u.n} is about ${nsaS(u,1)} m².`));
+    else if(k==="beds")p.push(tr(`${vName(u.ty)} فيها ${bedS(u)} غرف نوم.`,`The ${vName(u.ty)} has ${bedS(u)} bedrooms.`));
+    else if(k==="face")p.push(u.face?tr(`مدخل القطعة ${u.n} من ${faceN(u.face)}.`,`Plot ${u.n} has its entrance facing ${faceN(u.face).toLowerCase()}.`):tr("ما عندي اتجاه مؤكد لهذي القطعة.","I do not have a confirmed orientation for this plot."));
+    else if(k==="street")p.push(u.front?tr(`الشارع الأمامي للقطعة ${u.n} عرضه ${fA(u.front)} م${u.side?`، والجانبي ${fA(u.side)} م`:""}.`,`Plot ${u.n} fronts a ${fA(u.front)} m street${u.side?`, with a ${fA(u.side)} m side street`:""}.`):tr("ما عندي عرض الشارع لهذي القطعة.","I do not have the street width for this plot."));
+    else if(k==="park")p.push(tr(`القطعة ${u.n} لها ${u.park===1?"موقف واحد":u.park===2?"موقفان":u.park+" مواقف"}، والمواقف خارجية أمام الفيلا.`,`Plot ${u.n} has ${u.park} parking space${u.park>1?"s":""}, outside in front of the villa.`));
+    else if(k==="zone")p.push(tr(`القطعة ${u.n} في الحي ${ZA[u.z]}.`,`Plot ${u.n} is in the ${ZN[u.z][0]} district.`));
+    else if(k==="near"&&s.nr.size&&u.nr){p.push([...s.nr].map(a=>{const m=u.nr[a],C=amThe(a)[0].toUpperCase()+amThe(a).slice(1);return m<15?tr(`${amThe(a)} على بعد خطوات من القطعة ${u.n}.`,`${C} is steps away from plot ${u.n}.`):tr(`${amThe(a)} يبعد عن القطعة ${u.n} حوالي ${r5(m)} م.`,`${C} is about ${r5(m)} m from plot ${u.n}.`)}).join(" "))}
+    else if(k==="near"){const nl=nearList(u,4);p.push(nl.length?tr(`أقرب شي للقطعة ${u.n}: `+nl.map(([a,m])=>`${amName(a)} ${m<15?"على بعد خطوات":"حوالي "+r5(m)+" م"}`).join("، ")+".",`Closest to plot ${u.n}: `+nl.map(([a,m])=>`${amName(a)} ${m<15?"steps away":"about "+r5(m)+" m"}`).join(", ")+"."):tr("ما عندي المسافات لهذي القطعة.","I do not have distances for this plot."))}
+    else if(k==="type")p.push(tr(`القطعة ${u.n} عليها ${vName(u.ty)}.`,`Plot ${u.n} holds a ${vName(u.ty)}.`));
+    else if(k==="info")p.push(plotFacts(u))}
+   r.t.push([...new Set(p)].join(" "));r.cards.push(u.n);return r}}
+ /* 9 best match */
+ if(s.sup){const tmp=slots(n);const pool=U.filter(u=>u.st==="a"&&(!tmp.ty.size||tmp.ty.has(u.ty))&&(!tmp.zn||u.z===tmp.zn)&&(!tmp.fc.size||tmp.fc.has(u.face))&&(!tmp.corner||u.corner)&&(s.sup==="near"||!tmp.nr.size||[...tmp.nr].every(k=>u.nr&&u.nr[k]<=NEAR_M)));
+  const key={cheap:u=>u.price||9e9,exp:u=>-(u.price||0),big:u=>-u.area,small:u=>u.area,near:u=>u.nr?u.nr[s.supAm]:9e9}[s.sup];const best=pool.slice().sort((a,b)=>key(a)-key(b))[0];
+  if(best){const sc=[tmp.ty.size===1?vName([...tmp.ty][0]):"",tmp.zn?tr("الحي "+ZA[tmp.zn],ZN[tmp.zn][0]+" district"):"",tmp.corner?tr("ركنية","corner"):""].filter(Boolean).join(tr("، ",", "));
+   r.run.push(()=>showPlot(best.n));lastPlot=best.n;
+   r.t.push(({cheap:()=>tr(`هذي القطعة ${best.n}، أقل سعر بين الفلل المتاحة${sc?" ("+sc+")":""}. سعرها وتفاصيلها في البطاقة.`,`This is plot ${best.n}, the lowest price among the available villas${sc?" ("+sc+")":""}. Its price and details are on the card.`),
+    exp:()=>tr(`هذي القطعة ${best.n}، أعلى سعر بين الفلل المتاحة${sc?" ("+sc+")":""}.`,`This is plot ${best.n}, the highest price among the available villas${sc?" ("+sc+")":""}.`),
+    big:()=>tr(`هذي القطعة ${best.n}، أكبر مساحة أرض بين الفلل المتاحة${sc?" ("+sc+")":""}: ${fA(best.area)} م².`,`This is plot ${best.n}, the largest land area among the available villas${sc?" ("+sc+")":""}: ${fA(best.area)} m².`),
+    small:()=>tr(`هذي القطعة ${best.n}، أصغر مساحة أرض بين الفلل المتاحة${sc?" ("+sc+")":""}: ${fA(best.area)} م².`,`This is plot ${best.n}, the smallest land area among the available villas${sc?" ("+sc+")":""}: ${fA(best.area)} m².`),
+    near:()=>tr(`هذي القطعة ${best.n}، أقرب فيلا متاحة إلى ${amThe(s.supAm)}${sc?" ("+sc+")":""}، ${dist(best.nr[s.supAm])}.`,`This is plot ${best.n}, the closest available villa to ${amThe(s.supAm)}${sc?" ("+sc+")":""}, ${dist(best.nr[s.supAm])}.`)})[s.sup]());
+   r.cards.push(best.n);return r}
+  r.t.push(tr("ما لقيت فيلا متاحة بهالمواصفات.","I could not find an available villa that matches."));return r}
+ /* 10 district */
+ if(s.zn&&s.k===1&&!unit){r.run.push(()=>goZone(s.zn));r.t.push(tr(`أبشر، هذا الحي ${ZA[s.zn]}.`,`Here is the ${ZN[s.zn][0]} district.`));return r}
+ if(s.amb&&s.k===0&&!unit){pendAmb=s.amb;r.t.push(tr(`تقصد الحي ${ZA[s.amb]}، ولا الفلل اللي مدخلها من ${faceN(s.amb)}؟`,`Do you mean the ${ZN[s.amb][0]} district, or villas with the entrance facing ${faceN(s.amb).toLowerCase()}?`));r.chips.push(chipQ("الحي","The district"),chipQ("المدخل","The entrance"));return r}
+ if(s.amb){s.fc.add(s.amb);s.k++}
+ if(/رقم (?:ال)?قطعه|plot number/.test(n)&&!s.plots.length){r.t.push(sel?tr(`رقم القطعة ${sel}.`,`The plot number is ${sel}.`):tr("اضغط على أي فيلا في المخطط ويظهر لك رقم قطعتها، أو عطني الرقم وأوديك لها.","Tap any villa on the plan to see its plot number, or give me the number and I will take you there."));return r}
+ if(s.ty.size&&s.k===1&&!find&&/غرف|غرفه|bed|مساحه|بيعيه|area|size|how big|معلومات|تفاصيل|(?:^| )عن(?: |$)|about|tell me|details|مواصفات|specs/.test(n)){const ks=[...s.ty];r.t.push(ks.map(typeInfo).join(tr("؛ ","; "))+tr(". والفيلا دورين ونص.",". The villa has two and a half floors."));r.chips.push(...ks.map(k=>({l:tr("جولة "+V[k].ar,V[k].en+" tour"),a:"tourT:"+k})),chipQ("ورني فلل "+V[ks[0]].ar,"Show "+V[ks[0]].en+" villas"));return r}
+ /* 11 filters */
+ const countQ=/كم (?:عدد|باقي|بقي)|عدد (?:ال)?(?:فلل|قطع|وحدات)|how many/.test(n)&&!/غرف|bed|دور|floor|حي|district/.test(n);
+ const amenOnly=s.k>0&&s.k===s.nr.size&&!unit&&!has(n,NEARW);
+ if(s.k>0&&!amenOnly&&!countQ&&(unit||find||refine||lastWasFilter||s.k>=2||s.pr||s.ar)){
+  const K=know(n).filter(x=>x.sens&&!s.pr);
+  if(!(refine||(lastWasFilter&&!unit&&!find&&words<=3)))fReset();fSet(s);
+  if(s.fc.size&&![...s.fc].some(f=>U.some(u=>u.face===f))){fReset();r.t.push(tr(`ما فيه فلل مدخلها من ${[...s.fc].map(faceN).join(" أو ")} في أنارا.`,`There are no villas with the entrance facing ${[...s.fc].map(faceN).join(" or ").toLowerCase()} in Anara.`));return r}
+  U.forEach(u=>u.on=match(u));const m=onList().length;lastWasFilter=1;
+  if(!m){const d=fDesc();fReset();r.run.push(fApply);r.t.push(tr(`ما لقيت فلل بهالمواصفات (${d}). خفّف الشروط شوي وأدوّر لك من جديد.`,`No villas match (${d}). Loosen the conditions and I will search again.`));lastWasFilter=0;return r}
+  r.run.push(()=>{if(sel)deselect();fApply();fitOn()});
+  r.t.push(tr(`أبشر، صفّيت لك المخطط: ${fDesc()}. الفلل المطابقة ظاهرة لك الحين.`,`Done. The plan is filtered: ${fDesc()}. The matching villas are showing now.`)+(K.length?" "+K[0].t:""));
+  r.chips.push({l:tr("عرض القائمة","Show the list"),a:"list"},{l:tr("إعادة الضبط","Reset"),a:"reset"});return r}
+ lastWasFilter=0;
+ /* 12 knowledge */
+ const K=know(n);
+ /* villa models */
+ if(s.ty.size&&!K.length){const ks=[...s.ty];r.t.push(ks.map(typeInfo).join(tr("؛ ","; "))+tr(". والفيلا دورين ونص.",". The villa has two and a half floors."));r.chips.push(...ks.map(k=>({l:tr("جولة "+V[k].ar,V[k].en+" tour"),a:"tourT:"+k})),...ks.slice(0,1).map(k=>chipQ("ورني فلل "+V[k].ar,"Show "+V[k].en+" villas")));return r}
+ if(/نماذج|النماذج|انواع الفلل|الانواع|models|villa types|types of villa/.test(n)&&!K.length){r.t.push(["A","D","F"].map(typeInfo).join(tr("؛ ","; "))+tr(". وكل الفلل دورين ونص.",". Every villa has two and a half floors."));r.chips.push(...tourChips());return r}
+ /* amenity inside Anara */
+ if(s.nr.size&&(amenOnly||!K.length)&&!K.some(x=>x.id==="park")){const ks=[...s.nr];const c=flyOK(ks[0]);r.run.push(()=>flyAm(ks[0]));const many=c&&S.am[ks[0]].length>1&&ks[0]==="mosque";r.t.push(many?tr("نعم، في أنارا أكثر من مسجد، وهذي مواقعها على المخطط.","Yes, Anara has more than one mosque. Here they are on the plan."):c?tr(`نعم، ${amThe(ks[0])} في أنارا، وهذا مكانه على المخطط.`,`Yes, Anara has ${amThe(ks[0]).replace("the ","a ")}. Here it is on the plan.`):tr(`${amThe(ks[0])} من مرافق أنارا.`,`${amThe(ks[0])[0].toUpperCase()+amThe(ks[0]).slice(1)} is part of Anara.`));r.chips.push(chipQ("ورني الفلل القريبة من "+AMT[ks[0]],"Show villas near "+("the "+T.en.am[ks[0]].toLowerCase())));return r}
+ if(K.length){K.forEach(k=>{r.t.push(k.t);if(k.chips)r.chips.push(...k.chips);if(k.run)r.run.push(k.run)});if(K.some(k=>k.greet))r.chips.push(...starters());return r}
+ /* 13 a plot number alone */
+ if(s.plots.length){const u=byN[s.plots[0]];r.run.push(()=>showPlot(u.n));lastPlot=u.n;r.t.push(tr("أبشر. ","Here you go. ")+plotFacts(u));r.cards.push(u.n);return r}
+ {const m=n.match(/(?:^| )(\d{3,5})(?= |$)/);if(m&&(/قطعه|قطعة|رقم|plot|number|unit|فيلا|villa/.test(n)||words<=2)){r.t.push(tr(`ما فيه قطعة برقم ${m[1]} على المخطط. تأكد من الرقم طال عمرك.`,`There is no plot ${m[1]} on the plan. Please check the number.`));return r}}
+ /* 14 land area and price without a plot */
+ if(/مساحه|كم متر|area|size|how big/.test(n)){r.t.push(tr("مساحة الأرض تختلف من قطعة لأخرى. اختر قطعة من المخطط أو عطني رقمها وأقول لك مساحة أرضها ومساحتها البيعية.","Land area differs from plot to plot. Pick a plot on the plan or give me its number and I will tell you its land area and saleable area."));return r}
+ return null}
+function flyOK(k){return !!(S&&S.am&&S.am[k]&&S.am[k].length)}
+function starters(){return [chipQ("ورني فلل ضي","Show Dhai villas"),chipQ("فلل ركنية قريبة من المسجد","Corner villas near the mosque"),chipQ("وين المشروع؟","Where is the project?"),chipQ("قارن بين النماذج","Compare the models"),chipQ("سجّل اهتمامي","Register my interest")]}
+
+/* ---------- a whole message ---------- */
+function answer(raw){L=isAr(raw)?"ar":/[a-z]/i.test(raw)?"en":lang;
+ const parts=raw.split(/[؟?\n]+|\s+(?:ثم|وبعدين|وبعدها|and then|then|after that)\s+|\s+(?=و(?:سجل|قارن|ودني|ورني|افتح|احجز|امسح)[ء-ي]*(?:\s|$))|\s+and\s+(?=(?:register|compare|show|open|take|book|clear|reset)\b)/i).map(x=>x.trim()).filter(Boolean);
+ const out=R();let any=0,unk=0;
+ for(const p of parts.slice(0,4)){let r=null;try{r=clause(p)}catch(e){console.warn("copilot",e)}if(r){any=1;out.t.push(...r.t);out.cards.push(...r.cards);out.chips.push(...r.chips);out.run.push(...r.run)}else unk++}
+ if(!any){out.t.push(tr("ما عندي هذي المعلومة طال عمرك، أحوّلك لفريق المبيعات. وأقدر أصفّي لك الفلل، أوديك لأي قطعة، أقارن، أو أفتح لك الجولة.","I do not have that information. I can connect you with the sales team. I can also filter villas, take you to a plot, compare, or open the tour."));out.chips.push(SALES(),...starters().slice(0,3));out.unk=1}
+ else if(unk)out.t.push(tr("وباقي سؤالك ما عندي عنه معلومة مؤكدة، فريق المبيعات يفيدك فيه.","For the rest of your question I have no confirmed information; the sales team can help."));
+ {const seen=new Set();out.chips=out.chips.filter(c=>{const k=c.a||c.q;return !seen.has(k)&&seen.add(k)}).slice(0,5);out.cards=[...new Set(out.cards)].slice(0,3)}
+ return out}
+
+/* ---------- interface ---------- */
+const CSS=`
+#copB{position:fixed;z-index:44;inset-inline-end:calc(var(--g) + 58px);bottom:var(--g);height:46px;padding:0 16px 0 12px;display:flex;align-items:center;gap:8px;border-radius:999px;font:600 14px var(--f);color:#12150a;background:linear-gradient(180deg,#e2d8ae,#b3a674);box-shadow:inset 0 1px 0 #ffffff80,0 14px 30px -12px #000d;cursor:pointer;transition:transform .5s var(--swell),opacity .3s,max-width .5s var(--ease),padding .5s var(--ease);max-width:220px;overflow:hidden;white-space:nowrap}
+html[dir=rtl] #copB{padding:0 12px 0 16px}
+#copB svg{width:22px;height:22px;flex:none}#copB:hover{transform:translateY(-2px)}#copB:active{transform:scale(.95)}
+#copB .pl{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 #d9cfa6aa;animation:copPulse 2.6s ease-out 1.2s 3;pointer-events:none}
+@keyframes copPulse{0%{box-shadow:0 0 0 0 #d9cfa699}100%{box-shadow:0 0 0 18px #d9cfa600}}
+body.copO #copB,body:has(#modal.on) #copB,body:has(#fp:not(.hide)) #copB{opacity:0;pointer-events:none;transform:scale(.8)}
+#cop{position:fixed;z-index:60;inset-inline-end:calc(var(--g) + 58px);bottom:var(--g);width:380px;height:min(620px,calc(100svh - 110px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(18px) scale(.96);transform-origin:var(--copO,0%) 100%;transition:opacity .28s,transform .5s var(--ease),visibility 0s .5s}
+html[dir=rtl] #cop{--copO:0%}html[dir=ltr] #cop{--copO:100%}
+body.copO #cop{opacity:1;visibility:visible;transform:none;transition:opacity .28s,transform .55s var(--ease),visibility 0s}
+#cop .hd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--rule)}
+#cop .av{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#e2d8ae,#b3a674);color:#12150a;flex:none}#cop .av svg{width:20px;height:20px}
+#cop .hd b{display:block;font-size:15px;font-weight:600;line-height:1.2}#cop .hd small{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.3}
+#cop .hd .x{margin-inline-start:auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--ink-2);transition:background .2s}#cop .hd .x:hover{background:#ffffff14}
+#cop .log{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;overscroll-behavior:contain}
+#cop .m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.75;animation:copIn .45s var(--ease) both;overflow-wrap:anywhere}
+#cop .m.u{align-self:flex-end;background:linear-gradient(180deg,#d9cfa6,#b9ad7c);color:#12150a;border-end-end-radius:5px;font-weight:500}
+#cop .m.a{align-self:flex-start;background:#ffffff12;border:1px solid #ffffff14;border-end-start-radius:5px}
+#cop .m.a p{margin:0}#cop .m.a p+p{margin-top:6px}
+@keyframes copIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#cop .ty{align-self:flex-start;display:flex;gap:5px;padding:13px 14px;border-radius:16px;background:#ffffff12;animation:copIn .3s var(--ease) both}
+#cop .ty i{width:6px;height:6px;border-radius:50%;background:var(--ink-2);animation:copDot 1.1s infinite ease-in-out}#cop .ty i:nth-child(2){animation-delay:.15s}#cop .ty i:nth-child(3){animation-delay:.3s}
+@keyframes copDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+#cop .pc{align-self:stretch;display:grid;grid-template-columns:76px 1fr;gap:10px;padding:8px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff14;animation:copIn .5s var(--ease) both;text-align:start;cursor:pointer;transition:background .2s,border-color .2s}
+#cop .pc:hover{background:#ffffff17;border-color:#d9cfa655}#cop .pc img{width:76px;height:76px;border-radius:11px;object-fit:cover}
+#cop .pc b{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}#cop .pc b .n{padding:1px 8px;border-radius:999px;background:#d9cfa6;color:#12150a;font-size:12px}
+#cop .pc small{display:block;font-size:12px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+#cop .pc .sp{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:3px}#cop .pc .sp i{width:7px;height:7px;border-radius:50%}
+#cop .pa{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+#cop .pa button{flex:1;min-width:86px;height:34px;border-radius:10px;font-size:12.5px;font-weight:500;background:#ffffff14;border:1px solid #ffffff14;transition:background .2s}#cop .pa button:hover{background:#ffffff24}#cop .pa button.g{background:linear-gradient(180deg,#d9cfa6,#b3a674);color:#12150a;border:0;font-weight:600}
+#cop .ch{display:flex;flex-wrap:wrap;gap:6px;animation:copIn .5s var(--ease) .08s both}
+#cop .ch button{height:34px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:500;border:1px solid #d9cfa650;color:var(--gold-200);background:#d9cfa60f;transition:background .2s,transform .3s var(--swell)}#cop .ch button:hover{background:#d9cfa626}#cop .ch button:active{transform:scale(.95)}
+#cop form{display:flex;align-items:center;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+#cop input{flex:1;min-width:0;height:44px;padding:0 15px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff14;font-size:16px;outline:none;transition:border-color .2s,background .2s}#cop input:focus{border-color:#d9cfa680;background:#ffffff18}#cop input::placeholder{color:var(--ink-3)}
+#cop .snd{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,#d9cfa6,#b3a674);color:#12150a;flex:none;transition:transform .35s var(--swell),opacity .2s}#cop .snd:active{transform:scale(.9)}#cop .snd:disabled{opacity:.4}#cop .snd svg{width:20px;height:20px}html[dir=rtl] #cop .snd svg{transform:scaleX(-1)}
+#pins .am.copP .dot{animation:copPin 1.2s ease-in-out 3}@keyframes copPin{0%,100%{box-shadow:0 0 0 0 #d9cfa6cc}50%{box-shadow:0 0 0 14px #d9cfa600}}
+@media (max-width:860px){
+ #copB{inset-inline-end:auto;inset-inline-start:var(--g);bottom:calc(var(--copY,122px) + env(safe-area-inset-bottom));height:44px;padding:0 13px 0 11px}
+ #copB.min{max-width:44px;padding:0 11px}#copB.min span{opacity:0}
+ body.sel #copB{bottom:calc(var(--copC,400px) + 10px)}
+ #cop{inset-inline:0;bottom:var(--kb,0px);width:auto;height:min(58svh,500px);border-radius:24px 24px 0 0;transform:translateY(105%);transform-origin:50% 100%}
+ #cop .hd{padding:10px 12px 9px 14px}#cop .hd::before{content:"";position:absolute;top:6px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:9px;background:#ffffff38}
+ #cop .hd{position:relative;padding-top:16px}
+ body.copO #bar,body.copO #ctrl,body.copO #todB,body.copO #hint,body.copO #tray{opacity:0!important;pointer-events:none!important}
+ body.copO #card{opacity:0!important;pointer-events:none!important}
+}
+@media (prefers-reduced-motion:reduce){#cop,#copB,#cop .m,#cop .pc,#cop .ch{animation:none!important;transition:opacity .2s!important}#copB .pl{display:none}}
+`;
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.6 4.2a3 3 0 0 0 1.8 1.8l4.2 1.6-4.2 1.6a3 3 0 0 0-1.8 1.8L12 18.4l-1.6-4.2a3 3 0 0 0-1.8-1.8l-4.2-1.6 4.2-1.6a3 3 0 0 0 1.8-1.8z"/><path d="M19 16.5v3.4M17.3 18.2h3.4"/></svg>';
+let el,log,inp,open=0,greeted=0,hist=[],busy=0;
+const UI=()=>({name:lang==="ar"?"يوفي":"Yovi",sub:lang==="ar"?"مساعد مشروع أنارا":"Anara project assistant",ask:lang==="ar"?"اسأل يوفي":"Ask Yovi",ph:lang==="ar"?"اكتب سؤالك أو طلبك…":"Type a question or a request…",close:lang==="ar"?"إغلاق":"Close",send:lang==="ar"?"إرسال":"Send"});
+function build(){const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+ const b=document.createElement("button");b.id="copB";b.type="button";b.innerHTML=`${ICON}<span></span><i class="pl"></i>`;document.body.appendChild(b);b.onclick=()=>toggle(1);
+ el=document.createElement("section");el.id="cop";el.className="glass card";el.setAttribute("role","dialog");el.setAttribute("aria-label","Yovi");
+ el.innerHTML=`<div class="hd"><span class="av">${ICON}</span><div><b></b><small></small></div><button class="x" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="log" aria-live="polite"></div><form autocomplete="off"><input type="text" enterkeyhint="send" maxlength="240"><button class="snd" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
+ document.body.appendChild(el);log=el.querySelector(".log");inp=el.querySelector("input");
+ el.querySelector(".x").onclick=()=>toggle(0);
+ el.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";ask(v)};
+ el.addEventListener("click",e=>{const q=e.target.closest("[data-q]");if(q&&!busy){ask(q.dataset.q);return}const a=e.target.closest("[data-a]");if(a){e.stopPropagation();act(a.dataset.a);return}const pc=e.target.closest(".pc");if(pc){const n=+pc.dataset.n;showPlot(n);if(mob())toggle(0)}});
+ ["pointerdown","wheel","touchstart","touchmove"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open&&!$("#modal").classList.contains("on"))toggle(0)});
+ if(window.visualViewport){const kb=()=>{const v=visualViewport;const k=Math.max(0,innerHeight-v.height-v.offsetTop);el.style.setProperty("--kb",k+"px");if(open)log.scrollTop=log.scrollHeight};visualViewport.addEventListener("resize",kb);visualViewport.addEventListener("scroll",kb)}
+ setTimeout(()=>b.classList.add("min"),7000);labels();
+ /* keep the button clear of the plot card on phones */
+ new MutationObserver(()=>{if(mob()&&document.body.classList.contains("sel"))requestAnimationFrame(()=>document.documentElement.style.setProperty("--copC",(card.offsetHeight||400)+"px"))}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ try{const s=JSON.parse(sessionStorage.getItem("anara-cop")||"null");if(s&&s.h&&s.h.length){hist=s.h;log.innerHTML=hist.join("");greeted=1;if(s.o&&!mob())toggle(1,1)}}catch(e){}}
+function labels(){const u=UI();$("#copB span").textContent=u.ask;$("#copB").setAttribute("aria-label",u.ask);el.querySelector(".hd b").textContent=u.name;el.querySelector(".hd small").textContent=u.sub;inp.placeholder=u.ph;el.querySelector(".x").setAttribute("aria-label",u.close);el.querySelector(".snd").setAttribute("aria-label",u.send)}
+function save(){try{sessionStorage.setItem("anara-cop",JSON.stringify({h:hist.slice(-40),o:open}))}catch(e){}}
+function toggle(v,quiet){open=v?1:0;document.body.classList.toggle("copO",!!open);if(open){try{fp(false)}catch(e){}barShut&&barShut();if(!quiet)window.track&&track("copilot_open",{});
+  if(!greeted){greeted=1;L=lang;post("a",`<p>${tr("هلا بك طال عمرك، أنا يوفي مساعدك في مشروع أنارا. اسألني عن المشروع، أو قل لي وش تدوّر عليه وأوريك إياه على المخطط.","Welcome. I am Yovi, your assistant for the Anara project. Ask me about the project, or tell me what you are looking for and I will show it on the plan.")}</p>`);chipsRow(starters())}
+  setTimeout(()=>{log.scrollTop=log.scrollHeight;if(!mob())inp.focus()},80);if(sel&&mob()){/* keep the chosen plot in view above the sheet */}}
+ else{inp.blur();if(sel)requestAnimationFrame(()=>{try{cardPos()}catch(e){}})}save();requestAnimationFrame(()=>{try{frame()}catch(e){}})}
+function post(role,html,cls){const d=document.createElement("div");d.className=cls||("m "+role);d.innerHTML=html;log.appendChild(d);hist.push(d.outerHTML);log.scrollTo({top:log.scrollHeight,behavior:"smooth"});return d}
+function chipsRow(list){if(!list.length)return;const h=list.map(c=>c.q?`<button type="button" data-q="${esc(c.q)}">${esc(c.q)}</button>`:`<button type="button" data-a="${esc(c.a)}">${esc(c.l)}</button>`).join("");post("a",h,"ch")}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function plotCard(n){const u=byN[n];if(!u)return;const v=V[u.ty];
+ post("a",`<img src="img/${v.img}.webp" alt=""><div><b>${esc(vName(u.ty))}<span class="n num">${u.n}</span></b><small>${tr("الأرض","Land")} <span class="num">${fA(u.area)}</span> ${tr("م²","m²")} · ${tr("البيعية","Saleable")} <span class="num">${nsaS(u,1)}</span> ${tr("م²","m²")} · <span class="num">${bedS(u)}</span> ${tr("غرف","beds")}</small><div class="sp"><i style="background:${ST[u.st]}"></i>${T[L].st[u.st]}${u.price&&u.st!=="s"?` · <span class="num">${N(u.price)}</span> ${tr("ر.س","SAR")}`:""}</div></div><div class="pa">${v.tour?`<button type="button" class="g" data-a="tour:${u.n}">${tr("جولة 360°","360° tour")}</button>`:""}<button type="button" data-a="reg:${u.n}">${u.st==="s"?tr("اطلب مشابهة","Request similar"):tr("سجّل اهتمامك","Register interest")}</button><button type="button" data-a="cmp:${u.n}">${tr("قارن","Compare")}</button></div>`,"pc").dataset.n=n;
+ {const d=log.lastChild;d.setAttribute("data-n",n);hist[hist.length-1]=d.outerHTML}}
+function act(a){const [k,v]=a.split(":");const n=+v;
+ if(k==="tour"&&byN[n]){openTour(byN[n].ty,n)}else if(k==="tourT"){openTour(v,sel&&byN[sel].ty===v?sel:"")}
+ else if(k==="reg"){openReg(byN[n]?n:(sel||null))}
+ else if(k==="cmp"&&byN[n]){if(!cmp.includes(n)){if(cmp.length>=3)cmp.shift();cmp.push(n)}trayDraw();L=lang;if(cmp.length>=2){doCompare([...cmp])}else{post("a",`<p>${tr(`أضفت القطعة ${n} للمقارنة. اختر قطعة ثانية أو قل لي رقمها.`,`Plot ${n} is added to the comparison. Pick another plot or tell me its number.`)}</p>`);save()}}
+ else if(k==="list"){toggle(0);setTimeout(()=>{fp(true);const b=$('#fp [data-tab="l"]');b&&b.click()},200)}
+ else if(k==="reset"){fReset();fApply();fitSite(900);L=lang;post("a",`<p>${tr("رجّعت المخطط يعرض كل الفلل.","The plan shows all villas again.")}</p>`);save()}
+ else if(k==="tel"){location.href="tel:"+TELN}else if(k==="href"){location.href=v+"?lang="+lang}
+ window.track&&track("copilot_action",{action:k})}
+function ask(text){busy=1;post("u",esc(text));const ty=document.createElement("div");ty.className="ty";ty.innerHTML="<i></i><i></i><i></i>";log.appendChild(ty);log.scrollTo({top:log.scrollHeight,behavior:"smooth"});
+ let r;try{r=answer(text)}catch(e){console.warn("copilot",e);L=isAr(text)?"ar":"en";r=R();r.t.push(tr("صار خطأ بسيط، جرّب تكتب طلبك بطريقة ثانية.","Something went wrong. Please try wording it differently."))}
+ window.track&&track("copilot_ask",Object.assign({ok:r.unk?0:1,len:text.length,reply_lang:L},r.unk?{q:text.slice(0,90)}:{}));
+ setTimeout(()=>{ty.remove();if(r.t.length)post("a",r.t.map(x=>`<p>${esc(x)}</p>`).join(""));r.run.forEach(f=>{try{f()}catch(e){console.warn("copilot run",e)}});r.cards.filter(n=>mob()||n!==sel||r.cards.length>1).forEach(plotCard);chipsRow(r.chips);busy=0;save()},Math.min(900,380+text.length*8))}
+
+/* ---------- wiring into the page ---------- */
+function hook(){/* leave room for the chat when the map frames something */
+ const _in=window.insets;window.insets=function(){const I=_in();if(open){if(mob())I.b=Math.max(I.b,el.offsetHeight+10);else{const r=el.getBoundingClientRect();if(r.left<innerWidth/2)I.l=Math.max(I.l,r.right+8);else I.r=Math.max(I.r,innerWidth-r.left+8)}}return I};
+ const _av=window.availX;window.availX=function(w){let [a,b]=_av(w);if(open&&!mob()){const r=el.getBoundingClientRect();if(r.left<w/2)a=Math.max(a,r.right+8);else b=Math.min(b,r.left-8)}return[a,b]};
+ /* a plot tapped on the map while the chat is open on a phone: show it in the chat, since the card is hidden */
+ const _sel=window.select;window.select=function(n,o){_sel(n,o);if(open&&mob()&&byN[n]&&!(o&&o.from==="copilot")){L=lang;lastPlot=n;plotCard(n);save()}};
+ const _r=window.render;window.render=function(){_r.apply(this,arguments);try{labels()}catch(e){}}}
+function start(){if(typeof U==="undefined"||!U.length||typeof S==="undefined"||!S){return setTimeout(start,250)}build();hook();window.AnaraCopilot={ask:t=>{toggle(1);ask(t)},answer,open:()=>toggle(1),close:()=>toggle(0)}}
+start();
+})();
