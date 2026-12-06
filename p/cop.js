@@ -538,24 +538,24 @@ let el,log,inp,micB,open=0,greeted=0,hist=[],busy=0,rec=null,listening=0;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* same log and feedback channel as the villa tour assistants, so the weekly report covers the masterplan too */
 function aPost(path,body){try{fetch("https://anara-guide.yovitech.workers.dev/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}}
-function micStop(hard){listening=0;document.body.classList.remove("copL");micB&&micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const r0=rec;if(r0){try{if(hard){r0.onresult=null;r0.onend=null;r0.onerror=null;r0.abort()}else r0.stop()}catch(e){}}if(hard)rec=null}
+function micStop(hard){listening=0;document.body.classList.remove("copL");micB&&micB.setAttribute("aria-pressed","false");inp.placeholder=UI().ph;const r0=rec;if(r0){if(hard)r0.dead=micStart.n;try{r0.stop()}catch(e){}}if(hard)rec=null}
 let micL="";
 function micLang(){return micL||cl()}
 function micPaint(){const b=el.querySelector(".ml");if(!b)return;const to=cl()==="ar"?"en":"ar";b.textContent=to==="ar"?"العربية":"English";b.setAttribute("aria-label",to==="ar"?"التحويل إلى العربية":"Switch to English");b.lang=to}
 function freshChat(){try{spotStop()}catch(e){}hist=[];log.innerHTML="";greeted=1;greet();log.scrollTop=0}
 function setChatLang(l){CL=l;L=l;micL="";labels();freshChat();save()}
 function micStart(){if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
- const prev=rec;micStop(true);let r1;try{r1=new SR()}catch(e){return}rec=r1;r1.t0=Date.now();const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
+ const prev=rec;micStop(true);let r1;try{r1=micStart.R||(micStart.R=new SR())}catch(e){return}const my=(micStart.n=(micStart.n||0)+1);rec=r1;r1.t0=Date.now();const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
  const hint=(ar,en)=>{clearTimeout(micStart.ht);inp.placeholder=ML==="ar"?ar:en;micStart.ht=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)};clearTimeout(micStart.ht);
  const done=()=>{tm.forEach(clearTimeout);if(rec===r1)rec=null;listening=0;micB.setAttribute("aria-pressed","false");document.body.classList.remove("copL");inp.placeholder=UI().ph};
  /* pick the reading the assistant understands best: plot numbers, models, filters */
  const best=res=>{let top="",sc=-1;for(let i=0;i<res.length;i++){const t=(res[i].transcript||"").trim();if(!t)continue;let k=0;try{const s=slots(nz(fixQ(t)));k=s.k*2+s.plots.length*3+(s.sup?2:0)}catch(e){}k+=(res[i].confidence||0)+(i===0?.3:0);if(k>sc){sc=k;top=t}}return top};
- r1.onstart=r1.onaudiostart=r1.onsoundstart=r1.onspeechstart=()=>{live=1};
- r1.onresult=e=>{if(rec!==r1||sent)return;live=1;r1.t=Date.now();const x=e.results[e.results.length-1];if(!x)return;heard=(x.isFinal?best(x):(x[0]&&x[0].transcript||"")).trim()||heard;inp.value=heard;
+ r1.onstart=r1.onaudiostart=r1.onsoundstart=r1.onspeechstart=()=>{r1.cur=my;live=1};
+ r1.onresult=e=>{if(rec!==r1||sent||micStart.n!==my||r1.dead===my)return;r1.cur=my;live=1;r1.t=Date.now();const x=e.results[e.results.length-1];if(!x)return;heard=(x.isFinal?best(x):(x[0]&&x[0].transcript||"")).trim()||heard;inp.value=heard;
   /* iPhone often never fires end after a final phrase: finish here so the next tap starts fresh */
-  if(x.isFinal&&heard){sent=1;done();try{r1.onend=null;r1.onerror=null;r1.abort()}catch(_){}const v=heard.trim();inp.value="";if(v&&!busy){inp.placeholder=UI().ph;ask(v,1)}}};
- r1.onend=()=>{if(rec!==r1||sent)return;sent=1;done();const v=(heard||"").trim();inp.value="";if(v&&!busy){inp.placeholder=UI().ph;ask(v,1)}else if(!v)hint("ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.")};
- r1.onerror=e=>{if(rec!==r1)return;const c=e.error;if(c==="no-speech"||c==="aborted")return;/* onend follows and reports */
+  if(x.isFinal&&heard){sent=1;done();try{r1.stop()}catch(_){}const v=heard.trim();inp.value="";if(v&&!busy){inp.placeholder=UI().ph;ask(v,1)}}};
+ r1.onend=()=>{if(rec!==r1||sent||r1.cur!==my||r1.dead===my)return;sent=1;done();const v=(heard||"").trim();inp.value="";if(v&&!busy){inp.placeholder=UI().ph;ask(v,1)}else if(!v)hint("ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.")};
+ r1.onerror=e=>{if(rec!==r1||r1.cur!==my||r1.dead===my)return;const c=e.error;if(c==="no-speech"||c==="aborted")return;/* onend follows and reports */
   sent=1;done();inp.value="";
   if(c==="service-not-allowed"&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&"ontouchend" in document)post("a",`<p>${tr("فعّل Siri والإملاء من الإعدادات عشان يشتغل المايك، أو اكتب سؤالك.","Voice needs Siri & Dictation turned on in Settings. Or type your question.")}</p>`);else if(c==="not-allowed"||c==="service-not-allowed")post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);
   else if(c==="audio-capture")post("a",`<p>${tr("ما لقيت مايكروفون شغّال على جهازك. اكتب سؤالك طال عمرك.","I could not find a working microphone on this device. Please type your question.")}</p>`);
@@ -563,8 +563,8 @@ function micStart(){if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدع
   else if(c==="language-not-supported")post("a",`<p>${tr("المتصفح هذا ما يدعم الصوت بهاللغة. اكتب سؤالك طال عمرك.","This browser does not support voice in this language. Please type your question.")}</p>`);
   else hint("ما ضبط الصوت. اضغط المايك مرة ثانية.","Voice did not start. Tap the mic again.")};
  const begin=retry=>{if(rec!==r1||listening)return;try{r1.start();listening=1;micB.setAttribute("aria-pressed","true");document.body.classList.add("copL");inp.value="";inp.placeholder=ML==="ar"?"أسمعك بالعربي… تكلّم":"Listening in English… speak now";
-   tm.push(setTimeout(()=>{if(rec===r1&&!live&&!sent){sent=1;try{r1.onend=null;r1.abort()}catch(e){}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}},12000));
-   tm.push(setTimeout(()=>{if(rec===r1&&!sent){try{r1.stop()}catch(e){}setTimeout(()=>{if(rec===r1&&!sent&&r1.onend)r1.onend()},1500)}},15000))}
+   tm.push(setTimeout(()=>{if(rec===r1&&!live&&!sent){sent=1;try{r1.stop()}catch(e){}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}},12000));
+   tm.push(setTimeout(()=>{if(rec===r1&&!sent){try{r1.stop()}catch(e){}setTimeout(()=>{if(rec===r1&&!sent){sent=1;const v=(heard||'').trim();done();inp.value='';if(v&&!busy)ask(v,1)}},1500)}},15000))}
   catch(e){if(prev&&!retry){setTimeout(()=>begin(1),300);return}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}};
  /* a recognition that is still closing makes the next one fail, so give it a moment */
  begin()}
