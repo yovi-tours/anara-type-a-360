@@ -550,7 +550,7 @@ const IOSW=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="Ma
 function useVR(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&(window.AudioContext||window.webkitAudioContext))}
 let VR=null,vrT=null;
 function vrHint(ML,ar,en){clearTimeout(vrHint.t);inp.placeholder=ML==="ar"?ar:en;vrHint.t=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)}
-function vrUI(on,ML){listening=on?1:0;micB.setAttribute("aria-pressed",on?"true":"false");document.body.classList.toggle("copL",!!on);if(on){inp.value="";inp.placeholder=ML==="ar"?"أسمعك… تكلّم، وأرسل لحالي إذا سكتّ":"Listening… speak, I send when you pause"}else inp.placeholder=UI().ph}
+function vrUI(on,ML){listening=on?1:0;micB.setAttribute("aria-pressed",on?"true":"false");document.body.classList.toggle("copL",!!on);if(on){inp.value="";inp.placeholder=ML==="ar"?"أسمعك… اضغط المايك أو ↵ للإرسال":"Listening… tap the mic or ↵ to send"}else inp.placeholder=UI().ph}
 async function vrStart(){if(VR){vrStop();return}
  const ML=micLang();let st,ac0=null;VR={pending:1};vrUI(1,ML);
  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VR=null;vrUI(0);post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);return}
@@ -571,10 +571,10 @@ async function vrStart(){if(VR){vrStop();return}
   try{const sp=ac.createScriptProcessor(4096,1,1);v.pcm=[];v.sr=ac.sampleRate;sp.onaudioprocess=e=>{if(!v.stopped)v.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(sp);sp.connect(ac.destination);v.sp=sp}catch(e){}
 const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf=0,flat=1;v.an=1;
   v.iv=setInterval(()=>{if(VR!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0,mx=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x;if(x&&flat)flat=0}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
-   if(flat&&now-t0>1200){v.an=0;clearInterval(v.iv);inp.placeholder=ML==='ar'?'أسمعك… اضغط المايك إذا خلصت':'Listening… tap the mic when done';v.to=setTimeout(()=>{if(VR===v)vrStop()},7000);return}
+   if(flat&&now-t0>1200){v.an=0;clearInterval(v.iv);return}
    if(now-t0<350){floor+=rms;nf++;return}const fl=nf?floor/nf:0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
    if(rms>on){loud+=dt;if(loud>120)v.spoke=1;quiet=0;const k=(v.pcm||[]).length;if(v.s0==null)v.s0=k;v.s1=k}else if(rms<off){quiet+=dt;loud=Math.max(0,loud-dt)}
-   if((v.spoke&&quiet>600)||(!v.spoke&&now-t0>8000)||now-t0>12000)vrStop()},80)}
+   if(now-t0>45000)vrStop()},80)}
  catch(e){v.to=setTimeout(()=>{if(VR===v)vrStop()},8000)}
  try{IOSW?mr.start():mr.start(250)}catch(e){vrDbg(v,"start failed "+(e&&e.name||""));vrStop(1)}}
 function vrStop(cancel){const v=VR;VR=null;vrUI(0);if(!v)return;if(v.pending){return}v.stopped=1;try{v.live&&v.live.abort()}catch(e){}clearInterval(v.iv);clearTimeout(v.to);v.cancel=cancel?1:0;try{if(v.mr.state!=="inactive"){try{v.mr.requestData()}catch(_){}v.mr.stop()}else v.fin()}catch(e){v.fin&&v.fin()}if(!cancel){inp.placeholder=v.ML==="ar"?"لحظة…":"One moment…";setTimeout(()=>{if(v.fin){v.dbg=(v.dbg||"")+" · no stop event";v.fin()}},2500)}}
@@ -624,10 +624,18 @@ function build(){const st=document.createElement("style");st.textContent=CSS;doc
  el=document.createElement("section");el.id="cop";el.className="glass card";el.setAttribute("role","dialog");el.setAttribute("aria-label","Yovi");
  el.innerHTML=`<div class="hd"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><div><b></b><small></small></div><button class="x" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="log" aria-live="polite"></div><form autocomplete="off"><input type="text" enterkeyhint="send" maxlength="240"><button class="ml" type="button" aria-label="Voice language"></button><button class="mic" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="snd" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
  document.body.appendChild(el);log=el.querySelector(".log");inp=el.querySelector("input");
- el.querySelector(".x").onclick=()=>toggle(0);inp.addEventListener("keydown",e=>{if(listening&&e.key.length===1){const v=inp.value;micStop(true);inp.value="";inp.placeholder=UI().ph}});micB=el.querySelector(".mic");micB.onclick=()=>{if(VR){vrStop();return}if(listening&&rec&&Date.now()-(rec.t||rec.t0||0)<20000)micStop();else micStart()};
+ el.querySelector(".x").onclick=()=>toggle(0);inp.addEventListener("keydown",e=>{if(listening&&e.key.length===1){const v=inp.value;micStop(true);inp.value="";inp.placeholder=UI().ph}});micB=el.querySelector(".mic");micB.onclick=()=>{if(VR){vrStop();return}if(useVR()){vrStart();return}if(listening&&rec&&Date.now()-(rec.t||rec.t0||0)<20000)micStop();else micStart()};if(useVR()){
+/* voice note like WhatsApp: tap = record until tap again or Enter; hold = record while held, send on release */
+(function(){const B=micB;if(!B)return;B.style.touchAction="none";B.style.webkitUserSelect="none";B.style.userSelect="none";B.style.webkitTouchCallout="none";B.addEventListener("contextmenu",e=>e.preventDefault());
+ let t0=0,down=0,stopUp=0,ht=0;
+ B.onclick=e=>{if(e.detail===0){(VR&&!VR.pending)?vrStop():micStart()}};
+ B.addEventListener("pointerdown",e=>{if(e.button>0)return;e.preventDefault();if((VR&&!VR.pending)){stopUp=1;return}t0=Date.now();down=1;stopUp=0;micStart();clearTimeout(ht);ht=setTimeout(()=>{if(down&&(VR&&!VR.pending))(inp.placeholder=micLang()==="ar"?"ارفع إصبعك للإرسال":"Release to send")},450)});
+ const up=()=>{clearTimeout(ht);if(stopUp){stopUp=0;if((VR&&!VR.pending))vrStop();return}if(down){down=0;if(Date.now()-t0>450&&(VR&&!VR.pending))vrStop()}};
+ B.addEventListener("pointerup",up);B.addEventListener("pointercancel",up)})();
+}
  /* a tap or click outside the chat closes it (a drag on the map does not) */
  {let dn=null;document.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY,e.target]},true);document.addEventListener("pointerup",e=>{if(!open||!dn)return;const t=dn[2],mv=Math.hypot(e.clientX-dn[0],e.clientY-dn[1]);dn=null;if(mv>8||!t||!t.closest)return;if(t.closest("#cop,#copB,#modal,#toast,.ats,#ats,#pano"))return;toggle(0)},true)}
- el.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(listening)micStop(true);if(!v||busy)return;inp.value="";ask(v)};el.querySelector(".ml").onclick=()=>{const was=listening;if(was)micStop(true);setChatLang(cl()==="ar"?"en":"ar");if(was)micStart()};micPaint();
+ el.querySelector("form").onsubmit=e=>{e.preventDefault();if(VR){vrStop();return}const v=inp.value.trim();if(listening)micStop(true);if(!v||busy)return;inp.value="";ask(v)};el.querySelector(".ml").onclick=()=>{const was=listening;if(was)micStop(true);setChatLang(cl()==="ar"?"en":"ar");if(was)micStart()};micPaint();
  el.addEventListener("click",e=>{const f=e.target.closest("[data-fb]");if(f){const [id,v]=f.dataset.fb.split(":");f.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===f));aPost("fb",{id,v:+v});return}const q=e.target.closest("[data-q]");if(q&&!busy){ask(q.dataset.q);return}const a=e.target.closest("[data-a]");if(a){e.stopPropagation();act(a.dataset.a);return}const pc=e.target.closest(".pc");if(pc){const n=+pc.dataset.n;showPlot(n);if(mob())toggle(0)}});
  ["pointerdown","wheel","touchstart","touchmove"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open&&!$("#modal").classList.contains("on"))toggle(0)});

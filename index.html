@@ -3094,7 +3094,7 @@ window.__micOff=()=>{if(listening)micStop(1)};window.__isListening=()=>listening
 /* voice in: record the question and transcribe it on the server, which detects Arabic or English by itself (works on iPhone too) */
 const TV_OK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext));
 let TV=null;
-function tvUI(on){listening=!!on;$("askMic").setAttribute("aria-pressed",on?"true":"false");$("askIn").placeholder=on?L[askL].listen:L[askL].ph;if(on)$("askIn").value=""}
+function tvUI(on){listening=!!on;$("askMic").setAttribute("aria-pressed",on?"true":"false");$("askIn").placeholder=on?(askL==="ar"?"أسمعك… اضغط المايك أو ↵ للإرسال":"Listening… tap the mic or ↵ to send"):L[askL].ph;if(on)$("askIn").value=""}
 async function tvStart(){if(TV){tvStop();return}try{askPeek(false)}catch(e){}try{voStop()}catch(x){}try{TTS&&TTS.cancel()}catch(e){}
  TV={pending:1};tvUI(1);let st;
  try{try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(x){}st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){TV=null;tvUI(0);toast(L[askL].noSR);return}
@@ -3108,7 +3108,7 @@ async function tvStart(){if(TV){tvStop();return}try{askPeek(false)}catch(e){}try
  v.iv=setInterval(()=>{if(TV!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
   if(now-v.t0<350){floor+=rms;nf++;return}const fl=nf?floor/nf:0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
   if(rms>on){loud+=dt;if(loud>120)v.spoke=1;quiet=0;const k=v.pcm.length;if(v.s0==null)v.s0=k;v.s1=k}else if(rms<off){quiet+=dt;loud=Math.max(0,loud-dt)}
-  if((v.spoke&&quiet>600)||(!v.spoke&&now-v.t0>8000)||now-v.t0>12000)tvStop()},80)}
+  if(now-v.t0>45000)tvStop()},80)}
 function tvStop(cancel){const v=TV;TV=null;tvUI(0);if(!v||v.pending)return;v.stopped=1;try{v.live&&v.live.abort()}catch(e){}clearInterval(v.iv);try{v.st.getTracks().forEach(t=>t.stop())}catch(e){}try{v.ac.close()}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(x){}window.__micEndT=Date.now();if(!cancel)tvSend(v)}
 function tvWav(v){let P=v.pcm;if(v.spoke&&v.s0!=null){const a=Math.max(0,v.s0-4),b=Math.min(P.length,(v.s1||P.length)+4);if(b-a>3)P=P.slice(a,b)}let n=0;for(const c of P)n+=c.length;const all=new Float32Array(n);let o=0;for(const c of P){all.set(c,o);o+=c.length}
  const R=12000,k=v.sr/R,m=Math.floor(n/k),buf=new ArrayBuffer(44+m*2),dv=new DataView(buf);const w=(p,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(p+i,t.charCodeAt(i))};
@@ -3139,8 +3139,16 @@ function closeAsk(){if(listening)micStop(1);clearTimeout(askVT);$("askPop").hidd
 window.closeAsk=closeAsk;
 $("bAsk").onclick=e=>{e.stopPropagation();$("askPop").hidden?openAsk():closeAsk()};
 $("askX").onclick=closeAsk;
-$("askMic").onclick=()=>TV?tvStop():(listening?micStop():micStart());
-$("askForm").onsubmit=e=>{e.preventDefault();const v=$("askIn").value;$("askIn").value="";ask(v)};
+$("askMic").onclick=()=>TV?tvStop():(listening?micStop():micStart());if(TV_OK){
+/* voice note like WhatsApp: tap = record until tap again or Enter; hold = record while held, send on release */
+(function(){const B=$("askMic");if(!B)return;B.style.touchAction="none";B.style.webkitUserSelect="none";B.style.userSelect="none";B.style.webkitTouchCallout="none";B.addEventListener("contextmenu",e=>e.preventDefault());
+ let t0=0,down=0,stopUp=0,ht=0;
+ B.onclick=e=>{if(e.detail===0){(TV&&!TV.pending)?tvStop():micStart()}};
+ B.addEventListener("pointerdown",e=>{if(e.button>0)return;e.preventDefault();if((TV&&!TV.pending)){stopUp=1;return}t0=Date.now();down=1;stopUp=0;micStart();clearTimeout(ht);ht=setTimeout(()=>{if(down&&(TV&&!TV.pending))($("askIn").placeholder=askL==="ar"?"ارفع إصبعك للإرسال":"Release to send")},450)});
+ const up=()=>{clearTimeout(ht);if(stopUp){stopUp=0;if((TV&&!TV.pending))tvStop();return}if(down){down=0;if(Date.now()-t0>450&&(TV&&!TV.pending))tvStop()}};
+ B.addEventListener("pointerup",up);B.addEventListener("pointercancel",up)})();
+}
+$("askForm").onsubmit=e=>{e.preventDefault();if(TV){tvStop();return}const v=$("askIn").value;$("askIn").value="";ask(v)};
 $("askPop").addEventListener("pointerdown",e=>{e.stopPropagation();if($("askPop").classList.contains("peek"))askPeek(false)});
 if(!SR&&!TV_OK)$("askMic").hidden=true;
 if(TTS&&TTS.onvoiceschanged!==undefined)TTS.onvoiceschanged=()=>{};
