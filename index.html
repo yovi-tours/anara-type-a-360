@@ -13,7 +13,7 @@
 .seg,#regPop .seg{border-radius:14px!important}.seg .chip,#regPop .seg .chip{border-radius:10px!important}
 .ibtn{border-radius:12px!important}
 html body #askForm#askForm{border-radius:16px!important}html body #askForm #askIn#askIn{border-radius:12px!important}
-</style><style id="langOne">.lang .chip[aria-pressed=true]{display:none!important}</style>
+</style><style id="qa1">@media (max-width:900px){.floors .chip{min-height:36px}.lang .chip{min-height:36px;min-width:40px}.rsc{min-width:36px;min-height:36px}}@media (max-width:760px){.rooms .chip{height:36px!important}.toast{top:60%!important;max-width:calc(100vw - 48px);text-align:center}}html[dir=rtl] .wh .tx,html[lang=ar] .wh .tx,html[dir=rtl] .wh{letter-spacing:0!important}</style><style id="langOne">.lang .chip[aria-pressed=true]{display:none!important}</style>
 <script>/* analytics (same GA4 property as the platform) */
 const ANALYTICS={ga4:"G-2HT9KJSP9V",clarity:"znshyx1qd0"};window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 (function(c,l,a,r,i,t,y){if(!i)return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",ANALYTICS.clarity);
@@ -1365,7 +1365,9 @@ function tween(ms,fn){return new Promise(r=>{anim={t0:performance.now(),ms,fn,r}
 let preQ=[],preBusy=false,preHold=true,preLast=null;
 function preload(p){if(preHold){preLast=p;return}const want=[];(SPOTS[p.id]||[]).forEach(s=>want.push(s[2]));
   if(tourOn){want.unshift(ROUTE[(tourIdx+1)%ROUTE.length].id,ROUTE[(tourIdx+2)%ROUTE.length].id)}
-  P.filter(q=>q.floor===p.floor).forEach(q=>want.push(q.id));ROUTE.forEach(r=>want.push(r.id));
+  /* phones and slow or metered connections: only the rooms one step away are fetched ahead; thumbnails cover the rest */
+  const lite=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||"")))||matchMedia("(max-width:760px)").matches||matchMedia("(pointer:coarse) and (max-width:1024px)").matches}catch(e){return false}})();
+  if(!lite){P.filter(q=>q.floor===p.floor).forEach(q=>want.push(q.id));ROUTE.forEach(r=>want.push(r.id))}
   want.forEach(id=>tex("thumb_"+id+".jpg").catch(()=>{}));
   preQ=[...new Set(want)].filter(id=>id!==p.id);pump()}
 async function pump(){if(preBusy)return;preBusy=true;while(preQ.length){const id=preQ.shift();try{await tex("pano_"+id+".jpg")}catch(e){}await wait(120)}preBusy=false}

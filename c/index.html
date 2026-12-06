@@ -943,7 +943,7 @@ html body #askForm#askForm{border-radius:16px!important}html body #askForm #askI
 .primary:not(.dback),#enter{background:linear-gradient(180deg,#e6dbb0,#b8aa76)!important;color:#12150a!important;box-shadow:inset 0 1px 0 #ffffff80,0 10px 24px -12px #000c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .primary:not(.dback):hover,#enter:hover{background:linear-gradient(180deg,#efe4bd,#c4b682)!important}
 .primary:not(.dback) svg,#enter svg{stroke:currentColor}
-</style><style id="langOne">.lang .chip[aria-pressed=true]{display:none!important}</style>
+</style><style id="qa1">@media (max-width:900px){.floors .chip{min-height:36px}.lang .chip{min-height:36px;min-width:40px}.rsc{min-width:36px;min-height:36px}}@media (max-width:760px){.rooms .chip{height:36px!important}.toast{top:60%!important;max-width:calc(100vw - 48px);text-align:center}}html[dir=rtl] .wh .tx,html[lang=ar] .wh .tx,html[dir=rtl] .wh{letter-spacing:0!important}</style><style id="langOne">.lang .chip[aria-pressed=true]{display:none!important}</style>
 <style>/* phone held sideways: little height, so the intro text sits low and compact under the language switch */
 @media (max-height:480px) and (orientation:landscape){#intro .in{top:auto!important;bottom:calc(var(--bot) + 6px)!important;transform:none!important;zoom:.8}}
 /* nor under the assistant panel */
@@ -1149,7 +1149,7 @@ const T={
    byFloor:"المساحة البيعية لكل دور",splitNote:"قرابة نصف مساحة البيت في الدور الأرضي، حيث استقبال الضيوف ويوم العائلة.",largest:"أرحب المساحات",approx:"تقريبي",flTitle:"تفاصيل الأدوار",hlTitle:"مصممة لحياة العائلة",
    fl:[["مجلس رجال بمدخل مستقل","غرفة طعام","صالة معيشة وجلسة عائلية مفتوحة","مطبخ مغلق وغرفة غسيل","غرفة خادمة بدورة مياه","غرفة سائق بدورة مياه","مغاسل ودورات مياه للمجلس والعائلة"],["4 غرف نوم رئيسية","4 دورات مياه","غرفة ملابس","تراس خاص"],["صالة جلوس","غرفة نوم","دورة مياه","مطبخ تحضيري","تراس السطح"]],
    hl:["مدخلان مستقلان للمجلس والعائلة","مغسلة ودورة مياه للضيوف","مطبخ في جهة خدمات مستقلة","غرف للعمالة بدورات مياه خاصة","فناء مزروع بجوار الدرج","تراس في السطح"]},
-  floorEyebrow:"أنت الآن في",fcArea:"المساحة البيعية",fc:[{"line":"هنا تستقبل ضيوفك وتجتمع العائلة، وجهة الخدمات بعيدة عن الأنظار.","stats":[["48.2 م²","صالة المعيشة والجلسة العائلية"],["2","غرف للعمالة بدورات مياه"]]},{"line":"دور العائلة الخاص، بعيدًا عن الضيوف.","stats":[["4","غرف نوم رئيسية"],["4","دورات مياه"]]},{"line":"ركن هادئ يطل على تراس السطح.","stats":[["18.1 م²","الجلسة"],["1","غرفة نوم بدورة مياه"]]}],
+  floorEyebrow:"أنت الآن في",fcArea:"المساحة البيعية",fc:[{"line":"هنا تستقبل ضيوفك وتجتمع العائلة، وجهة الخدمات بعيدة عن الأنظار.","stats":[["48.2 م²","المعيشة والجلسة"],["2","غرف للعمالة بدورات مياه"]]},{"line":"دور العائلة الخاص، بعيدًا عن الضيوف.","stats":[["4","غرف نوم رئيسية"],["4","دورات مياه"]]},{"line":"ركن هادئ يطل على تراس السطح.","stats":[["18.1 م²","الجلسة"],["1","غرفة نوم بدورة مياه"]]}],
   floorText:["مجلس الرجال · الطعام · معيشة العائلة · المطبخ · غرفتا الخادمة والسائق","4 غرف نوم رئيسية · 4 دورات مياه · غرفة ملابس · تراس خاص","صالة جلوس · غرفة نوم · دورة مياه · مطبخ تحضيري · تراس السطح"],
   rgTitle:"سجّل اهتمامك",rgText:"اترك بياناتك وسيتواصل معك فريق مبيعات أنارا.",rgName:"الاسم الكامل",rgPhone:"رقم الجوال",rgPrefs:["حجز زيارة","اتصلوا بي"],rgSubmit:"سجّل",rgWa:"إرسال عبر واتساب",rgErr:"يرجى إدخال الاسم ورقم جوال صحيح.",
   rgMsg:"مرحباً أنارا، أنا مهتم بفيلا فجر.",shareMsg:"شاهد فيلا فجر في أنارا:",next:"التالي:",chapter:"الفصل {n} من {m}",pause:"إيقاف مؤقت",play:"متابعة",voice:"التعليق الصوتي",paused:"متوقفة",
@@ -1258,7 +1258,9 @@ function tween(ms,fn){return new Promise(r=>{anim={t0:performance.now(),ms,fn,r}
 let preQ=[],preBusy=false,preHold=true,preLast=null;
 function preload(p){if(preHold){preLast=p;return}const want=[];(SPOTS[p.id]||[]).forEach(s=>want.push(s[2]));
   if(tourOn){want.unshift(ROUTE[(tourIdx+1)%ROUTE.length].id,ROUTE[(tourIdx+2)%ROUTE.length].id)}
-  P.filter(q=>q.floor===p.floor).forEach(q=>want.push(q.id));ROUTE.forEach(r=>want.push(r.id));
+  /* phones and slow or metered connections: only the rooms one step away are fetched ahead; thumbnails cover the rest */
+  const lite=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||"")))||matchMedia("(max-width:760px)").matches||matchMedia("(pointer:coarse) and (max-width:1024px)").matches}catch(e){return false}})();
+  if(!lite){P.filter(q=>q.floor===p.floor).forEach(q=>want.push(q.id));ROUTE.forEach(r=>want.push(r.id))}
   want.forEach(id=>tex("thumb_"+id+".jpg").catch(()=>{}));
   preQ=[...new Set(want)].filter(id=>id!==p.id);pump()}
 async function pump(){if(preBusy)return;preBusy=true;while(preQ.length){const id=preQ.shift();try{await tex("pano_"+id+".jpg")}catch(e){}await wait(120)}preBusy=false}

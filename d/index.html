@@ -943,7 +943,7 @@ html body #askForm#askForm{border-radius:16px!important}html body #askForm #askI
 .primary:not(.dback),#enter{background:linear-gradient(180deg,#e6dbb0,#b8aa76)!important;color:#12150a!important;box-shadow:inset 0 1px 0 #ffffff80,0 10px 24px -12px #000c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .primary:not(.dback):hover,#enter:hover{background:linear-gradient(180deg,#efe4bd,#c4b682)!important}
 .primary:not(.dback) svg,#enter svg{stroke:currentColor}
-</style><style id="langOne">.lang .chip[aria-pressed=true]{display:none!important}</style>
+</style><style id="qa1">@media (max-width:900px){.floors .chip{min-height:36px}.lang .chip{min-height:36px;min-width:40px}.rsc{min-width:36px;min-height:36px}}@media (max-width:760px){.rooms .chip{height:36px!important}.toast{top:60%!important;max-width:calc(100vw - 48px);text-align:center}}html[dir=rtl] .wh .tx,html[lang=ar] .wh .tx,html[dir=rtl] .wh{letter-spacing:0!important}</style><style id="langOne">.lang .chip[aria-pressed=true]{display:none!important}</style>
 <style>/* phone held sideways: little height, so the intro text sits low and compact under the language switch */
 @media (max-height:480px) and (orientation:landscape){#intro .in{top:auto!important;bottom:calc(var(--bot) + 6px)!important;transform:none!important;zoom:.8}}
 /* nor under the assistant panel */
@@ -1256,7 +1256,9 @@ function tween(ms,fn){return new Promise(r=>{anim={t0:performance.now(),ms,fn,r}
 let preQ=[],preBusy=false,preHold=true,preLast=null;
 function preload(p){if(preHold){preLast=p;return}const want=[];(SPOTS[p.id]||[]).forEach(s=>want.push(s[2]));
   if(tourOn){want.unshift(ROUTE[(tourIdx+1)%ROUTE.length].id,ROUTE[(tourIdx+2)%ROUTE.length].id)}
-  P.filter(q=>q.floor===p.floor).forEach(q=>want.push(q.id));ROUTE.forEach(r=>want.push(r.id));
+  /* phones and slow or metered connections: only the rooms one step away are fetched ahead; thumbnails cover the rest */
+  const lite=(()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||"")))||matchMedia("(max-width:760px)").matches||matchMedia("(pointer:coarse) and (max-width:1024px)").matches}catch(e){return false}})();
+  if(!lite){P.filter(q=>q.floor===p.floor).forEach(q=>want.push(q.id));ROUTE.forEach(r=>want.push(r.id))}
   want.forEach(id=>tex("thumb_"+id+".jpg").catch(()=>{}));
   preQ=[...new Set(want)].filter(id=>id!==p.id);pump()}
 async function pump(){if(preBusy)return;preBusy=true;while(preQ.length){const id=preQ.shift();try{await tex("pano_"+id+".jpg")}catch(e){}await wait(120)}preBusy=false}

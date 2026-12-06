@@ -218,3 +218,5 @@ body:has(.ddm.on) #flyB{opacity:0!important;pointer-events:none}
 
 /* one language button: it shows the language you can switch to */
 .lang .chip[aria-pressed=true]{display:none!important}
+
+@media (max-width:900px){.lang .chip{min-width:40px;min-height:40px}}

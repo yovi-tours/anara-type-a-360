@@ -29,11 +29,13 @@
 /d/index.html
   Cache-Control: no-cache, must-revalidate
 /c/v/*
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=604800
 /d/v/*
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=604800
 /p/mp/units.json
   Cache-Control: no-cache
 
 /vq/*
   Access-Control-Allow-Origin: *
+/v/*
+  Cache-Control: public, max-age=604800
