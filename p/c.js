@@ -15,6 +15,27 @@ const ANALYTICS={ga4:"G-2HT9KJSP9V",clarity:"znshyx1qd0"};
   else if(/(location|masterplan)\.html/.test(h))track("nav_click",{to:h.match(/(location|masterplan)/)[1],label:(a.textContent||"").trim().slice(0,40)})},true);
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lang .chip[data-l]");if(b&&b.getAttribute("aria-pressed")!=="true")track("language_change",{to:b.dataset.l})},true);
 })();
+/* first-party visit summary for the YOVI analytics report: one small record per page view, no personal data */
+(function(){try{if(window.__anaraStat||navigator.webdriver||/^(localhost|127\.)/.test(location.hostname)&&!window.__statTest)return;window.__anaraStat=1;
+ const rid=()=>Math.random().toString(36).slice(2,9),ss=(k,mk)=>{try{let v=sessionStorage.getItem(k);if(!v){v=mk();sessionStorage.setItem(k,v)}return v}catch(e){return mk()}};
+ let first=0;const u=(()=>{try{let v=localStorage.getItem("anara-uid");if(!v){v=rid()+rid().slice(0,3);localStorage.setItem("anara-uid",v);first=1}return v}catch(e){return rid()}})();
+ const pg=window.__statPage||({index:"home","":"home",masterplan:"mp",location:"loc"})[(location.pathname.split("/").pop()||"").replace(".html","")]||"other";
+ const w=Math.min(screen.width,innerWidth||screen.width),d=w<700?"m":w<1100&&matchMedia("(pointer:coarse)").matches?"t":"d";
+ let ref="";try{const h=document.referrer?new URL(document.referrer).hostname:"";if(h&&h!==location.hostname)ref=h.replace(/^www\./,"").slice(0,28)}catch(e){}
+ const R={v:rid()+rid().slice(0,3),s:ss("anara-sid",()=>"z"+rid().slice(0,5)),u,f:first,p:pg,l:"",d,r:ref,w:0,e:{},pl:[],rm:[],x:{}};
+ let vis=document.visibilityState==="visible"?Date.now():0,acc=0,dirty=1,sent=0,last="";
+ const secs=()=>Math.round((acc+(vis?Date.now()-vis:0))/1000);
+ const push=(a,v,max)=>{v=String(v);if(v&&!a.includes(v)&&a.length<max)a.push(v)};
+ const T=window.track;window.track=function(n,p){try{p=p||{};if(Object.keys(R.e).length<24||R.e[n])R.e[n]=(R.e[n]||0)+1;dirty=1;
+   if(n==="villa_view"&&p.plot)push(R.pl,p.plot,12);if(n==="room_view"&&p.room)push(R.rm,p.room,14);if(n==="tour_view"&&p.plot)R.x.plot=String(p.plot).slice(0,6);
+   if(n==="place_view"&&p.place){R.x.places=R.x.places||[];push(R.x.places,String(p.place).slice(0,22),6)}if(n==="search"&&p.search_term)R.x.search=String(p.search_term).slice(0,8);
+   if(n==="generate_lead"){R.x.lead=(R.x.lead||0)+1;if(p.plot)R.x.leadPlot=String(p.plot).slice(0,6)}if(n==="view_change"&&p.view)R.x.view=String(p.view).slice(0,4);if(n==="zone_select"&&p.zone)R.x.zone=String(p.zone).slice(0,4)}catch(e){}
+  return T&&T.apply(this,arguments)};
+ const flush=()=>{try{R.w=secs();R.l=document.documentElement.lang||"";const b=JSON.stringify(R);if(sent>=4||(!dirty&&b===last)||R.w<1)return;last=b;dirty=0;sent++;
+   const U="https://anara-guide.yovitech.workers.dev/ev";if(!(navigator.sendBeacon&&navigator.sendBeacon(U,b)))fetch(U,{method:"POST",body:b,keepalive:true}).catch(()=>{})}catch(e){}};
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){if(vis){acc+=Date.now()-vis;vis=0}flush()}else if(!vis)vis=Date.now()});
+ addEventListener("pagehide",()=>{if(vis){acc+=Date.now()-vis;vis=0}flush()});
+ window.__statFlush=flush}catch(e){}})();
 /* kiosk: big touch screens (or ?kiosk=1) get larger controls */
 (function(){try{const q=new URLSearchParams(location.search).get("kiosk");if(q==="1")sessionStorage.setItem("anaraKiosk","1");if(q==="0")sessionStorage.removeItem("anaraKiosk")}catch(e){}
  function k(){let on=false;try{on=sessionStorage.getItem("anaraKiosk")==="1"}catch(e){}on=on||(innerWidth>=1700&&matchMedia("(pointer:coarse)").matches);

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Anara Platform Analytics</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* YOVI brand report: white ground, black ink, Tech Blue leads, Navy supports. Neue Machina for display, IBM Plex Sans for text. */
+@font-face{font-family:"Neue Machina";src:url(img/neuemachina400.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Neue Machina";src:url(img/neuemachina800.otf) format("opentype");font-weight:800;font-display:swap}
+:root{--bg:#fff;--bg2:#f3f5f9;--ink:#020202;--ink2:#4a5363;--rule:#dcdedd;--blue:#3160ec;--navy:#0b3477;--soft:#cfdaf5;--mint:#3cdaa2}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] select{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:22px max(20px,4vw) 60px}
+.num{font-variant-numeric:tabular-nums;font-family:"IBM Plex Sans",sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.top img{height:26px;width:auto;display:block}
+.top .for{font-size:13px;color:var(--ink2)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+select,button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg2);border:0;border-radius:12px;min-height:40px;padding:0 14px;cursor:pointer}
+button.pri{background:var(--blue);color:#fff;font-weight:500}
+.seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--bg2)}
+.seg button{min-height:34px;background:none;color:var(--ink2);padding:0 12px;border-radius:9px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+h1{font-family:"Neue Machina","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:26px 0 8px}
+h1 b{color:var(--blue);font-weight:inherit}
+[dir=rtl] h1,[dir=rtl] h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;letter-spacing:0;line-height:1.3}
+.lede{color:var(--ink2);margin:0;max-width:74ch}
+h2{font-family:"Neue Machina","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:13.5px;margin:0 0 14px}
+section{margin-top:34px;break-inside:avoid}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px}
+.kpi{padding:14px;border-radius:16px;background:var(--bg2)}
+.kpi b{display:block;font-family:"Neue Machina","IBM Plex Sans",sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.3}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start;margin-top:34px}.two>section{margin-top:0}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{fill:var(--ink2);font-size:11px;font-family:"IBM Plex Sans",sans-serif}
+.chart .gr{stroke:var(--rule);stroke-width:1}
+.chart .b{fill:var(--blue)}.chart .hit{fill:transparent}.chart g:hover .b{fill:var(--navy)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .15s}
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr) minmax(56px,auto);align-items:center;gap:10px;font-size:14px}
+.r .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .bw{height:12px;border-radius:4px;background:var(--bg2);overflow:hidden}.r .bw i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.r em{font-style:normal;text-align:end;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.fun .r .bw i{background:var(--navy)}.fun .r small{color:var(--ink2);font-size:12px;margin-inline-start:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:start}
+th{font-weight:500;color:var(--ink2);font-size:12.5px}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+.empty{padding:26px;border-radius:16px;background:var(--bg2);color:var(--ink2);text-align:center}
+.note{font-size:12.5px;color:var(--ink2);margin-top:8px}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr;gap:0}.two>section+section{margin-top:34px}}
+@media (max-width:460px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@page{size:A4;margin:14mm 13mm}
+@media print{.noprint{display:none!important}.wrap{max-width:none;padding:0}body{font-size:12.5px}h1{font-size:34px;margin-top:18px}.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi b{font-size:24px}.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}section{margin-top:22px}footer{break-before:avoid;margin-top:22px}.note{break-before:avoid}.tip{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><img src="img/yovi_blue.png" alt="YOVI"><span class="for" id="tFor"></span></div>
+ <div class="bar noprint">
+  <select id="days"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+  <div class="seg" id="lng"><button data-l="en" aria-pressed="true">English</button><button data-l="ar" aria-pressed="false">العربية</button></div>
+  <button id="reload"></button><button class="pri" id="print"></button>
+ </div>
+ <h1 id="tH1"></h1>
+ <p class="lede" id="tLede"></p>
+ <div id="body"></div>
+ <footer><span id="tFoot"></span><span class="num">hello@yovistudios.com · 056 565 4408</span></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const API="https://anara-guide.yovitech.workers.dev";
+let L="en",ROWS=[],ASK=[],ERR=0;
+const ROOMS={"A":{"gf-porch":["Villa Entrance","مدخل الفيلا"],"gf-majlis-entrance":["Main Entrance","المدخل الرئيسي"],"gf-lobby":["Entrance Lobby","بهو المدخل"],"gf-majlis":["Men Majlis","مجلس الرجال"],"gf-wash":["Guest Wash Area","مغاسل الضيوف"],"gf-wc":["Guest Toilet","دورة مياه الضيوف"],"gf-office":["Office","المكتب"],"gf-dining":["Dining Room","غرفة الطعام"],"gf-living-2":["Family Hall","صالة العائلة · الممر"],"gf-entrance":["Family Entrance","مدخل العائلة"],"gf-living":["Family Living","صالة المعيشة"],"gf-living-3":["Family Seating","جلسة العائلة"],"gf-women-wash":["Family Wash Area","مغسلة العائلة"],"gf-women-wc":["Family Toilet","دورة مياه العائلة"],"gf-kitchen":["Closed Kitchen","المطبخ المغلق"],"gf-storage":["Storage","المخزن"],"gf-maid-room":["Maid Room","غرفة الخادمة"],"gf-maid-bath":["Maid Bathroom","دورة مياه الخادمة"],"gf-laundry":["Laundry","غرفة الغسيل"],"gf-guard-room":["Driver Room","غرفة السائق"],"gf-guard-bath":["Driver Bathroom","دورة مياه السائق"],"ff-living-2":["Family Lounge · Hall","صالة العائلة العلوية · الممر"],"ff-living":["Family Lounge","صالة العائلة العلوية"],"ff-terrace":["Family Terrace","تراس العائلة"],"ff-hall":["Upper Hall","الممر العلوي"],"ff-pantry":["Pantry","المطبخ التحضيري"],"ff-bed-4":["Main Suite","الغرفة الرئيسية"],"ff-wardrobe-4":["Walk-in Wardrobe","غرفة الملابس"],"ff-bath-4":["Main Suite Bathroom","دورة مياه الغرفة الرئيسية"],"ff-bed3-lobby":["Bedroom 2 · Entry","مدخل غرفة النوم 2"],"ff-bed-3":["Bedroom 2","غرفة النوم 2"],"ff-bath-3":["Bathroom 2","دورة المياه 2"],"ff-corridor":["Bedroom Corridor","ممر غرف النوم"],"ff-bed1-lobby":["Bedroom 3 · Entry","مدخل غرفة النوم 3"],"ff-bed-1":["Bedroom 3","غرفة النوم 3"],"ff-bath-1":["Bathroom 3","دورة المياه 3"],"ff-bed2-lobby":["Bedroom 4 · Entry","مدخل غرفة النوم 4"],"ff-bed-2":["Bedroom 4","غرفة النوم 4"],"ff-bath-2":["Bathroom 4","دورة المياه 4"],"sf-stairs":["Roof Lobby","بهو السطح"],"sf-hall":["Guest Suite Hall","ممر جناح الضيوف"],"sf-pantry":["Pantry","المطبخ التحضيري"],"sf-bath":["Bathroom","دورة المياه"],"sf-guest-room":["Guest Suite","جناح الضيوف"],"sf-guest-terrace":["Guest Terrace","تراس جناح الضيوف"],"sf-roof":["Roof Terrace","تراس السطح"],"sf-roof-sitting":["Roof Lounge","جلسة السطح"]},"D":{"gf-porch":["Villa Entrance","مدخل الفيلا"],"gf-entrance":["Guest Entrance","مدخل الضيوف"],"gf-majlis":["Men Majlis","مجلس الرجال"],"gf-wash":["Wash Area","المغاسل"],"gf-wc":["Guest Toilet","دورة مياه الضيوف"],"gf-living":["Living Area","صالة المعيشة"],"gf-hall":["Family Hall","صالة العائلة · الدرج"],"gf-hall-2":["Hall by the Kitchen","الممر عند المطبخ"],"gf-toilet":["Family Toilet","دورة مياه العائلة"],"gf-kitchen":["Kitchen","المطبخ"],"gf-family-entrance":["Family Entrance","مدخل العائلة"],"gf-garden":["Garden Lounge","الجلسة الخارجية"],"gf-driver-room":["Driver Room","غرفة السائق"],"gf-driver-bath":["Driver Bathroom","دورة مياه السائق"],"ff-mb01":["Master Bedroom 01","غرفة النوم الرئيسية 1"],"ff-dressing":["Dressing Area","غرفة الملابس"],"ff-mb01-bath":["Bathroom · Master Bedroom 01","دورة مياه الغرفة الرئيسية 1"],"ff-mb02-entry":["Master Bedroom 02 · Entry","مدخل الغرفة الرئيسية 2"],"ff-mb02":["Master Bedroom 02","غرفة النوم الرئيسية 2"],"ff-mb02-bath":["Bathroom · Master Bedroom 02","دورة مياه الغرفة الرئيسية 2"],"ff-lobby":["Lobby","الردهة"],"ff-lobby-2":["Lobby · Stairs","الردهة · الدرج"],"ff-bed01-entry":["Bedroom 01 · Entry","مدخل غرفة النوم 1"],"ff-bed01":["Bedroom 01","غرفة النوم 1"],"ff-bed02-entry":["Bedroom 02 · Entry","مدخل غرفة النوم 2"],"ff-bed02":["Bedroom 02","غرفة النوم 2"],"ff-bath":["Bathroom","دورة المياه"],"sf-lobby":["Lobby","الردهة"],"sf-lobby-2":["Lobby · Terrace Door","الردهة · باب السطح"],"sf-maid-room":["Maid Room","غرفة الخادمة"],"sf-maid-bath":["Maid Bathroom","دورة مياه الخادمة"],"sf-balcony":["Maid Room Balcony","شرفة غرفة الخادمة"],"sf-terrace-2":["Roof Terrace · Lounge","السطح · الجلسة"],"sf-terrace":["Roof Terrace · Dining","السطح · طاولة الطعام"]},"F":{"gf-porch":["Family Entrance","مدخل العائلة"],"gf-entrance-hall":["Entrance Hall","ردهة المدخل"],"gf-garden":["Garden","الحديقة"],"gf-front-garden":["Front Entrance","المدخل الأمامي"],"gf-majlis":["Men Majlis","مجلس الرجال"],"gf-men-wash":["Majlis Wash Area","مغسلة المجلس"],"gf-men-bath":["Majlis Toilet","دورة مياه المجلس"],"gf-dining":["Dining Area","غرفة الطعام"],"gf-living":["Living Area","صالة المعيشة"],"gf-stairs":["Living Area · Stairs","صالة المعيشة · الدرج"],"gf-lobby":["Lobby","الردهة"],"gf-kitchen":["Kitchen","المطبخ"],"gf-laundry":["Laundry","غرفة الغسيل"],"gf-women-wash":["Family Wash Area","مغسلة العائلة"],"gf-women-bath":["Family Toilet","دورة مياه العائلة"],"gf-maid-room":["Maid Room","غرفة الخادمة"],"gf-maid-bath":["Maid Bathroom","دورة مياه الخادمة"],"gf-courtyard":["Open-to-Sky Courtyard","الفناء المكشوف"],"gf-driver-room":["Driver Room","غرفة السائق"],"gf-driver-bath":["Driver Bathroom","دورة مياه السائق"],"ff-lobby":["Lobby","الردهة"],"ff-lobby-2":["Lobby · Stairs","الردهة · الدرج"],"ff-bed-4-entry":["Master Bedroom 04 · Entry","غرفة النوم الرئيسية 4 · المدخل"],"ff-bed-4":["Master Bedroom 04","غرفة النوم الرئيسية 4"],"ff-bed-4-dressing":["Dressing Area","غرفة الملابس"],"ff-bath-1":["Bathroom · Master Bedroom 03","دورة مياه الغرفة الرئيسية 3"],"ff-bed-3":["Master Bedroom 03","غرفة النوم الرئيسية 3"],"ff-bath-2":["Bathroom · Bedroom 02","دورة مياه غرفة النوم 2"],"ff-bed-2-entry":["Master Bedroom 02 · Entry","غرفة النوم الرئيسية 2 · المدخل"],"ff-bed-2":["Master Bedroom 02","غرفة النوم الرئيسية 2"],"ff-balcony":["Balcony · Bedroom 02","البلكونة · غرفة النوم 2"],"ff-bed-1-entry":["Master Bedroom 01 · Entry","غرفة النوم الرئيسية 1 · المدخل"],"ff-bath-4":["Bathroom · Bedroom 01","دورة مياه غرفة النوم 1"],"ff-bath-3":["Bathroom · Dressing","دورة مياه غرفة الملابس"],"sf-lobby":["Lobby","الردهة"],"sf-sitting":["Sitting Area","الجلسة"],"sf-pantry":["Pantry","المطبخ التحضيري"],"sf-bedroom":["Bedroom","غرفة النوم"],"sf-wash":["Wash Area","المغسلة"],"sf-bath":["Bathroom","دورة المياه"],"sf-terrace":["Roof Terrace · Lounge","السطح · الجلسة الخارجية"],"sf-terrace-2":["Roof Terrace · Dining","السطح · طاولة الطعام"],"sf-terrace-3":["Roof Terrace · Planters","السطح · أحواض الزرع"]}};
+const DAYS={en:{1:"Today",7:"Last 7 days",30:"Last 30 days",90:"Last 90 days"},ar:{1:"اليوم",7:"آخر 7 أيام",30:"آخر 30 يومًا",90:"آخر 90 يومًا"}};
+const S={en:{for:"Prepared for Sumou Real Estate · Anara",h1:"Anara platform <b>analytics</b>",lede:(a,b,g)=>`Visits and actions on the Anara online sales platform and its three villa tours, ${a} to ${b}. Generated ${g}.`,reload:"Refresh",print:"Print or save as PDF",
+  k:["Visitors","Sessions","Page views","Average time per session","Plots viewed","Lead actions"],daily:"Sessions per day",dailyS:"One bar per day, Riyadh time.",
+  funnel:"From visit to enquiry",funnelS:"Share of all sessions that reached each step.",f:["All sessions","Opened the masterplan","Viewed a plot","Entered a villa tour","Lead action"],
+  pages:"Where visitors spend time",pagesS:"Views, sessions and average time by page.",pg:{home:"Home",mp:"Masterplan",loc:"Location",A:"Shurooq tour",D:"Dhai tour",F:"Fajr tour",other:"Other"},th:["Page","Views","Sessions","Average time"],
+  plots:"Most viewed plots",plotsS:"Sessions that opened each plot card.",rooms:"Most visited tour rooms",roomsS:"Sessions that walked into each room.",
+  acts:"What visitors do",actsS:"Sessions that used each feature at least once.",dev:"Devices",devS:"Sessions by screen type.",d:{m:"Phone",t:"Tablet",d:"Desktop"},lang:"Languages",langS:"Sessions by interface language.",ln:{ar:"Arabic",en:"English"},
+  ref:"Where visitors come from",refS:"External sites that linked to the platform. Direct visits have no referrer.",direct:"Direct or shared link",
+  ask:"Assistant questions",askS:"Questions asked to the masterplan copilot and the three tour assistants.",as:["Questions","Masterplan copilot","Tour assistants","Unanswered"],
+  empty:"No visits have been recorded for this period yet. Collection started on 6 December 2026; the report fills in as visitors use the platform.",err:"The report could not be loaded. Please refresh in a moment.",
+  note:"Counts are anonymous. A visitor is a browser, a session is one visit, and no names or phone numbers are stored. Heatmaps and session recordings are in Microsoft Clarity.",foot:"YOVI · Analytics report",min:"min",sec:"s",newv:"new",
+  ev:{villa_view:"Opened a plot card",filter_apply:"Used filters",search:"Searched a plot number",compare_open:"Compared plots",share:"Shared a plot or link",flyover_open:"Opened the 360° flyover",copilot_ask:"Asked the copilot",view_change:"Changed the plan view",zone_select:"Picked a district",tour_start:"Started a guided tour",place_view:"Opened a nearby place",lead_form_open:"Opened the interest form",generate_lead:"Sent an enquiry",call_click:"Tapped call",whatsapp_click:"Tapped WhatsApp",directions_click:"Opened directions",language_change:"Switched language",tour_picker_open:"Opened the tour picker"}},
+ ar:{for:"أُعدّ لشركة سمو العقارية · أنارا",h1:"<b>تحليلات</b> منصة أنارا",lede:(a,b,g)=>`الزيارات والتفاعل على منصة أنارا للمبيعات وجولات الفلل الثلاث، من ${a} إلى ${b}. صدر في ${g}.`,reload:"تحديث",print:"طباعة أو حفظ PDF",
+  k:["الزوّار","الجلسات","مشاهدات الصفحات","متوسط مدة الجلسة","قطع تمت مشاهدتها","إجراءات اهتمام"],daily:"الجلسات يوميًا",dailyS:"عمود لكل يوم بتوقيت الرياض.",
+  funnel:"من الزيارة إلى الاستفسار",funnelS:"نسبة الجلسات التي وصلت إلى كل خطوة.",f:["كل الجلسات","فتح المخطط العام","مشاهدة قطعة","دخول جولة فيلا","إجراء اهتمام"],
+  pages:"أين يقضي الزوّار وقتهم",pagesS:"المشاهدات والجلسات ومتوسط الوقت لكل صفحة.",pg:{home:"الرئيسية",mp:"المخطط العام",loc:"الموقع",A:"جولة شروق",D:"جولة ضي",F:"جولة فجر",other:"أخرى"},th:["الصفحة","المشاهدات","الجلسات","متوسط الوقت"],
+  plots:"أكثر القطع مشاهدة",plotsS:"الجلسات التي فتحت بطاقة كل قطعة.",rooms:"أكثر غرف الجولات زيارة",roomsS:"الجلسات التي دخلت كل غرفة.",
+  acts:"ماذا يفعل الزوّار",actsS:"الجلسات التي استخدمت كل خاصية مرة واحدة على الأقل.",dev:"الأجهزة",devS:"الجلسات حسب نوع الشاشة.",d:{m:"جوال",t:"تابلت",d:"كمبيوتر"},lang:"اللغات",langS:"الجلسات حسب لغة الواجهة.",ln:{ar:"العربية",en:"الإنجليزية"},
+  ref:"من أين يأتي الزوّار",refS:"المواقع الخارجية التي أحالت إلى المنصة. الزيارات المباشرة بلا مصدر.",direct:"مباشر أو رابط مشارك",
+  ask:"أسئلة المساعد",askS:"الأسئلة الموجهة لمساعد المخطط ومساعدي الجولات الثلاث.",as:["الأسئلة","مساعد المخطط","مساعدو الجولات","بدون إجابة"],
+  empty:"لم تُسجَّل زيارات لهذه الفترة بعد. بدأ التسجيل في 6 ديسمبر 2026، ويمتلئ التقرير مع استخدام الزوّار للمنصة.",err:"تعذّر تحميل التقرير. حدّث الصفحة بعد قليل.",
+  note:"الأرقام مجهولة الهوية. الزائر متصفح، والجلسة زيارة واحدة، ولا تُحفظ أسماء أو أرقام جوال. خرائط الحرارة وتسجيلات الجلسات في Microsoft Clarity.",foot:"يوفي · تقرير التحليلات",min:"د",sec:"ث",newv:"جدد",
+  ev:{villa_view:"فتح بطاقة قطعة",filter_apply:"استخدام الفلاتر",search:"بحث برقم القطعة",compare_open:"مقارنة قطع",share:"مشاركة قطعة أو رابط",flyover_open:"فتح الجولة الجوية 360°",copilot_ask:"سؤال المساعد",view_change:"تغيير زاوية المخطط",zone_select:"اختيار حي",tour_start:"بدء جولة موجّهة",place_view:"فتح مكان قريب",lead_form_open:"فتح نموذج الاهتمام",generate_lead:"إرسال استفسار",call_click:"ضغط اتصال",whatsapp_click:"ضغط واتساب",directions_click:"فتح الاتجاهات",language_change:"تبديل اللغة",tour_picker_open:"فتح اختيار الجولة"}}};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const N=n=>new Intl.NumberFormat("en-US").format(n);
+const day=t=>new Date(t+3*36e5).toISOString().slice(0,10);/* Riyadh is UTC+3 all year */
+const fmtD=d=>new Date(d+"T00:00:00Z").toLocaleDateString(L==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const dur=s=>{s=Math.round(s);const t=S[L];return s>=60?Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" "+t.min:s+" "+t.sec};
+async function load(){$("#body").innerHTML='<div class="empty">…</div>';ERR=0;const d=$("#days").value;
+ try{const [a,b]=await Promise.all([fetch(API+"/stats?days="+d+"&_="+Date.now()).then(r=>r.json()),fetch(API+"/report?days="+d+"&_="+Date.now()).then(r=>r.json()).catch(()=>({rows:[]}))]);
+  /* one record per page view: keep the latest summary of each */const m=new Map();for(const r of a.rows||[]){const o=m.get(r.v);if(!o||r.t>o.t)m.set(r.v||Math.random(),r)}ROWS=[...m.values()];ASK=(b.rows||[]).filter(x=>x.id!=="cptest")}catch(e){ERR=1}draw()}
+function bars(list,max,cls){max=max||Math.max(1,...list.map(x=>x[1]));return `<div class="rows ${cls||""}">`+list.map(x=>`<div class="r"><span class="t" title="${esc(x[0])}">${esc(x[0])}</span><span class="bw"><i style="width:${Math.max(1.5,x[1]/max*100)}%"></i></span><em class="num">${x[2]!=null?x[2]:N(x[1])}</em></div>`).join("")+"</div>"}
+function draw(){const t=S[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";document.title=L==="ar"?"تحليلات منصة أنارا":"Anara Platform Analytics";
+ [...$("#days").options].forEach(o=>o.textContent=DAYS[L][o.value]);$("#tFor").textContent=t.for;$("#tH1").innerHTML=t.h1;$("#reload").textContent=t.reload;$("#print").textContent=t.print;$("#tFoot").textContent=t.foot;
+ const days=+$("#days").value,end=day(Date.now()),start=day(Date.now()-(days-1)*864e5);
+ $("#tLede").textContent=t.lede(fmtD(start),fmtD(end),new Date().toLocaleString(L==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}));
+ if(ERR){$("#body").innerHTML=`<div class="empty">${t.err}</div>`;return}
+ const R=ROWS.filter(r=>day(r.t)>=start);if(!R.length){$("#body").innerHTML=`<section><div class="empty">${t.empty}</div></section>`+askBlock(t,start);return}
+ const bySess={};R.forEach(r=>{(bySess[r.s]=bySess[r.s]||[]).push(r)});const sess=Object.values(bySess),nS=sess.length;
+ const visitors=new Set(R.map(r=>r.u)).size,newV=new Set(R.filter(r=>r.f).map(r=>r.u)).size,tw=R.reduce((a,r)=>a+(r.w||0),0);
+ const has=(g,f)=>g.some(f),evs=(g,n)=>g.some(r=>r.e&&r.e[n]);
+ const leadS=sess.filter(g=>has(g,r=>(r.x&&r.x.lead)||(r.e&&(r.e.call_click||r.e.whatsapp_click||r.e.lead_form_open||r.e.generate_lead)))).length;
+ const plotSet=new Set();R.forEach(r=>(r.pl||[]).forEach(p=>plotSet.add(p)));
+ let h=`<div class="kpis">`+[[N(visitors),t.k[0]+(newV?` · ${N(newV)} ${t.newv}`:"")],[N(nS),t.k[1]],[N(R.length),t.k[2]],[dur(tw/nS),t.k[3]],[N(plotSet.size),t.k[4]],[N(leadS),t.k[5]]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join("")+`</div>`;
+ /* daily */const dl=[];for(let i=0;i<days;i++)dl.push(day(Date.now()-(days-1-i)*864e5));const dc=dl.map(d=>new Set(R.filter(r=>day(r.t)===d).map(r=>r.s)).size);
+ if(days>1){const W=1000,H=220,pl=34,pb=24,mx=Math.max(1,...dc),top=Math.ceil(mx/4)*4||4,bw=(W-pl)/dl.length,ev=Math.ceil(dl.length/10);
+  h+=`<section><h2>${t.daily}</h2><p class="sub">${t.dailyS}</p><div class="chart" id="daily"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.daily}">`+[0,.25,.5,.75,1].map(f=>`<line class="gr" x1="${pl}" x2="${W}" y1="${(H-pb)*(1-f)+4}" y2="${(H-pb)*(1-f)+4}"/><text class="ax" x="${pl-6}" y="${(H-pb)*(1-f)+8}" text-anchor="end">${Math.round(top*f)}</text>`).join("")
+   +dl.map((d,i)=>{const v=dc[i],bh=v/top*(H-pb-4),x=pl+i*bw,w=Math.min(46,Math.max(3,bw-2));return `<g data-tip="${fmtD(d)} · ${N(v)}"><rect class="hit" x="${x}" y="0" width="${bw}" height="${H-pb+4}"/>${v?`<path class="b" d="M${x+(bw-w)/2},${H-pb+4}v${-Math.max(2,bh-4)}q0,-4 4,-4h${w-8}q4,0 4,4v${Math.max(2,bh-4)}z"/>`:""}${i%ev===0?`<text class="ax" x="${x+bw/2}" y="${H-4}" text-anchor="middle">${fmtD(d)}</text>`:""}</g>`}).join("")+`</svg></div></section>`}
+ /* funnel */const fs=[nS,sess.filter(g=>has(g,r=>r.p==="mp")).length,sess.filter(g=>has(g,r=>(r.pl||[]).length)).length,sess.filter(g=>has(g,r=>"ADF".includes(r.p)&&r.p.length===1)).length,leadS];
+ h+=`<section><h2>${t.funnel}</h2><p class="sub">${t.funnelS}</p>`+bars(t.f.map((n,i)=>[n,fs[i],N(fs[i])+" · "+Math.round(fs[i]/nS*100)+"%"]),nS,"fun")+`</section>`;
+ /* pages */const pg={};R.forEach(r=>{const o=pg[r.p]=pg[r.p]||{v:0,s:new Set(),w:0};o.v++;o.s.add(r.s);o.w+=r.w||0});
+ h+=`<section><h2>${t.pages}</h2><p class="sub">${t.pagesS}</p><table><tr><th>${t.th[0]}</th><th class="n">${t.th[1]}</th><th class="n">${t.th[2]}</th><th class="n">${t.th[3]}</th></tr>`+Object.entries(pg).sort((a,b)=>b[1].v-a[1].v).map(([k,o])=>`<tr><td>${esc(t.pg[k]||k)}</td><td class="n num">${N(o.v)}</td><td class="n num">${N(o.s.size)}</td><td class="n num">${dur(o.w/o.v)}</td></tr>`).join("")+`</table></section>`;
+ /* plots and rooms */const cnt=(get)=>{const c={};sess.forEach(g=>{const seen=new Set();g.forEach(r=>get(r).forEach(x=>seen.add(x)));seen.forEach(x=>c[x]=(c[x]||0)+1)});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+ const pc=cnt(r=>r.pl||[]).slice(0,10),rc=cnt(r=>(r.rm||[]).map(x=>(t.pg[r.p]||r.p).replace(/ tour|جولة /,"")+" · "+((ROOMS[r.p]&&ROOMS[r.p][x])?ROOMS[r.p][x][L==="ar"?1:0]:x.replace(/^(gf|ff|sf)-/,"").replace(/-/g," ")))).slice(0,10);
+ h+=`<div class="two"><section><h2>${t.plots}</h2><p class="sub">${t.plotsS}</p>${pc.length?bars(pc.map(x=>[(L==="ar"?"القطعة ":"Plot ")+x[0],x[1]])):`<div class="empty">–</div>`}</section><section><h2>${t.rooms}</h2><p class="sub">${t.roomsS}</p>${rc.length?bars(rc):`<div class="empty">–</div>`}</section></div>`;
+ /* actions */const ac=Object.keys(t.ev).map(k=>[t.ev[k],sess.filter(g=>evs(g,k)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ if(ac.length)h+=`<section><h2>${t.acts}</h2><p class="sub">${t.actsS}</p>`+bars(ac.map(x=>[x[0],x[1],N(x[1])+" · "+Math.round(x[1]/nS*100)+"%"]),nS)+`</section>`;
+ /* devices, languages */const split=(get,names)=>{const c={};sess.forEach(g=>{const k=get(g[0]);c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[names[k]||k||"–",v,N(v)+" · "+Math.round(v/nS*100)+"%"])};
+ h+=`<div class="two"><section><h2>${t.dev}</h2><p class="sub">${t.devS}</p>${bars(split(r=>r.d,t.d),nS)}</section><section><h2>${t.lang}</h2><p class="sub">${t.langS}</p>${bars(split(r=>r.l,t.ln),nS)}</section></div>`;
+ /* referrers */const rf={};sess.forEach(g=>{const k=(g.slice().sort((a,b)=>a.t-b.t)[0].r)||t.direct;rf[k]=(rf[k]||0)+1});
+ h+=`<section><h2>${t.ref}</h2><p class="sub">${t.refS}</p>`+bars(Object.entries(rf).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>[x[0],x[1]]),nS)+`</section>`;
+ h+=askBlock(t,start)+`<p class="note">${t.note}</p>`;$("#body").innerHTML=h;
+ const c=$("#daily"),tip=$("#tip");if(c){c.addEventListener("pointermove",e=>{const g=e.target.closest("[data-tip]");if(!g){tip.style.opacity=0;return}tip.textContent=g.dataset.tip;tip.style.left=e.pageX+"px";tip.style.top=e.pageY+"px";tip.style.opacity=1});c.addEventListener("pointerleave",()=>tip.style.opacity=0)}}
+function askBlock(t,start){const A=ASK.filter(x=>String(x.t||"").slice(0,10)>=start&&x.s!=="ev");if(!A.length)return "";const mp=A.filter(x=>/^(MP|masterplan)/.test(x.r||"")).length,unk=A.filter(x=>x.s==="unk").length;
+ return `<section><h2>${t.ask}</h2><p class="sub">${t.askS}</p><div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0">`+[[A.length,t.as[0]],[mp,t.as[1]],[A.length-mp,t.as[2]],[unk,t.as[3]]].map(k=>`<div class="kpi"><b>${N(k[0])}</b><span>${k[1]}</span></div>`).join("")+`</div></section>`}
+$("#days").onchange=load;$("#reload").onclick=load;$("#print").onclick=()=>window.print();
+$("#lng").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;L=b.dataset.l;document.querySelectorAll("#lng button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+try{const q=new URLSearchParams(location.search);if(q.get("lang")==="ar"){L="ar";document.querySelectorAll("#lng button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l==="ar"))}if(q.get("days"))$("#days").value=q.get("days")}catch(e){}
+load();
+</script>
+</body>
+</html>
