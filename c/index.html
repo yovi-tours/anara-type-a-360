@@ -3078,13 +3078,15 @@ SPOTS["gf-front-garden"].push([0.465,0.7,"gf-dining"]);OPEN["gf-front-garden"]["
 SPOTS["gf-dining"].push([0.515,0.69,"gf-front-garden"]);OPEN["gf-dining"]["gf-front-garden"]=[[0.44,0.59,0.285,0.675]];
 /* the dining-room door opens into the entrance hall: a door takes you to the room right behind it, not the one seen beyond */
 SPOTS["gf-dining"].forEach(a=>{if(a[2]==="gf-stairs")a[2]="gf-entrance-hall"});OPEN["gf-dining"]["gf-entrance-hall"]=OPEN["gf-dining"]["gf-stairs"];delete OPEN["gf-dining"]["gf-stairs"];
+/* the driver room had no way out: its own door is behind the camera, so the open floor leads back to the front entrance, with a name chip */
+SPOTS["gf-driver-room"].push([0.46,0.84,"gf-front-garden"]);OPEN["gf-driver-room"]["gf-front-garden"]=[[[0.39,0.76],[0.535,0.76],[0.56,0.93],[0.37,0.93]]];
 OPEN["gf-maid-bath"]["gf-maid-room"]=[[0.85,1.03,0.15,0.9]];
 OPEN["gf-entrance-hall"]["gf-porch"]=[[0.895,1.075,0.3,0.8]];        /* both leaves of the front door */
 SPOTS["ff-bed-2-entry"].forEach(a=>{if(a[2]==="ff-bath-2"){a[0]=0.65;a[1]=0.74}});
 OPEN["ff-bed-2-entry"]["ff-bath-2"]=[[0.606,0.695,0.33,0.86]];OPEN["ff-bed-2-entry"]["ff-bed-2"]=[[0.47,0.598,0.36,0.78]];
 OPEN["ff-bed-1-entry"]["ff-bath-4"]=[[0.215,0.31,0.36,0.8]];
 OPEN["ff-bed-4-entry"]["ff-bath-3"]=[[0.975,1.06,0.3,0.9]];
-const NAMED={"gf-front-garden":["gf-majlis","gf-dining","gf-porch"],"gf-dining":["gf-front-garden"],"gf-majlis":["gf-front-garden"],"gf-entrance-hall":["gf-porch"],"gf-garden":["gf-living"],"gf-living":["gf-garden"],
+const NAMED={"gf-driver-room":["gf-front-garden"],"gf-front-garden":["gf-majlis","gf-dining","gf-porch"],"gf-dining":["gf-front-garden"],"gf-majlis":["gf-front-garden"],"gf-entrance-hall":["gf-porch"],"gf-garden":["gf-living"],"gf-living":["gf-garden"],
  "ff-bed-4-dressing":["ff-bed-4-entry"],"ff-bed-2":["ff-balcony"],"ff-balcony":["ff-bed-2"],"ff-bath-4":["ff-bed-1-entry"],"ff-bed-4-entry":["ff-bath-3"],"sf-lobby":["sf-terrace-3"],"sf-bedroom":["sf-terrace"],"sf-sitting":["sf-terrace"],"sf-terrace":["sf-bedroom"],"sf-terrace-2":["sf-bedroom"],"sf-terrace-3":["sf-lobby"]};
 /* hint labels become door chips, placed on the door itself */
 try{Object.keys(HINTX).forEach(k=>{NAMED[k]=(NAMED[k]||[]).concat(HINTX[k].filter(t=>!(NAMED[k]||[]).includes(t)))})}catch(e){}
