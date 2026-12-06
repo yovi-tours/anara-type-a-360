@@ -574,7 +574,8 @@ const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf
    if(flat&&now-t0>1200){v.an=0;clearInterval(v.iv);return}
    if(now-t0<350){floor+=rms;nf++;return}const fl=nf?floor/nf:0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
    if(rms>on){loud+=dt;if(loud>120)v.spoke=1;quiet=0;const k=(v.pcm||[]).length;if(v.s0==null)v.s0=k;v.s1=k}else if(rms<off){quiet+=dt;loud=Math.max(0,loud-dt)}
-   if(now-t0>45000)vrStop()},80)}
+   if(now-t0>45000)vrStop();
+   if(v.spoke&&!v.busyI&&!v.live&&now-(v.lastI||t0)>1500&&v.pcm.length>8){v.busyI=1;v.lastI=now;vrInterim(v).finally(()=>{v.busyI=0})}},80)}
  catch(e){v.to=setTimeout(()=>{if(VR===v)vrStop()},8000)}
  try{IOSW?mr.start():mr.start(250)}catch(e){vrDbg(v,"start failed "+(e&&e.name||""));vrStop(1)}}
 function vrStop(cancel){const v=VR;VR=null;vrUI(0);if(!v)return;if(v.pending){return}v.stopped=1;try{v.live&&v.live.abort()}catch(e){}clearInterval(v.iv);clearTimeout(v.to);v.cancel=cancel?1:0;try{if(v.mr.state!=="inactive"){try{v.mr.requestData()}catch(_){}v.mr.stop()}else v.fin()}catch(e){v.fin&&v.fin()}if(!cancel){inp.placeholder=v.ML==="ar"?"لحظة…":"One moment…";setTimeout(()=>{if(v.fin){v.dbg=(v.dbg||"")+" · no stop event";v.fin()}},2500)}}
@@ -584,6 +585,7 @@ function vrWav(v){let P=v.pcm;if(v.spoke&&v.s0!=null){const a=Math.max(0,v.s0-4)
  for(let i=0;i<m;i++){const a=Math.floor(i*k),b=Math.min(n,Math.floor((i+1)*k));let s=0;for(let j=a;j<b;j++)s+=all[j];s=s/Math.max(1,b-a);dv.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*32767,true)}
  return new Blob([buf],{type:"audio/wav"})}
 function vrTime(){const v=vrT;vrT=null;if(!v)return;try{const d=document.createElement("div");d.style.cssText="font:11px/1.3 var(--f,system-ui);opacity:.5;padding:2px 14px";d.textContent="⏱ listen "+((v.tS-v.t0)/1000).toFixed(1)+"s · to text "+((v.tT-v.tS)/1000).toFixed(1)+"s · answer "+((Date.now()-v.tT)/1000).toFixed(1)+"s";log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
+async function vrInterim(v){try{const blob=vrWav(v);const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)});const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:"audio/wav",lang:v.ML,i:1})});if(!res.ok)return;const j=await res.json(),t=String(j.t||"").trim();if(t&&VR===v)inp.value=t}catch(e){}}
 function vrDbg(v,why){try{const d=document.createElement("div");d.style.cssText="font:11px/1.3 var(--f,system-ui);opacity:.55;padding:2px 14px";d.textContent="voice check v25: "+why+" · "+(v.dbg||"")+" · chunks "+((v.ch||[]).length)+" · pcm "+((v.pcm||[]).length);log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
 async function vrSend(v){const ML=v.ML,miss=()=>vrHint(ML,"ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.");
  let blob=new Blob(v.ch,{type:(v.mr.mimeType||"audio/mp4")});if(v.pcm&&v.pcm.length>2){try{blob=vrWav(v)}catch(e){}}v.dbg=(v.dbg?v.dbg+" · ":"")+"kb "+Math.round(blob.size/1024)+" · "+(blob.type||"?")+" · meter "+(v.an?"on":"off")+(v.spoke?" · voice":"")+" · "+Math.round((Date.now()-v.t0)/100)/10+"s";if(blob.size<300){vrDbg(v,"empty");return miss()}
