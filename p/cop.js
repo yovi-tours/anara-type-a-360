@@ -561,6 +561,8 @@ async function vrStart(){if(VR){vrStop();return}
  let mr=null;for(const o of [Object.assign({audioBitsPerSecond:32000},mt?{mimeType:mt}:{}),mt?{mimeType:mt}:{},{}]){try{mr=new MediaRecorder(st,o);break}catch(e){}}
  if(!mr){st.getTracks().forEach(t=>t.stop());VR=null;vrUI(0);vrDbg({},"recorder could not start · "+(mt||"no type"));return}
  const v={mr,st,ch:[],ML,spoke:0,cancel:0,an:0,t0:Date.now()};VR=v;
+ /* live words while speaking, where the browser's recognizer is reliable (not iPhone); the server still writes the final text */
+ if(!IOSW&&SR){try{const r=new SR();r.lang=ML==="ar"?"ar-SA":"en-US";r.interimResults=true;r.continuous=true;r.onresult=e=>{if(VR!==v)return;let x="";for(const q of e.results)x+=q[0].transcript;inp.value=x};r.onerror=()=>{};r.start();v.live=r}catch(e){}}
  mr.ondataavailable=e=>{if(e.data&&e.data.size)v.ch.push(e.data)};
  let fin=0;const finish=()=>{if(fin)return;fin=1;st.getTracks().forEach(t=>t.stop());try{v.ac&&v.ac.close()}catch(e){}if(!v.cancel)vrSend(v)};v.fin=finish;
  mr.onstop=()=>setTimeout(finish,60);mr.onerror=e=>{v.dbg=(v.dbg||"")+" · rec error "+((e&&e.error&&e.error.name)||"");finish()};
@@ -575,7 +577,7 @@ const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf
    if((v.spoke&&quiet>600)||(!v.spoke&&now-t0>8000)||now-t0>12000)vrStop()},80)}
  catch(e){v.to=setTimeout(()=>{if(VR===v)vrStop()},8000)}
  try{IOSW?mr.start():mr.start(250)}catch(e){vrDbg(v,"start failed "+(e&&e.name||""));vrStop(1)}}
-function vrStop(cancel){const v=VR;VR=null;vrUI(0);if(!v)return;if(v.pending){return}v.stopped=1;clearInterval(v.iv);clearTimeout(v.to);v.cancel=cancel?1:0;try{if(v.mr.state!=="inactive"){try{v.mr.requestData()}catch(_){}v.mr.stop()}else v.fin()}catch(e){v.fin&&v.fin()}if(!cancel){inp.placeholder=v.ML==="ar"?"لحظة…":"One moment…";setTimeout(()=>{if(v.fin){v.dbg=(v.dbg||"")+" · no stop event";v.fin()}},2500)}}
+function vrStop(cancel){const v=VR;VR=null;vrUI(0);if(!v)return;if(v.pending){return}v.stopped=1;try{v.live&&v.live.abort()}catch(e){}clearInterval(v.iv);clearTimeout(v.to);v.cancel=cancel?1:0;try{if(v.mr.state!=="inactive"){try{v.mr.requestData()}catch(_){}v.mr.stop()}else v.fin()}catch(e){v.fin&&v.fin()}if(!cancel){inp.placeholder=v.ML==="ar"?"لحظة…":"One moment…";setTimeout(()=>{if(v.fin){v.dbg=(v.dbg||"")+" · no stop event";v.fin()}},2500)}}
 function vrWav(v){let P=v.pcm;if(v.spoke&&v.s0!=null){const a=Math.max(0,v.s0-4),b=Math.min(P.length,(v.s1||P.length)+4);if(b-a>3)P=P.slice(a,b)}let n=0;for(const c of P)n+=c.length;const all=new Float32Array(n);let o=0;for(const c of P){all.set(c,o);o+=c.length}
  const R=12000,k=v.sr/R,m=Math.floor(n/k),buf=new ArrayBuffer(44+m*2),dv=new DataView(buf);const w=(p,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(p+i,t.charCodeAt(i))};
  w(0,"RIFF");dv.setUint32(4,36+m*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,R,true);dv.setUint32(28,R*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,m*2,true);
@@ -590,7 +592,7 @@ async function vrSend(v){const ML=v.ML,miss=()=>vrHint(ML,"ما سمعت شي. �
  v.tS=Date.now();let t="",er="";try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,lang:ML}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim();er=j.e||j.why||""}else er="http "+res.status}catch(e){er=String(e).slice(0,60)}
  inp.placeholder=UI().ph;
  if(!t||/^[\s.…,"']*$/.test(t)){vrDbg(v,er||"no words");return miss()}
- v.tT=Date.now();vrT=v;if(!busy)ask(t,1)}
+ v.tT=Date.now();vrT=v;inp.value=t;setTimeout(()=>{if(inp.value===t)inp.value="";if(!busy)ask(t,1)},300)}
 function micStart(){if(useVR()){vrStart();return}if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
  const prev=rec;micStop(true);let r1;try{r1=micStart.R||(micStart.R=new SR())}catch(e){return}const my=(micStart.n=(micStart.n||0)+1);rec=r1;r1.t0=Date.now();const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
  const hint=(ar,en)=>{clearTimeout(micStart.ht);inp.placeholder=ML==="ar"?ar:en;micStart.ht=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)};clearTimeout(micStart.ht);
