@@ -548,7 +548,7 @@ function setChatLang(l){CL=l;L=l;micL="";labels();freshChat();save()}
    Safari's built-in recognition is unreliable there (deaf after the first use). */
 const IOSW=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 function useVR(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&(window.AudioContext||window.webkitAudioContext))}
-let VR=null;
+let VR=null,vrT=null;
 function vrHint(ML,ar,en){clearTimeout(vrHint.t);inp.placeholder=ML==="ar"?ar:en;vrHint.t=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)}
 function vrUI(on,ML){listening=on?1:0;micB.setAttribute("aria-pressed",on?"true":"false");document.body.classList.toggle("copL",!!on);if(on){inp.value="";inp.placeholder=ML==="ar"?"أسمعك… تكلّم، وأرسل لحالي إذا سكتّ":"Listening… speak, I send when you pause"}else inp.placeholder=UI().ph}
 async function vrStart(){if(VR){vrStop();return}
@@ -572,24 +572,25 @@ const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf
    if(flat&&now-t0>1200){v.an=0;clearInterval(v.iv);inp.placeholder=ML==='ar'?'أسمعك… اضغط المايك إذا خلصت':'Listening… tap the mic when done';v.to=setTimeout(()=>{if(VR===v)vrStop()},7000);return}
    if(now-t0<350){floor+=rms;nf++;return}const fl=nf?floor/nf:0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
    if(rms>on){loud+=dt;if(loud>120)v.spoke=1;quiet=0;const k=(v.pcm||[]).length;if(v.s0==null)v.s0=k;v.s1=k}else if(rms<off){quiet+=dt;loud=Math.max(0,loud-dt)}
-   if((v.spoke&&quiet>750)||(!v.spoke&&now-t0>8000)||now-t0>12000)vrStop()},80)}
+   if((v.spoke&&quiet>600)||(!v.spoke&&now-t0>8000)||now-t0>12000)vrStop()},80)}
  catch(e){v.to=setTimeout(()=>{if(VR===v)vrStop()},8000)}
  try{IOSW?mr.start():mr.start(250)}catch(e){vrDbg(v,"start failed "+(e&&e.name||""));vrStop(1)}}
 function vrStop(cancel){const v=VR;VR=null;vrUI(0);if(!v)return;if(v.pending){return}v.stopped=1;clearInterval(v.iv);clearTimeout(v.to);v.cancel=cancel?1:0;try{if(v.mr.state!=="inactive"){try{v.mr.requestData()}catch(_){}v.mr.stop()}else v.fin()}catch(e){v.fin&&v.fin()}if(!cancel){inp.placeholder=v.ML==="ar"?"لحظة…":"One moment…";setTimeout(()=>{if(v.fin){v.dbg=(v.dbg||"")+" · no stop event";v.fin()}},2500)}}
 function vrWav(v){let P=v.pcm;if(v.spoke&&v.s0!=null){const a=Math.max(0,v.s0-4),b=Math.min(P.length,(v.s1||P.length)+4);if(b-a>3)P=P.slice(a,b)}let n=0;for(const c of P)n+=c.length;const all=new Float32Array(n);let o=0;for(const c of P){all.set(c,o);o+=c.length}
- const R=16000,k=v.sr/R,m=Math.floor(n/k),buf=new ArrayBuffer(44+m*2),dv=new DataView(buf);const w=(p,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(p+i,t.charCodeAt(i))};
+ const R=12000,k=v.sr/R,m=Math.floor(n/k),buf=new ArrayBuffer(44+m*2),dv=new DataView(buf);const w=(p,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(p+i,t.charCodeAt(i))};
  w(0,"RIFF");dv.setUint32(4,36+m*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,R,true);dv.setUint32(28,R*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,m*2,true);
  for(let i=0;i<m;i++){const a=Math.floor(i*k),b=Math.min(n,Math.floor((i+1)*k));let s=0;for(let j=a;j<b;j++)s+=all[j];s=s/Math.max(1,b-a);dv.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*32767,true)}
  return new Blob([buf],{type:"audio/wav"})}
+function vrTime(){const v=vrT;vrT=null;if(!v)return;try{const d=document.createElement("div");d.style.cssText="font:11px/1.3 var(--f,system-ui);opacity:.5;padding:2px 14px";d.textContent="⏱ listen "+((v.tS-v.t0)/1000).toFixed(1)+"s · to text "+((v.tT-v.tS)/1000).toFixed(1)+"s · answer "+((Date.now()-v.tT)/1000).toFixed(1)+"s";log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
 function vrDbg(v,why){try{const d=document.createElement("div");d.style.cssText="font:11px/1.3 var(--f,system-ui);opacity:.55;padding:2px 14px";d.textContent="voice check v25: "+why+" · "+(v.dbg||"")+" · chunks "+((v.ch||[]).length)+" · pcm "+((v.pcm||[]).length);log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
 async function vrSend(v){const ML=v.ML,miss=()=>vrHint(ML,"ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.");
  let blob=new Blob(v.ch,{type:(v.mr.mimeType||"audio/mp4")});if(v.pcm&&v.pcm.length>2){try{blob=vrWav(v)}catch(e){}}v.dbg=(v.dbg?v.dbg+" · ":"")+"kb "+Math.round(blob.size/1024)+" · "+(blob.type||"?")+" · meter "+(v.an?"on":"off")+(v.spoke?" · voice":"")+" · "+Math.round((Date.now()-v.t0)/100)/10+"s";if(blob.size<300){vrDbg(v,"empty");return miss()}
  inp.placeholder=ML==="ar"?"لحظة…":"One moment…";
  let b64="";try{b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)})}catch(e){return miss()}
- let t="",er="";try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,lang:ML}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim();er=j.e||j.why||""}else er="http "+res.status}catch(e){er=String(e).slice(0,60)}
+ v.tS=Date.now();let t="",er="";try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,lang:ML}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim();er=j.e||j.why||""}else er="http "+res.status}catch(e){er=String(e).slice(0,60)}
  inp.placeholder=UI().ph;
  if(!t||/^[\s.…,"']*$/.test(t)){vrDbg(v,er||"no words");return miss()}
- if(!busy)ask(t,1)}
+ v.tT=Date.now();vrT=v;if(!busy)ask(t,1)}
 function micStart(){if(useVR()){vrStart();return}if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
  const prev=rec;micStop(true);let r1;try{r1=micStart.R||(micStart.R=new SR())}catch(e){return}const my=(micStart.n=(micStart.n||0)+1);rec=r1;r1.t0=Date.now();const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
  const hint=(ar,en)=>{clearTimeout(micStart.ht);inp.placeholder=ML==="ar"?ar:en;micStart.ht=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)};clearTimeout(micStart.ht);
@@ -641,7 +642,7 @@ function toggle(v,quiet){open=v?1:0;if(open)peekOff();document.body.classList.to
   if(!greeted){greeted=1;greet()}
   setTimeout(()=>{log.scrollTop=log.scrollHeight;if(!mob())inp.focus();if(sel&&!mob()){try{cardPos()}catch(e){}}},80);if(sel&&mob()){/* keep the chosen plot in view above the sheet */}}
  else{if(listening)micStop(true);inp.blur();if(sel)requestAnimationFrame(()=>{try{cardPos()}catch(e){}})}save();requestAnimationFrame(()=>{try{frame()}catch(e){}})}
-function post(role,html,cls){const d=document.createElement("div");d.className=cls||("m "+role);d.innerHTML=html;log.appendChild(d);hist.push(d.outerHTML);log.scrollTo({top:log.scrollHeight,behavior:"smooth"});return d}
+function post(role,html,cls){if(role==="a"&&vrT)setTimeout(vrTime,0);const d=document.createElement("div");d.className=cls||("m "+role);d.innerHTML=html;log.appendChild(d);hist.push(d.outerHTML);log.scrollTo({top:log.scrollHeight,behavior:"smooth"});return d}
 function chipsRow(list){if(!list.length)return;const h=list.map(c=>c.q?`<button type="button" data-q="${esc(c.q)}">${esc(c.q)}</button>`:`<button type="button" data-a="${esc(c.a)}">${esc(c.l)}</button>`).join("");post("a",h,"ch")}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function plotCard(n){const u=byN[n];if(!u)return;const v=V[u.ty];
