@@ -28,7 +28,7 @@ const G={
  mClick:sv(MOUSE+'<path d="M12 3v5.500M7.500 8.500h9"/><path class="gb" d="M12 3.200A4.300 4.300 0 0 0 7.700 7.500v.8H12z" fill="currentColor" stroke="none"/>'),
  fDrag:sv('<path d="M3 12h18M3 12l2.200-2M3 12l2.200 2M21 12l-2.200-2M21 12l-2.200 2" opacity=".5"/><circle class="gx" cx="12" cy="12" r="3.600" fill="currentColor" stroke="none"/>'),
  fPinch:sv('<circle class="gp1" cx="9" cy="15" r="3.200" fill="currentColor" stroke="none"/><circle class="gp2" cx="15" cy="9" r="3.200" fill="currentColor" stroke="none"/><path d="M4 20l2.500-2.500M20 4l-2.500 2.500" opacity=".5"/>'),
- fTap:sv('<circle cx="12" cy="12" r="3.400" fill="currentColor" stroke="none"/><circle class="gr" cx="12" cy="12" r="4.500"/><circle class="gr gr2" cx="12" cy="12" r="4.500"/>')
+ fTap:sv('<circle cx="12" cy="12" r="3.400" fill="currentColor" stroke="none"/><circle class="gdr" cx="12" cy="12" r="4.500"/><circle class="gdr gdr2" cx="12" cy="12" r="4.500"/>')
 };
 const GEST={mouse:["mDrag","mWheel","mClick"],phone:["fDrag","fPinch","fTap"],touch:["fDrag","fPinch","fTap"]};
 const GT={
@@ -112,10 +112,10 @@ const css=document.createElement("style");css.textContent=`
 .gb{animation:gdB 1.400s steps(1) infinite}@keyframes gdB{0%,45%{opacity:1}46%,100%{opacity:.15}}
 .gp1{animation:gdQ1 1.800s ease-in-out infinite}.gp2{animation:gdQ2 1.800s ease-in-out infinite}
 @keyframes gdQ1{0%,100%{transform:translate(1.800px,-1.800px)}50%{transform:translate(-2.200px,2.200px)}}@keyframes gdQ2{0%,100%{transform:translate(-1.800px,1.800px)}50%{transform:translate(2.200px,-2.200px)}}
-.gr{transform-origin:12px 12px;animation:gdR 1.600s ease-out infinite}.gr2{animation-delay:.8s}@keyframes gdR{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.300);opacity:0}}
+.gdr{transform-origin:12px 12px;animation:gdR 1.600s ease-out infinite}.gdr2{animation-delay:.8s}@keyframes gdR{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.300);opacity:0}}
 [dir=rtl] #gdC{letter-spacing:0}
 #gdQ svg{width:16px;height:16px}
-@media (prefers-reduced-motion:reduce){#gdH,#gdC,#gdK{transition:opacity .2s!important}#gdH:after,.gx,.gw,.gb,.gp1,.gp2,.gr,#gdC .gs div,#gdC .in>*,#gdC .gi{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#gdH,#gdC,#gdK{transition:opacity .2s!important}#gdH:after,.gx,.gw,.gb,.gp1,.gp2,.gdr,#gdC .gs div,#gdC .in>*,#gdC .gi{animation:none!important}}
 @media print{#gd{display:none}}`;
 document.head.appendChild(css);
 let el,hole,card,caret,i=0,steps=[],open=false,mo;
