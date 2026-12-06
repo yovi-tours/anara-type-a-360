@@ -1,3 +1,5 @@
+/* Prices: false shows every villa as "Price on request" across the platform, copilot and AI. Set true when final prices are approved. */
+window.ANARA_PRICES=false;
 /* ANALYTICS — paste the IDs here when the accounts exist; empty = off.
    ga4: Google Analytics 4 measurement ID (G-XXXXXXXXXX) · clarity: Microsoft Clarity project ID (heatmaps + session replays)
    Add ?debug=1 to any page URL to see every event in the browser console. */
