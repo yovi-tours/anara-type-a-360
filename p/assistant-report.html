@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Anara Assistant Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1208;--card:#171b0d;--line:#f3f1e71f;--ink:#f3f1e7;--ink2:#f3f1e7b8;--ink3:#f3f1e780;--gold:#d9cfa6;--ok:#7fa84a;--warn:#d9a94a;--bad:#d9534f;--f:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:24px;font-weight:600;margin:0 0 4px}.sub{color:var(--ink3);font-size:13.5px;margin:0 0 22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;align-items:center}
+select,button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;height:38px;padding:0 12px}
+button{cursor:pointer}button.g{background:linear-gradient(180deg,#d9cfa6,#b3a674);color:#12150a;border:0;font-weight:600}
+input{flex:1;min-width:160px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font-size:26px;font-weight:600;font-feature-settings:"tnum"}.tile span{font-size:12.5px;color:var(--ink3)}
+.tile.bad b{color:var(--bad)}.tile.warn b{color:var(--warn)}.tile.ok b{color:var(--ok)}
+h2{font-size:15px;font-weight:600;margin:26px 0 10px;color:var(--gold)}
+.sess{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.sess>header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.sess>header b{color:var(--ink);font-weight:600}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:#ffffff14;color:var(--ink2)}
+.pill.MP{background:#d9cfa62e;color:var(--gold)}.pill.unk{background:#d9534f33;color:#f0a09d}.pill.off{background:#d9a94a33;color:#e9c98a}.pill.ai{background:#5b8bd933;color:#a9c4ee}.pill.up{background:#7fa84a33;color:#b5d58c}.pill.dn{background:#d9534f33;color:#f0a09d}
+.row{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:10px 14px;border-bottom:1px solid #f3f1e70f;font-size:14px}.row:last-child{border-bottom:0}
+.row time{color:var(--ink3);font-size:12px;font-feature-settings:"tnum";padding-top:2px}
+.q{font-weight:500}.a{color:var(--ink2);margin-top:2px}.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+[dir=rtl]{text-align:right}
+.empty{padding:40px 0;text-align:center;color:var(--ink3)}
+.note{font-size:12.5px;color:var(--ink3);margin-top:26px}
+@media (max-width:600px){.row{grid-template-columns:1fr}.row time{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Anara Assistant Report</h1>
+<p class="sub">Every question asked to the masterplan copilot and the three villa tour assistants. Phone numbers and emails are masked. Answers show their first 90 characters.</p>
+<div class="bar">
+ <select id="days"><option value="1">Today and yesterday</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+ <select id="who"><option value="">All assistants</option><option value="MP">Masterplan copilot</option><option value="A">Shurooq tour</option><option value="D">Dhai tour</option><option value="F">Fajr tour</option><option value="?">Tour (villa not recorded)</option></select>
+ <select id="kind"><option value="">All answers</option><option value="issue">Needs attention</option><option value="unk">Unknown</option><option value="off">Off topic</option><option value="ai">AI fallback</option><option value="rule">Rule</option><option value="dn">Thumbs down</option></select>
+ <select id="lng"><option value="">Both languages</option><option value="ar">Arabic</option><option value="en">English</option></select>
+ <input id="find" placeholder="Search questions">
+ <button class="g" id="reload">Refresh</button>
+ <button id="csv">Download CSV</button>
+</div>
+<div class="tiles" id="tiles"></div>
+<h2 id="h2"></h2>
+<div id="list"><div class="empty">Loading…</div></div>
+<p class="note" id="note"></p>
+</div>
+<script>
+const API="https://anara-guide.yovitech.workers.dev/report";
+const NAME={MP:"Masterplan copilot",A:"Shurooq tour",D:"Dhai tour",F:"Fajr tour","?":"Tour"};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let ROWS=[];
+function norm(x){const r=String(x.r||"");let who="?",room=r,voice=false;const p=r.split(":");
+ if(r==="masterplan"){who="MP";room=""}else if(["MP","A","D","F"].includes(p[0])){who=p[0];room=p[1]||"";voice=p[2]==="v"}
+ if(who==="MP"&&room==="plan")room="";
+ const id=String(x.id||"");const sid=/^z[a-z0-9]{5}/.test(id)?id.slice(0,6):"";
+ return Object.assign({},x,{who,room,voice,sid,ar:x.l==="ar",when:new Date(x.t+":00Z")})}
+async function load(){$("#list").innerHTML='<div class="empty">Loading…</div>';
+ try{const j=await fetch(API+"?days="+$("#days").value+"&_="+Date.now()).then(r=>r.json());ROWS=(j.rows||[]).map(norm).sort((a,b)=>b.when-a.when);draw()}
+ catch(e){$("#list").innerHTML='<div class="empty">The report could not be loaded. Please refresh in a moment.</div>'}}
+function pass(x){const w=$("#who").value,k=$("#kind").value,l=$("#lng").value,f=$("#find").value.trim().toLowerCase();
+ if(w&&x.who!==w)return false;if(l&&x.l!==l)return false;
+ if(k==="issue"&&!(x.s==="unk"||x.fb===-1))return false;if(k==="dn"&&x.fb!==-1)return false;if(["unk","off","ai","rule"].includes(k)&&x.s!==k)return false;
+ if(f&&!(String(x.q||"").toLowerCase().includes(f)||String(x.a||"").toLowerCase().includes(f)))return false;return true}
+const fmtT=d=>d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+const fmtD=d=>d.toLocaleDateString([], {weekday:"short",day:"numeric",month:"short"});
+function draw(){const L=ROWS.filter(pass);const c=f=>L.filter(f).length;
+ $("#tiles").innerHTML=[["Questions",L.length,""],["Masterplan",c(x=>x.who==="MP"),""],["Tours",c(x=>x.who!=="MP"),""],["Unknown",c(x=>x.s==="unk"),c(x=>x.s==="unk")?"bad":""],["Off topic",c(x=>x.s==="off"),""],["AI fallback",c(x=>x.s==="ai"),""],["Thumbs up",c(x=>x.fb===1),"ok"],["Thumbs down",c(x=>x.fb===-1),c(x=>x.fb===-1)?"bad":""],["By voice",c(x=>x.voice),""]].map(t=>`<div class="tile ${t[2]}"><b>${t[1]}</b><span>${t[0]}</span></div>`).join("");
+ /* group into visitor sessions: by session code when present, otherwise by assistant and a 20 minute gap */
+ const G=[];const key={};
+ L.slice().reverse().forEach(x=>{let g;if(x.sid){g=key[x.sid];if(!g){g=key[x.sid]={sid:x.sid,rows:[]};G.push(g)}}else{g=G.slice().reverse().find(y=>!y.sid&&y.who===x.who&&x.when-y.rows[y.rows.length-1].when<20*60e3);if(!g){g={sid:"",who:x.who,rows:[]};G.push(g)}}g.rows.push(x)});
+ G.reverse();
+ $("#h2").textContent=G.length?`${G.length} session${G.length>1?"s":""}, newest first`:"";
+ $("#list").innerHTML=G.length?G.map(g=>{const r=g.rows,whos=[...new Set(r.map(x=>x.who))],bad=r.filter(x=>x.s==="unk"||x.fb===-1).length;
+  return `<section class="sess"><header><b>${fmtD(r[0].when)} · ${fmtT(r[0].when)}${r.length>1?" to "+fmtT(r[r.length-1].when):""}</b>${whos.map(w=>`<span class="pill ${w}">${NAME[w]}</span>`).join("")}<span>${r.length} question${r.length>1?"s":""}</span>${bad?`<span class="pill unk">${bad} to review</span>`:""}${g.sid?`<span>session ${g.sid.slice(1)}</span>`:"<span>session not recorded</span>"}</header>${r.map(x=>`<div class="row"><time>${fmtT(x.when)}</time><div dir="${x.ar?"rtl":"ltr"}"><div class="q">${esc(x.q)}</div><div class="a">${esc(x.a)}${String(x.a||"").length>=90?"…":""}</div><div class="meta" dir="ltr">${whos.length>1?`<span class="pill ${x.who}">${NAME[x.who]}</span>`:""}${x.room?`<span class="pill">${esc(x.who==="MP"?"plot "+x.room:x.room)}</span>`:""}<span class="pill ${x.s==="unk"?"unk":x.s==="off"?"off":x.s==="ai"?"ai":""}">${{rule:"rule",ai:"AI fallback",unk:"unknown",off:"off topic"}[x.s]||esc(x.s||"")}</span>${x.voice?'<span class="pill">voice</span>':""}${x.fb===1?'<span class="pill up">thumbs up</span>':x.fb===-1?'<span class="pill dn">thumbs down</span>':""}</div></div></div>`).join("")}</section>`}).join(""):'<div class="empty">No questions match these filters.</div>';
+ $("#note").textContent="Times are shown in your local time. Sessions recorded before 6 December 2026 have no villa or session code and are grouped by time."}
+function csv(){const L=ROWS.filter(pass);const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';
+ const t="﻿"+["time_utc,assistant,place,session,language,answered_by,voice,feedback,question,answer"].concat(L.map(x=>[x.t,NAME[x.who],x.room,x.sid.slice(1),x.l,x.s,x.voice?"voice":"typed",x.fb===1?"up":x.fb===-1?"down":"",x.q,x.a].map(q).join(","))).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="Anara assistant report.csv";a.click()}
+["days"].forEach(i=>$("#"+i).onchange=load);["who","kind","lng"].forEach(i=>$("#"+i).onchange=draw);$("#find").oninput=draw;$("#reload").onclick=load;$("#csv").onclick=csv;load();
+</script>
+</body>
+</html>
