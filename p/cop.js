@@ -552,32 +552,34 @@ let VR=null;
 function vrHint(ML,ar,en){clearTimeout(vrHint.t);inp.placeholder=ML==="ar"?ar:en;vrHint.t=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)}
 function vrUI(on,ML){listening=on?1:0;micB.setAttribute("aria-pressed",on?"true":"false");document.body.classList.toggle("copL",!!on);if(on){inp.value="";inp.placeholder=ML==="ar"?"أسمعك… تكلّم، وأرسل لحالي إذا سكتّ":"Listening… speak, I send when you pause"}else inp.placeholder=UI().ph}
 async function vrStart(){if(VR){vrStop();return}
- const ML=micLang();let st,ac0=null;try{const AC=window.AudioContext||window.webkitAudioContext;ac0=new AC();ac0.resume&&ac0.resume()}catch(e){}VR={pending:1};vrUI(1,ML);
+ const ML=micLang();let st,ac0=null;VR={pending:1};vrUI(1,ML);
  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VR=null;vrUI(0);post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);return}
- if(!VR||!VR.pending){st.getTracks().forEach(t=>t.stop());try{ac0&&ac0.close()}catch(e){}return}
+ if(!VR||!VR.pending){st.getTracks().forEach(t=>t.stop());return}
+ /* the level meter is made after the mic is open: made earlier, iPhone can record silence */
+ try{const AC=window.AudioContext||window.webkitAudioContext;ac0=new AC();ac0.resume&&ac0.resume()}catch(e){}
  const mt=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
  let mr;try{mr=new MediaRecorder(st,Object.assign({audioBitsPerSecond:32000},mt?{mimeType:mt}:{}))}catch(e){st.getTracks().forEach(t=>t.stop());VR=null;vrUI(0);return}
- const v={mr,st,ch:[],ML,spoke:0,cancel:0,an:0};VR=v;
+ const v={mr,st,ch:[],ML,spoke:0,cancel:0,an:0,t0:Date.now()};VR=v;
  mr.ondataavailable=e=>{if(e.data&&e.data.size)v.ch.push(e.data)};
  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());try{v.ac&&v.ac.close()}catch(e){}if(!v.cancel)vrSend(v)};
  const t0=Date.now();
  try{const ac=ac0;if(!ac)throw 0;v.ac=ac;if(ac.state==='suspended')ac.resume();const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf=0,flat=1;v.an=1;
   v.iv=setInterval(()=>{if(VR!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0,mx=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x;if(x&&flat)flat=0}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
-   if(flat&&now-t0>1200){v.an=0;clearInterval(v.iv);inp.placeholder=ML==='ar'?'أسمعك… اضغط المايك إذا خلصت':'Listening… tap the mic when done';v.to=setTimeout(()=>{if(VR===v)vrStop()},6000);return}
+   if(flat&&now-t0>1200){v.an=0;clearInterval(v.iv);inp.placeholder=ML==='ar'?'أسمعك… اضغط المايك إذا خلصت':'Listening… tap the mic when done';v.to=setTimeout(()=>{if(VR===v)vrStop()},7000);return}
    if(now-t0<350){floor+=rms;nf++;return}const fl=nf?floor/nf:0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
    if(rms>on){loud+=dt;if(loud>120)v.spoke=1;quiet=0}else if(rms<off){quiet+=dt;loud=Math.max(0,loud-dt)}
-   if((v.spoke&&quiet>950)||(!v.spoke&&now-t0>6500)||now-t0>12000)vrStop()},80)}
+   if((v.spoke&&quiet>950)||(!v.spoke&&now-t0>8000)||now-t0>12000)vrStop()},80)}
  catch(e){v.to=setTimeout(()=>{if(VR===v)vrStop()},8000)}
  try{mr.start(250)}catch(e){vrStop(1)}}
 function vrStop(cancel){const v=VR;VR=null;vrUI(0);if(!v)return;if(v.pending){return}clearInterval(v.iv);clearTimeout(v.to);v.cancel=cancel?1:0;try{v.mr.state!=="inactive"?v.mr.stop():v.mr.onstop()}catch(e){try{v.st.getTracks().forEach(t=>t.stop())}catch(_){}}}
+function vrDbg(v,why){try{const d=document.createElement("div");d.style.cssText="font:11px/1.3 var(--f,system-ui);opacity:.55;padding:2px 14px";d.textContent="voice check: "+why+" · "+(v.dbg||"");log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
 async function vrSend(v){const ML=v.ML,miss=()=>vrHint(ML,"ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.");
- if(v.an&&!v.spoke)return miss();
- const blob=new Blob(v.ch,{type:(v.mr.mimeType||"audio/mp4")});if(blob.size<1200)return miss();
+ const blob=new Blob(v.ch,{type:(v.mr.mimeType||"audio/mp4")});v.dbg="kb "+Math.round(blob.size/1024)+" · "+(blob.type||"?")+" · meter "+(v.an?"on":"off")+(v.spoke?" · voice":"")+" · "+Math.round((Date.now()-v.t0)/100)/10+"s";if(blob.size<300){vrDbg(v,"empty");return miss()}
  inp.placeholder=ML==="ar"?"لحظة…":"One moment…";
  let b64="";try{b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)})}catch(e){return miss()}
- let t="";try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,lang:ML}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim()}}catch(e){}
+ let t="",er="";try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,lang:ML}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim();er=j.e||j.why||""}else er="http "+res.status}catch(e){er=String(e).slice(0,60)}
  inp.placeholder=UI().ph;
- if(!t||/^[\s.…,"']*$/.test(t))return miss();
+ if(!t||/^[\s.…,"']*$/.test(t)){vrDbg(v,er||"no words");return miss()}
  if(!busy)ask(t,1)}
 function micStart(){if(useVR()){vrStart();return}if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
  const prev=rec;micStop(true);let r1;try{r1=micStart.R||(micStart.R=new SR())}catch(e){return}const my=(micStart.n=(micStart.n||0)+1);rec=r1;r1.t0=Date.now();const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
