@@ -2974,9 +2974,40 @@ function askRest(raw,a){lastOffer=a.offer||null;try{if(!lastOffer&&a.say){const 
 function sugs(){const R=L[askL],list=$("askLog").children.length?R.sugR:R.sug0;$("askSug").innerHTML="";list.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.onclick=()=>ask(s);$("askSug").appendChild(b)})}
 /* speech in */
 window.__askBack=()=>{openAsk();try{clearInterval(askPeek.iv);askPeek(false)}catch(e){}const t=BANK[askL].noProb;if(t){bubble("aa",t);askSay(t)}};window.__probe=c=>{const lo=lastOffer,om=askMood,on=window._offN;try{return answerAll(c)}finally{lastOffer=lo;askMood=om;window._offN=on}};
-function micStop(hard){window.__micEndT=Date.now();const r=rec;listening=false;$("askMic").setAttribute("aria-pressed","false");if(r){try{if(hard){r.onresult=null;r.onend=null;r.onerror=null;r.abort()}else r.stop()}catch(e){}}if(hard)rec=null;try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(x){}}
+function micStop(hard){if(TV){tvStop(hard);return}window.__micEndT=Date.now();const r=rec;listening=false;$("askMic").setAttribute("aria-pressed","false");if(r){try{if(hard){r.onresult=null;r.onend=null;r.onerror=null;r.abort()}else r.stop()}catch(e){}}if(hard)rec=null;try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(x){}}
 window.__micOff=()=>{if(listening)micStop(1)};window.__isListening=()=>listening;addEventListener("pagehide",()=>{try{micStop(1)}catch(e){}});document.addEventListener("visibilitychange",()=>{if(document.hidden)try{micStop(1)}catch(e){}});
-function micStart(){try{askPeek(false)}catch(e){}if(!SR){toast(L[askL].noSR);return}
+/* voice in: record the question and transcribe it on the server, which detects Arabic or English by itself (works on iPhone too) */
+const TV_OK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext));
+let TV=null;
+function tvUI(on){listening=!!on;$("askMic").setAttribute("aria-pressed",on?"true":"false");$("askIn").placeholder=on?L[askL].listen:L[askL].ph;if(on)$("askIn").value=""}
+async function tvStart(){if(TV){tvStop();return}try{askPeek(false)}catch(e){}try{voStop()}catch(x){}try{TTS&&TTS.cancel()}catch(e){}
+ TV={pending:1};tvUI(1);let st;
+ try{try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(x){}st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){TV=null;tvUI(0);toast(L[askL].noSR);return}
+ if(!TV||!TV.pending){st.getTracks().forEach(t=>t.stop());return}
+ let ac;try{const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();ac.resume&&ac.resume()}catch(e){st.getTracks().forEach(t=>t.stop());TV=null;tvUI(0);return}
+ const v={st,ac,pcm:[],sr:ac.sampleRate,spoke:0,t0:Date.now()};TV=v;try{duck(true)}catch(e){}
+ const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);
+ try{const sp=ac.createScriptProcessor(4096,1,1);sp.onaudioprocess=e=>{if(!v.stopped)v.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(sp);sp.connect(ac.destination)}catch(e){}
+ const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf=0;
+ v.iv=setInterval(()=>{if(TV!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
+  if(now-v.t0<350){floor+=rms;nf++;return}const fl=nf?floor/nf:0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
+  if(rms>on){loud+=dt;if(loud>120)v.spoke=1;quiet=0;const k=v.pcm.length;if(v.s0==null)v.s0=k;v.s1=k}else if(rms<off){quiet+=dt;loud=Math.max(0,loud-dt)}
+  if((v.spoke&&quiet>750)||(!v.spoke&&now-v.t0>8000)||now-v.t0>12000)tvStop()},80)}
+function tvStop(cancel){const v=TV;TV=null;tvUI(0);if(!v||v.pending)return;v.stopped=1;clearInterval(v.iv);try{v.st.getTracks().forEach(t=>t.stop())}catch(e){}try{v.ac.close()}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(x){}window.__micEndT=Date.now();if(!cancel)tvSend(v)}
+function tvWav(v){let P=v.pcm;if(v.spoke&&v.s0!=null){const a=Math.max(0,v.s0-4),b=Math.min(P.length,(v.s1||P.length)+4);if(b-a>3)P=P.slice(a,b)}let n=0;for(const c of P)n+=c.length;const all=new Float32Array(n);let o=0;for(const c of P){all.set(c,o);o+=c.length}
+ const R=16000,k=v.sr/R,m=Math.floor(n/k),buf=new ArrayBuffer(44+m*2),dv=new DataView(buf);const w=(p,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(p+i,t.charCodeAt(i))};
+ w(0,"RIFF");dv.setUint32(4,36+m*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,R,true);dv.setUint32(28,R*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,m*2,true);
+ for(let i=0;i<m;i++){const a=Math.floor(i*k),b=Math.min(n,Math.floor((i+1)*k));let s=0;for(let j=a;j<b;j++)s+=all[j];s=s/Math.max(1,b-a);dv.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*32767,true)}
+ return new Blob([buf],{type:"audio/wav"})}
+async function tvSend(v){const ar=askL==="ar",miss=()=>{$("askIn").placeholder=ar?"ما سمعت شي، اضغط المايك وتكلّم.":"I did not hear anything. Tap the mic and speak.";setTimeout(()=>{if(!listening)$("askIn").placeholder=L[askL].ph},4000)};
+ if(v.pcm.length<3)return miss();
+ $("askIn").placeholder=ar?"لحظة…":"One moment…";
+ let t="";try{const blob=tvWav(v);const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)});
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch("https://anara-guide.yovitech.workers.dev/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:"audio/wav",lang:askL}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim()}}catch(e){}
+ $("askIn").placeholder=L[askL].ph;
+ if(!t||/^[\s.…,"']*$/.test(t))return miss();
+ window.__viaMic=1;ask(t)}
+function micStart(){if(TV_OK){tvStart();return}try{askPeek(false)}catch(e){}if(!SR){toast(L[askL].noSR);return}
   if(TTS)try{TTS.cancel();if(!voiceOK){TTS.speak(new SpeechSynthesisUtterance(" "));voiceOK=true}}catch(e){}
   rec=new SR();rec.lang=askL==="ar"?"ar-SA-u-nu-latn":"en-US";rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;try{voStop()}catch(x){}let live=null,final="";
   rec.onresult=e=>{let t2="";final="";for(const r of e.results){if(r.isFinal){let best=r[0].transcript;try{for(let j=0;j<r.length;j++){const c=r[j].transcript,lo=lastOffer,om=askMood,on=window._offN;let aa;try{aa=answerAll(c)}finally{lastOffer=lo;askMood=om;window._offN=on}if(aa&&aa.say&&!aa.unk&&!aa.off){best=c;break}}}catch(x){}final+=best}else t2+=r[0].transcript}
@@ -2992,10 +3023,10 @@ function closeAsk(){if(listening)micStop(1);clearTimeout(askVT);$("askPop").hidd
 window.closeAsk=closeAsk;
 $("bAsk").onclick=e=>{e.stopPropagation();$("askPop").hidden?openAsk():closeAsk()};
 $("askX").onclick=closeAsk;
-$("askMic").onclick=()=>listening?micStop():micStart();
+$("askMic").onclick=()=>TV?tvStop():(listening?micStop():micStart());
 $("askForm").onsubmit=e=>{e.preventDefault();const v=$("askIn").value;$("askIn").value="";ask(v)};
 $("askPop").addEventListener("pointerdown",e=>{e.stopPropagation();if($("askPop").classList.contains("peek"))askPeek(false)});
-if(!SR)$("askMic").hidden=true;
+if(!SR&&!TV_OK)$("askMic").hidden=true;
 if(TTS&&TTS.onvoiceschanged!==undefined)TTS.onvoiceschanged=()=>{};
 const _ui=ui;ui=function(){_ui.apply(this,arguments);try{$("bAskTxt").textContent=L[lang].btn;$("bAsk").setAttribute("aria-label",L[lang].title)}catch(e){}};
 try{$("bAskTxt").textContent=L[lang].btn;$("bAsk").setAttribute("aria-label",L[lang].title)}catch(e){}
