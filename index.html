@@ -3031,6 +3031,8 @@ function __askLang(raw){const ar=(raw.match(/[؀-ۿ]/g)||[]).length,en=(raw.matc
 function __reword(raw){try{const q=norm(raw),ar=/[\u0600-\u06FF]/.test(raw);
   /* "where is the link", "how do I share" → the share answer, never the guided tour or the minimise rule */
   if(/رابط|لينك|(^| )link( |$)|شارك|اشارك|مشاركه|(^| )share( |$)|ارسل(ها|ه)? ل|send (it|this) to/.test(q)&&!/جوله موجه|guided|بروشور|brochure|مخطط|plan|مواصفات|spec|سعر|price|عرض|offer|رقم|number|واتس|whats/.test(q))return ar?"ارسل لي الرابط":"send me the link";
+  /* size of a door, window or opening: nothing in the schedule, so hand over the ruler (never a room size, a street width or a price) */
+  if(/باب|ابواب|شباك|نافذه|فتحه|(^| )(door|doors|window|doorway|opening)( |$)/.test(q)&&/عرض|طول|ارتفاع|مساحه|مقاس|قياس|تقيس|قيس|كم متر|بالمتر|wide|width|height|high|tall|size|measure|how big/.test(q))return ar?"قيس لي الجدار":"measure the wall for me";
   /* doors as a product question (material, type, quality, "I am asking about the doors") → the specification answer */
   if(/ابواب|الباب|(^| )باب( |$)|doors?( |$)/.test(q)&&/اسال(ك)? عن|asking about|made of|مصنوع|خشب|حديد|المنيوم|نوع|نوعيه|جوده|ماده|مواد|material|quality|what kind|type of|مصفح|steel|wood/.test(q)&&!/وين|where|افتح|open|ودني|خذني|take me/.test(q))return ar?"التشطيبات خشب ولا حديد":"what are the finishes";
   }catch(e){}return raw}
