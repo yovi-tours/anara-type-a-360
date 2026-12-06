@@ -613,7 +613,7 @@ const AIU="https://anara-guide.yovitech.workers.dev/ask";let AIH=[];
 async function aiAsk(q){const lng=isAr(q)?"ar":"en";let j=null;try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);let u="x";try{u=localStorage.getItem("anara-uid")||"x"}catch(e){}
   const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,lang:lng,hist:AIH.slice(-6),sel:sel||0,u}),signal:ac.signal});clearTimeout(tm);if(res.ok)j=await res.json()}catch(e){}
  if(!j||j.off||!j.say||j.topic==="unknown")return null;
- L=lng;const r=R();r.ai=1;r.t.push(j.say);AIH.push({r:"u",t:q},{r:"a",t:j.say});AIH=AIH.slice(-8);
+ L=lng;j.say=String(j.say).replace(/\s*[(（](?:شروق|ضي|فجر|Shurooq|Dhai|Fajr|[ADF])[)）]/g,"").replace(/(?:\b(?:model|Model)|نموذج|النموذج)\s+([ADF])\b(?:\s*(?:Shurooq|Dhai|Fajr|شروق|ضي|فجر))?/g,(m,k)=>(lng==="ar"?"نموذج "+V[k].ar:V[k].en)).replace(/\s{2,}/g," ").trim();const r=R();r.ai=1;r.t.push(j.say);AIH.push({r:"u",t:q},{r:"a",t:j.say});AIH=AIH.slice(-8);
  if(j.topic==="blocked"){r.chips.push(SALES());return r}
  const p=(j.plots||[]).filter(n=>byN[n]);
  if(p.length===1){lastPlot=p[0];r.run.push(()=>showPlot(p[0]));if(mob())r.cards.push(p[0])}

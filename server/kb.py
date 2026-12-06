@@ -14,6 +14,13 @@ for a,e in pairs:
 for m in re.finditer(r'\["\w+","[^"]+",(\d+),"([^"]+)","([^"]+)"\]',cop[cop.index('const DRIVE'):cop.index('const DRIVE')+3000]):
     facts.append(f'{m.group(3)} is about {m.group(1)} minutes by car from Anara.')
 U=json.load(open(S+'mp/units.json'))['u'];nd=json.load(open(S+'mp/near.json'))
+NM={'A':('Shurooq','شروق',5,388.88),'D':('Dhai','ضي',4,274.78),'F':('Fajr','فجر',5,346.13)}
+for k,(en,ar,b,nsa) in NM.items():
+    lands=[x[4] for x in U if x[1]==k]
+    if k=='F': facts.append(f'Fajr ({ar}) is a duplex: two identical units on one plot, each unit with {b} bedrooms and a saleable area of about {round(nsa)} m2, so together about {round(2*nsa)} m2. Three floors. | فجر دوبلكس: وحدتان، كل وحدة {b} غرف نوم ومساحتها البيعية حوالي {round(nsa)} م²')
+    else: facts.append(f'{en} ({ar}) is a single villa with {b} bedrooms, three floors, saleable area about {round(nsa)} m2. | {ar}: {b} غرف نوم، ثلاثة أدوار، والمساحة البيعية حوالي {round(nsa)} م²')
+    facts.append(f'{en} land areas range from {round(min(lands))} to {round(max(lands))} m2 across {len(lands)} plots.')
+facts.append('Plot 2391 has two villas on one plot: a Shurooq and a Dhai.')
 K=nd['k']
 rows=[]
 for a in U:

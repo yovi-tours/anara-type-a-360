@@ -1,11 +1,11 @@
 /* Anara masterplan copilot: AI fallback for questions the on-page rules cannot answer.
    Claude Haiku via the ANTHROPIC_API_KEY secret. Monthly cap in KV (key ai:YYYY-MM, US$), default 4.5 (env AI_CAP).
    Kill switch: env AI_OFF = "1". Facts come only from /p/mp/ai_kb.json on the platform. */
-var ASKV = "a1", ASKKB = null, ASKKBT = 0, ASKSET = null;
+var ASKV = "a3", ASKKB = null, ASKKBT = 0, ASKSET = null;
 var ASKN = function (s) { return String(s || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[ً-ْـ]/g, "") };
 var ASKBLOCK = /(روشن|دار الاركان|رتال|سعيدان|اجدان|رافال|ليدار|الماجديه|جبل عمر|نيوم|القديه|المربع الجديد|الوطنيه للاسكان|ذاخر|سمايه|مبتكرون|حيازه|دار العز|المشاريع الاولي|العضيب|الجهات الاربعه|عنان فيو|بن سعيدان|\broshn\b|dar ?al ?arkan|\bretal\b|saedan|\bajdan\b|\brafal\b|\bledar\b|\bosus\b|majdiah|\bemaar\b|jabal omar|\bneom\b|qiddiya|new murabba|national housing|\bnhc\b|\bsedra\b|thakher|waheej|smayah|ezdihar|jewar|mobtakeron|heyazah|dar al ?ezz|first projects|odhaib|saudi ?4d|سياس|انتخاب|(?:^|\s)حزب|الحرب|اسرائيل|ايران|فلسطين|غزه|ترامب|بايدن|ارهاب|ولي العهد|شيعه|(?:^|\s)سني(?:\s|$)|مذهب|فتوي|حلال|حرام|كافر|الحاد|ملحد|مسيحي|نصراني|يهود|politic|election|\bwar\b|israel|\biran\b|palestin|\bgaza\b|trump|biden|terror|religio|christian|jewish|\bsunni\b|\bshia\b|halal|haram|atheis|crown prince)/;
 var ASKOFF = { ar: "طال عمرك، أنا هنا أساعدك في مشروع أنارا فقط. ولأي شيء ثاني، فريق المبيعات يسعدهم يخدمونك.", en: "I am here to help with the Anara project only. For anything else, the sales team will be happy to help." };
-var ASKNUM = /(\d[\d,.٬]*\s*(ر\.?\s?س|ريال|sar|riyal|م²|م2|m²|m2|sqm|متر مربع|square|k\b|الف|ألف|مليون|million))|(\d{1,3}[,٬]\d{3})|\d{5,}/i;
+var ASKNUM = /(\d[\d,.٬]*\s*(م²|م2|m²|m2|sqm|متر مربع|square|k\b))|(\d{1,3}[,٬]\d{3})|\d{5,}|مليون|ملايين|(?:^|\s)(?:ألف|الف|آلاف)(?:\s|$)|million|thousand|riyal|ريال|\bsar\b|ر\.\s?س|\.\.\.|…/i;
 async function askKB() {
   if (ASKKB && Date.now() - ASKKBT < 600e3) return ASKKB;
   var r = await fetch("https://anara-8c6.pages.dev/p/mp/ai_kb.json?v=" + Math.floor(Date.now() / 600e3), { cf: { cacheTtl: 300 } });
@@ -19,7 +19,7 @@ var ASKRULES = "You are Yovi, the sales assistant on the online sales platform o
   "4. Truth: use only FACTS and PLOTS. If they do not answer, set topic unknown and leave say empty; never guess. Payment plans, discounts, financing, deposits, handover, readiness, visits, brochures, documents, contractor and warranties go to the sales team: action sales.\n" +
   "5. Wording: floor areas are 'saleable area' ('المساحة البيعية'); plot sizes are 'land area' ('مساحة الأرض'); the light well is 'المنور'; villas have three floors ('ثلاثة أدوار'). If asked who the developer is, say exactly 'أنارا من تطوير شركة سمو العقارية طال عمرك.' or 'Anara is developed by Sumou Real Estate Company.'\n" +
   "6. Plots: choose from PLOTS. Prefer status a (available) unless the visitor asks for reserved or sold. Return up to 6 plot numbers, best match first, with action show_plots. If the visitor has a plot open, it is given in brackets before the question.\n" +
-  "7. Map: amenities inside Anara are mosque, wadi (Wadi Walk), spine (green spine), hub (community hub), retail, club (clubhouse and pool): action amenity. Districts NW (North-West) and SE (South-East): action zone. Models: A Shurooq (5 bedrooms), D Dhai (4 bedrooms), F Fajr (duplex, two units of 5 bedrooms each); to suggest a 360 tour use action tour with model. Registering interest: action register.\n" +
+  "7. Map: amenities inside Anara are mosque, wadi (Wadi Walk), spine (green spine), hub (community hub), retail, club (clubhouse and pool): action amenity. Districts NW (North-West) and SE (South-East): action zone. Models and the names you must use: A is Shurooq, شروق, 5 bedrooms; D is Dhai, ضي, 4 bedrooms; F is Fajr, فجر, a duplex of two units with 5 bedrooms each. Never show the codes A, D or F to the visitor. To suggest a 360 tour use action tour with model; in Arabic call it جولة 360. Decide before you write and never correct yourself inside the reply. Registering interest: action register.\n" +
   "PLOTS columns: number, model, status (a available, r reserved, s sold), district, land<m2>, nsa<saleable m2>, price in thousand SAR ('-' when not shown), face<entrance direction>, st<front street width m>, corner if corner, park<parking spaces>, then walking metres to mosque, wadi, spine, hub, retail, club.";
 var ASKTOOL = { name: "reply", description: "Reply to the visitor and optionally act on the masterplan.", input_schema: { type: "object", properties: {
   topic: { type: "string", enum: ["anara", "unknown", "off_topic", "competitor"] },
@@ -55,8 +55,8 @@ async function ASK(req, env) {
   var msgs = [];
   hist.forEach(function (m) { if (!msgs.length && m.role !== "user") return; if (msgs.length && msgs[msgs.length - 1].role === m.role) msgs[msgs.length - 1].content += "\n" + m.content; else msgs.push(m) });
   if (msgs.length && msgs[msgs.length - 1].role === "user") msgs.pop();
-  msgs.push({ role: "user", content: (sel ? "[Visitor has plot " + sel + " open] " : "") + q });
-  var body = { model: env.AI_MODEL || "claude-haiku-5-5", max_tokens: 400, temperature: 0, tools: [ASKTOOL], tool_choice: { type: "tool", name: "reply" },
+  msgs.push({ role: "user", content: (L === "en" ? "[Reply in English] " : "[رد بالعربي] ") + (sel ? "[Visitor has plot " + sel + " open] " : "") + q });
+  var body = { model: env.AI_MODEL || "claude-haiku-5-5", max_tokens: 400, tools: [ASKTOOL], tool_choice: { type: "tool", name: "reply" },
     system: [{ type: "text", text: ASKRULES }, { type: "text", text: "FACTS (English | Arabic)\n" + K.facts.join("\n") + "\nPLOTS\n" + K.plots, cache_control: { type: "ephemeral", ttl: "1h" } }], messages: msgs };
   var out = null, usage = null, err = "";
   for (var t = 0; t < 2 && !out; t++) {
