@@ -545,13 +545,15 @@ function micPaint(){const b=el.querySelector(".ml");if(!b)return;const to=cl()==
 function freshChat(){try{spotStop()}catch(e){}hist=[];log.innerHTML="";greeted=1;greet();log.scrollTop=0}
 function setChatLang(l){CL=l;L=l;micL="";labels();freshChat();save()}
 function micStart(){if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدعم الإدخال الصوتي. اكتب سؤالك طال عمرك.","This browser does not support voice input. Please type your question.")}</p>`);return}
- const prev=rec;micStop(true);let r1;try{r1=new SR()}catch(e){return}rec=r1;const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
+ const prev=rec;micStop(true);let r1;try{r1=new SR()}catch(e){return}rec=r1;r1.t0=Date.now();const ML=micLang();r1.lang=ML==="en"?"en-US":"ar-SA";r1.interimResults=true;r1.continuous=false;r1.maxAlternatives=4;let heard="",sent=0,live=0,tm=[];
  const hint=(ar,en)=>{clearTimeout(micStart.ht);inp.placeholder=ML==="ar"?ar:en;micStart.ht=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)};clearTimeout(micStart.ht);
  const done=()=>{tm.forEach(clearTimeout);if(rec===r1)rec=null;listening=0;micB.setAttribute("aria-pressed","false");document.body.classList.remove("copL");inp.placeholder=UI().ph};
  /* pick the reading the assistant understands best: plot numbers, models, filters */
  const best=res=>{let top="",sc=-1;for(let i=0;i<res.length;i++){const t=(res[i].transcript||"").trim();if(!t)continue;let k=0;try{const s=slots(nz(fixQ(t)));k=s.k*2+s.plots.length*3+(s.sup?2:0)}catch(e){}k+=(res[i].confidence||0)+(i===0?.3:0);if(k>sc){sc=k;top=t}}return top};
  r1.onstart=r1.onaudiostart=r1.onsoundstart=r1.onspeechstart=()=>{live=1};
- r1.onresult=e=>{if(rec!==r1)return;live=1;const x=e.results[e.results.length-1];if(!x)return;heard=(x.isFinal?best(x):(x[0]&&x[0].transcript||"")).trim()||heard;inp.value=heard};
+ r1.onresult=e=>{if(rec!==r1||sent)return;live=1;r1.t=Date.now();const x=e.results[e.results.length-1];if(!x)return;heard=(x.isFinal?best(x):(x[0]&&x[0].transcript||"")).trim()||heard;inp.value=heard;
+  /* iPhone often never fires end after a final phrase: finish here so the next tap starts fresh */
+  if(x.isFinal&&heard){sent=1;done();try{r1.onend=null;r1.onerror=null;r1.abort()}catch(_){}const v=heard.trim();inp.value="";if(v&&!busy){inp.placeholder=UI().ph;ask(v,1)}}};
  r1.onend=()=>{if(rec!==r1||sent)return;sent=1;done();const v=(heard||"").trim();inp.value="";if(v&&!busy){inp.placeholder=UI().ph;ask(v,1)}else if(!v)hint("ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.")};
  r1.onerror=e=>{if(rec!==r1)return;const c=e.error;if(c==="no-speech"||c==="aborted")return;/* onend follows and reports */
   sent=1;done();inp.value="";
@@ -562,7 +564,7 @@ function micStart(){if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدع
   else hint("ما ضبط الصوت. اضغط المايك مرة ثانية.","Voice did not start. Tap the mic again.")};
  const begin=retry=>{if(rec!==r1||listening)return;try{r1.start();listening=1;micB.setAttribute("aria-pressed","true");document.body.classList.add("copL");inp.value="";inp.placeholder=ML==="ar"?"أسمعك بالعربي… تكلّم":"Listening in English… speak now";
    tm.push(setTimeout(()=>{if(rec===r1&&!live&&!sent){sent=1;try{r1.onend=null;r1.abort()}catch(e){}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}},12000));
-   tm.push(setTimeout(()=>{if(rec===r1&&!sent){try{r1.stop()}catch(e){}}},15000))}
+   tm.push(setTimeout(()=>{if(rec===r1&&!sent){try{r1.stop()}catch(e){}setTimeout(()=>{if(rec===r1&&!sent&&r1.onend)r1.onend()},1500)}},15000))}
   catch(e){if(prev&&!retry){setTimeout(()=>begin(1),300);return}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}};
  /* a recognition that is still closing makes the next one fail, so give it a moment */
  begin()}
@@ -573,7 +575,7 @@ function build(){const st=document.createElement("style");st.textContent=CSS;doc
  el=document.createElement("section");el.id="cop";el.className="glass card";el.setAttribute("role","dialog");el.setAttribute("aria-label","Yovi");
  el.innerHTML=`<div class="hd"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><div><b></b><small></small></div><button class="x" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="log" aria-live="polite"></div><form autocomplete="off"><input type="text" enterkeyhint="send" maxlength="240"><button class="ml" type="button" aria-label="Voice language"></button><button class="mic" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="snd" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
  document.body.appendChild(el);log=el.querySelector(".log");inp=el.querySelector("input");
- el.querySelector(".x").onclick=()=>toggle(0);inp.addEventListener("keydown",e=>{if(listening&&e.key.length===1){const v=inp.value;micStop(true);inp.value="";inp.placeholder=UI().ph}});micB=el.querySelector(".mic");micB.onclick=()=>listening?micStop():micStart();
+ el.querySelector(".x").onclick=()=>toggle(0);inp.addEventListener("keydown",e=>{if(listening&&e.key.length===1){const v=inp.value;micStop(true);inp.value="";inp.placeholder=UI().ph}});micB=el.querySelector(".mic");micB.onclick=()=>{if(listening&&rec&&Date.now()-(rec.t||rec.t0||0)<20000)micStop();else micStart()};
  /* a tap or click outside the chat closes it (a drag on the map does not) */
  {let dn=null;document.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY,e.target]},true);document.addEventListener("pointerup",e=>{if(!open||!dn)return;const t=dn[2],mv=Math.hypot(e.clientX-dn[0],e.clientY-dn[1]);dn=null;if(mv>8||!t||!t.closest)return;if(t.closest("#cop,#copB,#modal,#toast,.ats,#ats,#pano"))return;toggle(0)},true)}
  el.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(listening)micStop(true);if(!v||busy)return;inp.value="";ask(v)};el.querySelector(".ml").onclick=()=>{const was=listening;if(was)micStop(true);setChatLang(cl()==="ar"?"en":"ar");if(was)micStart()};micPaint();
