@@ -550,26 +550,26 @@ function micStart(){if(!SR){post("a",`<p>${tr("المتصفح هذا ما يدع
  const done=()=>{tm.forEach(clearTimeout);if(rec===r1)rec=null;listening=0;micB.setAttribute("aria-pressed","false");document.body.classList.remove("copL");inp.placeholder=UI().ph};
  /* pick the reading the assistant understands best: plot numbers, models, filters */
  const best=res=>{let top="",sc=-1;for(let i=0;i<res.length;i++){const t=(res[i].transcript||"").trim();if(!t)continue;let k=0;try{const s=slots(nz(fixQ(t)));k=s.k*2+s.plots.length*3+(s.sup?2:0)}catch(e){}k+=(res[i].confidence||0)+(i===0?.3:0);if(k>sc){sc=k;top=t}}return top};
- r1.onstart=()=>{live=1};
+ r1.onstart=r1.onaudiostart=r1.onsoundstart=r1.onspeechstart=()=>{live=1};
  r1.onresult=e=>{if(rec!==r1)return;live=1;const x=e.results[e.results.length-1];if(!x)return;heard=(x.isFinal?best(x):(x[0]&&x[0].transcript||"")).trim()||heard;inp.value=heard};
  r1.onend=()=>{if(rec!==r1||sent)return;sent=1;done();const v=(heard||"").trim();inp.value="";if(v&&!busy){inp.placeholder=UI().ph;ask(v,1)}else if(!v)hint("ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.")};
  r1.onerror=e=>{if(rec!==r1)return;const c=e.error;if(c==="no-speech"||c==="aborted")return;/* onend follows and reports */
   sent=1;done();inp.value="";
-  if(c==="not-allowed"||c==="service-not-allowed")post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);
+  if(c==="service-not-allowed"&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&"ontouchend" in document)post("a",`<p>${tr("فعّل Siri والإملاء من الإعدادات عشان يشتغل المايك، أو اكتب سؤالك.","Voice needs Siri & Dictation turned on in Settings. Or type your question.")}</p>`);else if(c==="not-allowed"||c==="service-not-allowed")post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);
   else if(c==="audio-capture")post("a",`<p>${tr("ما لقيت مايكروفون شغّال على جهازك. اكتب سؤالك طال عمرك.","I could not find a working microphone on this device. Please type your question.")}</p>`);
   else if(c==="network")post("a",`<p>${tr("خدمة التعرف على الصوت ما اتصلت. جرّب مرة ثانية أو اكتب سؤالك.","The voice service could not connect. Please try again or type your question.")}</p>`);
   else if(c==="language-not-supported")post("a",`<p>${tr("المتصفح هذا ما يدعم الصوت بهاللغة. اكتب سؤالك طال عمرك.","This browser does not support voice in this language. Please type your question.")}</p>`);
   else hint("ما ضبط الصوت. اضغط المايك مرة ثانية.","Voice did not start. Tap the mic again.")};
- const begin=()=>{if(rec!==r1)return;try{r1.start();listening=1;micB.setAttribute("aria-pressed","true");document.body.classList.add("copL");inp.value="";inp.placeholder=ML==="ar"?"أسمعك بالعربي… تكلّم":"Listening in English… speak now";
-   tm.push(setTimeout(()=>{if(rec===r1&&!live&&!sent){sent=1;try{r1.onend=null;r1.abort()}catch(e){}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}},3500));
+ const begin=retry=>{if(rec!==r1||listening)return;try{r1.start();listening=1;micB.setAttribute("aria-pressed","true");document.body.classList.add("copL");inp.value="";inp.placeholder=ML==="ar"?"أسمعك بالعربي… تكلّم":"Listening in English… speak now";
+   tm.push(setTimeout(()=>{if(rec===r1&&!live&&!sent){sent=1;try{r1.onend=null;r1.abort()}catch(e){}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}},12000));
    tm.push(setTimeout(()=>{if(rec===r1&&!sent){try{r1.stop()}catch(e){}}},15000))}
-  catch(e){done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}};
+  catch(e){if(prev&&!retry){setTimeout(()=>begin(1),300);return}done();hint("ما اشتغل المايك. اضغطه مرة ثانية.","The mic did not start. Tap it again.")}};
  /* a recognition that is still closing makes the next one fail, so give it a moment */
- if(prev)setTimeout(begin,280);else begin()}
+ begin()}
 let CL="";const cl=()=>CL||lang;
 const UI=()=>({name:cl()==="ar"?"يوفي":"Yovi",sub:cl()==="ar"?"مساعد مشروع أنارا":"Anara project assistant",ask:cl()==="ar"?"اسأل يوفي":"Ask Yovi",ph:cl()==="ar"?"اكتب سؤالك أو طلبك…":"Type a question or a request…",close:cl()==="ar"?"إغلاق":"Close",send:cl()==="ar"?"إرسال":"Send"});
 function build(){const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
- const b=document.createElement("button");b.id="copB";b.type="button";b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><i class="pl"></i>`;document.body.appendChild(b);b.onclick=()=>{const was=open;toggle(1);if(!was&&SR&&!listening){try{micStart()}catch(e){}}};
+ const b=document.createElement("button");b.id="copB";b.type="button";b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><i class="pl"></i>`;document.body.appendChild(b);b.onclick=()=>toggle(1);
  el=document.createElement("section");el.id="cop";el.className="glass card";el.setAttribute("role","dialog");el.setAttribute("aria-label","Yovi");
  el.innerHTML=`<div class="hd"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><div><b></b><small></small></div><button class="x" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="log" aria-live="polite"></div><form autocomplete="off"><input type="text" enterkeyhint="send" maxlength="240"><button class="ml" type="button" aria-label="Voice language"></button><button class="mic" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="snd" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
  document.body.appendChild(el);log=el.querySelector(".log");inp=el.querySelector("input");
