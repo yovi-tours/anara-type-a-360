@@ -552,19 +552,21 @@ let VR=null;
 function vrHint(ML,ar,en){clearTimeout(vrHint.t);inp.placeholder=ML==="ar"?ar:en;vrHint.t=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)}
 function vrUI(on,ML){listening=on?1:0;micB.setAttribute("aria-pressed",on?"true":"false");document.body.classList.toggle("copL",!!on);if(on){inp.value="";inp.placeholder=ML==="ar"?"أسمعك… تكلّم، وأرسل لحالي إذا سكتّ":"Listening… speak, I send when you pause"}else inp.placeholder=UI().ph}
 async function vrStart(){if(VR){vrStop();return}
- const ML=micLang();let st;VR={pending:1};vrUI(1,ML);
+ const ML=micLang();let st,ac0=null;try{const AC=window.AudioContext||window.webkitAudioContext;ac0=new AC();ac0.resume&&ac0.resume()}catch(e){}VR={pending:1};vrUI(1,ML);
  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VR=null;vrUI(0);post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);return}
- if(!VR||!VR.pending){st.getTracks().forEach(t=>t.stop());return}
+ if(!VR||!VR.pending){st.getTracks().forEach(t=>t.stop());try{ac0&&ac0.close()}catch(e){}return}
  const mt=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
- let mr;try{mr=new MediaRecorder(st,mt?{mimeType:mt}:{})}catch(e){st.getTracks().forEach(t=>t.stop());VR=null;vrUI(0);return}
+ let mr;try{mr=new MediaRecorder(st,Object.assign({audioBitsPerSecond:32000},mt?{mimeType:mt}:{}))}catch(e){st.getTracks().forEach(t=>t.stop());VR=null;vrUI(0);return}
  const v={mr,st,ch:[],ML,spoke:0,cancel:0,an:0};VR=v;
  mr.ondataavailable=e=>{if(e.data&&e.data.size)v.ch.push(e.data)};
  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());try{v.ac&&v.ac.close()}catch(e){}if(!v.cancel)vrSend(v)};
  const t0=Date.now();
- try{const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();v.ac=ac;if(ac.state==="suspended")ac.resume();const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0;v.an=1;
-  v.iv=setInterval(()=>{if(VR!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
-   if(rms>.035){loud+=dt;if(loud>150)v.spoke=1;quiet=0}else{quiet+=dt;loud=Math.max(0,loud-dt)}
-   if((v.spoke&&quiet>1400)||(!v.spoke&&now-t0>7000)||now-t0>15000)vrStop()},90)}
+ try{const ac=ac0;if(!ac)throw 0;v.ac=ac;if(ac.state==='suspended')ac.resume();const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf=0,flat=1;v.an=1;
+  v.iv=setInterval(()=>{if(VR!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0,mx=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x;if(x&&flat)flat=0}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
+   if(flat&&now-t0>1200){v.an=0;clearInterval(v.iv);inp.placeholder=ML==='ar'?'أسمعك… اضغط المايك إذا خلصت':'Listening… tap the mic when done';v.to=setTimeout(()=>{if(VR===v)vrStop()},6000);return}
+   if(now-t0<350){floor+=rms;nf++;return}const fl=nf?floor/nf:0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
+   if(rms>on){loud+=dt;if(loud>120)v.spoke=1;quiet=0}else if(rms<off){quiet+=dt;loud=Math.max(0,loud-dt)}
+   if((v.spoke&&quiet>950)||(!v.spoke&&now-t0>6500)||now-t0>12000)vrStop()},80)}
  catch(e){v.to=setTimeout(()=>{if(VR===v)vrStop()},8000)}
  try{mr.start(250)}catch(e){vrStop(1)}}
 function vrStop(cancel){const v=VR;VR=null;vrUI(0);if(!v)return;if(v.pending){return}clearInterval(v.iv);clearTimeout(v.to);v.cancel=cancel?1:0;try{v.mr.state!=="inactive"?v.mr.stop():v.mr.onstop()}catch(e){try{v.st.getTracks().forEach(t=>t.stop())}catch(_){}}}
