@@ -7,14 +7,19 @@
 <meta name="color-scheme" content="light only">
 <title>Anara Platform Analytics</title>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* YOVI document language (as in the YOVI Bibles): light only. White page, light-blue panels, Tech Blue leads, Navy for figures,
    Mint for the enquiry moments, the brand circle shapes on the cover. Neue Machina for display, The Year of Handicrafts for Arabic. */
 @font-face{font-family:"Neue Machina";src:url(img/neuemachina400.otf) format("opentype");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Machina";src:url(img/neuemachina800.otf) format("opentype");font-weight:800;font-display:swap}
-@font-face{font-family:"Handicrafts";src:url(img/handicrafts.otf) format("opentype");font-display:swap}
+@font-face{font-family:"Handicrafts";src:url(img/handicrafts.otf) format("opentype");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans";src:url(img/plex400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(img/plexar400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans";src:url(img/plex500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(img/plexar500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans";src:url(img/plex600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(img/plexar600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+
 :root{color-scheme:light;--bg:#fff;--panel:#eef3fd;--panel2:#f6f8fe;--ink:#020202;--ink2:#4a5363;--ink3:#8a93a3;--rule:#dcdedd;--blue:#3160ec;--ocean:#4f8fff;--navy:#0b3477;--soft:#cfdaf5;--mint:#3cdaa2;--mintbg:#e3faf2;--mintink:#0b6b4b}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
@@ -59,7 +64,7 @@ h3{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size
 .kpi b{display:block;font-family:"Neue Machina","IBM Plex Sans",sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
 .kpi span{display:block;font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.3}
 .kpi.m{background:var(--mintbg)}.kpi.m b{color:var(--mintink)}
-.src{display:inline-block;margin-top:8px;font-size:12px;color:var(--ink3)}
+.src{display:block;margin-top:8px;font-size:12px;color:var(--ink3)}
 .ins{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .ins li{display:grid;grid-template-columns:10px 1fr;gap:12px;align-items:start;padding:12px 14px;background:var(--panel2);border-radius:4px}
 .ins li:before{content:"";width:9px;height:9px;background:var(--blue);margin-top:7px}
@@ -73,7 +78,7 @@ h3{font-family:"Neue Machina","Handicrafts",sans-serif;font-weight:800;font-size
 .chart .b{fill:var(--blue)}.chart .hit{fill:transparent}.chart g:hover .b{fill:var(--navy)}
 .tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-125%);opacity:0;transition:opacity .15s;z-index:5}
 .rows{display:grid;gap:7px}
-.r{display:grid;grid-template-columns:minmax(90px,36%) minmax(0,1fr) minmax(52px,auto);align-items:center;gap:10px;font-size:14px}
+.r{display:grid;grid-template-columns:minmax(90px,46%) minmax(0,1fr) minmax(40px,auto);align-items:center;gap:10px;font-size:14px}
 .r .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r .bw{height:12px;border-radius:2px;background:var(--panel);overflow:hidden}.r .bw i{display:block;height:100%;border-radius:2px;background:var(--blue)}
 .r em{font-style:normal;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -126,6 +131,7 @@ const DAYS={en:{1:"Today",7:"Last 7 days",30:"Last 30 days",90:"Last 90 days"},a
 const S={en:{strip:"Analytics report · Anara",for:"YOVI Studios · Prepared for Sumou Real Estate",h1:"Anara platform <b>analytics</b>",lede:(a,b,g)=>`How buyers use the Anara online sales platform and its three villa tours. Period ${a} to ${b}. Generated ${g}.`,reload:"Refresh",print:"Print or save as PDF",sec:"Section",
   s1:"What the numbers say",s1s:"The points sales and marketing can act on, drawn from every figure in this report.",
   s2:"Activity so far",s2s:"Everything recorded since the platform went up for review, from the two tracking tools that were already running.",
+  sx:"What buyers explored",sxs:"Plot, model, room and place detail kept by Google Analytics from 4 December 2026. Figures count how many times each was opened.",xPlots:n=>`Most viewed plots (of ${n} opened)`,xRooms:n=>`Most visited tour rooms (of ${n} entered)`,xTours:"Villa tours opened",xPlaces:"Nearby places opened",xCats:"Place categories",xLead:"Interest form opened, by plot",xLeadFrom:"Where the interest form was opened",pc:{health:"Health",education:"Education",leisure:"Leisure",airport:"Airport",shopping:"Shopping",landmark:"Landmarks"},lf:{tour:"Inside a villa tour",mp:"On the masterplan"},
   s3:"Who is visiting, and when",s3s:"Sessions recorded by the YOVI visit log, which keeps per-visit detail from 6 December 2026.",
   s4:"The buyer's journey",s4s:"How far each session goes, and where the time is spent.",
   s5:"What buyers are looking at",s5s:"Demand signals from the masterplan: the plots, models, districts and price bands that draw attention.",
@@ -150,7 +156,9 @@ const S={en:{strip:"Analytics report · Anara",for:"YOVI Studios · Prepared for
   ev:{tour_view:"Opened a villa tour",nav_click:"Moved between pages",room_view:"Walked between tour rooms",villa_view:"Opened a plot card",filter_apply:"Used filters",search:"Searched a plot number",compare_open:"Compared plots",share:"Shared a plot or link",flyover_open:"Opened the 360° flyover",flyover_point:"Moved around the flyover",copilot_ask:"Asked the copilot",view_change:"Changed the plan view",zone_select:"Picked a district",tour_start:"Started a guided tour",place_view:"Opened a nearby place",lead_form_open:"Opened the interest form",generate_lead:"Sent an enquiry",call_click:"Tapped call",whatsapp_click:"Tapped WhatsApp",directions_click:"Opened directions",language_change:"Switched language",tour_picker_open:"Opened the tour picker",similar_click:"Opened a similar plot"},
   I:{reach:(s,u)=>`${s} sessions from ${u} visitors so far, and three in four sessions are first-time visitors. The platform is being passed around; returning visitors are the ones to follow up.`,
      time:(m,t)=>`The masterplan is where buyers stay: ${t} of engaged time per visitor, the longest of any page. It is the page to keep prices and availability current on.`,
-     tours:(p)=>`${p}% of sessions opened a villa tour, more than any other feature. Shurooq is opened most; Dhai and Fajr get far fewer visits and are the tours to promote.`,
+     tours:(n,f,d,a,ps,pf)=>`Villa tours were opened ${n} times, split almost evenly: Fajr ${f}, Dhai ${d}, Shurooq ${a}. On the masterplan the picture is different: Shurooq draws ${ps}% of plot views and Fajr only ${pf}%, so Fajr plots need more exposure.`,
+     soldH:(p,n,k,m)=>`${p}% of plot views were of sold or reserved villas, and the most viewed plot (${n}) is sold. ${k} of the ${m} interest forms with a known plot were for sold villas. Buyers who open a sold villa should be shown the closest available one.`,
+     place:(a,b,c)=>`On the location map buyers check ${a} first, then ${b} and ${c}. These are the proximity points to lead with in marketing.`,
      depth:(r,v)=>`Buyers explore in depth: ${r} room moves inside the tours and ${v} plot cards opened in three days.`,
      lead:(o,w,g)=>`The interest form was opened ${o} times and WhatsApp tapped ${w} times, but ${g?g+" enquiries were":"no enquiry was"} sent. The step from interest to a sent enquiry is where buyers are lost.`,
      lang:(n)=>`Language was switched in ${n} sessions, so both Arabic and English buyers are using it.`,
@@ -158,6 +166,7 @@ const S={en:{strip:"Analytics report · Anara",for:"YOVI Studios · Prepared for
  ar:{strip:"تقرير التحليلات · أنارا",for:"يوفي ستوديوز · أُعدّ لشركة سمو العقارية",h1:"<b>تحليلات</b> منصة أنارا",lede:(a,b,g)=>`كيف يستخدم المشترون منصة أنارا للمبيعات وجولات الفلل الثلاث. الفترة من ${a} إلى ${b}. صدر في ${g}.`,reload:"تحديث",print:"طباعة أو حفظ PDF",sec:"القسم",
   s1:"ماذا تقول الأرقام",s1s:"النقاط التي يمكن للمبيعات والتسويق العمل عليها، مستخلصة من كل أرقام التقرير.",
   s2:"النشاط حتى الآن",s2s:"كل ما سُجّل منذ إتاحة المنصة للمراجعة، من أداتي التتبع العاملتين من قبل.",
+  sx:"ما الذي استكشفه المشترون",sxs:"تفاصيل القطع والنماذج والغرف والأماكن المحفوظة في Google Analytics منذ 4 ديسمبر 2026. الأرقام عدد مرات فتح كل عنصر.",xPlots:n=>`أكثر القطع مشاهدة (من ${n} قطعة فُتحت)`,xRooms:n=>`أكثر غرف الجولات زيارة (من ${n} غرفة)`,xTours:"جولات الفلل المفتوحة",xPlaces:"الأماكن القريبة المفتوحة",xCats:"فئات الأماكن",xLead:"فتح نموذج الاهتمام حسب القطعة",xLeadFrom:"أين فُتح نموذج الاهتمام",pc:{health:"الصحة",education:"التعليم",leisure:"الترفيه",airport:"المطار",shopping:"التسوق",landmark:"المعالم"},lf:{tour:"داخل جولة فيلا",mp:"على المخطط العام"},
   s3:"من يزور ومتى",s3s:"الجلسات المسجلة في سجل زيارات يوفي، الذي يحفظ تفاصيل كل زيارة منذ 6 ديسمبر 2026.",
   s4:"رحلة المشتري",s4s:"إلى أين تصل كل جلسة، وأين يُقضى الوقت.",
   s5:"ما الذي ينظر إليه المشترون",s5s:"إشارات الطلب من المخطط العام: القطع والنماذج والأحياء والفئات السعرية الأكثر جذبًا.",
@@ -182,7 +191,9 @@ const S={en:{strip:"Analytics report · Anara",for:"YOVI Studios · Prepared for
   ev:{tour_view:"دخول جولة فيلا",nav_click:"التنقل بين الصفحات",room_view:"التنقل بين غرف الجولة",villa_view:"فتح بطاقة قطعة",filter_apply:"استخدام الفلاتر",search:"بحث برقم القطعة",compare_open:"مقارنة قطع",share:"مشاركة قطعة أو رابط",flyover_open:"فتح الجولة الجوية 360°",flyover_point:"التنقل في الجولة الجوية",copilot_ask:"سؤال المساعد",view_change:"تغيير زاوية المخطط",zone_select:"اختيار حي",tour_start:"بدء جولة موجّهة",place_view:"فتح مكان قريب",lead_form_open:"فتح نموذج الاهتمام",generate_lead:"إرسال استفسار",call_click:"ضغط اتصال",whatsapp_click:"ضغط واتساب",directions_click:"فتح الاتجاهات",language_change:"تبديل اللغة",tour_picker_open:"فتح اختيار الجولة",similar_click:"فتح قطعة مشابهة"},
   I:{reach:(s,u)=>`${s} جلسة من ${u} زائرًا حتى الآن، وثلاث من كل أربع جلسات لزوّار جدد. المنصة تنتقل بين الناس؛ والزوّار العائدون هم الأولى بالمتابعة.`,
      time:(m,t)=>`المخطط العام هو حيث يبقى المشترون: ${t} من وقت التفاعل لكل زائر، الأطول بين كل الصفحات. هو الصفحة الأهم لإبقاء الأسعار والتوفر محدّثة.`,
-     tours:(p)=>`${p}% من الجلسات فتحت جولة فيلا، أكثر من أي خاصية أخرى. شروق الأكثر فتحًا؛ وضي وفجر أقل بكثير وهما الأولى بالترويج.`,
+     tours:(n,f,d,a,ps,pf)=>`فُتحت جولات الفلل ${n} مرة بتوزيع شبه متساوٍ: فجر ${f}، ضي ${d}، شروق ${a}. أما على المخطط فالصورة مختلفة: شروق تستحوذ على ${ps}% من مشاهدات القطع وفجر ${pf}% فقط، فقطع فجر تحتاج إبرازًا أكثر.`,
+     soldH:(p,n,k,m)=>`${p}% من مشاهدات القطع كانت لفلل مباعة أو محجوزة، وأكثر قطعة مشاهدة (${n}) مباعة. ${k} من ${m} نماذج اهتمام معروفة القطعة كانت لفلل مباعة. من يفتح فيلا مباعة يُعرض عليه أقرب بديل متاح.`,
+     place:(a,b,c)=>`على خريطة الموقع يتحقق المشترون أولًا من ${a}، ثم ${b} و${c}. هذه نقاط القرب الأولى بالإبراز في التسويق.`,
      depth:(r,v)=>`المشترون يستكشفون بعمق: ${r} تنقلًا بين الغرف داخل الجولات و${v} بطاقة قطعة فُتحت في ثلاثة أيام.`,
      lead:(o,w,g)=>`فُتح نموذج الاهتمام ${o} مرة وضُغط واتساب ${w} مرات، لكن ${g?"أُرسل "+g+" استفسار":"لم يُرسل أي استفسار"}. الخطوة من الاهتمام إلى إرسال الاستفسار هي حيث نفقد المشترين.`,
      lang:(n)=>`بُدّلت اللغة في ${n} جلسة، أي أن المشترين بالعربية والإنجليزية يستخدمونها.`,
@@ -212,16 +223,18 @@ function draw(){const t=S[L];SEC=0;document.documentElement.lang=L;document.docu
  const cnt=get=>{const c={};sess.forEach(g=>{const seen=new Set();g.forEach(r=>get(r).forEach(x=>seen.add(x)));seen.forEach(x=>c[x]=(c[x]||0)+1)});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
  const pc=cnt(r=>r.pl||[]);const share=(k,names)=>{const c={};let n=0;pc.forEach(([p,v])=>{const u=UNITS[p];if(!u)return;const key=k(u);c[key]=(c[key]||0)+v;n+=v});return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([x,v])=>[names[x]||x,v,N(v)+" · "+pct(v,n)+"%"])};
  let h="";
- /* 1 insights */{const li=[];if(C)li.push(t.I.reach(N(C.sessions),N(C.users)));if(G&&G.time&&G.time.mp)li.push(t.I.time(0,L==="ar"?G.time.mp[0].replace(/(\d+)m (\d+)s/,"$1 دقيقة و$2 ثانية"):G.time.mp[0].replace(/(\d+)m (\d+)s/,"$1 min $2 s")));if(C&&C.events.tour_view)li.push(t.I.tours(pct(C.events.tour_view,C.sessions)));if(G)li.push(t.I.depth(N(G.counts.room_view),N(G.counts.villa_view)));
+ /* 1 insights */{const li=[];if(C)li.push(t.I.reach(N(C.sessions),N(C.users)));if(G&&G.time&&G.time.mp)li.push(t.I.time(0,L==="ar"?G.time.mp[0].replace(/(\d+)m (\d+)s/,"$1 دقيقة و$2 ثانية"):G.time.mp[0].replace(/(\d+)m (\d+)s/,"$1 min $2 s")));const X=G&&G.detail;if(X){const tt=X.tours.F+X.tours.D+X.tours.A,pt=X.types.A+X.types.D+X.types.F;li.push(t.I.tours(tt,X.tours.F,X.tours.D,X.tours.A,pct(X.types.A,pt),pct(X.types.F,pt)))}if(G)li.push(t.I.depth(N(G.counts.room_view),N(G.counts.villa_view)));
   if(G)li.push(["m",t.I.lead(G.counts.lead_form_open,G.counts.whatsapp_click,G.counts.generate_lead+R.reduce((a,r)=>a+((r.x&&r.x.lead)||0),0))]);if(C&&C.events.language_change)li.push(t.I.lang(C.events.language_change));
-  if(pc.length&&pc[0][1]>1)li.push(t.I.own(t.plot+pc[0][0],pc[0][1]));{let tot=0,ns=0;pc.forEach(([p,v])=>{const u=UNITS[p];if(u){tot+=v;if(u.st!=="a")ns+=v}});if(tot>=10&&ns/tot>=.2)li.push(t.I.sold(pct(ns,tot)))}
+  if(X){const st=X.status,ls=X.leadStatus,lt=ls.s+ls.a+ls.r;li.push(["m",t.I.soldH(pct(st.s+st.r,st.a+st.s+st.r),X.plots[0][0],ls.s,lt)]);const P=X.places;li.push(t.I.place(P[0][0],P[1][0],P[2][0]))}if(pc.length&&pc[0][1]>1)li.push(t.I.own(t.plot+pc[0][0],pc[0][1]));{let tot=0,ns=0;pc.forEach(([p,v])=>{const u=UNITS[p];if(u){tot+=v;if(u.st!=="a")ns+=v}});if(tot>=10&&ns/tot>=.2)li.push(t.I.sold(pct(ns,tot)))}
   if(li.length)h+=`<section>${hd(t.s1,t.s1s)}<ul class="ins">`+li.map(x=>Array.isArray(x)?`<li class="m">${esc(x[1])}</li>`:`<li>${esc(x)}</li>`).join("")+`</ul></section>`}
  /* 2 history */if(C||G){h+=`<section class="pb">${hd(t.s2,t.s2s)}`;
-  if(C){const ev=Object.entries(C.events).filter(x=>t.ev[x[0]]).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>[t.ev[x[0]],x[1],N(x[1])+" · "+pct(x[1],C.sessions)+"%"]),pg=Object.entries(C.pages).sort((a,b)=>b[1]-a[1]).map(x=>[t.pg[x[0]]||x[0],x[1]]);
+  if(C){const ev=Object.entries(C.events).filter(x=>t.ev[x[0]]).sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>[t.ev[x[0]],x[1],N(x[1])+" · "+pct(x[1],C.sessions)+"%"]),pg=Object.entries(C.pages).sort((a,b)=>b[1]-a[1]).map(x=>[t.pg[x[0]]||x[0],x[1]]);
    h+=kp([[N(C.sessions),t.hk[0]],[N(C.users),t.hk[1]],[pct(C.newSessions,C.sessions)+"%",t.hk[2]],[C.pagesPerSession,t.hk[3]],[C.activeMin,t.hk[4]]],"k5")+`<span class="src">${t.srcC(C)}</span><div class="two">${blk(t.histE,bars(ev,C.sessions))}${blk(t.histP,bars(pg))}</div>`}
-  if(G){const ev=Object.entries(G.counts).filter(x=>t.ev[x[0]]&&x[1]).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>[t.ev[x[0]],x[1]]),tm=Object.entries(G.time).map(([k,v])=>{const p=v[0].match(/(\d+)m (\d+)s/),s=p?+p[1]*60+ +p[2]:0;return [t.pg[k]||k,s,dur(s)]}).sort((a,b)=>b[1]-a[1]);
+  if(G){const ev=Object.entries(G.counts).filter(x=>t.ev[x[0]]&&x[1]).sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>[t.ev[x[0]],x[1]]),tm=Object.entries(G.time).map(([k,v])=>{const p=v[0].match(/(\d+)m (\d+)s/),s=p?+p[1]*60+ +p[2]:0;return [t.pg[k]||k,s,dur(s)]}).sort((a,b)=>b[1]-a[1]);
    h+=`<div class="blk" style="margin-top:28px">`+kp([[N(G.users),t.gk[0]],[N(G.sessions),t.gk[1]],[N(G.events),t.gk[2]],[G.engagePerUser.replace("m ",":").replace("s"," "+t.min),t.gk[3]]],"k4")+`<span class="src">${t.srcG(G)}</span></div><div class="two">${blk(t.gaC,bars(ev))}${blk(t.gaT,bars(tm,0,"mnt"))}</div>`}
   h+=`</section>`}
+ /* 2b explored */if(G&&G.detail){const X=G.detail,rn=id=>{const vs=["A","D","F"].filter(v=>ROOMS[v]&&ROOMS[v][id]);if(!vs.length)return id;const nm=ROOMS[vs[0]][id][L==="ar"?1:0];return vs.length===1?t.ty[vs[0]]+" · "+nm:nm},sm=o=>Object.values(o).reduce((a,b)=>a+b,0),sh=(o,names)=>{const n=sm(o);return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[names[k]||k,v,N(v)+" · "+pct(v,n)+"%"])};
+  h+=`<section class="pb">${hd(t.sx,t.sxs)}<div class="two">${blk(t.xPlots(X.plotsDistinct),bars(X.plots.slice(0,10).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.ty[u.ty]+" · "+t.st[u.st]:""),x[1]]})))}<div>${blk(t.types,bars(sh(X.types,t.ty)))}${blk(t.stat,bars(sh(X.status,t.st)))}${blk(t.xTours,bars(sh(X.tours,t.ty)))}</div></div><div class="two">${blk(t.xRooms(X.roomsDistinct),bars(X.rooms.slice(0,11).map(x=>[rn(x[0]),x[1]])))}<div>${blk(t.xPlaces,bars(X.places.slice(0,6)))}${blk(t.xCats,bars(sh(X.placeCats,t.pc)))}</div></div><div class="two">${blk(t.xLead,bars(X.leadPlots.slice(0,5).map(x=>{const u=UNITS[x[0]];return [t.plot+x[0]+(u?" · "+t.st[u.st]:""),x[1]]}),0,"mnt"))}${blk(t.xLeadFrom,bars(sh(X.leadFrom,t.lf),0,"mnt"))}</div></section>`}
  /* 3 traffic */h+=`<section class="pb">${hd(t.s3,t.s3s)}`;
  if(!nS)h+=`<div class="empty">${t.empty}</div></section>`;else{
   const visitors=new Set(R.map(r=>r.u)).size,newV=new Set(R.filter(r=>r.f).map(r=>r.u)).size,tw=R.reduce((a,r)=>a+(r.w||0),0);
