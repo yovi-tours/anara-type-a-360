@@ -1211,7 +1211,7 @@ const maxAniso=renderer.capabilities.getMaxAnisotropy(),loader=new THREE.Texture
 /* Opened straight from disk (file://), browsers refuse image files as 3D textures, so the offline package ships each image as a small script. */
 const OFFLINE=location.protocol==="file:";window.__A=window.__A||{};const assetQ={};
 /* replaced renders keep their file name; bump the number here so browsers fetch the new image */
-const IMGV={"pano_ff-bed-2.jpg":2,"thumb_ff-bed-2.jpg":2};function vu(u){return IMGV[u]?u+"?v="+IMGV[u]:u}
+const IMGV={"pano_ff-bed-2.jpg":2,"thumb_ff-bed-2.jpg":2,"pano_sf-hall.jpg":2,"thumb_sf-hall.jpg":2,"pano_sf-sitting-door.jpg":2,"thumb_sf-sitting-door.jpg":2};function vu(u){return IMGV[u]?u+"?v="+IMGV[u]:u}
 function assetURL(u){if(!OFFLINE)return Promise.resolve(vu(u));if(__A[u])return Promise.resolve(__A[u]);
   return assetQ[u]||(assetQ[u]=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="assets/"+u.replace(/[\/.]/g,"_")+".js";sc.onload=()=>__A[u]?res(__A[u]):rej(new Error("missing "+u));sc.onerror=()=>{delete assetQ[u];rej(new Error("missing "+u))};document.head.appendChild(sc)}))}
 function tex(u){return cache[u]||(cache[u]=assetURL(u).then(src=>new Promise((res,rej)=>loader.load(src,x=>{x.encoding=THREE.sRGBEncoding;x.anisotropy=maxAniso;x.generateMipmaps=false;x.minFilter=THREE.LinearFilter;renderer.initTexture&&renderer.initTexture(x);res(x)},undefined,e=>{delete cache[u];rej(e)}))).catch(e=>{delete cache[u];throw e}))}
