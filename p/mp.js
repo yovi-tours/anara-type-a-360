@@ -250,7 +250,7 @@ function select(n,o={}){const u=byN[n];if(!u){toast(t("notFound")(n));return}win
   if(u.p){const s=Math.max(view.s,Math.min(maxS,mob()?.7:.6));const {w,h}=vp();const ch=card.offsetHeight||420;
    if(mob()){const cy=(h-ch)*.5+40;go({s,x:w/2-u.c[0]*IW*s,y:cy-u.c[1]*IW*s},o.fast?500:1000)}
    else{/* desktop: villa + card form one centred pair; the villa sits mid-height beside the card */const L=cardLay(u,s,w,h);go({s,x:L.px-((u.bb[0]+u.bb[2])/2)*IW*s,y:L.py-((u.bb[1]+u.bb[3])/2)*IW*s},o.fast?500:1000)}}
-  card.classList.remove("on");clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){cardPos();card.classList.add("on")}},o.fast?120:300);frame();
+  card.classList.remove("on");card._lock=null;clearTimeout(card._t);card._t=setTimeout(()=>{if(sel===u.n){card._lock=null;cardPos();card.classList.add("on")}},u.p?(o.fast?420:880):(o.fast?120:300));frame();
   try{const q=new URLSearchParams(location.search);q.set("plot",u.n);q.set("view",VW);history.replaceState(null,"","?"+q)}catch(e){}}
 function deselect(){sel=null;document.body.classList.remove("sel");card.classList.remove("on");frame();try{const q=new URLSearchParams(location.search);q.delete("plot");history.replaceState(null,"",location.pathname+(q+""?"?"+q:""))}catch(e){}}
 const CG=26,CGS=36;let cardMode="top";
@@ -266,7 +266,7 @@ function cardLay(u,s,w,h){cardMode=cardFits(u,s,h)?"top":"side";const ar=lang===
 function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;const {w,h}=vp();const wr=card.querySelector(".wrap"),cw=card.offsetWidth,ar=lang==="ar";
   const L=u.bb[0]*IW*view.s+view.x,R=u.bb[2]*IW*view.s+view.x,xc=(L+R)/2,yt=u.bb[1]*IW*view.s+view.y,yc=((u.bb[1]+u.bb[3])/2)*IW*view.s+view.y;
   card.classList.remove("below");card.classList.add("side");
-  const fitsTop=cardMode==="top"&&(yt-CG-card.offsetHeight)>=84;
+  /* the layout is chosen once per opening, so the card never jumps between above and beside while the map moves */if(!card._lock||card._lock.n!==sel)card._lock={n:sel,top:cardMode==="top"&&(yt-CG-card.offsetHeight)>=84};const fitsTop=card._lock.top;
   if(fitsTop){if(wr.style.maxHeight)wr.style.maxHeight="";const ch=card.offsetHeight;const A=availX(w);let X=Math.max(A[0]+12,Math.min(A[1]-cw-12,xc-cw/2)),y=Math.max(12,yt-CG-ch);
    wr.style.transformOrigin="50% 100%";card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`;return}
   {const mh=Math.max(300,h-84-16)+"px";if(wr.style.maxHeight!==mh)wr.style.maxHeight=mh}
