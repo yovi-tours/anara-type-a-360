@@ -1210,7 +1210,9 @@ addEventListener("resize",resize);resize();
 const maxAniso=renderer.capabilities.getMaxAnisotropy(),loader=new THREE.TextureLoader(),cache={};
 /* Opened straight from disk (file://), browsers refuse image files as 3D textures, so the offline package ships each image as a small script. */
 const OFFLINE=location.protocol==="file:";window.__A=window.__A||{};const assetQ={};
-function assetURL(u){if(!OFFLINE)return Promise.resolve(u);if(__A[u])return Promise.resolve(__A[u]);
+/* replaced renders keep their file name; bump the number here so browsers fetch the new image */
+const IMGV={"pano_ff-bed-2.jpg":2,"thumb_ff-bed-2.jpg":2};function vu(u){return IMGV[u]?u+"?v="+IMGV[u]:u}
+function assetURL(u){if(!OFFLINE)return Promise.resolve(vu(u));if(__A[u])return Promise.resolve(__A[u]);
   return assetQ[u]||(assetQ[u]=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="assets/"+u.replace(/[\/.]/g,"_")+".js";sc.onload=()=>__A[u]?res(__A[u]):rej(new Error("missing "+u));sc.onerror=()=>{delete assetQ[u];rej(new Error("missing "+u))};document.head.appendChild(sc)}))}
 function tex(u){return cache[u]||(cache[u]=assetURL(u).then(src=>new Promise((res,rej)=>loader.load(src,x=>{x.encoding=THREE.sRGBEncoding;x.anisotropy=maxAniso;x.generateMipmaps=false;x.minFilter=THREE.LinearFilter;renderer.initTexture&&renderer.initTexture(x);res(x)},undefined,e=>{delete cache[u];rej(e)}))).catch(e=>{delete cache[u];throw e}))}
 const bar=$("loader");const setBar=p=>{bar.style.opacity=p<1?1:0;bar.style.width=p*100+"%"};
@@ -1318,7 +1320,7 @@ function buildHints(){if(!cur)return;const f=cur.floor,Wm=DOLL[f].w,Hm=Wm*FLOORS
   list.slice(0,7).forEach(({to,lo,la,st,L})=>{const b=byId[to],h=document.createElement("button");h.className="wh";h.setAttribute("aria-label",nm(b));
     h.innerHTML='<span class="cap glass"><i class="sh"></i><b class="ar"><i class="rp"></i><svg viewBox="0 0 24 24"><path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/></svg></b><span class="tx"><i class="dr"></i><span>'+(st?(lang==="ar"?"الدرج · ":"Stairs · ")+t("floors")[b.floor]:nm(b))+'</span></span></span>';
     h.onclick=e=>{e.stopPropagation();if(!busy&&!measuring){stopTour();go(to,{brg:lo})}};
-    if(false){const pv=document.createElement("span");pv.className="pv";const u=((((VIEW[to]??(180-b.h))+b.h)/360)%1+1)%1;pv.style.backgroundImage='url("thumb_'+to+'.jpg")';pv.style.backgroundPosition=(-(u*640-90)).toFixed(0)+'px -110px';pv.innerHTML='<em>'+(b.dims?fmt(b.dims[0]*b.dims[1],1)+' '+t("m2"):'')+'</em>';h.querySelector(".cap").appendChild(pv)}
+    if(false){const pv=document.createElement("span");pv.className="pv";const u=((((VIEW[to]??(180-b.h))+b.h)/360)%1+1)%1;pv.style.backgroundImage='url("'+vu('thumb_'+to+'.jpg')+'")';pv.style.backgroundPosition=(-(u*640-90)).toFixed(0)+'px -110px';pv.innerHTML='<em>'+(b.dims?fmt(b.dims[0]*b.dims[1],1)+' '+t("m2"):'')+'</em>';h.querySelector(".cap").appendChild(pv)}
     h.style.setProperty("--dl",(ord.indexOf(to)*.11).toFixed(2)+"s");if(window.__prevRoom===to)h.classList.add("back");
     arrowsEl.appendChild(h);const dsx=EYE/Math.tan(Math.max(.05,-la*D2R)),lt=-Math.atan(EYE/Math.max(.9,Math.min(1.7,dsx*.55)))*R2D;arrows.push({el:h,v:dirVec(lo,lt),to,hint:1,la,lo,L,back:window.__prevRoom===to})})}
 /* Rooms you can see through an open doorway (ground floor wall trace), so clicking that room's floor goes there, not to the nearer doorway */
@@ -3125,7 +3127,7 @@ const a=$("tAsk");if(a){const lab=()=>{const ar=document.documentElement.lang===
 a.onclick=()=>{window.__tourFromAsk=0;try{stopTour()}catch(e){}back()}}
 const s=$("tStop");if(s){s.onclick=()=>{const f=window.__tourFromAsk;window.__tourFromAsk=0;try{stopTour()}catch(e){}if(f)back()}}})();</script>
 <script>(()=>{const $=id=>document.getElementById(id),P=$("sharePop");if(!P)return;
-const fill=()=>{if(P.hidden)return;try{const id=cur&&cur.id;if(id){$("shImg").src="thumb_"+id+".jpg"}const h=document.querySelector("#roomIn h1"),e=document.querySelector("#roomIn .eyebrow span");$("shRoom").textContent=h?h.textContent:"";$("shFloor").textContent=e?e.textContent:"";
+const fill=()=>{if(P.hidden)return;try{const id=cur&&cur.id;if(id){$("shImg").src=vu("thumb_"+id+".jpg")}const h=document.querySelector("#roomIn h1"),e=document.querySelector("#roomIn .eyebrow span");$("shRoom").textContent=h?h.textContent:"";$("shFloor").textContent=e?e.textContent:"";
  const l=$("shLink");l.textContent=l.textContent.replace(/^https?:\/\//,"");$("shMore").hidden=!navigator.share;const ar=document.documentElement.lang==="ar";$("shMore").setAttribute("aria-label",ar?"مشاركة":"Share");$("shClose").setAttribute("aria-label",ar?"إغلاق":"Close")}catch(x){}};
 new MutationObserver(fill).observe(P,{attributes:true,attributeFilter:["hidden"]});
 $("shMore").onclick=()=>{try{navigator.share({title:document.title,url:shareURL()}).catch(()=>{})}catch(x){}}})();</script>
