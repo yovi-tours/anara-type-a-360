@@ -2982,9 +2982,19 @@ window.__micOff=()=>{if(listening)micStop(1)};window.__isListening=()=>listening
 const TV_OK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext));
 let TV=null;
 function tvUI(on){listening=!!on;if(!on&&window.__rec){window.__rec=0;try{duck(ducked)}catch(e){}}$("askMic").setAttribute("aria-pressed",on?"true":"false");$("askIn").placeholder=on?(askL==="ar"?"أسمعك… اضغط المايك أو ↵ للإرسال":"Listening… tap the mic or ↵ to send"):L[askL].ph;if(on)$("askIn").value=""}
+async function getMic(){try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))throw e;return await navigator.mediaDevices.getUserMedia({audio:true})}}
+async function micWhy(e,ar){const n=(e&&e.name)||"",msg=String(e&&e.message||""),T=(a,b)=>ar?a:b;let st="";try{st=(await navigator.permissions.query({name:"microphone"})).state}catch(x){}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return T("المتصفح هذا ما يدعم المايك. جرّب كروم أو سفاري، أو اكتب سؤالك.","This browser does not support the microphone. Try Chrome or Safari, or type your question.");
+ if(n==="NotFoundError"||n==="OverconstrainedError")return T("ما لقيت مايكروفون في جهازك. وصّل مايك أو سماعة، أو اكتب سؤالك.","No microphone was found. Connect one, or type your question.");
+ if(n==="NotReadableError"||n==="AbortError")return T("المايك مشغول ببرنامج ثاني، مثل مكالمة أو تسجيل. سكّره واضغط المايك مرة ثانية.","Another app is using the microphone, such as a call or a recording. Close it and tap the mic again.");
+ if(n==="SecurityError"&&window.self!==window.top)return T("الصفحة مفتوحة داخل موقع ثاني ما يسمح بالمايك. افتح المنصة مباشرة وجرّب.","This page is inside another site that blocks the microphone. Open the platform directly and try again.");
+ if(/dismiss/i.test(msg))return T("لما يطلع لك طلب المايك اختر «سماح»، ثم اضغط المايك مرة ثانية.","When the browser asks for the microphone, choose Allow, then tap the mic again.");
+ if(/system/i.test(msg))return T("جهازك مانع المتصفح من المايك. على الماك: إعدادات النظام ← الخصوصية والأمان ← الميكروفون، فعّل المتصفح ثم أعد فتحه.","Your computer is blocking the browser from the microphone. On a Mac: System Settings → Privacy & Security → Microphone, switch the browser on, then reopen it.");
+ if(st==="denied"||n==="NotAllowedError")return T("المايك مقفل لهذا الموقع في المتصفح. اضغط رمز الإعدادات جنب عنوان الصفحة ← الميكروفون ← سماح، ثم حدّث الصفحة. (في سفاري على الماك: سفاري ← الإعدادات ← المواقع ← الميكروفون.)","The microphone is blocked for this site. Click the settings icon next to the address → Microphone → Allow, then reload. (Safari on Mac: Safari → Settings → Websites → Microphone.)");
+ return T("ما قدرت أفتح المايك. جرّب مرة ثانية، أو اكتب سؤالك.","I could not open the microphone. Try again, or type your question.")}
 async function tvStart(){if(TV){tvStop();return}try{askPeek(false)}catch(e){}try{voStop()}catch(x){}try{TTS&&TTS.cancel()}catch(e){}
  TV={pending:1};tvUI(1);let st;window.__rec=1;try{if(aud)aud.volume=0;if(rm)rm.volume=0;duck(true)}catch(e){}
- try{try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(x){}st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){TV=null;tvUI(0);toast(L[askL].noSR);return}
+ try{try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(x){}st=await getMic()}catch(e){TV=null;tvUI(0);const m=await micWhy(e,askL==="ar");try{document.querySelectorAll("#askLog .micerr").forEach(x=>x.remove());const b=bubble("aa",m);b&&b.classList.add("micerr")}catch(_){toast(m)}return}
  if(!TV||!TV.pending){st.getTracks().forEach(t=>t.stop());return}
  let ac;try{const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();ac.resume&&ac.resume()}catch(e){st.getTracks().forEach(t=>t.stop());TV=null;tvUI(0);return}
  const v={st,ac,pcm:[],sr:ac.sampleRate,spoke:0,t0:Date.now()};TV=v;

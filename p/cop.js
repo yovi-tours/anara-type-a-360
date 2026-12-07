@@ -564,9 +564,19 @@ function useVR(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUse
 let VR=null,vrT=null;
 function vrHint(ML,ar,en){clearTimeout(vrHint.t);inp.placeholder=ML==="ar"?ar:en;vrHint.t=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)}
 function vrUI(on,ML){listening=on?1:0;micB.setAttribute("aria-pressed",on?"true":"false");document.body.classList.toggle("copL",!!on);if(on){inp.value="";inp.placeholder=ML==="ar"?"أسمعك… اضغط المايك أو ↵ للإرسال":"Listening… tap the mic or ↵ to send"}else inp.placeholder=UI().ph}
+async function getMic(){try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))throw e;return await navigator.mediaDevices.getUserMedia({audio:true})}}
+async function micWhy(e,ar){const n=(e&&e.name)||"",msg=String(e&&e.message||""),T=(a,b)=>ar?a:b;let st="";try{st=(await navigator.permissions.query({name:"microphone"})).state}catch(x){}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return T("المتصفح هذا ما يدعم المايك. جرّب كروم أو سفاري، أو اكتب سؤالك.","This browser does not support the microphone. Try Chrome or Safari, or type your question.");
+ if(n==="NotFoundError"||n==="OverconstrainedError")return T("ما لقيت مايكروفون في جهازك. وصّل مايك أو سماعة، أو اكتب سؤالك.","No microphone was found. Connect one, or type your question.");
+ if(n==="NotReadableError"||n==="AbortError")return T("المايك مشغول ببرنامج ثاني، مثل مكالمة أو تسجيل. سكّره واضغط المايك مرة ثانية.","Another app is using the microphone, such as a call or a recording. Close it and tap the mic again.");
+ if(n==="SecurityError"&&window.self!==window.top)return T("الصفحة مفتوحة داخل موقع ثاني ما يسمح بالمايك. افتح المنصة مباشرة وجرّب.","This page is inside another site that blocks the microphone. Open the platform directly and try again.");
+ if(/dismiss/i.test(msg))return T("لما يطلع لك طلب المايك اختر «سماح»، ثم اضغط المايك مرة ثانية.","When the browser asks for the microphone, choose Allow, then tap the mic again.");
+ if(/system/i.test(msg))return T("جهازك مانع المتصفح من المايك. على الماك: إعدادات النظام ← الخصوصية والأمان ← الميكروفون، فعّل المتصفح ثم أعد فتحه.","Your computer is blocking the browser from the microphone. On a Mac: System Settings → Privacy & Security → Microphone, switch the browser on, then reopen it.");
+ if(st==="denied"||n==="NotAllowedError")return T("المايك مقفل لهذا الموقع في المتصفح. اضغط رمز الإعدادات جنب عنوان الصفحة ← الميكروفون ← سماح، ثم حدّث الصفحة. (في سفاري على الماك: سفاري ← الإعدادات ← المواقع ← الميكروفون.)","The microphone is blocked for this site. Click the settings icon next to the address → Microphone → Allow, then reload. (Safari on Mac: Safari → Settings → Websites → Microphone.)");
+ return T("ما قدرت أفتح المايك. جرّب مرة ثانية، أو اكتب سؤالك.","I could not open the microphone. Try again, or type your question.")}
 async function vrStart(){if(VR){vrStop();return}
  const ML=micLang();let st,ac0=null;VR={pending:1};vrUI(1,ML);
- try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VR=null;vrUI(0);post("a",`<p>${tr("اسمح للمتصفح باستخدام المايكروفون عشان أسمعك، أو اكتب سؤالك.","Please allow microphone access so I can hear you, or type your question.")}</p>`);return}
+ try{st=await getMic()}catch(e){VR=null;vrUI(0);const m=await micWhy(e,ML==="ar");log.querySelectorAll(".micerr").forEach(x=>x.remove());post("a",`<p>${m}</p>`);try{log.lastElementChild.classList.add("micerr")}catch(_){}return}
  if(!VR||!VR.pending){st.getTracks().forEach(t=>t.stop());return}
  /* the level meter is made after the mic is open: made earlier, iPhone can record silence */
  try{const AC=window.AudioContext||window.webkitAudioContext;ac0=new AC();ac0.resume&&ac0.resume()}catch(e){}
