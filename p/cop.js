@@ -59,7 +59,7 @@ function slots(n0){const s={plots:[],ty:new Set(),st:new Set(),zn:"",fc:new Set(
  let n=n0.replace(/park avenue|بارك افينيو|نادي الفروسيه|equestrian club|riding club/g," ");
  (n.match(/(?:^| )(\d{4})(?= |$)/g)||[]).forEach(x=>{const v=+x;if(byN[v]&&!s.plots.includes(v))s.plots.push(v)});
  for(const k in TY)if(has(n,TY[k])){s.ty.add(k);s.k++}
- const b=n.match(/(?:^| )(\d|اربع|خمس|four|five) ?(?:غرف|غرفه|غرف نوم|bed|beds|bedroom|bedrooms)/);if(b&&!s.ty.size){const v=/4|اربع|four/.test(b[1])?4:/5|خمس|five/.test(b[1])?5:0;if(v===4){s.ty.add("D");s.k++;s.bedsF=1}if(v===5){s.ty.add("A");s.ty.add("F");s.k++;s.bedsF=1}}
+ const b=n.match(/(?:^| )(?:ب|في |فيها )?(\d|اربع|خمس|four|five)ه? ?(?:غرف|غرفه|غرف نوم|bed|beds|bedroom|bedrooms)/);if(b&&!s.ty.size){const v=/4|اربع|four/.test(b[1])?4:/5|خمس|five/.test(b[1])?5:0;if(v===4){s.ty.add("D");s.k++;s.bedsF=1}if(v===5){s.ty.add("A");s.ty.add("F");s.k++;s.bedsF=1}}
  if(has(n,"متاح|متاحه|متاحات|متوفر|متوفره|فاضي|فاضيه|available|free|vacant")){s.st.add("a");s.k++}
  if(has(n,"محجوز|محجوزه|reserved|booked|on hold")){s.st.add("r");s.k++}
  if(has(n,"مباع|مباعه|مبيوع|مبيوعه|sold")){s.st.add("s");s.k++}
@@ -70,7 +70,8 @@ function slots(n0){const s={plots:[],ty:new Set(),st:new Set(),zn:"",fc:new Set(
  const priceCtx=mv.length&&(mv.some(x=>x.v>=1e5));if(priceCtx){s.pr=rangeOf(n,mv);s.k++}
  if(areaCtx){const av=[];const re=/(?:^| )(\d{3}(?:\.\d+)?)(?= |$)/g;let m;while((m=re.exec(n))){const v=+m[1];if(v>=150&&v<=950)av.push({v,i:m.index,e:m.index+m[0].length})}
   if(av.length){const r=rangeOf(n,av);s.ar=r[0]===r[1]?[Math.floor(r[0]*.95),Math.ceil(r[0]*1.05)]:r;s.k++}}
- const sw=n.match(/(?:شارع|street|road)[ء-ي ]{0,14}?(\d{2})(?= |$)/)||n.match(/(?:^| )(\d{2}) ?(?:م|متر|m|meter|metre)? ?(?:شارع|street)/);if(sw){const w=+sw[1];s.sw.add(w<=18?"18":w<=20?"20":"21");s.k++}else if(/شارع (?:عريض|واسع|كبير)|wide street|wider street/.test(n)){s.sw.add("21");s.sw.add("20");s.k++}
+ {const ge=n.match(/(?:شارع|street|road)[ء-ي ]{0,14}?(\d{2}) ?(?:م|متر|m|meter|metre)? ?(?:او|و|or|and)? ?(?:اكبر|اوسع|اعرض|اكثر|فوق|more|wider|bigger|above|plus)(?= |$)/);if(ge){const w=+ge[1];["18","20","21"].filter(k=>(k==="21"?21:+k)>=w).forEach(k=>s.sw.add(k));s.k++;n=n.replace(ge[0]," شارع ")}}
+ if(!s.sw.size){const sw=n.match(/(?:شارع|street|road)[ء-ي ]{0,14}?(\d{2})(?= |$)/)||n.match(/(?:^| )(\d{2}) ?(?:م|متر|m|meter|metre)? ?(?:شارع|street)/);if(sw){const w=+sw[1];s.sw.add(w<=18?"18":w<=20?"20":"21");s.k++}else if(/شارع (?:عريض|واسع|وسيع|كبير)|wide street|wider street/.test(n)){s.sw.add("21");s.sw.add("20");s.k++;n=n.replace(/شارع (?:عريض|واسع|وسيع|كبير)/," ")}}
  for(const k in AM)if(has(n,AM[k])){s.nr.add(k);s.k++}
  if(has(n,"ركن|ركنيه|ركنيات|زاويه|زوايا|شارعين|واجهتين|corner|corners|two streets")){s.corner=1;s.k++}
  if(/تنسيق مميز|تنسيق خاص|special landscap|premium landscap/.test(n)){s.land=1;s.k++}
@@ -369,12 +370,19 @@ function clause(raw){const n=nz(raw),r=R(),s=slots(n);const words=n.split(" ").l
  if(/شارع (?:ال)?(?:رييسي|تجاري|عام)|(?:ال)?شوارع الرييسيه|main (?:street|road)|high street/.test(n)){r.t.push(tr("ما عندي تصنيف للشارع الرئيسي على المخطط طال عمرك، لكن أقدر أصفّي لك الفلل حسب عرض الشارع الأمامي: 18 م، 20 م، أو أعرض من 20 م.","I do not have a main-street classification on the plan, but I can filter villas by the width of the street in front: 18 m, 20 m, or wider than 20 m."));r.chips.push(chipQ("فلل على شارع 20","Villas on a 20 m street"),chipQ("فلل على شارع عريض","Villas on a wide street"));return r}
  if(!unit&&!sel&&/(?:وين|فين) (?:ال)?(?:مدخل|بوابه|مداخل)|مدخل (?:المشروع|انارا)|بوابه المشروع|(?:project|main) (?:entrance|gate)|where is the (?:entrance|gate)/.test(n)){r.run.push(()=>setView("01"));r.t.push(tr("أنارا على طريق الدمام طال عمرك، وهذا المخطط من جهة طريق الدمام. وتفاصيل المداخل يأكدها لك فريق المبيعات.","Anara sits on Dammam Road, and this is the plan seen from the Dammam Road side. The sales team can confirm the entrance details."));r.chips.push(SALES());return r}
  if(/كيف (?:اوصل|اجي|اروح|نوصل|الوصول)|الطريق (?:ل|الي) (?:المشروع|انارا)|لوكيشن|وصف الموقع|الاتجاهات|directions|how (?:do i|to|can i) (?:get|reach)|route to|google maps|location pin/.test(n)){r.t.push(tr("أنارا في حي الوسام شرق الرياض، على طريق الدمام. صفحة الموقع فيها الخريطة والاتجاهات، تفضّل.","Anara is in Al Wesam district, east Riyadh, on Dammam Road. The location page has the map and directions."));r.chips.push({l:tr("افتح صفحة الموقع","Open the location page"),a:"href:location.html"});return r}
+ /* "narrow it down": ask what to add */
+ if(!s.k&&/(?:^| )(?:ضيق|ضيقه|ضيقها|ضيقلي|اضيق|نضيق|حدد|narrow|refine)(?: |$)/.test(n)&&words<=4){r.t.push(tr("أبشر طال عمرك، وش أضيف للبحث؟","Sure. What should I add to the search?"));r.chips.push(chipQ("المتاحة فقط","Available only"),chipQ("الركنية فقط","Corner only"),chipQ("على شارع 20","On a 20 m street"),chipQ("قريبة من المسجد","Near the mosque"));return r}
+ /* street widths for the villas in view */
+ if(!s.plots.length&&!sel&&!s.k&&/(?:كم|وش|ايش) (?:عرض )?(?:ال)?(?:شارع|شوارع)|(?:عرض|عروض) (?:ال)?(?:شارع|شوارع)|علي (?:شارع|شوارع) كم|(?:شارع|شوارع)ها كم|how wide (?:is|are) (?:the )?streets?|street widths?|what street/.test(n)){const l=(lastWasFilter&&onList().length?onList():U).filter(u=>u.front);const g={};l.forEach(u=>{const k=fA(u.front);g[k]=(g[k]||0)+1});const ks=Object.keys(g).sort((a,b)=>g[b]-g[a]).slice(0,2).sort((a,b)=>a-b),rest=l.length-ks.reduce((x,k)=>x+g[k],0);
+  r.t.push(tr(`الشوارع الأمامية ${lastWasFilter?"للفلل اللي صفّيتها":"في أنارا"}: `+ks.map(k=>`${k} م (${N(g[k])} فيلا)`).join("، ")+(rest?`، والباقي (${N(rest)}) على شوارع أخرى`:"")+".",`Front street widths ${lastWasFilter?"for the villas shown":"in Anara"}: `+ks.map(k=>`${k} m (${N(g[k])} villas)`).join(", ")+(rest?`, and ${N(rest)} on other streets`:"")+"."));r.chips.push(...ks.map(k=>chipQ("على شارع "+k,"On a "+k+" m street")));return r}
+ /* working from home */
+ if(/(?:اشتغل|اعمل|شغلي) (?:من|في) (?:البيت|المنزل)|غرفه مكتب|مكتب (?:منزلي|بالبيت|في البيت)|home office|work(?:ing)? from home|study room/.test(n)&&!s.plots.length){r.t.push(tr("فيلا شروق فيها مكتب منزلي في الدور الأرضي، وغرف النوم كلها فوق بعيدة عنه.","The Shurooq villa has a home office on the ground floor, with all the bedrooms upstairs, away from it."));r.chips.push({l:tr("ادخل جولة شروق 360°","Open the Shurooq 360° tour"),a:"tourT:A"},chipQ("ورني فلل شروق المتاحة","Show available Shurooq villas"));return r}
  /* 11 filters */
  const countQ=/(?:^| )كم (?:عدد|باقي|بقي)|عدد (?:ال)?(?:فلل|قطع|وحدات)|how many/.test(n)&&!/غرف|bed|دور|floor|حي|district/.test(n)&&s.k===0;
  const amenOnly=s.k>0&&s.k===s.nr.size&&!unit&&!has(n,NEARW);
  if(s.k>0&&!amenOnly&&!countQ&&(unit||find||refine||lastWasFilter||s.k>=2||s.pr||s.ar)){
   const K=know(n,s.ty).filter(x=>x.sens&&!s.pr);
-  const refined=!!(refine||(lastWasFilter&&!unit&&!find&&words<=3));if(!refined)fReset();fSet(s);
+  const follow=/(?:^| )(?:منها|منهم|من (?:هذي|هذه|هذا|هذول|هاذي|هالـ?) ?|من ?(?:ال|هال)(?:خيارات|تصفيه|نتايج|نتائج|قائمه|فلل)|فقط|بس|لا هنت|of (?:them|these|those)|from (?:these|those|them)|among (?:them|these)|only|ones|those|these|just)(?= |$)/.test(n)||/^ ?(?:only|just) /.test(n);const refined=!!(refine||(lastWasFilter&&(follow||(!unit&&!find&&words<=3))));if(!refined)fReset();fSet(s);
   if(s.fc.size&&![...s.fc].some(f=>U.some(u=>u.face===f))){fReset();r.t.push(tr(`ما فيه فلل مدخلها من ${[...s.fc].map(faceN).join(" أو ")} في أنارا.`,`There are no villas with the entrance facing ${[...s.fc].map(faceN).join(" or ").toLowerCase()} in Anara.`));return r}
   U.forEach(u=>u.on=match(u));let m=onList().length;if(!m&&refined&&!refine){fReset();fSet(s);U.forEach(u=>u.on=match(u));m=onList().length}lastWasFilter=1;
   if(!m){const d=fDesc();fReset();r.run.push(fApply);r.t.push(tr(`ما لقيت فلل بهالمواصفات (${d}). خفّف الشروط شوي وأدوّر لك من جديد.`,`No villas match (${d}). Loosen the conditions and I will search again.`));lastWasFilter=0;return r}
@@ -419,8 +427,13 @@ const ALIAS=[[/^(?:رجع|رجعلي|رجعها|رجعه)(?: لي)? (?:كل شي
  [/(?:^| )(?:بلوك|بلك|البلوك|بلوكات)(?= |$)|(?:^| )blocks?(?= |$)/,"كم حي","which districts"],
  [/شامل(?:ه)? (?:ال)?ضريبه|مع الضريبه|بدون ضريبه|includ\w* (?:the )?(?:vat|tax)|(?:vat|tax) included/,"كم الضريبه","vat"],
  [/تفاوض|يتفاوض|اخر سعر|نهايي السعر|negotia|best price|final price|last price/,"خصم","discount"]];
-function fixQ(raw){let t=String(raw).replace(/(^|\s)(?:بلا|بله|فلا|فيله|فلة|فله)(?=\s+(?:شمال|جنوب|شرق|غرب|ضي|شروق|فجر|ركن|زاوي|متاح|على|علي|قريب|خمس|اربع|\d))/g,"$1فيلا");
- const q=nz(t).trim();for(const a of ALIAS)if(a[0].test(q))return tr(a[1],a[2]);
+function fixQ(raw){let t=String(raw).replace(/[،,.!؛…]+(?=\s|$)/g," ").replace(/\s+/g," ").trim()
+  .replace(/^(?:ألو|الو|آلو|الوو|allo|alo|hallo)(?=\s|$)/i,"هلا")
+  .replace(/(^|\s)(?:أتاج|اتاج|تاج|أحتاج|احتاج|نحتاج|محتاج)(?=\s)/g,"$1ابي")
+  .replace(/شناليه|شنالية|شمالييه|شماليّه/g,"شمالية").replace(/(^|\s)فيل(?=\s)/g,"$1فيلا").replace(/(^|\s)الفل(?=\s)/g,"$1الفلل")
+  .replace(/(?:انت|إنت|أنت) من وين|من وين (?:انت|إنت|أنت)|where are you from|who (?:made|built|created) you/gi,"من انت");
+ t=t.replace(/(^|\s)(?:بلا|بله|فلا|فيله|فلة|فله)(?=\s+(?:شمال|جنوب|شرق|غرب|ضي|شروق|فجر|ركن|زاوي|متاح|على|علي|قريب|خمس|اربع|\d))/g,"$1فيلا");
+ const q=nz(t).trim();if(!(lastWasFilter&&/(?:^| )(?:only|just|ones|of them|منها|منهم|فقط|بس)(?= |$)/.test(" "+q+" ")))for(const a of ALIAS)if(a[0].test(q))return tr(a[1],a[2]);
  if(/كم (?:دور|طابق)(?= |$)|how many (?:floors|storeys|stories|levels)/.test(q))return tr("كم دور","how many floors");
  if(/(?:من|ب)(?:ال)? ?(?:داخل|جوه|جوا)(?= |$)|from (?:the )?inside|(?:^| )interior(?= |$)|inside (?:the |a )?(?:villa|house)|(?:اشوف|ادخل|اتفرج علي?) (?:ال)?(?:فيلا|بيت)(?: من)?/.test(q)&&!/\d{3,}/.test(q)){const ty=[...slots(" "+q+" ").ty];if(ty.length===1)return tr("افتح جوله "+V[ty[0]].ar,"open the "+V[ty[0]].en+" tour");if(/داخل|جوه|جوا|inside|interior/.test(q))return tr("جوله","tour")}
  return t}
@@ -586,7 +599,7 @@ function vrWav(v){let P=v.pcm;if(v.spoke&&v.s0!=null){const a=Math.max(0,v.s0-5)
  return new Blob([buf],{type:"audio/wav"})}
 function vrTime(){const v=vrT;vrT=null;if(!v)return;try{const d=document.createElement("div");d.style.cssText="font:11px/1.3 var(--f,system-ui);opacity:.5;padding:2px 14px";d.textContent="⏱ listen "+((v.tS-v.t0)/1000).toFixed(1)+"s · to text "+((v.tT-v.tS)/1000).toFixed(1)+"s · answer "+((Date.now()-v.tT)/1000).toFixed(1)+"s";log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
 async function vrInterim(v){try{const L0=v.pcm.length;const blob=vrWav(v);const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)});const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:"audio/wav",lang:v.ML,i:1})});if(!res.ok)return;const j=await res.json(),t=String(j.t||"").trim();if(t){v.iTxt=t;v.iLen=L0}if(t&&VR===v)inp.value=t}catch(e){}}
-function vrDbg(v,why){try{const d=document.createElement("div");d.style.cssText="font:11px/1.3 var(--f,system-ui);opacity:.55;padding:2px 14px";d.textContent="voice check v26: "+why+" · "+(v.dbg||"")+" · chunks "+((v.ch||[]).length)+" · pcm "+((v.pcm||[]).length);log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
+function vrDbg(v,why){try{const d=document.createElement("div");d.style.cssText="font:11px/1.3 var(--f,system-ui);opacity:.55;padding:2px 14px";d.textContent="voice check v27: "+why+" · "+(v.dbg||"")+" · chunks "+((v.ch||[]).length)+" · pcm "+((v.pcm||[]).length);log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
 async function vrSend(v){const ML=v.ML,miss=()=>vrHint(ML,"ما سمعت شي. اضغط المايك وتكلّم.","I did not hear anything. Tap the mic and speak.");
  let blob=new Blob(v.ch,{type:(v.mr.mimeType||"audio/mp4")});if(v.pcm&&v.pcm.length>2){try{blob=vrWav(v)}catch(e){}}v.dbg=(v.dbg?v.dbg+" · ":"")+"kb "+Math.round(blob.size/1024)+" · "+(blob.type||"?")+" · meter "+(v.an?"on":"off")+(v.spoke?" · voice":"")+" · "+Math.round((Date.now()-v.t0)/100)/10+"s";if(blob.size<300){vrDbg(v,"empty");return miss()}
  inp.placeholder=ML==="ar"?"لحظة…":"One moment…";
