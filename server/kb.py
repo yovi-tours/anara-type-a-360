@@ -1,6 +1,8 @@
 # builds plat/mp/ai_kb.json: the only facts the AI assistant may use
 import json,re,os
-S='/tmp/claude-0/-home-claude/09d40265-637c-5d9f-b265-05d0d0b4ac39/scratchpad/plat/'
+import sys
+# Usage: python3 kb.py [path to the p folder]. Default: $ANARA_P, else ../p next to this script (repo layout).
+S=os.path.join(sys.argv[1] if len(sys.argv)>1 else os.environ.get('ANARA_P',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','p')),'')
 cop=open(S+'cop.js',encoding='utf8').read()
 i=cop.index('function know(');j=cop.index('\nfunction ',i+10)
 kn=cop[i:j]
