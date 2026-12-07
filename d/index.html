@@ -1354,14 +1354,14 @@ function placeSpots(){if(busy||measuring){hov.classList.remove("on");stage.class
   if(!busy&&!measuring&&!tourOn&&!dollOn&&$("intro").hidden)hs.forEach(a=>{if(a._s||!(HINTX[cur.id]||[]).includes(a.to))return;const q=proj(a.v),d=norm(a.lo-lon);if(q&&q[0]>30&&q[0]<W-30&&Math.abs(d)<60){placeF(a,[q[0],Math.max(H*.32,q[1])]);return}
     /* out of view: dock on the side it lies on, arrow turning toward it */
     const k=d*sg>0?"r":"l";let xr=W-16,xl=16,yb=YBAND();a._s=1;a._c=(a.back?"wh back":"wh")+" on dock "+k;a.el.style.transform=`translate(${k==="l"?xl:xr}px,${(k==="r"?Math.max(H*.34,150):yb).toFixed(0)}px)`});
-  hs.forEach(a=>{if(a._hide&&a._s)a._c=a.back?"wh back":"wh";if(a.el.className!==a._c)a.el.className=a._c;if(a._s){const r=Math.round(norm(a.lo-lon)*sg);if(a._r!==r){a._r=r;const ad=Math.abs(r),D=lang==="ar"?["للأمام","على يمينك","على يسارك","للخلف","للخلف جهة اليمين","للخلف جهة اليسار"]:["Ahead","On your right","On your left","Behind you","Behind, to the right","Behind, to the left"],k=ad<16?0:ad<=120?(r>0?1:2):ad>=165?3:(r>0?4:5);if(a._k!==k){a._k=k;(a._dr||(a._dr=a.el.querySelector(".dr"))).textContent=D[k]}const sv=a._sv||(a._sv=a.el.querySelector(".ar svg"));sv.style.transform="rotate("+r+"deg)"}}});
+  hs.forEach(a=>{if(a._hide&&a._s)a._c=a.back?"wh back":"wh";{/* a label must want the same state for a moment before it changes: no blinking */const nw=performance.now();if(a._want!==a._c){a._want=a._c;a._wantT=nw}if(a.el.className!==a._c&&(nw-a._wantT>350||!a._seen)){a.el.className=a._c;if(a._c.includes(" on"))a._seen=1}}if(a._s){const r=Math.round(norm(a.lo-lon)*sg);if(a._r!==r){a._r=r;const ad=Math.abs(r),D=lang==="ar"?["للأمام","على يمينك","على يسارك","للخلف","للخلف جهة اليمين","للخلف جهة اليسار"]:["Ahead","On your right","On your left","Behind you","Behind, to the right","Behind, to the left"],k=ad<16?0:ad<=120?(r>0?1:2):ad>=165?3:(r>0?4:5);if(a._k!==k){a._k=k;(a._dr||(a._dr=a.el.querySelector(".dr"))).textContent=D[k]}const sv=a._sv||(a._sv=a.el.querySelector(".ar svg"));sv.style.transform="rotate("+r+"deg)"}}});
   {const fz=(placeSpots.fz=(placeSpots.fz||0)+1);if(hs.some(a=>a._s)||fz%10===0){const pad=8,taken=[],ui=[...document.querySelectorAll("#room,.tools,#mini,.actions,.dock,#floors,#toast,#floorCard,#askPop")].filter(e=>{if(e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&+c.opacity>.3}).map(e=>e.getBoundingClientRect()).filter(r=>r.width);const I=(A,B,p)=>A.left<B.right+p&&A.right>B.left-p&&A.top<B.bottom+p&&A.bottom>B.top-p;
  document.querySelectorAll(".stairbtn.on .arr").forEach(e=>{const r0=e.getBoundingClientRect();if(!r0.width)return;let dx=+(e.dataset.dx||0),need=0;if(r0.right>W-10)need=W-10-r0.right;else if(r0.left<10)need=10-r0.left;if(Math.abs(need)>.5){dx+=need;e.dataset.dx=dx;e.style.translate=dx.toFixed(1)+"px 0"}const R={left:r0.left+need,right:r0.right+need,top:r0.top,bottom:r0.bottom};const cov=ui.some(u=>I(R,u,4))||R.top<0||R.bottom>H;e.parentNode.style.visibility=cov?"hidden":"";if(!cov)taken.push(R)});
  taken.push(...ui);
  hs.filter(a=>a._s).sort((p,q)=>(q===window.__gz)-(p===window.__gz)||(p._c.includes("dock")?1:0)-(q._c.includes("dock")?1:0)).forEach(a=>{const c=a._cap||(a._cap=a.el.querySelector(".cap"));const r=c.getBoundingClientRect();if(!r.width)return;
   let need=0;if(r.right>W-10)need=W-10-r.right;else if(r.left<10)need=10-r.left;if(Math.abs(need)>.5){a._dx=(a._dx||0)+need;c.style.translate=a._dx.toFixed(1)+"px 0"}
   const R={left:r.left+need,right:r.right+need,top:r.top,bottom:r.bottom};
-  const hit=taken.some(t=>R.left<t.right+pad&&R.right>t.left-pad&&R.top<t.bottom+pad&&R.bottom>t.top-pad);a._hide=hit;if(!hit)taken.push(R)});
+  let hit=taken.some(t=>R.left<t.right+pad&&R.right>t.left-pad&&R.top<t.bottom+pad&&R.bottom>t.top-pad);{const nw=performance.now();if(hit)a._hideT=nw;else if(a._hideT&&nw-a._hideT<1500)hit=true}a._hide=hit;if(!hit)taken.push(R)});
  hs.filter(a=>!a._s).forEach(a=>{a._hide=false})}}
 {const g=document.getElementById("whg0");if(g){let h="";const env=Math.max(Math.min(1,Math.max(0,(hintAge-700)/500))*Math.min(1,Math.max(0,(4800-hintAge)/900)),0),T=performance.now()/1000;
    if(false)paths.forEach(a=>{const k=EYE/Math.max(.05,-a.v.y),tx=a.v.x*k,tz=a.v.z*k,D=Math.hypot(tx,tz);if(D<1.3)return;const ux=tx/D,uz=tz/D,wx=-uz,wz=ux,n=4;
@@ -1716,7 +1716,7 @@ function renderReg(){$("rgTitle").textContent=t("rgTitle");$("rgText").textConte
   $("rgSubmit").textContent=t("rgSubmit");$("rgWa").textContent=t("rgWa");$("rgClose").textContent=t("close");
   $("rgPref").innerHTML=t("rgPrefs").map((x,i)=>'<button type="button" class="chip" aria-pressed="'+(i===rgPref)+'" data-i="'+i+'">'+x+'</button>').join("");
   $("rgPref").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{rgPref=+b.dataset.i;renderReg()})}
-$("bReg").onclick=e=>{e.stopPropagation();const open=$("regPop").hidden;closePops();if(open){stopTour();renderReg();$("rgWa").hidden=true;$("rgSubmit").hidden=false;$("rgErr").hidden=true;$("regPop").hidden=false;setTimeout(()=>$("rgName").focus(),50)}};
+$("bReg").onclick=e=>{e.stopPropagation();const open=$("regPop").hidden;closePops();if(open){stopTour();try{closeAsk()}catch(_){}renderReg();$("rgWa").hidden=true;$("rgSubmit").hidden=false;$("rgErr").hidden=true;$("regPop").hidden=false;setTimeout(()=>$("rgName").focus(),50)}};
 $("rgClose").onclick=closePops;
 $("regPop").addEventListener("submit",e=>{e.preventDefault();const n=$("rgName").value.trim(),ph=$("rgPhone").value.replace(/[^\d+]/g,"");
   if(!n||ph.replace(/\D/g,"").length<9){$("rgErr").textContent=t("rgErr");$("rgErr").hidden=false;return}
@@ -3054,7 +3054,7 @@ $("askMic").onclick=()=>TV?tvStop():(listening?micStop():micStart());if(TV_OK){
  B.addEventListener("pointerup",up);B.addEventListener("pointercancel",up)})();
 }
 $("askForm").onsubmit=e=>{e.preventDefault();if(TV){tvStop();return}const v=$("askIn").value;$("askIn").value="";ask(v)};
-$("askPop").addEventListener("pointerdown",e=>{e.stopPropagation();if($("askPop").classList.contains("peek"))askPeek(false)});
+$("askPop").addEventListener("pointerdown",e=>{e.stopPropagation();if(e.target.closest("#askX")){closeAsk();return}if($("askPop").classList.contains("peek"))askPeek(false)});
 if(!SR&&!TV_OK)$("askMic").hidden=true;
 if(TTS&&TTS.onvoiceschanged!==undefined)TTS.onvoiceschanged=()=>{};
 const _ui=ui;ui=function(){_ui.apply(this,arguments);try{$("bAskTxt").textContent=L[lang].btn;$("bAsk").setAttribute("aria-label",L[lang].title)}catch(e){}};
