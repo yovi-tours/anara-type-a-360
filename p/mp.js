@@ -57,12 +57,17 @@ const fitSite=ms=>go(fitBox(S.box),ms);
 
 /* tiles: 2000 px base always under; 4000 and 8000 px tiles fill in, never removed, no fades = no flicker */
 let TL={};
+/* day / night: the night renders share the same camera, so every outline and pin lines up */
+let NIGHT=(()=>{try{const q=new URLSearchParams(location.search).get("tod");if(q)return q==="night";return localStorage.getItem("anara-tod")==="night"}catch(e){return false}})();const NP=()=>NIGHT?"n/":"";
+async function setTOD(on){on=!!on;if(on===NIGHT&&S)return;NIGHT=on;document.body.dataset.tod=on?"night":"day";try{localStorage.setItem("anara-tod",on?"night":"day")}catch(e){}if(!S)return;
+ const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${VW}/${NP()}b.webp`});b2.style.opacity=1;$("#tiles").innerHTML="";TL={};const rp=()=>{layerDirty=1;lastV="";crisp=0;need=1;frame()};rp();setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0;rp()}},420);window.track&&track("time_of_day",{mode:on?"night":"day"})}
+window.setTOD=setTOD;window.isNight=()=>NIGHT;document.body.dataset.tod=NIGHT?"night":"day";
 function tiles(){const s=view.s*(Math.min(devicePixelRatio||1,2));const L=s>.6?3:s>.3?2:0;if(!L)return;
   const {w,h}=vp(),need3=L===3;
   [2,need3?3:0].forEach(Lv=>{if(!Lv)return;const f=Lv===3?1:2,T=512*f;
     const x0=Math.max(0,Math.floor(-view.x/view.s/T)),y0=Math.max(0,Math.floor(-view.y/view.s/T)),x1=Math.min(Math.ceil(IW/T)-1,Math.floor((w-view.x)/view.s/T)),y1=Math.min(Math.ceil(IH/T)-1,Math.floor((h-view.y)/view.s/T));
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=VW+"_"+Lv+"_"+x+"_"+y;if(TL[id])continue;const el=new Image();el.decoding="async";el.style.cssText=`left:${x*T}px;top:${y*T}px;width:${Math.min(T,IW-x*T)}px;height:${Math.min(T,IH-y*T)}px;z-index:${Lv};visibility:hidden`;
-      el._r=[x*T,y*T,Math.min(T,IW-x*T),Math.min(T,IH-y*T),Lv];el.onload=()=>{el.style.visibility="";if(!T3){lastV="";frame()}};el.src=`mp/${VW}/${Lv}/${x}_${y}.webp`;$("#tiles").appendChild(el);TL[id]=el}});prune()}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=VW+"_"+Lv+"_"+x+"_"+y+NP();if(TL[id])continue;const el=new Image();el.decoding="async";el.style.cssText=`left:${x*T}px;top:${y*T}px;width:${Math.min(T,IW-x*T)}px;height:${Math.min(T,IH-y*T)}px;z-index:${Lv};visibility:hidden`;
+      el._r=[x*T,y*T,Math.min(T,IW-x*T),Math.min(T,IH-y*T),Lv];el.onload=()=>{el.style.visibility="";if(!T3){lastV="";frame()}};el.src=`mp/${VW}/${NP()}${Lv}/${x}_${y}.webp`;$("#tiles").appendChild(el);TL[id]=el}});prune()}
 const TCAP=matchMedia("(pointer:coarse)").matches?36:110;
 function prune(){const ks=Object.keys(TL);if(ks.length<=TCAP)return;const {w,h}=vp();ks.forEach(id=>{const [vw_,Lv,x,y]=id.split("_").map(Number),T=512*(Lv===3?1:2),m=T*view.s;const X=x*T*view.s+view.x,Y=y*T*view.s+view.y;if(X>w+m||Y>h+m||X+2*m<0||Y+2*m<0){TL[id].remove();delete TL[id]}})}
 
@@ -88,7 +93,7 @@ function shells(c,k,ox,oy,px,clip){/* fills go to opaque offscreen layers (far t
     if(hz&&u.z!==hz||!u.on){off.fillStyle="#0f1208";off.fill(u.p);continue}on.fillStyle=on.strokeStyle=(PAINT?PST:ST)[u.st];on.fill(u.p);/* a hairline of the same colour seals the seam between neighbours */on.lineWidth=px*1.3;on.lineJoin="round";on.stroke(u.p);list.push(u)}
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=hz?.07:.1;c.drawImage(OCs[1],0,0);
   if(PAINT){/* paint: the status hue is laid on the villa's own surfaces, the render keeps its light and shade */
-    if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:PAINT_A;c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";/* sunlit paving would stay white under a colour blend: a light multiply carries the status onto it */c.globalAlpha=TINT;c.drawImage(OCs[0],0,0);c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
+    if(c===lctx){c.globalAlpha=1;c.drawImage(OCs[0],0,0)}else{c.globalCompositeOperation="color";c.globalAlpha=hz?.85:(NIGHT?.36:PAINT_A);c.drawImage(OCs[0],0,0);c.globalCompositeOperation="multiply";/* sunlit paving would stay white under a colour blend: a light multiply carries the status onto it */c.globalAlpha=TINT;c.drawImage(OCs[0],0,0);c.globalAlpha=.5;edges(c,k,ox,oy,px,clip,2.2);c.globalCompositeOperation="source-over"}}
   else{c.globalAlpha=hz?.62:.5;c.drawImage(OCs[0],0,0);c.globalAlpha=.06;c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";c.lineWidth=px*.8;c.strokeStyle="#ffffff";for(const u of list)c.stroke(u.p)}c.restore();
   c.setTransform(k,0,0,k,ox,oy);c.lineJoin="round";
   c.globalAlpha=1;saved.forEach(n=>{const u=byN[n];if(u&&u.p){c.strokeStyle="#e4dfd0";c.lineWidth=px*1.4;c.setLineDash([px*4,px*3]);c.stroke(u.p);c.setLineDash([])}})}
@@ -102,7 +107,7 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.
   {const zi=view.s>.55;if(zi!==draw._zi){draw._zi=zi;layerDirty=1}}
   if(layerDirty){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,LW,LH);shells(lctx,LW,0,0,1/LW,null);if(PAINT){if(elayer.width!==LW){elayer.width=LW;elayer.height=LH}const ex=elayer.getContext("2d");ex.setTransform(1,0,0,1,0,0);ex.clearRect(0,0,LW,LH);edges(ex,LW,0,0,1/LW,null,1.6)}layerDirty=0}
   if(rest||view.s*dpr<=.5){shells(ctx,k,view.x*dpr,view.y*dpr,px,[vx0,vy0,vx1,vy1]);if(rest)crisp=1}
-  else{ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;if(PAINT){ctx.save();ctx.globalCompositeOperation="color";ctx.globalAlpha=PAINT_A}ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);if(PAINT){ctx.globalCompositeOperation="multiply";ctx.globalAlpha=TINT;ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.globalAlpha=.5;ctx.drawImage(elayer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.restore()}ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr)}
+  else{ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;if(PAINT){ctx.save();ctx.globalCompositeOperation="color";ctx.globalAlpha=(NIGHT?.36:PAINT_A)}ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);if(PAINT){ctx.globalCompositeOperation="multiply";ctx.globalAlpha=TINT;ctx.drawImage(layer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.globalAlpha=.5;ctx.drawImage(elayer,view.x*dpr,view.y*dpr,IW*view.s*dpr,IH*view.s*dpr);ctx.restore()}ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr)}
   ctx.globalAlpha=1;
   const em=(n,a,lw,glow)=>{const u=byN[n];if(!u||!u.p)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=ST[u.st];ctx.fill(u.p);ctx.globalAlpha=1;ctx.shadowColor="#fff8e0";ctx.shadowBlur=glow*1.2*dpr;ctx.globalAlpha=.3;ctx.strokeStyle="#fffdf3";ctx.lineWidth=px*lw*.7;ctx.stroke(u.p);ctx.restore()};
   if(hov&&hov!==sel)em(hov,.58,1,6);
@@ -363,7 +368,7 @@ async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
-  const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${k}/b.webp`});
+  const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${k}/${NP()}b.webp`});
   b2.style.opacity=1;S=s2;paths();$("#tiles").innerHTML="";TL={};U.forEach(u=>{u.on=match(u)});pinsBuild();{const rp=()=>{layerDirty=1;crisp=0;lastV="";need=1;frame()};rp();setTimeout(rp,450);setTimeout(rp,1200)}C&&C.setNorth(S.north);flashTags();
   if(sel&&byN[sel].p)select(sel,{fast:1});else fitSite(prev?700:0);frame();
   setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0;lastV="";frame()}},520);try{sessionStorage.setItem("anara-view",k)}catch(e){}}
@@ -398,7 +403,7 @@ addEventListener("resize",()=>{setMin();frame()});
 /* boot */
 (async()=>{render();const bar=$("#boot .bar i");bar.style.width="30%";
   const q=new URLSearchParams(location.search);let v0=q.get("view")||(()=>{try{return sessionStorage.getItem("anara-view")}catch(e){}})()||"01";if(!["01","02","03","04"].includes(v0))v0="01";
-  {const pre=new Image();pre.src=`mp/${v0}/b.webp`;window.__preBase=pre}const nearP=fetch("mp/near.json?v=1").then(r=>r.json()).catch(()=>null);const [ud]=await Promise.all([fetch("mp/units.json").then(r=>r.json()),loadView(v0)]);const nd=null;bar.style.width="70%";
+  {const pre=new Image();pre.src=`mp/${v0}/${NP()}b.webp`;window.__preBase=pre}const nearP=fetch("mp/near.json?v=1").then(r=>r.json()).catch(()=>null);const [ud]=await Promise.all([fetch("mp/units.json").then(r=>r.json()),loadView(v0)]);const nd=null;bar.style.width="70%";
   U=ud.u.map(a=>({n:a[0],ty:a[1],st:a[2],z:a[3],area:a[4],nsa:a[5],price:a[6],park:a[7],land:a[8],corner:a[9],face:a[11],front:a[13],side:a[14],on:1}));if(window.ANARA_PRICES===false)U.forEach(u=>u.price=0);document.body.classList.toggle("noprice",window.ANARA_PRICES===false);U.forEach(u=>byN[u.n]=u);nearP.then(nd=>{if(!nd)return;U.forEach(u=>{const r=nd.n[u.n];if(r){u.nr={};nd.k.forEach((k,i)=>u.nr[k]=r[i]);u.xy=nd.p[u.n]}});if(F.nr.size)applyF();if(sel&&byN[sel])cardFill(byN[sel])});
   const pr0=U.filter(u=>u.price).map(u=>u.price),pr=pr0.length?pr0:[0],ar=U.map(u=>u.area);LIM.pr=[Math.floor(Math.min(...pr)/1e4)*1e4,Math.ceil(Math.max(...pr)/1e4)*1e4];LIM.ar=[Math.floor(Math.min(...ar)),Math.ceil(Math.max(...ar))];F.pr=[...LIM.pr];F.ar=[...LIM.ar];
   try{const s=JSON.parse(sessionStorage.getItem("anara-f")||"null");if(s){F.st=new Set(s.st);F.ty=new Set(s.ty);F.zn=s.zn;F.pr=s.pr;F.ar=s.ar;F.fc=new Set(s.fc);F.sw=new Set(s.sw||[]);F.nr=new Set(s.nr||[]);F.corner=s.corner;F.land=s.land;F.park=s.park}}catch(e){}
