@@ -1877,7 +1877,7 @@ async function startTour(from){closePops();closeSummary();if(measuring)setMeasur
       setCap("");await go(id,link?{brg:link.lo}:{});
       if(!ok())return}
     else if(st.ch!=null){setCap("");chapterShow(st.ch);if(!await hold(900,ok))return;chapterHide()}
-    tourUI();
+    tourUI();if(window.__tourFromAsk)try{cardPeek(true)}catch(e){}
     for(const [bi,[u,la,fov,c,act,sw]] of st.b.entries()){tourPan=0;const [head,txt]=c[lang];if(act==="facts"){if($("factsPop").hidden){renderFacts();$("factsPop").hidden=false;clearTimeout(window._ft);window._ft=setTimeout(()=>{if(tourOn)$("factsPop").hidden=true},7000)}}else if(!$("factsPop").hidden)$("factsPop").hidden=true;if(act==="floor"){floorIntro(cur.floor);planGlimpse()}const dl0=norm(panoToPlan(cur,u)-lon),mv=TMV(dl0),vd=voSay(st.b[bi].vx),rd=vd?Math.max(600,vd+250-(reduceMotion()?0:mv)):readMs(head+" "+txt)+300;setCap(txt,head,(bi+1)+" / "+st.b.length,(reduceMotion()?0:mv)+rd);
       if(!reduceMotion()){const dl=norm(panoToPlan(cur,u)-lon);if(!await beat(TMV(dl),dl,la,fov,ok))return}
       tourLat=la>=30?la:EYE_LAT+(la-EYE_LAT)*.6-capShift();/* a "look up" beat (sky, skylight) keeps its full angle */tourPan=reduceMotion()?0:Math.max(-.004,Math.min(.004,(sw||0)*360/rd*.35));let held=await hold(rd,ok);tourPan=0;if(held&&vd){let w=0;while(voBusy&&w<30000&&ok()){await wait(120);if(!tourPaused)w+=120}held=ok()&&await hold(120,ok)}if(!held)return;
@@ -2207,7 +2207,9 @@ function answer(raw){raw=yesFix(raw);if(!/شارع|عرض|طول|ارتفاع|st
  if(has(q,/سعيدان|(^| )(شركه|شركة|الشركه|الشركة)( |$)/)&&!has(q,/(^| )سمو( |$)|sumou|مين المطور|من المطور|who (built|developed)|developer of/))return A(K.off3,{prio:1,off:1,offer:{say:K.come,act:()=>goTell("gf-majlis")}});
  /* laundry */
  if(has(q,/غسيل|غساله|غسالات|لاندري|laundry|washing machine/)&&!has(q,/كم|مساح|مقاس|size|how big|area/))return A(K.come,{prio:1,act:()=>goTell("sf-lobby")});
- /* go up / down a floor */
+ /* the bedrooms floor */
+  if(has(q,/(دور|الدور|طابق|الطابق) (ال)?(غرف|غرفه) (ال)?نوم|الدور (اللي|الي) (فيه|فيها) (ال)?(غرف )?(ال)?نوم|bedrooms? floor|floor (with|where) the bedrooms/)&&FG[1]&&byId[FG[1]])return A(K.fl1||K.come,{prio:1,act:()=>goTell(FG[1],1)});
+  /* go up / down a floor */
  {const up=has(q,/(^| )فوق( |$)|upstairs|up a floor|(^| )(نطلع|اطلع|طلعني|طلعنا)( |$)/),dn=has(q,/(^| )تحت( |$)|downstairs|down a floor|(^| )(ننزل|انزل|نزلني|نزلنا)( |$)/);
   if((up||dn)&&up!==dn&&!rooms.length&&(NAV.test(q)||has(q,/وديني|ودينا|ودنا|خذنا|نروح|نطلع|ننزل|اطلع|انزل|طلعني|نزلني|طلعنا|نزلنا|take|go/))){const t=cf+(up?1:-1);if(t>=0&&t<=2)return A(K.come,{prio:1,act:()=>goTell(FG[t])});const on=K[["on_gf","on_ff","on_sf"][cf]];if(on)return A(on,{prio:1})}}
  /* pending choice: which wash basins */
@@ -3006,7 +3008,7 @@ async function tvInterim(v){try{const L0=v.pcm.length;const blob=tvWav(v);const 
 async function tvSend(v){const ar=askL==="ar",miss=()=>{$("askIn").placeholder=ar?"ما سمعت شي، اضغط المايك وتكلّم.":"I did not hear anything. Tap the mic and speak.";setTimeout(()=>{if(!listening)$("askIn").placeholder=L[askL].ph},4000)};
  if(v.pcm.length<3)return miss();
  $("askIn").placeholder=ar?"لحظة…":"One moment…";
- v.tS=Date.now();let t="";if(v.iTxt&&v.s1!=null&&v.s1<v.iLen&&v.pcm.length-v.iLen<14){t=v.iTxt}else try{const blob=tvWav(v);const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)});
+ v.tS=Date.now();let t="";if(0){}else try{const blob=tvWav(v);const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)});
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch("https://anara-guide.yovitech.workers.dev/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:"audio/wav",lang:askL}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim()}}catch(e){}
  $("askIn").placeholder=L[askL].ph;
  if(!t||/^[\s.…,"']*$/.test(t))return miss();

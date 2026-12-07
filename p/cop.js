@@ -606,7 +606,7 @@ async function vrSend(v){const ML=v.ML,miss=()=>vrHint(ML,"ما سمعت شي. �
  let b64="";try{b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)})}catch(e){return miss()}
  v.tS=Date.now();let t="",er="";
  /* the live words already cover everything said: use them now, no second upload */
- if(v.iTxt&&v.s1!=null&&v.s1<v.iLen&&v.pcm.length-v.iLen<14){t=v.iTxt}else try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,lang:ML}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim();er=j.e||j.why||""}else er="http "+res.status}catch(e){er=String(e).slice(0,60)}
+ if(0){}else try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const res=await fetch(AIU,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,lang:ML}),signal:ac.signal});clearTimeout(tm);if(res.ok){const j=await res.json();t=String(j.t||"").trim();er=j.e||j.why||""}else er="http "+res.status}catch(e){er=String(e).slice(0,60)}
  inp.placeholder=UI().ph;
  if(!t||/^[\s.…,"']*$/.test(t)){vrDbg(v,er||"no words");return miss()}
  v.tT=Date.now();vrT=v;inp.value=t;setTimeout(()=>{if(inp.value===t)inp.value="";ask(t,1)},300)}
