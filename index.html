@@ -2300,6 +2300,8 @@ function answer(raw){raw=yesFix(raw);if(!/شارع|عرض|طول|ارتفاع|st
  if(has(q,/سعيدان|(^| )(شركه|شركة|الشركه|الشركة)( |$)/)&&!has(q,/(^| )سمو( |$)|sumou|مين المطور|من المطور|who (built|developed)|developer of/))return A(K.off3,{prio:1,off:1,offer:{say:K.come,act:()=>goTell("gf-majlis")}});
  /* laundry */
  if(has(q,/غسيل|غساله|غسالات|لاندري|laundry|washing machine/)&&!has(q,/كم|مساح|مقاس|size|how big|area/))return A(K.come,{prio:1,act:()=>goTell("gf-laundry")});
+ /* a room for my son / daughter / the kids */
+ if(has(q,/(daughter|son|kids|children|boys|girls|بنتي|بناتي|ولدي|اولادي|عيالي|الاطفال|البنات|الاولاد|العيال)/)&&has(q,/room|bedroom|غرفه|غرف|ينام|تنام|ينامون/)&&FG[1]&&byId[FG[1]])return A(ar?"أبشر طال عمرك، غرف نوم العايلة في الدور الأول، كل غرفة بدورة مياهها. تعال أوريك وتختار لهم.":"The family bedrooms are on the first floor, each with its own bathroom. Come, I'll show you so you can pick one for them.",{prio:1,act:()=>goTell(FG[1],1)});
  /* the bedrooms floor */
   if(has(q,/(دور|الدور|طابق|الطابق) (ال)?(غرف|غرفه) (ال)?نوم|الدور (اللي|الي) (فيه|فيها) (ال)?(غرف )?(ال)?نوم|bedrooms? floor|floor (with|where) the bedrooms/)&&FG[1]&&byId[FG[1]])return A(K.fl1||K.come,{prio:1,act:()=>goTell(FG[1],1)});
   /* go up / down a floor */
