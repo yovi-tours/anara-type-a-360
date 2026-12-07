@@ -430,7 +430,10 @@ const ALIAS=[[/^(?:رجع|رجعلي|رجعها|رجعه)(?: لي)? (?:كل شي
 function fixQ(raw){let t=String(raw).replace(/[،,.!؛…]+(?=\s|$)/g," ").replace(/\s+/g," ").trim()
   .replace(/^(?:ألو|الو|آلو|الوو|allo|alo|hallo)(?=\s|$)/i,"هلا")
   .replace(/(^|\s)(?:أتاج|اتاج|تاج|أحتاج|احتاج|نحتاج|محتاج)(?=\s)/g,"$1ابي")
-  .replace(/شناليه|شنالية|شمالييه|شماليّه/g,"شمالية").replace(/(^|\s)فيل(?=\s)/g,"$1فيلا").replace(/(^|\s)الفل(?=\s)/g,"$1الفلل")
+  .replace(/شناليه|شنالية|شمالييه|شماليّه/g,"شمالية")
+  .replace(/(?:ثمان(?:ي|ية|يه)? ?عشر|ثمنطعش|ثمانطعش|ثمنتعش)/g,"18").replace(/(?:^|\s)(?:عشرين|عشرينة|twenty)(?=\s|$)/gi," 20").replace(/(?:خمس(?:ة|ه)? و ?عشرين|twenty[- ]five)/gi,"25").replace(/(?:ثلاثين|thirty)/gi,"30")
+  .replace(/(\d{2}) ?(?:م|متر|m)? ?(?:بلس|plus|\+)/gi,"$1 او اكبر")
+  .replace(/(?:شارع|شوارع|street)( (?:عرضه|عرضها|عرض))? ?(?:اكبر|أكبر|اعرض|أعرض|اوسع|أوسع|فوق|more than|wider than|over|above|bigger than) (?:من )?(\d{2})/gi,"شارع $2 او اكبر").replace(/(^|\s)فيل(?=\s)/g,"$1فيلا").replace(/(^|\s)الفل(?=\s)/g,"$1الفلل")
   .replace(/(?:انت|إنت|أنت) من وين|من وين (?:انت|إنت|أنت)|where are you from|who (?:made|built|created) you/gi,"من انت");
  t=t.replace(/(^|\s)(?:بلا|بله|فلا|فيله|فلة|فله)(?=\s+(?:شمال|جنوب|شرق|غرب|ضي|شروق|فجر|ركن|زاوي|متاح|على|علي|قريب|خمس|اربع|\d))/g,"$1فيلا");
  const q=nz(t).trim();if(!(lastWasFilter&&/(?:^| )(?:only|just|ones|of them|منها|منهم|فقط|بس)(?= |$)/.test(" "+q+" ")))for(const a of ALIAS)if(a[0].test(q))return tr(a[1],a[2]);
@@ -564,6 +567,12 @@ function useVR(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUse
 let VR=null,vrT=null;
 function vrHint(ML,ar,en){clearTimeout(vrHint.t);inp.placeholder=ML==="ar"?ar:en;vrHint.t=setTimeout(()=>{if(!listening)inp.placeholder=UI().ph},4500)}
 function vrUI(on,ML){listening=on?1:0;micB.setAttribute("aria-pressed",on?"true":"false");document.body.classList.toggle("copL",!!on);if(on){inp.value="";inp.placeholder=ML==="ar"?"أسمعك… اضغط المايك أو ↵ للإرسال":"Listening… tap the mic or ↵ to send"}else inp.placeholder=UI().ph}
+function capPCM(ac,src,v){const sp0=()=>{try{const sp=ac.createScriptProcessor(4096,1,1);sp.onaudioprocess=e=>{if(!v.stopped)v.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(sp);sp.connect(ac.destination);v.sp=sp}catch(e){}};
+ /* recorded on the audio thread, so a busy page (the 360 view) cannot drop pieces of the voice */
+ if(!ac.audioWorklet||typeof AudioWorkletNode==="undefined"){sp0();return}
+ const code="class P extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(4096);this.n=0}process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===4096){this.port.postMessage(this.b);this.b=new Float32Array(4096);this.n=0}}}return true}}registerProcessor('yovi-rec',P)";
+ let u;try{u=URL.createObjectURL(new Blob([code],{type:"application/javascript"}))}catch(e){sp0();return}
+ ac.audioWorklet.addModule(u).then(()=>{if(v.stopped)return;const n=new AudioWorkletNode(ac,"yovi-rec");n.port.onmessage=e=>{if(!v.stopped)v.pcm.push(e.data)};const g=ac.createGain();g.gain.value=0;src.connect(n);n.connect(g);g.connect(ac.destination);v.wn=n}).catch(sp0)}
 async function getMic(){try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))throw e;return await navigator.mediaDevices.getUserMedia({audio:true})}}
 async function micWhy(e,ar){const n=(e&&e.name)||"",msg=String(e&&e.message||""),T=(a,b)=>ar?a:b;let st="";try{st=(await navigator.permissions.query({name:"microphone"})).state}catch(x){}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return T("المتصفح هذا ما يدعم المايك. جرّب كروم أو سفاري، أو اكتب سؤالك.","This browser does not support the microphone. Try Chrome or Safari, or type your question.");
@@ -591,7 +600,7 @@ async function vrStart(){if(VR){vrStop();return}
  mr.onstop=()=>setTimeout(finish,60);mr.onerror=e=>{v.dbg=(v.dbg||"")+" · rec error "+((e&&e.error&&e.error.name)||"");finish()};
  const t0=Date.now();
  try{const ac=ac0;if(!ac)throw 0;v.ac=ac;if(ac.state==='suspended')ac.resume();const an=ac.createAnalyser();an.fftSize=1024;const src=ac.createMediaStreamSource(st);src.connect(an);
-  try{const sp=ac.createScriptProcessor(4096,1,1);v.pcm=[];v.sr=ac.sampleRate;sp.onaudioprocess=e=>{if(!v.stopped)v.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(sp);sp.connect(ac.destination);v.sp=sp}catch(e){}
+  v.pcm=[];v.sr=ac.sampleRate;capPCM(ac,src,v);
 const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf=0,flat=1;v.an=1;
   v.iv=setInterval(()=>{if(VR!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0,mx=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x;if(x&&flat)flat=0}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
    if(flat&&now-t0>1200){v.an=0;clearInterval(v.iv);return}

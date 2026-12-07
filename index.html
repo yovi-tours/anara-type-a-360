@@ -3097,6 +3097,12 @@ window.__micOff=()=>{if(listening)micStop(1)};window.__isListening=()=>listening
 const TV_OK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext));
 let TV=null;
 function tvUI(on){listening=!!on;if(!on&&window.__rec){window.__rec=0;try{duck(ducked)}catch(e){}}$("askMic").setAttribute("aria-pressed",on?"true":"false");$("askIn").placeholder=on?(askL==="ar"?"أسمعك… اضغط المايك أو ↵ للإرسال":"Listening… tap the mic or ↵ to send"):L[askL].ph;if(on)$("askIn").value=""}
+function capPCM(ac,src,v){const sp0=()=>{try{const sp=ac.createScriptProcessor(4096,1,1);sp.onaudioprocess=e=>{if(!v.stopped)v.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(sp);sp.connect(ac.destination);v.sp=sp}catch(e){}};
+ /* recorded on the audio thread, so a busy page (the 360 view) cannot drop pieces of the voice */
+ if(!ac.audioWorklet||typeof AudioWorkletNode==="undefined"){sp0();return}
+ const code="class P extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(4096);this.n=0}process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===4096){this.port.postMessage(this.b);this.b=new Float32Array(4096);this.n=0}}}return true}}registerProcessor('yovi-rec',P)";
+ let u;try{u=URL.createObjectURL(new Blob([code],{type:"application/javascript"}))}catch(e){sp0();return}
+ ac.audioWorklet.addModule(u).then(()=>{if(v.stopped)return;const n=new AudioWorkletNode(ac,"yovi-rec");n.port.onmessage=e=>{if(!v.stopped)v.pcm.push(e.data)};const g=ac.createGain();g.gain.value=0;src.connect(n);n.connect(g);g.connect(ac.destination);v.wn=n}).catch(sp0)}
 async function getMic(){try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))throw e;return await navigator.mediaDevices.getUserMedia({audio:true})}}
 async function micWhy(e,ar){const n=(e&&e.name)||"",msg=String(e&&e.message||""),T=(a,b)=>ar?a:b;let st="";try{st=(await navigator.permissions.query({name:"microphone"})).state}catch(x){}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return T("المتصفح هذا ما يدعم المايك. جرّب كروم أو سفاري، أو اكتب سؤالك.","This browser does not support the microphone. Try Chrome or Safari, or type your question.");
@@ -3115,7 +3121,7 @@ async function tvStart(){if(TV){tvStop();return}try{askPeek(false)}catch(e){}try
  const v={st,ac,pcm:[],sr:ac.sampleRate,spoke:0,t0:Date.now()};TV=v;
  if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)&&SR&&0){try{const r=new SR();r.lang=askL==="ar"?"ar-SA":"en-US";r.interimResults=true;r.continuous=true;r.onresult=e=>{if(TV!==v)return;let x="";for(const q of e.results)x+=q[0].transcript;$("askIn").value=x};r.onerror=()=>{};r.start();v.live=r}catch(e){}}try{duck(true)}catch(e){}
  const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);
- try{const sp=ac.createScriptProcessor(4096,1,1);sp.onaudioprocess=e=>{if(!v.stopped)v.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(sp);sp.connect(ac.destination)}catch(e){}
+ capPCM(ac,src,v);
  const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf=0;
  v.iv=setInterval(()=>{if(TV!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
   if(now-v.t0<350){floor+=rms;nf++;return}const fl=nf?Math.min(.012,floor/nf):0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
