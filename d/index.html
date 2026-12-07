@@ -2986,15 +2986,15 @@ async function tvStart(){if(TV){tvStop();return}try{askPeek(false)}catch(e){}try
  if(!TV||!TV.pending){st.getTracks().forEach(t=>t.stop());return}
  let ac;try{const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();ac.resume&&ac.resume()}catch(e){st.getTracks().forEach(t=>t.stop());TV=null;tvUI(0);return}
  const v={st,ac,pcm:[],sr:ac.sampleRate,spoke:0,t0:Date.now()};TV=v;
- if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)&&SR){try{const r=new SR();r.lang=askL==="ar"?"ar-SA":"en-US";r.interimResults=true;r.continuous=true;r.onresult=e=>{if(TV!==v)return;let x="";for(const q of e.results)x+=q[0].transcript;$("askIn").value=x};r.onerror=()=>{};r.start();v.live=r}catch(e){}}try{duck(true)}catch(e){}
+ if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)&&SR&&0){try{const r=new SR();r.lang=askL==="ar"?"ar-SA":"en-US";r.interimResults=true;r.continuous=true;r.onresult=e=>{if(TV!==v)return;let x="";for(const q of e.results)x+=q[0].transcript;$("askIn").value=x};r.onerror=()=>{};r.start();v.live=r}catch(e){}}try{duck(true)}catch(e){}
  const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);
  try{const sp=ac.createScriptProcessor(4096,1,1);sp.onaudioprocess=e=>{if(!v.stopped)v.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(sp);sp.connect(ac.destination)}catch(e){}
  const d=new Uint8Array(an.fftSize);let quiet=0,last=Date.now(),loud=0,floor=0,nf=0;
  v.iv=setInterval(()=>{if(TV!==v)return clearInterval(v.iv);an.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/d.length),now=Date.now(),dt=now-last;last=now;
-  if(now-v.t0<350){floor+=rms;nf++;return}const fl=nf?floor/nf:0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
+  if(now-v.t0<350){floor+=rms;nf++;return}const fl=nf?Math.min(.012,floor/nf):0,on=Math.max(.018,fl*2.6),off=Math.max(.012,fl*1.7);
   try{$("askMic").style.boxShadow=`0 0 0 ${Math.min(22,Math.round(rms*600))}px rgba(229,72,77,.35)`}catch(e){}if(rms>on){loud+=dt;if(loud>120)v.spoke=1;quiet=0;const k=v.pcm.length;if(v.s0==null)v.s0=k;v.s1=k}else if(rms<off){quiet+=dt;loud=Math.max(0,loud-dt)}
   if(now-v.t0>45000)tvStop();
-  if(v.spoke&&!v.busyI&&!v.live&&now-(v.lastI||v.t0)>1500&&v.pcm.length>8){v.busyI=1;v.lastI=now;tvInterim(v).finally(()=>{v.busyI=0})}},80)}
+  if(v.spoke&&!v.busyI&&!v.live&&now-(v.lastI||v.t0)>1100&&v.pcm.length>8){v.busyI=1;v.lastI=now;tvInterim(v).finally(()=>{v.busyI=0})}},80)}
 function tvStop(cancel){const v=TV;TV=null;tvUI(0);try{$("askMic").style.boxShadow=''}catch(e){}if(!v||v.pending)return;v.stopped=1;try{v.live&&v.live.abort()}catch(e){}clearInterval(v.iv);try{v.st.getTracks().forEach(t=>t.stop())}catch(e){}try{v.ac.close()}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(x){}window.__micEndT=Date.now();if(!cancel)tvSend(v)}
 function tvWav(v){let P=v.pcm;if(v.spoke&&v.s0!=null){const a=Math.max(0,v.s0-5);if(P.length-a>3)P=P.slice(a)}let n=0;for(const c of P)n+=c.length;const all=new Float32Array(n);let o=0;for(const c of P){all.set(c,o);o+=c.length}
  const R=12000,k=v.sr/R,m=Math.floor(n/k),buf=new ArrayBuffer(44+m*2),dv=new DataView(buf);const w=(p,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(p+i,t.charCodeAt(i))};
