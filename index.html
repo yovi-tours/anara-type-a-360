@@ -16,6 +16,7 @@ html body #askForm#askForm{border-radius:16px!important}html body #askForm #askI
 
 /* ---------- mini map on phones and tablets (8 Dec) ---------- */
 #miniX{display:none}
+#pby,#pbyH,.k-pw{display:none!important} /* no "Powered by" in the experience (8 Dec) */
 @media (max-width:860px){
   #bMap{display:grid}
   body.miniOn #mini{display:block;position:fixed;bottom:auto;inset-inline-end:auto;inset-inline-start:var(--gl);top:calc(var(--top) + 118px);width:180px;padding:7px;z-index:6}
@@ -72,15 +73,15 @@ window.__statPage="A";
 <meta property="og:title" content="Anara Shurooq Villa · 360 Tour">
 <meta property="og:description" content="Walk through every room in 360°. جولة 360° في فيلا شروق.">
 <meta property="og:url" content="https://anara.yovistudios.com/">
-<meta property="og:image" content="https://anara.yovistudios.com/og_anara.jpg?v=2">
-<meta property="og:image:secure_url" content="https://anara.yovistudios.com/og_anara.jpg?v=2">
+<meta property="og:image" content="https://anara.yovistudios.com/p/img/og_brand.jpg?v=3">
+<meta property="og:image:secure_url" content="https://anara.yovistudios.com/p/img/og_brand.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ANARA by SUMOU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Anara Shurooq Villa · 360 Tour">
-<meta name="twitter:image" content="https://anara.yovistudios.com/og_anara.jpg?v=2">
+<meta name="twitter:image" content="https://anara.yovistudios.com/p/img/og_brand.jpg?v=3">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap">
@@ -1791,7 +1792,7 @@ async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;btn.disabled=
   const logo=(document.querySelector("#intro .lock svg")||document.querySelector("svg.logo")).outerHTML;
   const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const dot='<i class="k-dt"></i>';
-  const foot=n=>'<div class="k-pf"><a class="k-pw" data-link="'+YOVI+'">POWERED BY <img src="yovilogo.png" alt="YOVI"></a><span>'+esc(t("proj"))+' · '+L.page+' '+n+' / 3</span></div>';
+  const foot=n=>'<div class="k-pf"><span>'+esc(t("proj"))+' · '+L.page+' '+n+' / 3</span></div>';
   const head=(ey,h,s)=>'<div class="k-hd"><div class="k-hdl">'+logo+'</div><div class="k-ey">'+ey+'</div><h2>'+h+'</h2><p>'+s+'</p></div>';
   const cta=id=>'<div class="k-cta"><div class="k-ctx"><a class="k-go" data-link="'+url+'">'+L.enter+(ar?'  ←':'  →')+'</a><p>'+L.enterS+'</p><div class="k-ft"><b>'+t("kfPdfScan")+'</b>'+short+'<br>'+date+'</div></div><div class="k-qr" id="'+id+'" data-link="'+url+'"></div></div>';
   /* page 1 — cover */

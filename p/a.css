@@ -220,3 +220,6 @@ body:has(.ddm.on) #flyB{opacity:0!important;pointer-events:none}
 .lang .chip[aria-pressed=true]{display:none!important}
 
 @media (max-width:900px){.lang .chip{min-width:40px;min-height:40px}}
+
+/* no "Powered by" in the experience (8 Dec) */
+.powered,.pwc{display:none!important}
