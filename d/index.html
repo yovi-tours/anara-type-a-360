@@ -1266,7 +1266,7 @@ async function go(id,o={}){
   if(o.first||o.cut){back.material.opacity=1;fr.material.opacity=0;front=1-front;if(o.first)lon=o.lon??(180-p.h);if(o.lat!=null)lat=o.lat;else if(!tourOn)lat=EYE_LAT;busy=false;setBar(1);buildSpots();preload(p);return}
   const reduce=reduceMotion();
   let brg=o.brg;if(o.look&&VIEW[id]!=null)brg=VIEW[id];let arr=from?ARRIVE[from.id+">"+id]:null;
-  if(brg==null&&from&&from.floor===p.floor){const f=FLOORS[p.floor];brg=Math.atan2((p.y-from.y)*f.h,(p.x-from.x)*f.w)*R2D}
+  if(brg==null&&from&&from.floor===p.floor){/* walk straight through the doorway that was tapped (Tour Bible: keep the walking direction); plan bearing only when no doorway links them */const sp=(SPOTS[from.id]||[]).find(s=>s[2]===id);if(sp)brg=360*sp[0]-from.h;else{const f=FLOORS[p.floor];brg=Math.atan2((p.y-from.y)*f.h,(p.x-from.x)*f.w)*R2D}}
   if(brg!=null&&!reduce){const l0=lon,dl=norm(brg-lon),la0=lat,ms=tourOn?Math.min(2200,500+Math.abs(dl)*9):Math.min(900,Math.abs(dl)*6);if(ms>60)await tween(ms,k=>{const e=.5-.5*Math.cos(Math.PI*k);lon=l0+dl*e;lat=la0+(EYE_LAT-la0)*e})}else if(brg!=null&&o.look){lon=brg;lat=EYE_LAT}
   if(my!==token)return;
   /* glide forward while the next room dissolves in */
