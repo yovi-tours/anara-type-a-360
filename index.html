@@ -1171,7 +1171,7 @@ const SUMMARY={"en":{"title":"The Shurooq Villa at a glance","items":["Double-he
 const T={
  en:{proj:"Shurooq Villa",floors:["Ground Floor","First Floor","Second Floor"],floorsShort:["Ground","First","Second"],plan:"Floor plan",enlarge:"Enlarge",mapS:"Small map",mapM:"Medium map",mapL:"Full plan",szS:"S",szM:"M",szL:"L",tapPin:"Tap a space to go there · Scroll or pinch to zoom · Drag to move",
   nextStop:"Next stop",measure:"Measure",info:"Room info",doll:"3D view",rotate:"Auto-rotate",sound:"Guide voice",share:"Share this view",full:"Full screen",zin:"Zoom in",zout:"Zoom out",close:"Close",
-  mStart:"Click a point on the floor",mNext:"Click a second point · on the floor, or straight up for a height",mDoneT:"Distance",mHeight:"Height",mFloorOnly:"Start from a point on the floor",clear:"Clear",done:"Done",
+  mStart:"Click a point on the floor",mNext:"Click a second point · on the floor, or straight up for a height",mDoneT:"Distance",mHeight:"Height",mFloorOnly:"Tap the floor, where it meets the wall",clear:"Clear",done:"Done",
   size:"Clear size",area:"Area",open:"Open-plan circulation",dimsNote:"Clear sizes from the architectural room schedule",
   hint:"Drag to look around · Click the floor to walk",noView:"No 360° view that way yet · use the floor plan",soon:"360° view coming soon",soonName:{mb01:"Master Bedroom 01"},enter:"Enter the home",tour:"Guided tour",watch:"Watch the guided tour",iEyebrow:"",byFloor:"Explore by floor",fcShort:["Majlis · office · living · kitchen","4 master bedrooms · lounge","Guest suite · roof terrace"],iSub:"A family home on three floors, with a majlis and office at the entrance and the family's own side behind.",
   up:"Up to",down:"Down to",m:"m",m2:"m²",stop:"Stop tour",guide:"Your guide · Anara",facts:"Key facts",reg:"Register interest",boot:"Preparing your tour",
@@ -1190,7 +1190,7 @@ const T={
   dHint:"Drag to rotate · Right-drag or two fingers to move · Scroll or pinch to zoom · Double-click to reset · Click a point to step inside",dBack:"Back to 360°",all:"All floors"},
  ar:{proj:"فيلا شروق",floors:["الدور الأرضي","الدور الأول","الدور الثاني"],floorsShort:["الأرضي","الأول","الثاني"],plan:"المخطط",enlarge:"تكبير",mapS:"خريطة صغيرة",mapM:"خريطة متوسطة",mapL:"المخطط كاملًا",szS:"ص",szM:"م",szL:"ك",tapPin:"اضغط على مساحة للانتقال · مرر أو قرّب بإصبعين للتكبير · اسحب للتحريك",
   nextStop:"المحطة التالية",measure:"القياس",info:"معلومات الغرفة",doll:"عرض ثلاثي الأبعاد",rotate:"دوران تلقائي",sound:"صوت المرشد",share:"مشاركة هذا المشهد",full:"ملء الشاشة",zin:"تكبير",zout:"تصغير",close:"إغلاق",
-  mStart:"اضغط على نقطة في الأرضية",mNext:"اضغط على نقطة ثانية · على الأرضية، أو للأعلى مباشرة لقياس الارتفاع",mDoneT:"المسافة",mHeight:"الارتفاع",mFloorOnly:"ابدأ من نقطة على الأرضية",clear:"مسح",done:"تم",
+  mStart:"اضغط على نقطة في الأرضية",mNext:"اضغط على نقطة ثانية · على الأرضية، أو للأعلى مباشرة لقياس الارتفاع",mDoneT:"المسافة",mHeight:"الارتفاع",mFloorOnly:"اضغط على الأرضية عند التقاء الجدار بالأرض",clear:"مسح",done:"تم",
   size:"المقاس الصافي",area:"المساحة",open:"ممر مفتوح",dimsNote:"المقاسات من جدول أبعاد الفراغات المعماري",
   hint:"اسحب للتجول · اضغط على الأرضية للتنقل",noView:"لا يوجد مشهد 360° في هذا الاتجاه بعد · استخدم المخطط",soon:"مشهد 360° قريبًا",soonName:{mb01:"غرفة النوم الرئيسية 01"},enter:"ادخل المنزل",tour:"جولة موجّهة",watch:"شاهد الجولة الموجّهة",iEyebrow:"",byFloor:"تصفّح حسب الدور",fcShort:["المجلس · المكتب · المعيشة · المطبخ","4 غرف نوم رئيسية · صالة","جناح الضيوف · تراس السطح"],iSub:"بيت عائلي على ثلاثة أدوار، المجلس والمكتب عند المدخل، وللعائلة جهتها الخاصة.",
   up:"صعود إلى",down:"نزول إلى",m:"م",m2:"م²",stop:"إنهاء الجولة",guide:"مرشدك · أنارا",facts:"أبرز المواصفات",reg:"سجّل اهتمامك",boot:"جارٍ تجهيز جولتك",
@@ -1522,7 +1522,11 @@ function hoverAt(cx,cy){hoverSpot=busy||measuring||tourOn?null:pickFloor(cx,cy);
 
 /* ======================= MEASURE (floor plane) ======================= */
 let measuring=false,mPts=[];const mSvg=$("mlayer").querySelector("svg");
-function floorPoint(cx,cy){const d=screenDir(cx,cy);if(d.y>-.03)return null;const k=EYE/-d.y;return new THREE.Vector3(d.x*k,-EYE,d.z*k)}
+function floorPoint(cx,cy){const d=screenDir(cx,cy);if(d.y>-.03)return null;const k=EYE/-d.y;
+ /* a point near the horizon lands metres away on the floor plane (a wall tapped at eye level read 15 m in a 3.8 m room):
+    accept only floor points inside the room's reach, from its clear size; farther taps are on a wall, not the floor */
+ const R=(cur&&cur.dims?Math.hypot(cur.dims[0],cur.dims[1])+.6:8),hd=k*Math.hypot(d.x,d.z);if(hd>R)return null;
+ return new THREE.Vector3(d.x*k,-EYE,d.z*k)}
 function proj(v){tmp.copy(v).normalize();if(tmp.dot(dirVec(lon,lat))<.05)return null;tmp.project(camera);return [(tmp.x+1)/2*innerWidth,(1-tmp.y)/2*innerHeight]}
 function drawMeasure(){const live=mPts.length===1&&mLive;if(live)mPts.push(mLive);try{drawMeasure0(live)}finally{if(live)mPts.pop()}}
 function drawMeasure0(live){if(!mPts.length){mSvg.innerHTML="";document.querySelectorAll(".mlbl").forEach(e=>e.remove());return}
@@ -1565,7 +1569,7 @@ function measureClick(cx,cy){if(mPts.length>=2)mPts=[];let p=null;
   else{const b=mPts[0],d=screenDir(cx,cy),fp=floorPoint(cx,cy),wp=wallPoint(cx,cy,b);
     const dAz=Math.abs(norm((Math.atan2(d.z,d.x)-Math.atan2(b.z,b.x))*R2D)),bPitch=Math.atan2(b.y,Math.hypot(b.x,b.z)),cPitch=Math.asin(Math.max(-1,Math.min(1,d.y)));
     const up=wp&&dAz<9&&cPitch>bPitch+.035;   /* clicked above the first point, in the same direction: a height */
-    p=up?wp:(fp||wp);if(!p){toast(t("mFloorOnly"));return}}
+    p=up?wp:fp;if(!p){toast(t("mFloorOnly"));return}}
   mPts.push(p);mLive=null;mLiveD=-1;drawMeasure();mText();mTick(mPts.length===2?2:1)}
 let mLive=null,mLiveD=-1;
 function mTick(k=0){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const t0=actx.currentTime+.002,sr=actx.sampleRate,j=.94+Math.random()*.12,out=actx.createGain();out.gain.value=k?.55:.38;out.connect(actx.destination);
@@ -1575,7 +1579,7 @@ function mTick(k=0){try{actx=actx||new (window.AudioContext||window.webkitAudioC
   else if(k===1){burst(2600,2,.6,.014);ping(2400,.06,.04)}                                                        /* case set: click */
   else{burst(4600,6,.75,.006);burst(2100,3,.25,.005,.0015);ping(5200,.02,.018)}}catch(e){}                          /* blade ratchet */
   try{navigator.vibrate&&navigator.vibrate(k===2?[12,30,18]:k?12:4)}catch(e){}}
-function mLivePt(cx,cy){if(mPts.length!==1)return null;const b=mPts[0],d=screenDir(cx,cy),fp=floorPoint(cx,cy),wp=wallPoint(cx,cy,b);const dAz=Math.abs(norm((Math.atan2(d.z,d.x)-Math.atan2(b.z,b.x))*R2D)),bPitch=Math.atan2(b.y,Math.hypot(b.x,b.z)),cPitch=Math.asin(Math.max(-1,Math.min(1,d.y)));const up=wp&&dAz<9&&cPitch>bPitch+.035;return up?wp:(fp||wp)}
+function mLivePt(cx,cy){if(mPts.length!==1)return null;const b=mPts[0],d=screenDir(cx,cy),fp=floorPoint(cx,cy),wp=wallPoint(cx,cy,b);const dAz=Math.abs(norm((Math.atan2(d.z,d.x)-Math.atan2(b.z,b.x))*R2D)),bPitch=Math.atan2(b.y,Math.hypot(b.x,b.z)),cPitch=Math.asin(Math.max(-1,Math.min(1,d.y)));const up=wp&&dAz<9&&cPitch>bPitch+.035;return up?wp:fp}
 function mMove(cx,cy){const p=mLivePt(cx,cy);if(!p)return;mLive=p;const dcm=Math.floor(mPts[0].distanceTo(p)*10);if(dcm!==mLiveD){if(mLiveD>=0)mTick();mLiveD=dcm}drawMeasure();const v=$("mText");if(v)v.textContent=fmt(mPts[0].distanceTo(p))+" "+t("m")}
 
 /* ======================= LOOP ======================= */
