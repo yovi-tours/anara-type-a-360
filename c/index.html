@@ -1439,7 +1439,7 @@ let measuring=false,mPts=[];const mSvg=$("mlayer").querySelector("svg");
 function floorPoint(cx,cy){const d=screenDir(cx,cy);if(d.y>-.03)return null;const k=EYE/-d.y;
  /* a point near the horizon lands metres away on the floor plane (a wall tapped at eye level read 15 m in a 3.8 m room):
     accept only floor points inside the room's reach, from its clear size; farther taps are on a wall, not the floor */
- const R=(cur&&cur.dims?Math.hypot(cur.dims[0],cur.dims[1])+.6:8),hd=k*Math.hypot(d.x,d.z);if(hd>R)return null;
+ const R=(cur&&cur.dims?Math.hypot(cur.dims[0],cur.dims[1])*.85+.3:4.5),hd=k*Math.hypot(d.x,d.z);if(hd>R||d.y>-.12)return null; /* also: within ~7 degrees of the horizon the floor reading is unreliable */
  return new THREE.Vector3(d.x*k,-EYE,d.z*k)}
 function proj(v){tmp.copy(v).normalize();if(tmp.dot(dirVec(lon,lat))<.05)return null;tmp.project(camera);return [(tmp.x+1)/2*innerWidth,(1-tmp.y)/2*innerHeight]}
 function drawMeasure(){const live=mPts.length===1&&mLive;if(live)mPts.push(mLive);try{drawMeasure0(live)}finally{if(live)mPts.pop()}}
