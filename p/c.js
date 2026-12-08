@@ -162,3 +162,12 @@ window.drawGuides=function(ctx,C,cx,cy,north,W,H,font,safe){const md=C.mode;if(!
   masterplan:{ar:"المخطط العام التفاعلي لأنارا: اختر قطعتك، اطّلع على تفاصيلها وادخل الفيلا بجولة 360°.",en:"Anara's interactive masterplan: pick your plot, see its details and step inside the villa with a 360° tour."}}[P];if(!D)return;
  const set=()=>{const l=document.documentElement.lang==="en"?"en":"ar";let m=document.querySelector('meta[name="description"]');if(!m){m=document.createElement("meta");m.name="description";document.head.appendChild(m)}m.content=D[l];const o=document.querySelector('meta[property="og:description"]');if(o)o.content=D[l]};
  set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();
+
+/* keep full screen across pages: browsers always leave full screen when a page changes, so the next page
+   asks for it again on the visitor's first tap or key (a browser only allows it after a tap) */
+(function(){const K="anaraFS",d=document,fe=()=>d.fullscreenElement||d.webkitFullscreenElement;let leaving=0;
+ const ss=(v)=>{try{v==null?sessionStorage.removeItem(K):sessionStorage.setItem(K,v)}catch(e){}},gs=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
+ addEventListener("pagehide",()=>{leaving=1});addEventListener("beforeunload",()=>{leaving=1});
+ const ch=()=>{if(leaving)return;ss(fe()?"1":null)};d.addEventListener("fullscreenchange",ch);d.addEventListener("webkitfullscreenchange",ch);
+ if(gs()==="1"&&!fe()){const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("a[href]"))return;off();const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)try{const p=rq.call(el);p&&p.catch&&p.catch(()=>{})}catch(x){}},
+  off=()=>{removeEventListener("pointerup",go,true);removeEventListener("keydown",go,true)};addEventListener("pointerup",go,true);addEventListener("keydown",go,true)}})();

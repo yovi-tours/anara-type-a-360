@@ -1592,7 +1592,7 @@ $("miniMap").addEventListener("click",e=>{if(!MQ.matches||!document.body.classLi
  if(!best||bd>28)return;e.stopPropagation();e.preventDefault();best.onclick&&best.onclick({stopPropagation(){}})},true);
 function lbl(){const ar=document.documentElement.lang==="ar"||document.dir==="rtl";x.title=x.ariaLabel=ar?"إغلاق الخريطة":"Close map";$("miniOpen").title=$("miniOpen").ariaLabel=ar?"تكبير المخطط":"Enlarge plan"}
 lbl();new MutationObserver(()=>{lbl();lay()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
-$("miniImg").addEventListener("load",lay);const fc=$("floorCard");if(fc){const sy=()=>document.body.classList.toggle("fcOn",!fc.hidden&&!fc.classList.contains("out"));new MutationObserver(sy).observe(fc,{attributes:true,attributeFilter:["hidden","style","class"]});sy()}addEventListener("resize",()=>{clearTimeout(lay.t);lay.t=setTimeout(lay,120)});MQ.addEventListener("change",lay)})();
+$("miniImg").addEventListener("load",lay);{const mo=new MutationObserver(()=>{lay();setTimeout(lay,350)});["tourbar","mbar"].forEach(i=>{const e=$(i);e&&mo.observe(e,{attributes:true,attributeFilter:["hidden","class","style"]})});mo.observe(document.body,{attributes:true,attributeFilter:["class"]})}const fc=$("floorCard");if(fc){const sy=()=>document.body.classList.toggle("fcOn",!fc.hidden&&!fc.classList.contains("out"));new MutationObserver(sy).observe(fc,{attributes:true,attributeFilter:["hidden","style","class"]});sy()}addEventListener("resize",()=>{clearTimeout(lay.t);lay.t=setTimeout(lay,120)});MQ.addEventListener("change",lay)})();
 
 function placeMini(){const m=$("mini"),tl=document.querySelector(".tools");if(!m||!tl)return;if(matchMedia("(max-width:860px)").matches){m.style.insetInlineStart=m.style.insetInlineEnd="";return}const b=tl.getBoundingClientRect();if(!b.width||!m.offsetWidth)return;
   const rtl=document.dir==="rtl",gr=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gr"))||16;
@@ -3223,5 +3223,14 @@ setInterval(()=>{try{const t=document.querySelector(".ftag.open");if(!t)return;c
  const cy=y=>Math.max(top0,Math.min(Math.max(top0,bot0-h),y));const C=[[X-22-w,cy(Y-26)],[X+24,cy(Y-26)],[Math.max(10,Math.min(W-w-10,X-w/2)),cy(Y+26)],[Math.max(10,Math.min(W-w-10,X-w/2)),cy(Y-26-h)]];
  let p=C.find(q=>!hit(q[0],q[1]));if(!p){p=C[2];for(let y=top0;y<=bot0-h;y+=12){const q=[10,W-w-10,(W-w)/2].map(x=>[x,y]).find(q=>!hit(q[0],q[1]));if(q){p=q;break}}}
  c.style.left=(p[0]-X)+"px";c.style.right="auto";c.style.top=(p[1]-Y)+"px"}catch(e){}},60);</script>
-<script>try{(function(){var k=window.__statPage;if(!k)return;function sv(){try{localStorage.setItem("anara-last-tour",JSON.stringify({k:k,t:Date.now()}));localStorage.setItem("anara-at",String(Date.now()))}catch(e){}}addEventListener("pagehide",sv);document.addEventListener("visibilitychange",function(){if(document.hidden)sv()})})()}catch(e){}</script>
+<script>try{(function(){var k=window.__statPage;if(!k)return;function sv(){try{localStorage.setItem("anara-last-tour",JSON.stringify({k:k,t:Date.now()}));localStorage.setItem("anara-at",String(Date.now()))}catch(e){}}addEventListener("pagehide",sv);document.addEventListener("visibilitychange",function(){if(document.hidden)sv()})})()}catch(e){}
+/* keep full screen across pages: browsers always leave full screen when a page changes, so the next page
+   asks for it again on the visitor's first tap or key (a browser only allows it after a tap) */
+(function(){const K="anaraFS",d=document,fe=()=>d.fullscreenElement||d.webkitFullscreenElement;let leaving=0;
+ const ss=(v)=>{try{v==null?sessionStorage.removeItem(K):sessionStorage.setItem(K,v)}catch(e){}},gs=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
+ addEventListener("pagehide",()=>{leaving=1});addEventListener("beforeunload",()=>{leaving=1});
+ const ch=()=>{if(leaving)return;ss(fe()?"1":null)};d.addEventListener("fullscreenchange",ch);d.addEventListener("webkitfullscreenchange",ch);
+ if(gs()==="1"&&!fe()){const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("a[href]"))return;off();const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)try{const p=rq.call(el);p&&p.catch&&p.catch(()=>{})}catch(x){}},
+  off=()=>{removeEventListener("pointerup",go,true);removeEventListener("keydown",go,true)};addEventListener("pointerup",go,true);addEventListener("keydown",go,true)}})();
+</script>
 
