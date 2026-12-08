@@ -722,6 +722,6 @@ body:has(#fp:not(.hide)) #tray,body:has(#modal.on) #tray{opacity:0!important;poi
 /* shows what a tap switches to */
 function ui(){const n=window.isNight&&window.isNight(),ar=document.documentElement.lang==="ar";b.innerHTML=n?I.day:I.night;b.title=n?(ar?"عرض النهار":"Day view"):(ar?"عرض الليل":"Night view");b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",n?"true":"false")}
 b.onclick=async()=>{window.hap&&hap("tick");await window.setTOD(!window.isNight());ui()};window.todUI=ui;ui();setTimeout(ui,1500)})();</script>
-<script src="guide.js?v=7" defer></script>
+<script src="guide.js?v=8" defer></script>
 </body>
 </html>
