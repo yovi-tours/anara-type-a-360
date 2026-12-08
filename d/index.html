@@ -974,8 +974,11 @@ html body #askForm#askForm{border-radius:16px!important}html body #askForm #askI
 @media (max-width:860px){
   #bMap{display:grid}
   body.miniOn #mini{display:block;position:fixed;bottom:auto;inset-inline-end:auto;inset-inline-start:var(--gl);top:calc(var(--top) + 118px);width:180px;padding:7px;z-index:6}
-  body.miniOn #mini header{padding:1px 3px 6px;font-size:11.5px;white-space:nowrap;gap:6px}
-  body.miniOn #mini #miniFloor{overflow:hidden;text-overflow:ellipsis}
+  body.miniOn #mini header{padding:1px 3px 6px;font-size:11.5px;gap:6px;align-items:center}
+  body.miniOn #mini #miniFloor{line-height:1.2;min-width:0;overflow-wrap:anywhere}
+  body.miniOn #mini .sz{flex:none}
+  body.miniOn #mini .pin{pointer-events:none} /* small map: a tap goes to the nearest point, so close pins never steal each other's taps */
+  body.fcOn #mini{opacity:0;pointer-events:none;transition:opacity .3s}
   #mini #miniS,#mini #miniM{display:none}
   #mini #miniX{display:grid}
   body.touring #mini header .sz,body.touring #mini #miniOpen{visibility:visible}
@@ -1584,9 +1587,12 @@ function lay(){if(!MQ.matches){m.style.width="";m.style.top="";return}if(!docume
 function set(on){document.body.classList.toggle("miniOn",on);$("bMap").setAttribute("aria-pressed",on);lay();setTimeout(lay,80)}
 $("bMap").onclick=()=>{if(MQ.matches)set(!document.body.classList.contains("miniOn"));else openBig()};
 x.onclick=e=>{e.stopPropagation();set(false)};
+$("miniMap").addEventListener("click",e=>{if(!MQ.matches||!document.body.classList.contains("miniOn"))return;let best=null,bd=1e9;
+ document.querySelectorAll("#miniMap .pin").forEach(p=>{const r=p.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<bd){bd=d;best=p}});
+ if(!best||bd>28)return;e.stopPropagation();e.preventDefault();best.onclick&&best.onclick({stopPropagation(){}})},true);
 function lbl(){const ar=document.documentElement.lang==="ar"||document.dir==="rtl";x.title=x.ariaLabel=ar?"إغلاق الخريطة":"Close map";$("miniOpen").title=$("miniOpen").ariaLabel=ar?"تكبير المخطط":"Enlarge plan"}
 lbl();new MutationObserver(()=>{lbl();lay()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
-$("miniImg").addEventListener("load",lay);addEventListener("resize",()=>{clearTimeout(lay.t);lay.t=setTimeout(lay,120)});MQ.addEventListener("change",lay)})();
+$("miniImg").addEventListener("load",lay);const fc=$("floorCard");if(fc){const sy=()=>document.body.classList.toggle("fcOn",!fc.hidden&&!fc.classList.contains("out"));new MutationObserver(sy).observe(fc,{attributes:true,attributeFilter:["hidden","style","class"]});sy()}addEventListener("resize",()=>{clearTimeout(lay.t);lay.t=setTimeout(lay,120)});MQ.addEventListener("change",lay)})();
 
 function placeMini(){const m=$("mini"),tl=document.querySelector(".tools");if(!m||!tl)return;if(matchMedia("(max-width:860px)").matches){m.style.insetInlineStart=m.style.insetInlineEnd="";return}const b=tl.getBoundingClientRect();if(!b.width||!m.offsetWidth)return;
   const rtl=document.dir==="rtl",gr=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gr"))||16;
