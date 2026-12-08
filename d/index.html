@@ -969,7 +969,7 @@ html body #askForm#askForm{border-radius:16px!important}html body #askForm #askI
 .primary:not(.dback) svg,#enter svg{stroke:currentColor}
 
 /* ---------- mini map on phones and tablets (8 Dec) ---------- */
-#miniX{display:none}
+#mini .sz #miniX{display:none}
 #pby,#pbyH,.k-pw{display:none!important} /* no "Powered by" in the experience (8 Dec) */
 @media (max-width:860px){
   #bMap{display:grid}
@@ -980,7 +980,7 @@ html body #askForm#askForm{border-radius:16px!important}html body #askForm #askI
   body.miniOn #mini .pin{pointer-events:none} /* small map: a tap goes to the nearest point, so close pins never steal each other's taps */
   body.fcOn #mini{opacity:0;pointer-events:none;transition:opacity .3s}
   #mini #miniS,#mini #miniM{display:none}
-  #mini #miniX{display:grid}
+  #mini .sz #miniX{display:grid}
   body.touring #mini header .sz,body.touring #mini #miniOpen{visibility:visible}
   body.touring.miniOn #mini{pointer-events:auto}
   body.miniOn #bMap#bMap{background:var(--olive-900);color:var(--gold-50)}
