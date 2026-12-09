@@ -1169,7 +1169,7 @@ const T={
   up:"Up to",down:"Down to",m:"m",m2:"m²",stop:"Stop tour",guide:"Your guide · Anara",facts:"Key facts",reg:"Register interest",boot:"Preparing your tour",
   iFacts:[["692.26","m² duplex total saleable area (2 × 346.13)"],["5","Bedrooms"],["9","Bathrooms & WCs"],["3","Floors"],["2","Entrances"]],
   kfEy:"Fajr Villa · Duplex",kfTitle:"Key facts",kfPdfBtn:"Share PDF",kfPdfWait:"Preparing…",kfPdfScan:"Scan to step inside in 360°",kfPdfErr:"Could not create the PDF. Please try again.",kfNote:"Saleable areas per villa from the Anara master plan calculations (Fajr villa, one unit of the duplex). Room sizes from the architectural room schedule.",
-  kf:{hero:[["692.26 m²","Duplex total saleable area (2 × 346.13)"],["5","Bedrooms"],["9","Bathrooms & WCs"],["3","Floors"]],
+  kf:{hero:[["692.26 m²","Duplex total saleable area <span style=\"white-space:nowrap\">(2 × 346.13)</span>"],["5","Bedrooms"],["9","Bathrooms & WCs"],["3","Floors"]],
    byFloor:"Saleable area by floor, per villa",splitNote:"Almost half the home is on the ground floor, where guests are hosted and the family spends the day.",largest:"Largest spaces",approx:"approx.",flTitle:"Floor by floor",hlTitle:"Designed for family living",
    fl:[["Men's majlis with its own entrance","Dining area","Open living area & family hall","Closed kitchen & laundry","Maid's room with bathroom","Driver's room with bathroom","Majlis and family wash areas & WCs"],["4 master bedrooms","4 bathrooms","Dressing area","Private terrace"],["Sitting area","Bedroom","Bathroom","Pantry","Roof terrace"]],
    hl:["Separate majlis & family entrances","Guest wash area & toilet","Kitchen on a separate service side","Staff rooms with own bathrooms","Planted courtyard by the stair","Roof terrace"]},
@@ -1188,7 +1188,7 @@ const T={
   up:"صعود إلى",down:"نزول إلى",m:"م",m2:"م²",stop:"إنهاء الجولة",guide:"مرشدك · أنارا",facts:"أبرز المواصفات",reg:"سجّل اهتمامك",boot:"جارٍ تجهيز جولتك",
   iFacts:[["692.26","م² إجمالي المساحة البيعية للدوبلكس <bdi dir=\"ltr\">(2 × 346.13)</bdi>"],["5","غرف نوم"],["9","دورات مياه"],["3","أدوار"],["2","مدخلان"]],
   kfEy:"فيلا فجر · دوبلكس",kfTitle:"أبرز المواصفات",kfPdfBtn:"مشاركة PDF",kfPdfWait:"جارٍ التحضير…",kfPdfScan:"امسح الرمز لتدخل الفيلا بجولة 360°",kfPdfErr:"تعذّر إنشاء الملف، حاول مرة ثانية.",kfNote:"المساحات البيعية لكل فيلا من حسابات المخطط العام لأنارا (فيلا فجر، وحدة واحدة من الدوبلكس). مقاسات الغرف من جدول أبعاد الفراغات المعماري.",
-  kf:{hero:[["692.26 م²","إجمالي المساحة البيعية للدوبلكس <bdi dir=\"ltr\">(2 × 346.13)</bdi>"],["5","غرف نوم"],["9","دورات مياه"],["3","أدوار"]],
+  kf:{hero:[["692.26 م²","إجمالي المساحة البيعية للدوبلكس<span style=\"display:block;direction:ltr;text-align:right\">(2 × 346.13)</span>"],["5","غرف نوم"],["9","دورات مياه"],["3","أدوار"]],
    byFloor:"المساحة البيعية لكل دور (لكل فيلا)",splitNote:"قرابة نصف مساحة البيت في الدور الأرضي، حيث استقبال الضيوف ويوم العائلة.",largest:"أرحب المساحات",approx:"تقريبي",flTitle:"تفاصيل الأدوار",hlTitle:"مصممة لحياة العائلة",
    fl:[["مجلس رجال بمدخل مستقل","غرفة طعام","صالة معيشة وجلسة عائلية مفتوحة","مطبخ مغلق وغرفة غسيل","غرفة خادمة بدورة مياه","غرفة سائق بدورة مياه","مغاسل ودورات مياه للمجلس والعائلة"],["4 غرف نوم رئيسية","4 دورات مياه","غرفة ملابس","تراس خاص"],["صالة جلوس","غرفة نوم","دورة مياه","مطبخ تحضيري","تراس السطح"]],
    hl:["مدخلان مستقلان للمجلس والعائلة","مغسلة ودورة مياه للضيوف","مطبخ في جهة خدمات مستقلة","غرف للعمالة بدورات مياه خاصة","فناء مزروع بجوار الدرج","تراس في السطح"]},
@@ -1715,8 +1715,8 @@ async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;btn.disabled=
   if(!window.jspdf)await loadJS("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
   if(!window.QRCode)await loadJS("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");
   const ar=lang==="ar",F=t("kf"),A=FLOOR_AREA,tot=A.reduce((x,y)=>x+y,0),mx=Math.max(...A),FN=t("floors"),M2=t("m2"),Q=window.__plot,plot=Q&&!Q.sample?Q:null;
-  const L=ar?{ey:"أبرز المواصفات",enter:"ادخل الجولة الافتراضية 360°",enterS:"تجوّل في الفيلا غرفة غرفة بصوت المرشد",plans:"مخططات الأدوار",plansS:"مخطط كل دور مع أهم مساحاته",areas:"المساحات والغرف",areasS:"توزيع المساحة البيعية وأكبر الفراغات",plotT:"قطعة",block:"بلوك",land:"مساحة الأرض",face:"اتجاه المدخل",front:"الشارع الأمامي",side:"الشارع الجانبي",corner:"زاوية",single:"شارع واحد",m:" م",sale:"المساحة البيعية",page:"صفحة"}
-   :{ey:"Key facts",enter:"Enter the 360° tour",enterS:"Walk through every room with the narrator",plans:"Floor plans",plansS:"Each floor and its main spaces",areas:"Areas & rooms",areasS:"How the saleable area is shared, and the largest spaces",plotT:"Plot",block:"Block",land:"Land area",face:"Entrance faces",front:"Front street",side:"Side street",corner:"corner",single:"Single street",m:" m",sale:"Saleable area",page:"Page"};
+  const L=ar?{ey:"أبرز المواصفات",enter:"ادخل الجولة الافتراضية 360°",enterS:"تجوّل في الفيلا غرفة غرفة بصوت المرشد",plans:"مخططات الأدوار",plansS:"مخطط كل دور مع أهم مساحاته",areas:"المساحات والغرف",areasS:"توزيع المساحة البيعية وأكبر الفراغات",plotT:"قطعة",block:"بلوك",land:"مساحة أرض الدوبلكس",face:"اتجاه المدخل",front:"الشارع الأمامي",side:"الشارع الجانبي",corner:"زاوية",single:"شارع واحد",m:" م",sale:"المساحة البيعية",page:"صفحة"}
+   :{ey:"Key facts",enter:"Enter the 360° tour",enterS:"Walk through every room with the narrator",plans:"Floor plans",plansS:"Each floor and its main spaces",areas:"Areas & rooms",areasS:"How the saleable area is shared, and the largest spaces",plotT:"Plot",block:"Block",land:"Land area (duplex plot)",face:"Entrance faces",front:"Front street",side:"Side street",corner:"corner",single:"Single street",m:" m",sale:"Saleable area",page:"Page"};
   const DIR={N:["North","شمال"],NE:["North-east","شمال شرق"],E:["East","شرق"],SE:["South-east","جنوب شرق"],S:["South","جنوب"],SW:["South-west","جنوب غرب"],W:["West","غرب"],NW:["North-west","شمال غرب"]};
   const q=new URLSearchParams();if(plot)q.set("plot",plot.n);q.set("lang",lang);
   const url=location.origin+location.pathname+"?"+q,YOVI="https://yovistudios.com",short=(location.host+location.pathname).replace(/\/$/,"/");
@@ -1724,7 +1724,7 @@ async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;btn.disabled=
   const logo=(document.querySelector("#intro .lock svg")||document.querySelector("svg.logo")).outerHTML;
   const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const dot='<i class="k-dt"></i>';
-  const foot=n=>'<div class="k-pf"><span>'+esc(t("proj"))+' · '+L.page+' '+n+' / 3</span></div>';
+  const foot=n=>'<div class="k-pf"><span>'+esc(t("kfEy"))+' · '+L.page+' '+n+' / 3</span></div>';
   const head=(ey,h,s)=>'<div class="k-hd"><div class="k-hdl">'+logo+'</div><div class="k-ey">'+ey+'</div><h2>'+h+'</h2><p>'+s+'</p></div>';
   const cta=id=>'<div class="k-cta"><div class="k-ctx"><a class="k-go" data-link="'+url+'">'+L.enter+(ar?'  ←':'  →')+'</a><p>'+L.enterS+'</p><div class="k-ft"><b>'+t("kfPdfScan")+'</b>'+short+'<br>'+date+'</div></div><div class="k-qr" id="'+id+'" data-link="'+url+'"></div></div>';
   /* page 1 — cover */
@@ -1759,7 +1759,7 @@ async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;btn.disabled=
    if(i)pdf.addPage();pdf.setFillColor(19,22,11);pdf.rect(0,0,PW,PH,"F");pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,PW,PH);
    links.forEach(([x,y,w,h,u])=>pdf.link(x*k,y*k,w*k,h*k,{url:u}))}
   sh.remove();
-  const name="Anara - "+T.en.proj+" - Key facts"+(ar?" (AR)":"")+(plot?" - Plot "+plot.n:"")+".pdf";
+  const name="Anara - "+T.en.kfEy.replace(" · "," ")+" - Key facts"+(ar?" (AR)":"")+(plot?" - Plot "+plot.n:"")+".pdf";
   const blob=pdf.output("blob"),file=new File([blob],name,{type:"application/pdf"});window.__kfBlob=blob;
   if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({files:[file],title:name})}catch(e){}}
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
