@@ -22,7 +22,7 @@ let ly=0;addEventListener("scroll",()=>{const y=scrollY,h=$("#hdr");document.bod
 /* live availability for the masterplan teaser */
 /* every inventory number on this page comes from the same live file the masterplan uses (mp/units.json);
    the numbers written in the HTML are only a fallback if that file can't load */
-fetch("mp/units.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{const c={a:0,r:0,s:0},ty=new Set();d.u.forEach(u=>{c[u[2]]=(c[u[2]]||0)+1;ty.add(u[1])});c.total=d.u.length;c.models=ty.size;
+fetch("mp/units.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{/* counts are villas, not plots: a Fajr duplex plot holds 2 villas, plot 2391 holds Shurooq + Dhai (900 villas on 885 plots) */const vc=u=>u[1]==="F"||u[0]===2391?2:1;const c={a:0,r:0,s:0},ty=new Set();let tv=0;d.u.forEach(u=>{c[u[2]]=(c[u[2]]||0)+vc(u);tv+=vc(u);ty.add(u[1])});c.total=tv;c.plots=d.u.length;c.models=ty.size;
   $$("[data-ref]").forEach(e=>setLive(e,c[e.dataset.ref]??e.dataset.count))}).catch(()=>{});
 
 render();observe();
