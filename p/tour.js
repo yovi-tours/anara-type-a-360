@@ -1,11 +1,11 @@
 /* Anara 360° interior tours: a villa-type picker and the tour itself, both inside the same experience (no new tab). */
 (function(){
 const TYPES=[
- {k:"A",en:"Shurooq",ar:"شروق",img:"img/shurooq.webp",beds:5,url:"../"},
- {k:"D",en:"Dhai",ar:"ضي",img:"img/v_dhuha.webp",beds:4,url:"../d/"},
- {k:"F",en:"Fajr",ar:"فجر",img:"img/v_fajr.webp",beds:5,url:"../c/"}];
-const L={en:{t:"Explore villa models",s:"Choose a villa and step inside in 360°",go:"Enter the tour",soon:"Coming soon",beds:"bedrooms",villa:"Villa",close:"Close",back:"All villas"},
- ar:{t:"استكشف نماذج الفلل",s:"اختر الفيلا وتجوّل بداخلها 360°",go:"ادخل الجولة",soon:"قريباً",beds:"غرف نوم",villa:"فيلا",close:"إغلاق",back:"كل الفلل"}};
+ {k:"A",en:"Shurooq",ar:"شروق",img:"img/shurooq.webp",beds:5,area:"388.88",url:"../"},
+ {k:"D",en:"Dhai",ar:"ضي",img:"img/v_dhuha.webp",beds:4,area:"274.78",url:"../d/"},
+ {k:"F",en:"Fajr",ar:"فجر",img:"img/v_fajr.webp",beds:5,area:"692.26",ea:"2 × 346.13",dup:1,url:"../c/"}];
+const L={en:{t:"Explore villa models",s:"Choose a villa and step inside in 360°",go:"Enter the tour",soon:"Coming soon",beds:"bedrooms",villa:"Villa",m2:"m²",dup:"Duplex",close:"Close",back:"All villas"},
+ ar:{t:"استكشف نماذج الفلل",s:"اختر الفيلا وتجوّل بداخلها 360°",go:"ادخل الجولة",soon:"قريباً",beds:"غرف نوم",villa:"فيلا",m2:"م²",dup:"دوبلكس",close:"إغلاق",back:"كل الفلل"}};
 const lg=()=>document.documentElement.lang==="ar"?"ar":"en";
 let el=null,fr=null,pushed=false;
 const css=`
@@ -54,7 +54,7 @@ function build(){if(el)return;const s=document.createElement("style");s.textCont
  addEventListener("popstate",()=>{if(el.classList.contains("on")){pushed=false;close(true)}})}
 function fill(){const l=lg(),T=L[l];el.querySelector(".hd h3").textContent=T.t;el.querySelector(".hd p").textContent=T.s;el.querySelector(".c1").setAttribute("aria-label",T.close);
  el.querySelector(".bk span").textContent=T.back;el.querySelector(".c2 span").textContent=T.close;
- el.querySelector(".gr").innerHTML=TYPES.map(v=>`<button class="vc" data-k="${v.k}" ${v.url?"":"disabled"}><span class="bd"><b>${l==="ar"?T.villa+" "+v.ar:v[l]+" "+T.villa}</b><small><span class="num">${v.beds}</span> ${T.beds}</small><span class="go">${v.url?DOOR+T.go:T.soon}</span></span></button>`).join("")}
+ el.querySelector(".gr").innerHTML=TYPES.map(v=>`<button class="vc" data-k="${v.k}" ${v.url?"":"disabled"}><span class="bd"><b>${l==="ar"?T.villa+" "+v.ar:v[l]+" "+T.villa}${v.dup?" · "+T.dup:""}</b><small><span class="num">${v.area}</span> ${T.m2}${v.ea?` <bdi dir="ltr" class="num">(${v.ea})</bdi>`:""} · <span class="num">${v.beds}</span> ${T.beds}</small><span class="go">${v.url?DOOR+T.go:T.soon}</span></span></button>`).join("")}
 function mark(k){try{if(!pushed){const u=new URL(location.href);u.searchParams.set("tour",k||"1");history.pushState({tour:1},"",u);pushed=true}else{const u=new URL(location.href);u.searchParams.set("tour",k||"1");history.replaceState({tour:1},"",u)}}catch(e){}}
 function pick(keep){window.track&&track("tour_picker_open");build();fill();if(fr){fr.remove();fr=null}el.classList.remove("full");el.classList.add("on");document.documentElement.style.overflow="hidden";mark("")}
 function open(k,plot){build();fill();const v=TYPES.find(t=>t.k===k);window.track&&track("tour_start",{villa_type:k,plot:plot||"",available:!!(v&&v.url)});if(!v||!v.url){pick();return}
