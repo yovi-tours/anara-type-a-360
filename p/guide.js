@@ -179,8 +179,8 @@ const AT0=+(rd("anara-at")||0);
 const stamp=()=>wr("anara-at",String(Date.now()));addEventListener("pagehide",stamp);document.addEventListener("visibilitychange",()=>{if(document.hidden)stamp()});
 function wbHook(){if(PAGE!=="mp"||typeof window.select!=="function"||window.select.__wb)return;const o=window.select;window.select=function(n,x){const r=o.apply(this,arguments);if(!(x&&x.from==="guide"))wr("anara-last",{n,t:Date.now()});return r};window.select.__wb=1}
 function welcome(){if(PAGE!=="mp")return;const now=Date.now(),gap=now-AT0;if(!AT0||gap<20*60e3||gap>30*864e5)return;
- let lp=rd("anara-last"),lt=rd("anara-last-tour"),sv=[];try{sv=(typeof saved!=="undefined"?saved:rd("anara-saved")||[]).filter(n=>typeof byN==="undefined"||byN[n])}catch(e){}
- let u=null;try{u=lp&&byN[lp.n]}catch(e){}if(lp&&now-lp.t>30*864e5)u=null;if(lt&&(now-lt.t>30*864e5||!WB.en.ty[lt.k]))lt=null;
+ let lp=rd("anara-last"),lt=rd("anara-last-tour"),sv=[];try{sv=(typeof saved!=="undefined"?saved:rd("anara-saved")||[]).map(n=>window.K?K(n):n).filter(n=>typeof byN==="undefined"||byN[n])}catch(e){}
+ let u=null;try{u=lp&&byN[window.K?K(lp.n):lp.n]}catch(e){}if(lp&&now-lp.t>30*864e5)u=null;if(lt&&(now-lt.t>30*864e5||!WB.en.ty[lt.k]))lt=null;
  if(!u&&!lt&&!sv.length)return;const L=lang(),W=WB[L],rows=[];
  if(u)rows.push(`<button type="button" data-w="p"><span class="wi">${G.home}</span><span class="wt"><b>${W.plot(u.n)}</b><small>${W.plotS(W.ty[u.ty]||"",W.st[u.st]||"")}</small></span><span class="wa">›</span></button>`);
  if(lt&&(!u||lt.t>lp.t||lt.k!==u.ty))rows.push(`<button type="button" data-w="t"><span class="wi">${G.tour}</span><span class="wt"><b>${W.tour(W.ty[lt.k])}</b></span><span class="wa">›</span></button>`);

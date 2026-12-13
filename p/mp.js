@@ -10,16 +10,16 @@ const AMI={mosque:'<path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4V2M9 21v-4a3 
 const T={
 ar:{home:"الرئيسية",nLoc:"الموقع",nPlan:"المخطط العام",tour360s:"جولة 360°",viewD:"عرض الحي",all2:"كل الأحياء",title:"المخطط العام | أنارا من شركة سمو العقارية",views:[["من طريق الدمام","01"],["من الشمال","02"],["من الغرب","03"],["من الأعلى","04"]],search:"رقم القطعة",saved:"المحفوظة",filters:"تصفية",
 fT:"تصفية الوحدات",fZone:"الحي",fPrice:"السعر (ر.س)",fArea:"مساحة الأرض (م²)",fFace:"اتجاه المدخل",fSw:"عرض الشارع الأمامي",fNear:"بالقرب من (خلال 200 م)",nearT:"بالقرب",nextTo:"مجاور",simT:"متاحة قريبة من النوع نفسه",simMsg:"مقترحات قريبة",fCorner:"القطع الركنية فقط",fLand:"تنسيق مميز فقط",fPark:"موقفان أو أكثر",fList:"الوحدات المطابقة",reset:"إعادة الضبط",show:"عرض على المخطط",all:"الكل",
-match:(m,t)=>`<b class="num">${m}</b> من <span class="num">${t}</span> فيلا`,st:{a:"متاحة",r:"محجوزة",s:"مباعة"},plotN:n=>`قطعة ${n}`,villaN:v=>v==="فجر"?"فجر دوبلكس":`فيلا ${v}`,dist:z=>`الحي ${z}`,has360:"جولة 360°",
+match:(m,t)=>`<b class="num">${m}</b> من <span class="num">${t}</span> فيلا`,st:{a:"متاحة",r:"محجوزة",s:"مباعة"},plotN:n=>`قطعة ${String(n).indexOf("<")<0?nD(n):n}`,villaN:v=>v==="فجر"?"فجر دوبلكس":`فيلا ${v}`,dist:z=>`الحي ${z}`,has360:"جولة 360°",
 land:"الأرض",nsa:"البيعية",beds:"غرف",face:"المدخل",front:"الشارع الأمامي",side:"الجانبي",corner:"قطعة ركنية",duplex:"دوبلكس",special:"تنسيق مميز",park:n=>`${n} موقف`,m2:"م²",m:"م",sar:"ر.س",onReq:"السعر عند الطلب",
 step:"ادخل الفيلا بجولة 360°",soon:"جولة 360° قريباً",register:"سجّل اهتمامك",cmpAdd:"قارن",cmpOn:"في المقارنة",compare:"المقارنة",compareGo:"قارن الآن",
 soldNote:"مباعة",savedT:"الوحدات المحفوظة",savedE:"اضغط النجمة في بطاقة الوحدة لتحفظها هنا. تُحفظ على هذا الجهاز فقط.",svShare:"شاركها مع العائلة",shT:"قائمة فلل وصلتك",shSub:n=>`شاركك أحدهم ${n===1?"هذه الفيلا":n===2?"فيلتين":n+" فلل"} من أنارا. اضغط على أي منها لمشاهدتها على المخطط.`,shSave:"احفظها في قائمتي",shSaved:"حُفظت في قائمتك",shCmp:"قارن بينها",shHead:"قائمتي من أنارا",cmpT:"مقارنة الوحدات",cmpMax:"يمكنك مقارنة 3 وحدات كحد أقصى",cmpMin:"أضف وحدة أخرى للمقارنة",cmpPick:"اختر فيلا أخرى على المخطط لمقارنتها",sugg:"قطع مقترحة",range:(a,b)=>`القطع من ${a} إلى ${b}`,
 regT:"سجّل اهتمامك",close:"إغلاق",regSim:"اطلب فيلا مشابهة",rSimT:"هذه الفيلا مباعة. اترك بياناتك ويرشّح لك فريق المبيعات فيلا مشابهة متاحة.",rSimMsg:(n,v,p)=>`مرحباً أنارا، أنا ${n}. القطعة ${p} (${v}) مباعة، وأرغب في فيلا مشابهة متاحة.`,rReg:"سجّل",rThx:"شكراً، تم تسجيل اهتمامك",rThx2:"أرسلنا بياناتك عبر واتساب. إن لم يفتح، اضغط الزر أدناه.",rWaAgain:"فتح واتساب",rText:"اترك بياناتك وسيتواصل معك فريق مبيعات أنارا.",rName:"الاسم",rPhone:"رقم الجوال",rPrefs:["حجز زيارة","اتصلوا بي"],rWa:"إرسال عبر واتساب",rCall:"اتصل بنا",rErr:"أضف اسمك ورقم جوال صحيح.",rMsg:(n,v,p)=>`مرحباً أنارا، أنا ${n}. مهتم ب${v}، القطعة ${p}.`,
-notFound:n=>`لا توجد قطعة برقم ${n}`,copied:"تم نسخ الرابط",open:"افتح",remove:"إزالة",more:n=>`و${n} وحدة أخرى`,none:"لا توجد وحدات مطابقة. خفّف التصفية.",
+notFound:n=>`لا توجد قطعة برقم ${nD(n)}`,copied:"تم نسخ الرابط",open:"افتح",remove:"إزالة",more:n=>`و${n} وحدة أخرى`,none:"لا توجد وحدات مطابقة. خفّف التصفية.",
 am:{mosque:"مسجد",spine:"الممر الأخضر",hub:"المركز المجتمعي",wadi:"ممشى الوادي",club:"النادي والمسبح",retail:"الوجهة التجارية"},zone:"الحي",avail:n=>`${n} متاحة`,price:"السعر",status:"الحالة",villa:"الفيلا",plot:"القطعة",landS:"التنسيق",standard:"قياسي",parking:"المواقف",area:"مساحة الأرض",nsaL:"المساحة البيعية",bedsL:"غرف النوم",faceL:"اتجاه المدخل"},
 en:{home:"Home",nLoc:"Location",nPlan:"Masterplan",tour360s:"360° tour",viewD:"View district",all2:"All districts",title:"Masterplan | ANARA by SUMOU",views:[["From Dammam Road","01"],["From the north","02"],["From the west","03"],["Top view","04"]],search:"Plot number",saved:"Saved",filters:"Filters",
 fT:"Filter homes",fZone:"District",fPrice:"Price (SAR)",fArea:"Land area (m²)",fFace:"Entrance faces",fSw:"Front street width",fNear:"Near (within 200 m)",nearT:"Nearby",nextTo:"next to",simT:"Similar villas available nearby",simMsg:"Nearby options",fCorner:"Corner plots only",fLand:"Special landscape only",fPark:"Two or more parking",fList:"Matching homes",reset:"Reset",show:"Show on map",all:"All",
-match:(m,t)=>`<b class="num">${m}</b> of <span class="num">${t}</span> villas`,st:{a:"Available",r:"Reserved",s:"Sold"},plotN:n=>`Plot ${n}`,villaN:v=>v==="Fajr"?"Fajr Duplex · 2 villas":`${v} Villa`,dist:z=>`${z} district`,has360:"360° tour",
+match:(m,t)=>`<b class="num">${m}</b> of <span class="num">${t}</span> villas`,st:{a:"Available",r:"Reserved",s:"Sold"},plotN:n=>`Plot ${n}`,villaN:v=>v==="Fajr"?"Fajr Duplex Villa":`${v} Villa`,dist:z=>`${z} district`,has360:"360° tour",
 land:"Land",nsa:"Saleable",beds:"Beds",face:"Faces",front:"Front street",side:"Side street",corner:"Corner plot",duplex:"Duplex",special:"Special landscape",park:n=>`${n} parking`,m2:"m²",m:"m",sar:"SAR",onReq:"Price on request",
 step:"Step inside in 360°",soon:"360° tour coming soon",register:"Register interest",cmpAdd:"Compare",cmpOn:"In compare",compare:"Compare",compareGo:"Compare now",
 soldNote:"Sold",savedT:"Saved homes",savedE:"Tap the star on a home's card to save it here. Saved on this device only.",svShare:"Share with family",shT:"A shortlist shared with you",shSub:n=>`Someone shared ${n===1?"this villa":n+" villas"} at Anara with you. Tap one to see it on the plan.`,shSave:"Save to my list",shSaved:"Saved to your list",shCmp:"Compare them",shHead:"My Anara shortlist",cmpT:"Compare homes",cmpMax:"You can compare up to 3 homes",cmpMin:"Add one more home to compare",cmpPick:"Pick another villa on the map to compare",sugg:"Suggested plots",range:(a,b)=>`Plots ${a} to ${b}`,
@@ -30,10 +30,15 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;const s=localStorage.getItem("anara-lang");if(s==="en"||s==="ar")return s}catch(e){}return "ar"})();
 const t=k=>T[lang][k];
 const fmt=n=>new Intl.NumberFormat("en-US").format(n),fA=n=>String(+(+n).toFixed(2));
+/* land and plot areas exactly as the Allocation Schedule states them: two decimals, or the schedule's own three for a duplex land share */const fL=n=>{const x=+n,s=String(x);return (s.split(".")[1]||"").length>2?s:x.toFixed(2)};
 const sM=p=>lang==="ar"?(p/1e6).toFixed(2)+" مليون":(p/1e6).toFixed(2)+"M";
 
 /* data */
-let U=[],byN={},SH={},S=null,VW="01",LIM={};
+let U=[],byN={},SPL={},SH={},S=null,VW="01",LIM={};
+/* unit keys: a plot number for one-villa plots; "2500-L"/"2500-R" for the two villas of a Fajr duplex and "2391-A"/"2391-D" for plot 2391 (Shurooq + Dhai), as in the Allocation Schedule */
+const KD=v=>String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+function K(x){if(x==null||x==="")return null;if(typeof x==="number")return byN[x]?x:SPL[x]?SPL[x][0]:x;let s=KD(x).replace(/[\u2066-\u2069\u200e\u200f]/g,"").trim().toUpperCase().replace(/\s+/g,"");const m=s.match(/^(\d{3,5})[-_]?([LRAD])?$/);if(!m)return s;const p=+m[1];if(m[2]){const k=p+"-"+m[2];return byN[k]?k:SPL[p]?SPL[p][0]:p}return byN[p]?p:SPL[p]?SPL[p][0]:p}
+window.K=K;const nD=n=>/-/.test(String(n))?"\u2066"+n+"\u2069":String(n);window.nD=nD;const keyCmp=(x,y)=>(x.pl-y.pl)||String(x.n).localeCompare(String(y.n));
 const F={st:new Set(["a","r","s"]),ty:new Set(["A","D","F"]),zn:"",pr:[0,0],ar:[0,0],fc:new Set(),sw:new Set(),nr:new Set(),corner:0,land:0,park:0};const NEAR_M=200,NK=["mosque","wadi","spine","hub","retail","club"];
 let saved=(()=>{try{return JSON.parse(localStorage.getItem("anara-saved")||"[]")}catch(e){return[]}})(),cmp=[],sel=null,hov=null;
 
@@ -116,7 +121,7 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.
     ctx.globalAlpha=.28;ctx.fillStyle=ST[u.st];ctx.fill(u.p);
     ctx.globalAlpha=.5;ctx.shadowColor="#f1d98a80";ctx.shadowBlur=4*dpr;ctx.strokeStyle="#e9d9a6";ctx.lineWidth=px*1.4;ctx.lineJoin="round";ctx.stroke(u.p);ctx.shadowBlur=0;ctx.globalAlpha=.35;ctx.lineWidth=px*.6;ctx.strokeStyle="#fffbe8";ctx.stroke(u.p);ctx.globalAlpha=1;ctx.restore();if(ap<1)need=1}}else draw._sn=null;
   // plot numbers: small glass pills on each villa, no overlaps, fade in with zoom
-  if(view.s>=.45&&rest){ctx.setTransform(dpr,0,0,dpr,0,0);const fs=view.s>.9?11.5:10.5;ctx.font=`500 ${fs}px ${ff()}`;ctx.textAlign="center";ctx.textBaseline="middle";
+  if(view.s>=.45&&rest){ctx.setTransform(dpr,0,0,dpr,0,0);const fs=view.s>.9?11.5:10.5;ctx.font=`500 ${fs}px ${ff()}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="ltr";
     const a=Math.min(1,(view.s-.45)/.15),placed=[],ph=fs+8,list=[];
     for(const u of U){if(!u.p||!u.on)continue;const x=u.c[0]*IW*view.s+view.x,y=u.c[1]*IW*view.s+view.y;if(x<-30||y<-20||x>W+30||y>H+20)continue;list.push([u,x,y])}
     list.sort((p,q)=>(q[0].n==sel)-(p[0].n==sel)||(q[0].n==hov)-(p[0].n==hov));
@@ -165,7 +170,7 @@ map.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".zl .in,.a
 /* hover card: plot, type, status and price without opening the full card (desktop pointer only) */
 function hvTip(u,x,y){let el=document.getElementById("hvTip");if(!el){el=document.createElement("div");el.id="hvTip";el.className="glass dark";el.style.cssText="position:fixed;left:0;top:0;z-index:30;pointer-events:none;padding:9px 13px;border-radius:14px;font-size:12.5px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .15s;color:#f3f1e7";document.body.appendChild(el)}
   if(!u||sel||!u.on){el.style.opacity=0;return}const ar=lang==="ar",SN={a:ar?"متاحة":"Available",r:ar?"محجوزة":"Reserved",s:ar?"مباعة":"Sold"}[u.st];
-  if(el._n!==u.n+lang){el._n=u.n+lang;el.innerHTML=`<b style="font-weight:600">${ar?"قطعة":"Plot"} ${u.n} · ${V[u.ty][lang]}</b><br><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[u.st]};margin-inline-end:6px"></span><span style="opacity:.85">${SN}${u.st!=="s"&&u.price?" · "+fmt(u.price)+(ar?" ر.س":" SAR"):""}</span>`}
+  if(el._n!==u.n+lang){el._n=u.n+lang;el.innerHTML=`<b style="font-weight:600">${ar?"قطعة":"Plot"} ${nD(u.n)} · ${V[u.ty][lang]}</b><br><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${ST[u.st]};margin-inline-end:6px"></span><span style="opacity:.85">${SN}${u.st!=="s"&&u.price?" · "+fmt(u.price)+(ar?" ر.س":" SAR"):""}</span>`}
   const w=el.offsetWidth,h=el.offsetHeight,W=innerWidth;let X=x+16,Y=y-h-14;if(X+w>W-10)X=x-w-16;if(Y<70)Y=y+20;el.style.transform=`translate(${X}px,${Y}px)`;el.style.opacity=1}
 map.addEventListener("pointerleave",()=>hvTip(null));
 map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)){if(e.pointerType!=="touch"){const u=pick(e.clientX,e.clientY);const n=u?u.n:null;if(n!==hov){hov=n;map.classList.toggle("hot",!!n);frame()}hvTip(u,e.clientX,e.clientY)}return}
@@ -239,9 +244,9 @@ $("#fOpen").onclick=()=>{barShut();fp($("#fp").classList.contains("hide"))};
 /* filters and plot card never stay open together once one of them is used: using the card closes the filters, using the filters closes the card (picking a villa from the list opens its card) */
 $("#card").addEventListener("click",e=>{if(!$("#fp").classList.contains("hide"))fp(false)});
 $("#fp").addEventListener("click",e=>{if(sel&&!e.target.closest("[data-go],#fClose"))deselect()});$("#fClose").onclick=()=>fp(false);
-function listDraw(){const on=U.filter(u=>u.on),o={a:0,r:1,s:2};on.sort((x,y)=>o[x.st]-o[y.st]||(x.price||9e9)-(y.price||9e9)||x.n-y.n);const N=50;
-  $("#list").innerHTML=on.length?on.slice(0,N).map(u=>`<button data-go="${u.n}"><i class="d" style="background:${ST[u.st]}"></i><span class="p">${t("plotN")(`<span class="num">${u.n}</span>`)} · ${V[u.ty][lang]}<small>${t("st")[u.st]} · <span class="num">${fA(u.area)}</span> ${t("m2")}</small></span><span class="pr num">${u.price&&u.st!=="s"?sM(u.price):""}</span></button>`).join("")+(on.length>N?`<div class="empty">${t("more")(on.length-N)}</div>`:""):`<div class="empty">${t("none")}</div>`}
-$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(mob())fp(false);select(+b.dataset.go)}});
+function listDraw(){const on=U.filter(u=>u.on),o={a:0,r:1,s:2};on.sort((x,y)=>o[x.st]-o[y.st]||(x.price||9e9)-(y.price||9e9)||keyCmp(x,y));const N=50;
+  $("#list").innerHTML=on.length?on.slice(0,N).map(u=>`<button data-go="${u.n}"><i class="d" style="background:${ST[u.st]}"></i><span class="p">${t("plotN")(`<span class="num">${u.n}</span>`)} · ${V[u.ty][lang]}<small>${t("st")[u.st]} · <span class="num">${fL(u.area)}</span> ${t("m2")}</small></span><span class="pr num">${u.price&&u.st!=="s"?sM(u.price):""}</span></button>`).join("")+(on.length>N?`<div class="empty">${t("more")(on.length-N)}</div>`:""):`<div class="empty">${t("none")}</div>`}
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(mob())fp(false);select(K(b.dataset.go))}});
 
 /* plot card, popping out of the plot */
 const card=$("#card");
@@ -275,31 +280,26 @@ function cardPos(){if(!sel||mob())return;const u=byN[sel];if(!u||!u.p)return;con
   let y=yc-ch/2;y=Math.max(T,Math.min(B-ch,y));
   wr.style.transformOrigin=`${X<L?"100%":"0"} 50%`;card.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
 function simOf(u){if(!u.xy)return[];return U.filter(x=>x!==u&&x.st==="a"&&x.ty===u.ty&&x.xy).map(x=>[x,Math.hypot(x.xy[0]-u.xy[0],x.xy[1]-u.xy[1])]).sort((a,b)=>a[1]-b[1]).slice(0,4)}
-const PAIR={2391:"D"};/* villa count of a plot: Fajr duplex = 2 villas, 2391 = Shurooq + Dhai (900 villas on 885 plots) */function VC(u){return V[u.ty]&&V[u.ty].duplex||PAIR[u.n]?2:1}function VT(k){return U.reduce((s,u)=>s+(u.ty===k?(V[k].duplex?2:1):0)+(PAIR[u.n]===k?1:0),0)}const VSUM=L=>L.reduce((s,u)=>s+VC(u),0);/* plots with two villas show both: duplex = 2 identical units, 2391 = Shurooq + Dhai */const NSA1={A:388.88,D:274.78,F:346.13};const nsaS=(u,r)=>{const f=x=>r?String(Math.round(x)):fA(x);return V[u.ty].duplex?`${f(u.nsa)} (2 × ${f(u.nsa/2)})`:PAIR[u.n]?`${f(u.nsa+NSA1[PAIR[u.n]])} (${f(u.nsa)} + ${f(NSA1[PAIR[u.n]])})`:f(u.nsa)},bedS=u=>V[u.ty].duplex?`2 × ${V[u.ty].beds}`:PAIR[u.n]?`${V[u.ty].beds} + ${V[PAIR[u.n]].beds}`:V[u.ty].beds;/* inventory: plot 2391 holds two villas, Type A + Type D (corner plot) */
+/* one record per villa (900 villas on 885 plots): each Fajr duplex villa and each villa on plot 2391 is its own unit */function VC(u){return 1}function VT(k){return U.reduce((s,u)=>s+(u.ty===k?1:0),0)}const VSUM=L=>L.length;const nsaS=(u,r)=>fA(u.nsa),bedS=u=>V[u.ty].beds;const pairOf=u=>u.half?U.filter(x=>x.pl===u.pl&&x!==u):[];window.pairOf=pairOf;
 function cardFill(u){const v=V[u.ty],ar=lang==="ar";$("#cImg").src=`img/${v.img}.webp`;
   $("#cBadges").innerHTML=`<span class="pno num">${u.n}</span>`;
   $("#cEy").innerHTML=`${t("plotN")(`<span class="num">${u.n}</span>`)} · ${t("dist")(ZN[u.z][ar?1:0])}`;
-  $("#cName").textContent=t("villaN")(v[lang])+(PAIR[u.n]?" + "+V[PAIR[u.n]][lang]:"");
+  $("#cName").textContent=t("villaN")(v[lang]);
   $("#cPrice").innerHTML=u.st==="s"?"":u.price?`<span class="num">${fmt(u.price)}</span> <small>${t("sar")}</small>`:`<small>${t("onReq")}</small>`;$("#cSt").innerHTML=`<i style="background:${ST[u.st]}"></i>${t("st")[u.st]}`;
   const KI={land:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/>',nsa:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',beds:'<path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M7 9V6h10v3"/>',face:'<circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-5 1.5-1.5 5 5-1.5z"/>'};
-  $("#cKf").innerHTML=[[fA(Math.round(u.area)),t("land"),t("m2")],[nsaS(u,1),t("nsa"),t("m2")],[bedS(u),t("beds"),""],[u.face?FACE[u.face][ar?1:0]:"—",t("face"),""]].map(k=>`<div><b>${/^[\d.,×+ ()]+$/.test(String(k[0]))?`<span class="num" dir="ltr">${k[0]}</span>`:k[0]}${k[2]?`<small>${k[2]}</small>`:""}</b><span>${k[1]}</span></div>`).join("");
-  const more=[];let TOT="";if(V[u.ty].duplex)TOT=(ar?`<b>إجمالي الدوبلكس: <span class="num">${fA(u.nsa)}</span> م² <bdi dir="ltr">(2 × <span class="num">${fA(u.nsa/2)}</span>)</bdi></b>`:`<b>Total for the 2 villas: <span class="num">${fA(u.nsa)}</span> m² (2 × <span class="num">${fA(u.nsa/2)}</span>)</b>`);if(mob())more.push(t("dist")(ZN[u.z][ar?1:0]));if(u.front)more.push(`${t("front")} <span class="num">${fA(u.front)}</span> ${t("m")}`);if(u.side)more.push(`${t("side")} <span class="num">${fA(u.side)}</span> ${t("m")}`);else if(u.corner)more.push(t("corner"));const k1=more.length;more.push(t("park")(`<span class="num">${u.park}</span>`));if(u.land)more.push(t("special"));if(v.duplex)more.push(t("duplex"));
-  {const g=L=>L.length?`<div>${L.map(x=>`<span>${x}</span>`).join("")}</div>`:"";$("#cMore").innerHTML=(TOT?`<div>${TOT}</div>`:"")+g(more.slice(0,k1))+g(more.slice(k1))}
+  $("#cKf").innerHTML=[[fL(u.area),t("land"),t("m2")],[nsaS(u,1),t("nsa"),t("m2")],[bedS(u),t("beds"),""],[u.face?FACE[u.face][ar?1:0]:"—",t("face"),""]].map(k=>`<div><b>${/^[\d.,×+ ()]+$/.test(String(k[0]))?`<span class="num" dir="ltr">${k[0]}</span>`:k[0]}${k[2]?`<small>${k[2]}</small>`:""}</b><span>${k[1]}</span></div>`).join("");
+  const more=[];let TOT=[];if(u.half){const pr=pairOf(u)[0];TOT=V[u.ty].duplex?(ar?[`إجمالي الدوبلكس <span class="num">${fA(u.nsa*2)}</span> م² <bdi dir="ltr">(2 × ${fA(u.nsa)})</bdi>`,`مساحة القطعة <span class="num">${fL(u.parea)}</span> م² لفيلتين`]:[`Duplex total <span class="num">${fA(u.nsa*2)}</span> m² (2 × ${fA(u.nsa)})`,`Plot <span class="num">${fL(u.parea)}</span> m² for 2 villas`]):(ar?[`مساحة القطعة <span class="num">${fL(u.parea)}</span> م² لفيلتين: ${V[u.ty][lang]} و${pr?V[pr.ty][lang]:""}`]:[`Plot <span class="num">${fL(u.parea)}</span> m² for 2 villas: ${V[u.ty][lang]} and ${pr?V[pr.ty][lang]:""}`])}if(mob())more.push(t("dist")(ZN[u.z][ar?1:0]));if(u.front)more.push(`${t("front")} <span class="num">${fA(u.front)}</span> ${t("m")}`);if(u.side)more.push(`${t("side")} <span class="num">${fA(u.side)}</span> ${t("m")}`);else if(u.corner)more.push(t("corner"));const k1=more.length;more.push(t("park")(`<span class="num">${u.park}</span>`));if(u.land)more.push(t("special"));
+  {const g=L=>L.length?`<div>${L.map(x=>`<span>${x}</span>`).join("")}</div>`:"";$("#cMore").innerHTML=TOT.map(x=>`<div class="tot"><span>${x}</span></div>`).join("")+g(more.slice(0,k1))+g(more.slice(k1))}
   {const nb=$("#cNear");if(nb){const L=u.nr?NK.map(k=>[k,u.nr[k]]).filter(x=>x[1]<=400).sort((a,b)=>a[1]-b[1]).slice(0,3):[];nb.innerHTML=L.length?`<b>${t("nearT")}</b><div>`+L.map(([k,d])=>`<span><i><svg viewBox="0 0 24 24" class="ai">${AMI[k]}</svg>${T[lang].am[k]}</i><em>${d<=10?t("nextTo"):`<span class="num">${fmt(Math.round(d/5)*5||5)}</span> ${t("m")}`}</em></span>`).join("")+"</div>":"";nb.hidden=!L.length}}
   {const sb=$("#cSim");if(sb){const S=u.st==="s"?simOf(u):[];sb.innerHTML=S.length?`<b>${t("simT")}</b><div>`+S.map(([x,d])=>`<button data-go="${x.n}"><span class="num">${x.n}</span><small><span class="num">${fmt(Math.round(d/5)*5)}</span> ${t("m")}</small></button>`).join("")+"</div>":"";sb.hidden=!S.length}}
   const tb=$("#cTour");if(v.tour){tb.href=`${v.tour}?plot=${u.n}&lang=${lang}`;tb.dataset.tour=u.ty;tb.dataset.plot=u.n;tb.removeAttribute("target");tb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 21V3.2h7.3V21"/><path d="M13.2 3.2l4.2 1.7v14.6l-4.2 1.5" fill="currentColor" fill-opacity=".18"/><path d="M11 21h11"/><circle cx="7" cy="4.8" r="1.6"/><path d="M6.9 7.3 5.6 12.6l2.7 2.6.8 5.3"/><path d="M5.7 12.4 3.4 20.4"/><path d="M6.4 8.9l3 1.9 2.4-1.3"/><path d="M6.5 9.2 4 11.4"/></svg><span>${t("step")}</span>`;tb.removeAttribute("aria-disabled")}else{delete tb.dataset.tour;tb.removeAttribute("href");tb.textContent=t("soon");tb.setAttribute("aria-disabled","true")}
-  {/* two-villa plot: one tour button per villa */let t2=$("#cTour2");const pr=PAIR[u.n];if(pr){const ar=lang==="ar";if(!t2){t2=document.createElement("a");t2.id="cTour2";t2.className="btn gold big";tb.after(t2)}
-   const lab=(ty,ok)=>ok?(ar?`جولة ${V[ty][lang]} 360°`:`${V[ty][lang]} 360° tour`):(ar?`${V[ty][lang]} · قريبًا`:`${V[ty][lang]} · coming soon`);
-   if(v.tour)tb.querySelector("span").textContent=lab(u.ty,1);const v2=V[pr];
-   if(v2.tour){t2.href=`${v2.tour}?plot=${u.n}&lang=${lang}`;t2.dataset.tour=pr;t2.dataset.plot=u.n;t2.innerHTML=tb.innerHTML;t2.querySelector("span").textContent=lab(pr,1);t2.removeAttribute("aria-disabled")}
-   else{t2.removeAttribute("href");delete t2.dataset.tour;t2.textContent=lab(pr,0);t2.setAttribute("aria-disabled","true")}
-   tb.parentNode.classList.add("two")}else{t2&&t2.remove();tb.parentNode.classList.remove("two")}}
+  {const t2=$("#cTour2");t2&&t2.remove();tb.parentNode.classList.remove("two")}
   $("#cReg").textContent=u.st==="s"?t("regSim"):t("register");$("#cReg").disabled=false;$("#cReg").classList.toggle("sim",u.st==="s");cmpBtn(u);$("#cSave").setAttribute("aria-pressed",saved.includes(u.n))}
 $("#cClose").onclick=deselect;
 $("#cSave").onclick=()=>{const n=sel,i=saved.indexOf(n);window.track&&track(i<0?"villa_save":"villa_unsave",{plot:n});i<0?saved.push(n):saved.splice(i,1);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}$("#cSave").setAttribute("aria-pressed",saved.includes(n));svN();layerDirty=1;frame()};
 function svN(){layerDirty=1;$("#svN").textContent=saved.length||""}
 $("#cShare").onclick=()=>{window.track&&track("share",{plot:sel,content_type:"villa"});const u=byN[sel],v=V[u.ty],ar=lang==="ar";const url=`${location.origin}${location.pathname}?plot=${u.n}&view=${VW}&lang=${lang}`;const title=`${t("villaN")(v[lang])} · ${t("plotN")(u.n)}`;
-  const text=`${title}\n${u.st!=="s"&&u.price?fmt(u.price)+" "+t("sar")+" · ":""}${fA(u.area)} ${t("m2")} · ${bedS(u)} ${t("beds")}`;AnaraShare({url,title,text,img:`img/${v.img}.webp`})};
+  const text=`${title}\n${u.st!=="s"&&u.price?fmt(u.price)+" "+t("sar")+" · ":""}${fL(u.area)} ${t("m2")} · ${bedS(u)} ${t("beds")}`;AnaraShare({url,title,text,img:`img/${v.img}.webp`})};
 function cmpBtn(u){const on=cmp.includes(u.n);$("#cCmp").textContent=on?t("cmpOn"):t("cmpAdd");$("#cCmp").setAttribute("aria-pressed",on);$("#cCmp").style.background=on?"#ffffff24":""}
 let picking=0;
 $("#cCmp").onclick=()=>{const n=sel,i=cmp.indexOf(n);if(i>=0){cmp.splice(i,1);cmpBtn(byN[n]);trayDraw();return}if(cmp.length>=3){toast(t("cmpMax"));return}cmp.push(n);trayDraw();
@@ -307,7 +307,7 @@ $("#cCmp").onclick=()=>{const n=sel,i=cmp.indexOf(n);if(i>=0){cmp.splice(i,1);cm
 function hint(s){const h=$("#hint");if(!s){h.classList.remove("on");return}h.querySelector("span").textContent=s;h.classList.add("on")}
 $("#hintX").onclick=()=>{picking=0;cmp=[];trayDraw();hint(null)};
 function trayDraw(){$("#tray").classList.toggle("on",cmp.length>0);$("#trayC").innerHTML=cmp.map(n=>`<span class="c"><span class="num">${n}</span><button data-rm="${n}" aria-label="${t("remove")}"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`).join("");$("#trayGo").disabled=cmp.length<2}
-$("#trayC").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cmp=cmp.filter(n=>n!==+b.dataset.rm);trayDraw();if(sel)cmpBtn(byN[sel])});
+$("#trayC").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cmp=cmp.filter(n=>n!==K(b.dataset.rm));trayDraw();if(sel)cmpBtn(byN[sel])});
 $("#trayGo").addEventListener("click",()=>openCmp());
 function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));return}window.track&&track("compare_open",{plots:cmp.join(","),count:cmp.length});const L=cmp.map(n=>byN[n]),ar=lang==="ar";
   const best=(f,hi)=>{const v=L.map(f).filter(x=>x!=null&&x!==0);if(v.length<2)return()=>false;const b=hi?Math.max(...v):Math.min(...v);return u=>f(u)===b};
@@ -315,7 +315,7 @@ function openCmp(){hint(null);picking=0;if(cmp.length<2){toast(t("cmpMin"));retu
   modal(t("cmpT"),`<table class="cmpT"><thead><tr><th></th>${L.map(u=>`<td><small>${t("plotN")(`<span class="num">${u.n}</span>`)}</small>${t("villaN")(V[u.ty][lang])}</td>`).join("")}</tr></thead><tbody>
   ${row(t("status"),u=>`<span class="pill" style="background:#ffffff12"><i style="background:${ST[u.st]}"></i>${t("st")[u.st]}</span>`)}
   ${row(t("price"),u=>u.st==="s"?"—":u.price?`<span class="num">${fmt(u.price)}</span> ${t("sar")}`:t("onReq"),best(u=>u.st==="s"?null:u.price,false))}
-  ${row(t("area"),u=>`<span class="num">${fA(u.area)}</span> ${t("m2")}`,best(u=>u.area,true))}${row(t("nsaL"),u=>`<span class="num" dir="ltr">${nsaS(u,0)}</span> ${t("m2")}`,best(u=>u.nsa,true))}
+  ${row(t("area"),u=>`<span class="num">${fL(u.area)}</span> ${t("m2")}`,best(u=>u.area,true))}${row(t("nsaL"),u=>`<span class="num" dir="ltr">${nsaS(u,0)}</span> ${t("m2")}`,best(u=>u.nsa,true))}
   ${row(t("bedsL"),u=>`<span class="num">${bedS(u)}</span>`)}${row(t("parking"),u=>`<span class="num">${u.park}</span>`)}
   ${row(t("faceL"),u=>u.face?FACE[u.face][ar?1:0]:"—")}${row(t("front"),u=>u.front?`<span class="num">${fA(u.front)}</span> ${t("m")}`:"—")}${row(t("side"),u=>u.side?`<span class="num">${fA(u.side)}</span> ${t("m")}`:"—")}
   ${row(t("landS"),u=>u.land?t("special"):t("standard"))}${row(t("zone"),u=>ZN[u.z][ar?1:0])}
@@ -342,18 +342,18 @@ $("#cReg").onclick=()=>{const u=byN[sel];let pref=0;window.track&&track("lead_fo
 function modal(title,html,cls){$("#mT").textContent=title;$("#mB").innerHTML=html;$("#modal").className=cls||"";$("#modal").classList.add("on")}
 const modalOff=()=>$("#modal").classList.remove("on");
 $("#mX").onclick=modalOff;
-$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){modalOff();return}if(e.target.closest("#svSh")){shareList();return}const g=e.target.closest("[data-go]");if(g){modalOff();select(+g.dataset.go);return}
-  const r=e.target.closest("[data-uns]");if(r){saved=saved.filter(n=>n!==+r.dataset.uns);try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}svN();frame();$("#svOpen").click();if(sel)$("#cSave").setAttribute("aria-pressed",saved.includes(sel))}});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){modalOff();return}if(e.target.closest("#svSh")){shareList();return}const g=e.target.closest("[data-go]");if(g){modalOff();select(K(g.dataset.go));return}
+  const r=e.target.closest("[data-uns]");if(r){saved=saved.filter(n=>n!==K(r.dataset.uns));try{localStorage.setItem("anara-saved",JSON.stringify(saved))}catch(e){}svN();frame();$("#svOpen").click();if(sel)$("#cSave").setAttribute("aria-pressed",saved.includes(sel))}});
 const sIn=$("#sIn"),sug=$("#sug");
 const digits=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
 function sugDraw(){const q=digits(sIn.value);if(!q){sug.classList.remove("on");return}
   let L=U.filter(u=>String(u.n).startsWith(q));if(L.length<8)L=L.concat(U.filter(u=>!String(u.n).startsWith(q)&&String(u.n).includes(q)));
-  let head=t("sugg");if(!L.length){const n=+q;L=[...U].sort((a,b)=>Math.abs(a.n-n)-Math.abs(b.n-n)).slice(0,8).sort((a,b)=>a.n-b.n);head=t("range")(L[0].n,L[L.length-1].n)}
+  let head=t("sugg");if(!L.length){const n=+q;L=[...U].sort((a,b)=>Math.abs(a.pl-n)-Math.abs(b.pl-n)).slice(0,8).sort(keyCmp);head=t("range")(L[0].n,L[L.length-1].n)}
   const o={a:0,r:1,s:2};L=L.slice(0,8);
   sug.innerHTML=`<div class="sh">${head}</div>`+L.map(u=>`<button type="button" data-go="${u.n}"><i style="background:${ST[u.st]}"></i><b class="num">${u.n}</b><span>${V[u.ty][lang]} · ${t("st")[u.st]}</span><small class="num">${u.price&&u.st!=="s"?sM(u.price):""}</small></button>`).join("");sug.classList.add("on")}
 sIn.addEventListener("input",sugDraw);sIn.addEventListener("focus",sugDraw);sIn.addEventListener("blur",()=>setTimeout(()=>sug.classList.remove("on"),180));
-sug.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();sIn.value="";sug.classList.remove("on");sIn.blur();select(+b.dataset.go)}});
-$("#sForm").onsubmit=e=>{e.preventDefault();const n=parseInt($("#sIn").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),10);if(!n)return;$("#sIn").blur();window.track&&track("search",{search_term:String(n),found:!!byN[n]});if(byN[n]){select(n,{from:"search"});$("#sIn").value=""}else toast(t("notFound")(n))};
+sug.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();sIn.value="";sug.classList.remove("on");sIn.blur();select(K(b.dataset.go))}});
+$("#sForm").onsubmit=e=>{e.preventDefault();const raw=$("#sIn").value;if(!digits(raw))return;const n=K(raw.replace(/[^\d٠-٩LRADlrad-]/g,""));$("#sIn").blur();window.track&&track("search",{search_term:String(n),found:!!byN[n]});if(byN[n]){select(n,{from:"search"});$("#sIn").value=""}else toast(t("notFound")(n))};
 const ctr=()=>{const {w,h}=vp();return[w/2,h/2]};
 $("#fsB").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)};document.addEventListener("fullscreenchange",()=>{setTimeout(()=>{setMin();frame()},120)});
 $("#zIn").onclick=()=>zoomAt(1.6,...ctr(),350);$("#zOut").onclick=()=>zoomAt(1/1.6,...ctr(),350);$("#zFit").onclick=()=>{deselect();fitSite(900)};
@@ -364,7 +364,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id51`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id52`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
@@ -403,8 +403,8 @@ addEventListener("resize",()=>{setMin();frame()});
 /* boot */
 (async()=>{render();const bar=$("#boot .bar i");bar.style.width="30%";
   const q=new URLSearchParams(location.search);let v0=q.get("view")||(()=>{try{return sessionStorage.getItem("anara-view")}catch(e){}})()||"01";if(!["01","02","03","04"].includes(v0))v0="01";
-  {const pre=new Image();pre.src=`mp/${v0}/${NP()}b.webp`;window.__preBase=pre}const nearP=fetch("mp/near.json?v=1").then(r=>r.json()).catch(()=>null);const [ud]=await Promise.all([fetch("mp/units.json").then(r=>r.json()),loadView(v0)]);const nd=null;bar.style.width="70%";
-  U=ud.u.map(a=>({n:a[0],ty:a[1],st:a[2],z:a[3],area:a[4],nsa:a[5],price:a[6],park:a[7],land:a[8],corner:a[9],face:a[11],front:a[13],side:a[14],on:1}));if(window.ANARA_PRICES===false)U.forEach(u=>u.price=0);document.body.classList.toggle("noprice",window.ANARA_PRICES===false);U.forEach(u=>byN[u.n]=u);nearP.then(nd=>{if(!nd)return;U.forEach(u=>{const r=nd.n[u.n];if(r){u.nr={};nd.k.forEach((k,i)=>u.nr[k]=r[i]);u.xy=nd.p[u.n]}});if(F.nr.size)applyF();if(sel&&byN[sel])cardFill(byN[sel])});
+  {const pre=new Image();pre.src=`mp/${v0}/${NP()}b.webp`;window.__preBase=pre}const nearP=fetch("mp/near.json?v=1").then(r=>r.json()).catch(()=>null);const [ud]=await Promise.all([fetch("mp/units.json?v=u900").then(r=>r.json()),loadView(v0)]);const nd=null;bar.style.width="70%";
+  U=ud.u.map(a=>({n:a[15]!=null&&a[15]!==""?a[15]:a[0],pl:a[0],ty:a[1],st:a[2],z:a[3],area:a[4],nsa:a[5],price:a[6],park:a[7],land:a[8],corner:a[9],block:a[10],face:a[11],front:a[13],side:a[14],code:a[16]||"",parea:a[17]||a[4],half:a[18]||"",on:1}));if(window.ANARA_PRICES===false)U.forEach(u=>u.price=0);document.body.classList.toggle("noprice",window.ANARA_PRICES===false);U.forEach(u=>{byN[u.n]=u;if(u.half)(SPL[u.pl]=SPL[u.pl]||[]).push(u.n)});saved=[...new Set(saved.map(K).filter(n=>byN[n]))];nearP.then(nd=>{if(!nd)return;U.forEach(u=>{const r=nd.n[u.pl];if(r){u.nr={};nd.k.forEach((k,i)=>u.nr[k]=r[i]);u.xy=nd.p[u.pl]}});if(F.nr.size)applyF();if(sel&&byN[sel])cardFill(byN[sel])});
   const pr0=U.filter(u=>u.price).map(u=>u.price),pr=pr0.length?pr0:[0],ar=U.map(u=>u.area);LIM.pr=[Math.floor(Math.min(...pr)/1e4)*1e4,Math.ceil(Math.max(...pr)/1e4)*1e4];LIM.ar=[Math.floor(Math.min(...ar)),Math.ceil(Math.max(...ar))];F.pr=[...LIM.pr];F.ar=[...LIM.ar];
   try{const s=JSON.parse(sessionStorage.getItem("anara-f")||"null");if(s){F.st=new Set(s.st);F.ty=new Set(s.ty);F.zn=s.zn;F.pr=s.pr;F.ar=s.ar;F.fc=new Set(s.fc);F.sw=new Set(s.sw||[]);F.nr=new Set(s.nr||[]);F.corner=s.corner;F.land=s.land;F.park=s.park}}catch(e){}
   {const fx=q.get("f");if(fx)fDec(fx)}
@@ -416,7 +416,7 @@ addEventListener("resize",()=>{setMin();frame()});
    tp.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.5 16a1.5 1.5 0 0 1 2.2-2l2.3 2.2V11"/></svg><span>${lang==="ar"?(mob()?"اضغط على أي فيلا لعرض تفاصيلها":"اضغط على أي فيلا لعرض تفاصيلها"):(mob()?"Tap any villa to see its details":"Click any villa to see its details")}</span>`;
    document.body.appendChild(tp);requestAnimationFrame(()=>tp.classList.add("on"));const bye=()=>{tp.classList.remove("on");setTimeout(()=>tp.remove(),500);try{localStorage.setItem("anara-tip1","1")}catch(e){}document.removeEventListener("pointerdown",bye,true)};
    document.addEventListener("pointerdown",bye,true);setTimeout(bye,7000)},1600);
-  setTimeout(()=>{$("#boot").classList.add("out");const pn=+q.get("plot");if(pn&&byN[pn])setTimeout(()=>select(pn),500);else{const ls=[...new Set((q.get("list")||"").split(/[.,\s]+/).map(Number))].filter(n=>byN[n]).slice(0,12);if(ls.length)setTimeout(()=>showList(ls),700)}},350)})();
+  setTimeout(()=>{$("#boot").classList.add("out");const pn=K(q.get("plot"));if(pn!=null&&byN[pn])setTimeout(()=>select(pn),500);else{const ls=[...new Set((q.get("list")||"").split(/[.,\s]+/).filter(Boolean).map(K))].filter(n=>byN[n]).slice(0,12);if(ls.length)setTimeout(()=>showList(ls),700)}},350)})();
 
 /* phones: search collapses to an icon */
 (function(){const f=$("#sForm"),i=$("#sIn");if(!f)return;f.addEventListener("click",e=>{if(!mob())return;if(!f.classList.contains("open")){e.preventDefault();f.classList.add("open");setTimeout(()=>i.focus(),50)}},true);

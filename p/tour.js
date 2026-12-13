@@ -3,7 +3,7 @@
 const TYPES=[
  {k:"A",en:"Shurooq",ar:"شروق",img:"img/shurooq.webp",beds:5,area:"388.88",url:"../"},
  {k:"D",en:"Dhai",ar:"ضي",img:"img/v_dhuha.webp",beds:4,area:"274.78",url:"../d/"},
- {k:"F",en:"Fajr",ar:"فجر",img:"img/v_fajr.webp",beds:5,area:"692.26",ea:"2 × 346.13",dup:1,url:"../c/"}];
+ {k:"F",en:"Fajr",ar:"فجر",img:"img/v_fajr.webp",beds:5,area:"346.13",ea:"",dup:1,url:"../c/"}];
 const L={en:{t:"Explore villa models",s:"Choose a villa and step inside in 360°",go:"Enter the tour",soon:"Coming soon",beds:"bedrooms",villa:"Villa",m2:"m²",dup:"Duplex",close:"Close",back:"All villas"},
  ar:{t:"استكشف نماذج الفلل",s:"اختر الفيلا وتجوّل بداخلها 360°",go:"ادخل الجولة",soon:"قريباً",beds:"غرف نوم",villa:"فيلا",m2:"م²",dup:"دوبلكس",close:"إغلاق",back:"كل الفلل"}};
 const lg=()=>document.documentElement.lang==="ar"?"ar":"en";
