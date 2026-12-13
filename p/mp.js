@@ -63,7 +63,7 @@ const fitSite=ms=>go(fitBox(S.box),ms);
 /* tiles: 2000 px base always under; 4000 and 8000 px tiles fill in, never removed, no fades = no flicker */
 let TL={};
 /* day / night: the night renders share the same camera, so every outline and pin lines up */
-let NIGHT=(()=>{try{const q=new URLSearchParams(location.search).get("tod");if(q)return q==="night";return localStorage.getItem("anara-tod")==="night"}catch(e){return false}})();const NP=()=>NIGHT?"n/":"";
+let NIGHT=(()=>{try{const q=new URLSearchParams(location.search).get("tod");if(q)return q==="night";return localStorage.getItem("anara-tod")==="night"}catch(e){return false}})();const NP=()=>NIGHT?"n2/":"";
 async function setTOD(on){on=!!on;if(on===NIGHT&&S)return;NIGHT=on;document.body.dataset.tod=on?"night":"day";try{localStorage.setItem("anara-tod",on?"night":"day")}catch(e){}if(!S)return;
  const b1=$("#base"),b2=$("#base2");b2.style.opacity=0;await new Promise(r=>{b2.onload=r;b2.onerror=r;b2.src=`mp/${VW}/${NP()}b.webp`});b2.style.opacity=1;$("#tiles").innerHTML="";TL={};const rp=()=>{layerDirty=1;lastV="";crisp=0;need=1;frame()};rp();setTimeout(()=>{b1.src=b2.src;b1.onload=()=>{b2.style.opacity=0;rp()}},420);window.track&&track("time_of_day",{mode:on?"night":"day"})}
 window.setTOD=setTOD;window.isNight=()=>NIGHT;document.body.dataset.tod=NIGHT?"night":"day";
@@ -365,7 +365,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id53`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id54`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
