@@ -125,8 +125,9 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.
     const a=Math.min(1,(view.s-.45)/.15),placed=[],ph=fs+8,list=[];
     for(const u of U){if(!u.p||!u.on)continue;const x=u.c[0]*IW*view.s+view.x,y=u.c[1]*IW*view.s+view.y;if(x<-30||y<-20||x>W+30||y>H+20)continue;list.push([u,x,y])}
     list.sort((p,q)=>(q[0].n==sel)-(p[0].n==sel)||(q[0].n==hov)-(p[0].n==hov));
-    for(const [u,x,y] of list){const s=String(u.n),tw=ctx.measureText(s).width,w=tw+14,hot=u.n==sel||u.n==hov;const an=u.a||0,ca=Math.cos(an),sa=Math.sin(an);
-      if(!hot&&placed.some(q=>{const dx=q[0]-x,dy=q[1]-y,al=Math.abs(dx*ca+dy*sa),pe=Math.abs(-dx*sa+dy*ca);return al<(w+q[2])/2+3&&pe<ph+2}))continue;placed.push([x,y,w]);
+    for(const [u,x,y] of list){let s=String(u.n),tw=ctx.measureText(s).width,w=tw+14;const hot=u.n==sel||u.n==hov;const an=u.a||0,ca=Math.cos(an),sa=Math.sin(an);
+      const hitQ=w=>placed.some(q=>{const dx=q[0]-x,dy=q[1]-y,al=Math.abs(dx*ca+dy*sa),pe=Math.abs(-dx*sa+dy*ca);return al<(w+q[2])/2+3&&pe<ph+2});
+      if(!hot&&hitQ(w)){/* the second villa of a two-villa plot keeps a short tag (L, R, A or D) when its full number has no room */if(!u.half)continue;s=u.half;tw=ctx.measureText(s).width;w=tw+12;if(hitQ(w))continue}placed.push([x,y,w]);
       ctx.save();ctx.translate(x,y);ctx.rotate(an);ctx.globalAlpha=hot?1:(sel?a*.3:a);if(hot){ctx.beginPath();ctx.roundRect(-w/2,-ph/2,w,ph,ph/2);ctx.fillStyle="#e9dcb0";ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="#fff8";ctx.stroke()}else{ctx.lineWidth=2.2;ctx.strokeStyle="#fffdf566";ctx.lineJoin="round";ctx.strokeText(s,0,.5)}
       ctx.fillStyle=hot?"#12150a":"#1d2110";ctx.fillText(s,0,.5);ctx.restore()}
     ctx.globalAlpha=1}
