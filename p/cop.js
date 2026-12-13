@@ -57,7 +57,7 @@ function dirs(n){const o=[];let s=n.replace(/(شمال|جنوب)[ء-ي]* ?(?:ا�
  s.replace(/(?:^| )(north|south|east|west)(?:ern)?(?= |$)/g,(m,a)=>{o.push(a[0].toUpperCase())});return o}
 function slots(n0){const s={plots:[],ty:new Set(),st:new Set(),zn:"",fc:new Set(),pr:null,ar:null,sw:new Set(),nr:new Set(),corner:0,land:0,park:0,sup:"",supAm:"",amb:0,k:0};
  let n=n0.replace(/park avenue|بارك افينيو|نادي الفروسيه|equestrian club|riding club/g," ");
- (n.match(/(?:^| )(\d{4})(?: (l|r|a|d|left|right|يمين|يسار|اليمين|اليسار))?(?= |$)/g)||[]).forEach(x=>{const m=x.trim().split(" "),h={left:"L",right:"R",يسار:"L",يمين:"R",اليسار:"L",اليمين:"R"}[m[1]]||(m[1]||"").toUpperCase(),v=window.K?K(m[0]+(h?"-"+h:"")):+m[0];if(byN[v]&&!s.plots.includes(v))s.plots.push(v)});
+ (n.match(/(?:^| )(\d{4})(?: (l|r|a|d|left|right|يمين|يسار|اليمين|اليسار|شروق|ضي|shurooq|dhai))?(?= |$)/g)||[]).forEach(x=>{const m=x.trim().split(" "),h={left:"L",right:"R",يسار:"L",يمين:"R",اليسار:"L",اليمين:"R",شروق:"A",ضي:"D",shurooq:"A",dhai:"D"}[m[1]]||(m[1]||"").toUpperCase(),v=window.K?K(m[0]+(h?"-"+h:"")):+m[0];if(byN[v]&&!s.plots.includes(v))s.plots.push(v)});n=n.replace(/(\d{4}) (?:شروق|ضي|shurooq|dhai)(?= |$)/g,(m,p)=>SPL&&SPL[+p]?p:m);
  for(const k in TY)if(has(n,TY[k])){s.ty.add(k);s.k++}
  const b=n.match(/(?:^| )(?:ب|في |فيها )?(\d|اربع|خمس|four|five)ه? ?(?:غرف|غرفه|غرف نوم|bed|beds|bedroom|bedrooms)/);if(b&&!s.ty.size){const v=/4|اربع|four/.test(b[1])?4:/5|خمس|five/.test(b[1])?5:0;if(v===4){s.ty.add("D");s.k++;s.bedsF=1}if(v===5){s.ty.add("A");s.ty.add("F");s.k++;s.bedsF=1}}
  if(has(n,"متاح|متاحه|متاحات|متوفر|متوفره|فاضي|فاضيه|available|free|vacant")){s.st.add("a");s.k++}
@@ -400,7 +400,7 @@ function clause(raw){const n=nz(raw),r=R(),s=slots(n);const words=n.split(" ").l
   U.forEach(u=>u.on=match(u));let m=onList().length;if(!m&&refined&&!refine){fReset();fSet(s);U.forEach(u=>u.on=match(u));m=onList().length}lastWasFilter=1;
   if(!m){const d=fDesc();fReset();r.run.push(fApply);r.t.push(tr(`ما لقيت فلل بهالمواصفات (${d}). خفّف الشروط شوي وأدوّر لك من جديد.`,`No villas match (${d}). Loosen the conditions and I will search again.`));lastWasFilter=0;return r}
   r.run.push(()=>{if(sel)deselect();fApply();const l=onList();if(l.length>=2&&l.length<=6)spotPlots(l.map(u=>u.n),"",{hold:1700});else fitOn()});lastList=onList().slice(0,40).map(u=>u.n);lastIdx=-1;
-  const mv=onList().reduce((q,u)=>q+(u.ty==="F"||u.n===2391?2:1),0);/* count villas, not plots: a Fajr duplex plot holds two */const cnt=mv===1?tr("فيلا واحدة","1 villa"):mv===2?tr("فيلتين","2 villas"):tr(`${N(mv)} ${mv<=10?"فلل":"فيلا"}`,`${N(mv)} villas`);
+  const mv=onList().length;/* one record per villa */const cnt=mv===1?tr("فيلا واحدة","1 villa"):mv===2?tr("فيلتين","2 villas"):tr(`${N(mv)} ${mv<=10?"فلل":"فيلا"}`,`${N(mv)} villas`);
   r.t.push(tr(`أبشر، صفّيت لك المخطط: ${fDesc()}. لقيت ${cnt} مطابقة، وهي ظاهرة لك الحين${m<=3?"":". تبي أضيّق البحث أكثر أو أفتح لك القائمة؟"}${m<=3?".":""}`,`Done. The plan is filtered: ${fDesc()}. I found ${cnt}, showing on the plan now.${m<=3?"":" Shall I narrow it further or open the list?"}`)+(K.length&&!K[0].price?" "+K[0].t:""));
   if(m<=3)r.cards.push(...onList().slice(0,3).map(u=>u.n));
   if(bareDir)r.chips.push(chipQ("أقصد الحي "+ZA[bareDir],"I mean the "+ZN[bareDir][0]+" district"));
