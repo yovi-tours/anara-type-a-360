@@ -67,7 +67,7 @@ function open(k,plot){build();fill();const v=TYPES.find(t=>t.k===k);window.track
 function close(fromPop){if(!el)return;el.classList.remove("on","full");document.body.classList.remove("tourfull","tourhide");document.documentElement.style.overflow="";setTimeout(()=>{if(fr&&!el.classList.contains("on")){fr.remove();fr=null}},350);
  if(!fromPop&&pushed){pushed=false;try{history.back()}catch(e){}}else{try{const u=new URL(location.href);if(u.searchParams.has("tour")){u.searchParams.delete("tour");history.replaceState(null,"",u)}}catch(e){}}}
 // every "360° tour" link opens the picker here instead of a new tab; links that name a type open that tour
-document.addEventListener("click",e=>{const a=e.target.closest('[data-href="tourA"],[data-tour]');if(!a)return;e.preventDefault();e.stopPropagation();const k=a.dataset.tour||(a.dataset.t==="vA"?"A":"");let pl=a.dataset.plot||"";if(!pl){try{pl=new URL(a.href,location.href).searchParams.get("plot")||""}catch(_){}}k?open(k,pl):pick()},true);
+document.addEventListener("click",e=>{const a=e.target.closest('[data-href="tourA"],[data-href="tourD"],[data-href="tourC"],[data-tour]');if(!a)return;e.preventDefault();e.stopPropagation();const k=a.dataset.tour||({tourD:"D",tourC:"F"})[a.dataset.href]||(a.dataset.t==="vA"?"A":"");let pl=a.dataset.plot||"";if(!pl){try{pl=new URL(a.href,location.href).searchParams.get("plot")||""}catch(_){}}k?open(k,pl):pick()},true);
 window.AnaraTours={pick,open,close};
 try{const q=new URLSearchParams(location.search).get("tour");if(q)addEventListener("load",()=>setTimeout(()=>{q==="1"?pick():open(q)},300))}catch(e){}
 })();
