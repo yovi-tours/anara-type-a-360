@@ -1796,7 +1796,9 @@ async function brandQr(box,text){const tmp=document.createElement("div");new QRC
    Each page is drawn on its own, then real links are laid over the tour button, the QR code and the YOVI mark. */
 const loadJS=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
 function kfSave(f){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
-async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;{const Q0=window.__plot,k0=lang+"|"+(Q0&&!Q0.sample?Q0.n:""),c=window.__kfFile;if(btn.classList.contains("ready")&&c&&c.k===k0){btn.classList.remove("ready");navigator.share({files:[c.f],title:c.f.name}).catch(e=>{if(!e||e.name!=="AbortError")kfSave(c.f)});return}btn.classList.remove("ready")}btn.disabled=true;const old=$("kfPdfT").textContent;$("kfPdfT").textContent=t("kfPdfWait");
+function kfSend(file){if(!window.AnaraShare){kfSave(file);return}const P=window.__plot,pn=P&&!P.sample?P.n:"";let u=shareURL().split("#")[0];try{const x=new URL(u);x.searchParams.delete("embed");u=x.href}catch(e){}
+ const ttl=t("kfTitle")+" · "+t("proj")+(pn?" · "+(lang==="ar"?"قطعة ":"Plot ")+pn:"");window.AnaraShare({file,url:u,title:ttl,text:ttl})}
+async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;{const Q0=window.__plot,k0=lang+"|"+(Q0&&!Q0.sample?Q0.n:""),c=window.__kfFile;if(c&&c.k===k0){kfSend(c.f);return}}btn.disabled=true;const old=$("kfPdfT").textContent;$("kfPdfT").textContent=t("kfPdfWait");
  try{
   if(!window.html2canvas)await loadJS("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
   if(!window.jspdf)await loadJS("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
@@ -1849,8 +1851,7 @@ async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;{const Q0=win
   const name="Anara - "+T.en.proj+" - Key facts"+(ar?" (AR)":"")+(plot?" - Plot "+plot.n:"")+".pdf";
   const blob=pdf.output("blob"),file=new File([blob],name,{type:"application/pdf"});window.__kfBlob=blob;
   window.__kfFile={k:lang+"|"+(plot?plot.n:""),f:file};
-  if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({files:[file],title:name})}catch(e){if(e&&e.name==="NotAllowedError"){btn.disabled=false;$("kfPdfT").textContent=old;btn.classList.add("ready");toast(t("kfReady"));return}else if(!e||e.name!=="AbortError")kfSave(file)}}
-  else kfSave(file)
+  kfSend(file)
  }catch(e){console.warn("pdf",e);toast(t("kfPdfErr"));const s=$("kfSheet");if(s)s.remove()}
  btn.disabled=false;$("kfPdfT").textContent=old}
 $("kfPdf").onclick=e=>{e.stopPropagation();kfPdf()};
@@ -3344,4 +3345,5 @@ setInterval(()=>{try{const t=document.querySelector(".ftag.open");if(!t)return;c
  const v=gs(),m=/^1:(\d+)$/.exec(v||"");if(v!=="1")ss(null);
  if(m&&Date.now()-(+m[1])<30000&&!fe()){const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("a[href]"))return;off();const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)try{const p=rq.call(el);p&&p.catch&&p.catch(()=>{})}catch(x){}},
   off=()=>{removeEventListener("pointerup",go,true);removeEventListener("keydown",go,true)};addEventListener("pointerup",go,true);addEventListener("keydown",go,true);setTimeout(off,30000)}})();
-</script><style id="areaFix">@media (max-width:640px){#intro .facts li:first-child{grid-column:1/-1;border:0!important;margin:0 0 10px!important;padding:0!important;flex-direction:row!important;align-items:baseline;gap:10px}#intro .facts li:first-child b{font-size:30px}#intro .facts li:first-child span{font-size:13px}}</style>
+</script><style id="areaFix">@media (max-width:640px){#intro .facts li:first-child{grid-column:1/-1;border:0!important;margin:0 0 10px!important;padding:0!important;flex-direction:row!important;align-items:baseline;gap:10px}#intro .facts li:first-child b{font-size:30px}#intro .facts li:first-child span{font-size:13px}}</style><script src="p/share.js?v=6"></script>
+
