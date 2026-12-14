@@ -3277,4 +3277,9 @@ setInterval(()=>{try{const t=document.querySelector(".ftag.open");if(!t)return;c
  if(m&&Date.now()-(+m[1])<30000&&!fe()){const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("a[href]"))return;off();const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)try{const p=rq.call(el);p&&p.catch&&p.catch(()=>{})}catch(x){}},
   off=()=>{removeEventListener("pointerup",go,true);removeEventListener("keydown",go,true)};addEventListener("pointerup",go,true);addEventListener("keydown",go,true);setTimeout(off,30000)}})();
 </script><style id="areaFix">@media (max-width:640px){#intro .facts li:first-child{grid-column:1/-1;border:0!important;margin:0 0 10px!important;padding:0!important;flex-direction:row!important;align-items:baseline;gap:10px}#intro .facts li:first-child b{font-size:30px}#intro .facts li:first-child span{font-size:13px}}</style><script src="../p/share.js?v=6"></script>
+<script>/* the tool column steps aside while an open panel would sit on it (iPad portrait in Arabic puts both on the same side) */
+(()=>{const P=["regPop","askPop","sharePop","factsPop"],hit=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2;
+ const R=()=>[document.querySelector(".tools"),(document.getElementById("zIn")||{}).parentElement].filter((e,i,a)=>e&&a.indexOf(e)===i);
+ setInterval(()=>{const open=P.map(id=>document.getElementById(id)).filter(e=>e&&!e.hidden&&getComputedStyle(e).display!=="none"&&!e.classList.contains("peek")).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
+  R().forEach(r=>{const b=r.getBoundingClientRect(),h=open.some(o=>hit(o,b));if(h!==!!r.__h){r.__h=h;r.style.transition="opacity .2s";r.style.opacity=h?"0":"";r.style.pointerEvents=h?"none":""}})},200)})();</script>
 
