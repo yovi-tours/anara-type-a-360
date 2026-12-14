@@ -153,7 +153,7 @@ window.drawGuides=function(ctx,C,cx,cy,north,W,H,font,safe){const md=C.mode;if(!
 (function(){const coarse=matchMedia("(pointer:coarse)").matches;let lab=null,last=0;
  function ios(){if(!lab){lab=document.createElement("label");lab.setAttribute("aria-hidden","true");lab.style.cssText="position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");i.tabIndex=-1;lab.appendChild(i);lab.addEventListener("click",e=>e.stopPropagation());document.body.appendChild(lab)}lab.click()}
  const P={tick:6,tap:10,ok:[12,40,12],edge:18};
- window.hap=function(k){if(!coarse)return;const n=performance.now();if(n-last<(k==="tick"?32:60))return;last=n;try{if(navigator.vibrate){navigator.vibrate(P[k]||P.tap);return}ios();if(k==="ok")setTimeout(ios,80)}catch(e){}};
+ window.hap=function(k){if(!coarse)return;const n=performance.now();if(n-last<(k==="tick"?32:60))return;last=n;try{if(navigator.vibrate){if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;navigator.vibrate(P[k]||P.tap);return}ios();if(k==="ok")setTimeout(ios,80)}catch(e){}};
  document.addEventListener("click",e=>{const t=e.target;if(t&&t.closest&&t.closest("button,.chip,[role=button],a.btn,a.cta,summary")&&!t.closest("[data-nohap]"))hap("tap")},true)})();
 /* page description follows the chosen language (search engines + link previews) */
 (function(){const P=((location.pathname.split("/").pop()||"index.html").replace(".html","")||"index");

@@ -1166,7 +1166,7 @@ const T={
   hint:"Drag to look around · Click the floor to walk",noView:"No 360° view that way yet · use the floor plan",soon:"360° view coming soon",soonName:{},enter:"Enter the home",tour:"Guided tour",watch:"Watch the guided tour",iEyebrow:"",byFloor:"Explore by floor",fcShort:["Majlis · living · kitchen","4 bedrooms","Maid room · roof terraces"],iSub:"A family home on three floors, with a majlis at the guest entrance, the family's own side behind, and two roof terraces.",
   up:"Up to",down:"Down to",m:"m",m2:"m²",stop:"Stop tour",guide:"Your guide · Anara",facts:"Key facts",reg:"Register interest",boot:"Preparing your tour",
   iFacts:[["274.78","m² total saleable area"],["4","Bedrooms"],["7","Bathrooms & WCs"],["3","Floors"],["2","Entrances"]],
-  kfEy:"Dhai Villa",kfTitle:"Key facts",kfPdfBtn:"Share PDF",kfPdfWait:"Preparing…",kfPdfScan:"Scan to step inside in 360°",kfPdfErr:"Could not create the PDF. Please try again.",kfNote:"Saleable areas per villa from the Anara master plan calculations (Dhai villa). Room sizes from the architectural room schedule.",
+  kfEy:"Dhai Villa",kfTitle:"Key facts",kfPdfBtn:"Share PDF",kfPdfWait:"Preparing…",kfPdfScan:"Scan to step inside in 360°",kfPdfErr:"Could not create the PDF. Please try again.",kfReady:"Your PDF is ready. Tap Share PDF to send it.",kfNote:"Saleable areas per villa from the Anara master plan calculations (Dhai villa). Room sizes from the architectural room schedule.",
   kf:{hero:[["274.78 m²","Total saleable area"],["4","Bedrooms"],["7","Bathrooms & WCs"],["3","Floors"]],
    byFloor:"Saleable area by floor",splitNote:"The ground and first floors are almost equal: hosting and living below, the bedrooms above.",largest:"Largest spaces",approx:"approx.",flTitle:"Floor by floor",hlTitle:"Designed for family living",
    fl:[["Guest entrance & family entrance","Men's majlis","Guest wash area & toilet","Family living & outdoor sitting area","Closed kitchen","Family toilet","Staircase & planted light well","Driver's room with bathroom"],["2 master bedrooms with bathrooms","Dressing area","2 bedrooms","Shared bathroom","Lobby around the light well"],["Maid's room with bathroom","Laundry","2 roof terraces"]],
@@ -1185,7 +1185,7 @@ const T={
   hint:"اسحب للتجول · اضغط على الأرضية للتنقل",noView:"لا يوجد مشهد 360° في هذا الاتجاه بعد · استخدم المخطط",soon:"مشهد 360° قريبًا",soonName:{},enter:"ادخل المنزل",tour:"جولة موجّهة",watch:"شاهد الجولة الموجّهة",iEyebrow:"",byFloor:"تصفّح حسب الدور",fcShort:["المجلس · المعيشة · المطبخ","4 غرف نوم","غرفة الخادمة · تراسات السطح"],iSub:"بيت عائلي على ثلاثة أدوار، المجلس عند مدخل الضيوف، وللعائلة جهتها الخاصة، وتراسان على السطح.",
   up:"صعود إلى",down:"نزول إلى",m:"م",m2:"م²",stop:"إنهاء الجولة",guide:"مرشدك · أنارا",facts:"أبرز المواصفات",reg:"سجّل اهتمامك",boot:"جارٍ تجهيز جولتك",
   iFacts:[["274.78","م² إجمالي المساحة البيعية"],["4","غرف نوم"],["7","دورات مياه"],["3","أدوار"],["2","مدخلان"]],
-  kfEy:"فيلا ضي",kfTitle:"أبرز المواصفات",kfPdfBtn:"مشاركة PDF",kfPdfWait:"جارٍ التحضير…",kfPdfScan:"امسح الرمز لتدخل الفيلا بجولة 360°",kfPdfErr:"تعذّر إنشاء الملف، حاول مرة ثانية.",kfNote:"المساحات البيعية لكل فيلا من حسابات المخطط العام لأنارا (فيلا ضي). مقاسات الغرف من جدول أبعاد الفراغات المعماري.",
+  kfEy:"فيلا ضي",kfTitle:"أبرز المواصفات",kfPdfBtn:"مشاركة PDF",kfPdfWait:"جارٍ التحضير…",kfPdfScan:"امسح الرمز لتدخل الفيلا بجولة 360°",kfPdfErr:"تعذّر إنشاء الملف، حاول مرة ثانية.",kfReady:"ملف PDF جاهز. اضغط «مشاركة PDF» لإرساله.",kfNote:"المساحات البيعية لكل فيلا من حسابات المخطط العام لأنارا (فيلا ضي). مقاسات الغرف من جدول أبعاد الفراغات المعماري.",
   kf:{hero:[["274.78 م²","إجمالي المساحة البيعية"],["4","غرف نوم"],["7","دورات مياه"],["3","أدوار"]],
    byFloor:"المساحة البيعية لكل دور",splitNote:"الدوران الأرضي والأول متقاربان في المساحة: الضيافة والمعيشة في الأرضي، وغرف النوم في الأول.",largest:"أرحب المساحات",approx:"تقريبي",flTitle:"تفاصيل الأدوار",hlTitle:"مصممة لحياة العائلة",
    fl:[["مدخل للضيوف ومدخل للعائلة","مجلس رجال","مغاسل ودورة مياه للضيوف","صالة معيشة وجلسة خارجية","مطبخ مغلق","دورة مياه للعائلة","درج حول فناء مزروع","غرفة سائق بدورة مياه"],["غرفتا نوم رئيسيتان بدورات مياه","غرفة ملابس","غرفتا نوم","دورة مياه مشتركة","ردهة حول الفناء المفتوح"],["غرفة خادمة بدورة مياه","غرفة غسيل","تراسان على السطح"]],
@@ -1707,7 +1707,8 @@ async function brandQr(box,text){const tmp=document.createElement("div");new QRC
 /* Key facts → designed A4 PDF (3 pages: cover · floor plans · areas & highlights).
    Each page is drawn on its own, then real links are laid over the tour button, the QR code and the YOVI mark. */
 const loadJS=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
-async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;btn.disabled=true;const old=$("kfPdfT").textContent;$("kfPdfT").textContent=t("kfPdfWait");
+function kfSave(f){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;{const Q0=window.__plot,k0=lang+"|"+(Q0&&!Q0.sample?Q0.n:""),c=window.__kfFile;if(btn.classList.contains("ready")&&c&&c.k===k0){btn.classList.remove("ready");navigator.share({files:[c.f],title:c.f.name}).catch(e=>{if(!e||e.name!=="AbortError")kfSave(c.f)});return}btn.classList.remove("ready")}btn.disabled=true;const old=$("kfPdfT").textContent;$("kfPdfT").textContent=t("kfPdfWait");
  try{
   if(!window.html2canvas)await loadJS("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
   if(!window.jspdf)await loadJS("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
@@ -1759,8 +1760,9 @@ async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;btn.disabled=
   sh.remove();
   const name="Anara - "+T.en.proj+" - Key facts"+(ar?" (AR)":"")+(plot?" - Plot "+plot.n:"")+".pdf";
   const blob=pdf.output("blob"),file=new File([blob],name,{type:"application/pdf"});window.__kfBlob=blob;
-  if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({files:[file],title:name})}catch(e){}}
-  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+  window.__kfFile={k:lang+"|"+(plot?plot.n:""),f:file};
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){if(e&&e.name==="NotAllowedError"){btn.disabled=false;$("kfPdfT").textContent=old;btn.classList.add("ready");toast(t("kfReady"));return}else if(!e||e.name!=="AbortError")kfSave(file)}}
+  else kfSave(file)
  }catch(e){console.warn("pdf",e);toast(t("kfPdfErr"));const s=$("kfSheet");if(s)s.remove()}
  btn.disabled=false;$("kfPdfT").textContent=old}
 $("kfPdf").onclick=e=>{e.stopPropagation();kfPdf()};
