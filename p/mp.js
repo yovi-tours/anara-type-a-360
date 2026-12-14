@@ -365,7 +365,7 @@ let tmo;function toast(s){const el=$("#toast");el.textContent=s;el.classList.add
 (()=>{let y0=null;card.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{if(y0!==null&&mob()&&e.changedTouches[0].clientY-y0>70)deselect();y0=null},{passive:true})})();
 
 /* views */
-async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id57`)).json();return SH[k]}
+async function loadView(k){if(!SH[k])SH[k]=await (await fetch(`mp/s2_${k}.json?v=id58`)).json();return SH[k]}
 async function setView(k){if(k===VW&&S)return;if(S&&window.track)track("view_change",{view:k});const prev=VW;VW=k;try{vbDraw()}catch(_){}$$("#views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
   const s2=await loadView(k);
   // crossfade: the new base fades in over the old one, never a black frame
@@ -404,7 +404,7 @@ addEventListener("resize",()=>{setMin();frame()});
 /* boot */
 (async()=>{render();const bar=$("#boot .bar i");bar.style.width="30%";
   const q=new URLSearchParams(location.search);let v0=q.get("view")||(()=>{try{return sessionStorage.getItem("anara-view")}catch(e){}})()||"01";if(!["01","02","03","04"].includes(v0))v0="01";
-  {const pre=new Image();pre.src=`mp/${v0}/${NP()}b.webp`;window.__preBase=pre}const nearP=fetch("mp/near.json?v=1").then(r=>r.json()).catch(()=>null);const [ud]=await Promise.all([fetch("mp/units.json?v=u900").then(r=>r.json()),loadView(v0)]);const nd=null;bar.style.width="70%";
+  {const pre=new Image();pre.src=`mp/${v0}/${NP()}b.webp`;window.__preBase=pre}const nearP=fetch("mp/near.json?v=2").then(r=>r.json()).catch(()=>null);const [ud]=await Promise.all([fetch("mp/units.json?v=u900").then(r=>r.json()),loadView(v0)]);const nd=null;bar.style.width="70%";
   U=ud.u.map(a=>({n:a[15]!=null&&a[15]!==""?a[15]:a[0],pl:a[0],ty:a[1],st:a[2],z:a[3],area:a[4],nsa:a[5],price:a[6],park:a[7],land:a[8],corner:a[9],block:a[10],face:a[11],front:a[13],side:a[14],code:a[16]||"",parea:a[17]||a[4],half:a[18]||"",on:1}));if(window.ANARA_PRICES===false)U.forEach(u=>u.price=0);document.body.classList.toggle("noprice",window.ANARA_PRICES===false);U.forEach(u=>{byN[u.n]=u;if(u.half)(SPL[u.pl]=SPL[u.pl]||[]).push(u.n)});saved=[...new Set(saved.map(K).filter(n=>byN[n]))];nearP.then(nd=>{if(!nd)return;U.forEach(u=>{const r=nd.n[u.pl];if(r){u.nr={};nd.k.forEach((k,i)=>u.nr[k]=r[i]);u.xy=nd.p[u.pl]}});if(F.nr.size)applyF();if(sel&&byN[sel])cardFill(byN[sel])});
   const pr0=U.filter(u=>u.price).map(u=>u.price),pr=pr0.length?pr0:[0],ar=U.map(u=>u.area);LIM.pr=[Math.floor(Math.min(...pr)/1e4)*1e4,Math.ceil(Math.max(...pr)/1e4)*1e4];LIM.ar=[Math.floor(Math.min(...ar)),Math.ceil(Math.max(...ar))];F.pr=[...LIM.pr];F.ar=[...LIM.ar];
   try{const s=JSON.parse(sessionStorage.getItem("anara-f")||"null");if(s){F.st=new Set(s.st);F.ty=new Set(s.ty);F.zn=s.zn;F.pr=s.pr;F.ar=s.ar;F.fc=new Set(s.fc);F.sw=new Set(s.sw||[]);F.nr=new Set(s.nr||[]);F.corner=s.corner;F.land=s.land;F.park=s.park}}catch(e){}
