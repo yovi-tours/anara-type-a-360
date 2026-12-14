@@ -1763,7 +1763,7 @@ async function kfPdf(){const btn=$("kfPdf");if(btn.disabled)return;{const Q0=win
   const name="Anara - "+T.en.kfEy.replace(" · "," ")+" - Key facts"+(ar?" (AR)":"")+(plot?" - Plot "+plot.n:"")+".pdf";
   const blob=pdf.output("blob"),file=new File([blob],name,{type:"application/pdf"});window.__kfBlob=blob;
   window.__kfFile={k:lang+"|"+(plot?plot.n:""),f:file};
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){if(e&&e.name==="NotAllowedError"){btn.disabled=false;$("kfPdfT").textContent=old;btn.classList.add("ready");toast(t("kfReady"));return}else if(!e||e.name!=="AbortError")kfSave(file)}}
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({files:[file],title:name})}catch(e){if(e&&e.name==="NotAllowedError"){btn.disabled=false;$("kfPdfT").textContent=old;btn.classList.add("ready");toast(t("kfReady"));return}else if(!e||e.name!=="AbortError")kfSave(file)}}
   else kfSave(file)
  }catch(e){console.warn("pdf",e);toast(t("kfPdfErr"));const s=$("kfSheet");if(s)s.remove()}
  btn.disabled=false;$("kfPdfT").textContent=old}
@@ -3155,7 +3155,7 @@ window.askVilla=ask;
   b.onclick=()=>{const d=document,el=d.documentElement;
     if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
     const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement),ar0=(typeof lang!=="undefined"?lang:"ar")==="ar";
-    const fallback=()=>{if(isFs())return;if(window.top!==window){try{window.open(location.href,"_blank","noopener")}catch(e){}return}
+    const fallback=()=>{if(isFs())return;
       const mac=/Mac/.test(navigator.platform)&&!/iPhone|iPad/.test(navigator.userAgent);try{toast(mac?(ar0?"اضغط ⌃⌘F لملء الشاشة":"Press ⌃⌘F for full screen"):(ar0?"ملء الشاشة غير متاح في هذا المتصفح":"Full screen isn't available in this browser"))}catch(e){}};
     try{if(el.requestFullscreen){const r=el.requestFullscreen();r&&r.catch&&r.catch(()=>{try{el.webkitRequestFullscreen&&el.webkitRequestFullscreen()}catch(e){}})}else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();else if(el.webkitEnterFullscreen)el.webkitEnterFullscreen()}catch(e){}
     if(el.requestFullscreen||el.webkitRequestFullscreen){setTimeout(fallback,700);return}
@@ -3170,10 +3170,10 @@ window.askVilla=ask;
 document.addEventListener("click",function(e){var ap=document.getElementById("askPop");if(!ap||!ap.classList.contains("peek"))return;if(!e.target.closest||!e.target.closest("#askPop")||e.target.closest("#askX"))return;e.stopPropagation();try{askPeek(false)}catch(x){ap.classList.remove("peek")}},true);
 /* Full screen, standalone so nothing earlier on the page can stop it (Safari, Chrome, Firefox). */
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("#bFull");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
- var d=document,el=d.documentElement;function isFs(){return !!(d.fullscreenElement||d.webkitFullscreenElement)}
+ var d=document;try{if(window.top!==window&&window.top.document)d=window.top.document}catch(x){}var el=d.documentElement;function isFs(){return !!(d.fullscreenElement||d.webkitFullscreenElement)}
  if(isFs()){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(x){}return}
  var ar=(d.documentElement.lang||"ar").indexOf("en")!==0&&document.querySelector('.lang .chip[data-l="ar"][aria-pressed="true"],.lang .chip.on[data-l="ar"]')!==null;
- function hint(){if(isFs())return;if(window.top!==window){try{window.open(location.href,"_blank","noopener")}catch(x){}return}
+ function hint(){if(isFs())return;
   var m=/Mac/.test(navigator.platform)&&!/iPhone|iPad/.test(navigator.userAgent);var t=m?"Press ⌃⌘F for full screen · اضغط ⌃⌘F لملء الشاشة":"Full screen isn't available here · ملء الشاشة غير متاح هنا";try{toast(t)}catch(x){}}
  try{if(el.requestFullscreen){var r=el.requestFullscreen();if(r&&r.catch)r.catch(function(){try{el.webkitRequestFullscreen&&el.webkitRequestFullscreen()}catch(x){}})}else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen()}}catch(x){try{el.webkitRequestFullscreen&&el.webkitRequestFullscreen()}catch(y){}}
  setTimeout(hint,800)},true);
@@ -3265,10 +3265,11 @@ setInterval(()=>{try{const t=document.querySelector(".ftag.open");if(!t)return;c
 <script>try{(function(){var k=window.__statPage;if(!k)return;function sv(){try{localStorage.setItem("anara-last-tour",JSON.stringify({k:k,t:Date.now()}));localStorage.setItem("anara-at",String(Date.now()))}catch(e){}}addEventListener("pagehide",sv);document.addEventListener("visibilitychange",function(){if(document.hidden)sv()})})()}catch(e){}
 /* keep full screen across pages: browsers always leave full screen when a page changes, so the next page
    asks for it again on the visitor's first tap or key (a browser only allows it after a tap) */
-(function(){const K="anaraFS",d=document,fe=()=>d.fullscreenElement||d.webkitFullscreenElement;let leaving=0;
+(function(){if(window.top!==window)return;const K="anaraFS",d=document,fe=()=>d.fullscreenElement||d.webkitFullscreenElement;let leaving=0;
  const ss=(v)=>{try{v==null?sessionStorage.removeItem(K):sessionStorage.setItem(K,v)}catch(e){}},gs=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
- addEventListener("pagehide",()=>{leaving=1});addEventListener("beforeunload",()=>{leaving=1});
+ const bye=()=>{if(leaving)return;leaving=1;if(gs()==="1"||fe())ss("1:"+Date.now());else ss(null)};addEventListener("pagehide",bye);addEventListener("beforeunload",bye);
  const ch=()=>{if(leaving)return;ss(fe()?"1":null)};d.addEventListener("fullscreenchange",ch);d.addEventListener("webkitfullscreenchange",ch);
- if(gs()==="1"&&!fe()){const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("a[href]"))return;off();const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)try{const p=rq.call(el);p&&p.catch&&p.catch(()=>{})}catch(x){}},
-  off=()=>{removeEventListener("pointerup",go,true);removeEventListener("keydown",go,true)};addEventListener("pointerup",go,true);addEventListener("keydown",go,true)}})();
+ const v=gs(),m=/^1:(\d+)$/.exec(v||"");if(v!=="1")ss(null);
+ if(m&&Date.now()-(+m[1])<30000&&!fe()){const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("a[href]"))return;off();const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)try{const p=rq.call(el);p&&p.catch&&p.catch(()=>{})}catch(x){}},
+  off=()=>{removeEventListener("pointerup",go,true);removeEventListener("keydown",go,true)};addEventListener("pointerup",go,true);addEventListener("keydown",go,true);setTimeout(off,30000)}})();
 </script><style id="areaFix">@media (max-width:640px){#intro .facts li:first-child{grid-column:1/-1;border:0!important;margin:0 0 10px!important;padding:0!important;flex-direction:row!important;align-items:baseline;gap:10px}#intro .facts li:first-child b{font-size:30px}#intro .facts li:first-child span{font-size:13px}}</style>

@@ -165,9 +165,10 @@ window.drawGuides=function(ctx,C,cx,cy,north,W,H,font,safe){const md=C.mode;if(!
 
 /* keep full screen across pages: browsers always leave full screen when a page changes, so the next page
    asks for it again on the visitor's first tap or key (a browser only allows it after a tap) */
-(function(){const K="anaraFS",d=document,fe=()=>d.fullscreenElement||d.webkitFullscreenElement;let leaving=0;
+(function(){if(window.top!==window)return;const K="anaraFS",d=document,fe=()=>d.fullscreenElement||d.webkitFullscreenElement;let leaving=0;
  const ss=(v)=>{try{v==null?sessionStorage.removeItem(K):sessionStorage.setItem(K,v)}catch(e){}},gs=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
- addEventListener("pagehide",()=>{leaving=1});addEventListener("beforeunload",()=>{leaving=1});
+ const bye=()=>{if(leaving)return;leaving=1;if(gs()==="1"||fe())ss("1:"+Date.now());else ss(null)};addEventListener("pagehide",bye);addEventListener("beforeunload",bye);
  const ch=()=>{if(leaving)return;ss(fe()?"1":null)};d.addEventListener("fullscreenchange",ch);d.addEventListener("webkitfullscreenchange",ch);
- if(gs()==="1"&&!fe()){const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("a[href]"))return;off();const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)try{const p=rq.call(el);p&&p.catch&&p.catch(()=>{})}catch(x){}},
-  off=()=>{removeEventListener("pointerup",go,true);removeEventListener("keydown",go,true)};addEventListener("pointerup",go,true);addEventListener("keydown",go,true)}})();
+ const v=gs(),m=/^1:(\d+)$/.exec(v||"");if(v!=="1")ss(null);
+ if(m&&Date.now()-(+m[1])<30000&&!fe()){const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("a[href]"))return;off();const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)try{const p=rq.call(el);p&&p.catch&&p.catch(()=>{})}catch(x){}},
+  off=()=>{removeEventListener("pointerup",go,true);removeEventListener("keydown",go,true)};addEventListener("pointerup",go,true);addEventListener("keydown",go,true);setTimeout(off,30000)}})();
